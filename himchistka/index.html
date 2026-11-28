@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TAZA — химчистка ковров и клининг в Алматы</title>
+<meta name="description" content="Химчистка ковров с забором и доставкой, уборка квартир и офисов в Алматы. Рассчитайте цену онлайн и оставьте заявку в WhatsApp.">
+<meta property="og:title" content="TAZA — химчистка ковров и клининг в Алматы">
+<meta property="og:description" content="Заберём ковёр, вымоем в цеху, высушим в камере и вернём. Уборка квартир и офисов. Цена онлайн за минуту.">
+<meta name="theme-color" content="#070b14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#070b14;--ink2:#0d1424;--line:rgba(255,255,255,.09);--txt:#e9eef7;--mut:#8e9ab0;
+  --aqua:#86f0e4;--aqua2:#3fd3c6;--sand:#efe5d2;--cream:#f6f1e8;--dark:#141a26;--red:#a3242f;--gold:#d6a24e;
+  --r:22px;--disp:'Unbounded','Montserrat',system-ui,sans-serif;--body:'Manrope','Montserrat',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--txt);font:16px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,canvas{display:block}
+.wrap{width:min(1240px,100% - 40px);margin:0 auto}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:-.03em;line-height:1.02}
+em{font-style:normal;color:var(--aqua)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.eyebrow:before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+.hdr.s{background:rgba(7,11,20,.86);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:12px;font:500 19px/1 var(--disp);letter-spacing:.14em}
+.logo i{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 200deg,var(--aqua),#fff,var(--aqua2),var(--aqua));position:relative;box-shadow:0 0 24px rgba(134,240,228,.45)}
+.logo i:after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--ink)}
+.logo small{display:block;font:500 9px/1 var(--body);letter-spacing:.3em;color:var(--mut);margin-top:5px}
+.nav{display:flex;gap:30px;font-size:14px;color:#c4ccda}
+.nav a{position:relative}.nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--aqua);transition:right .35s}
+.nav a:hover:after{right:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:99px;font-weight:600;font-size:15px;transition:transform .3s,box-shadow .3s,background .3s;white-space:nowrap}
+.btn.p{background:linear-gradient(135deg,#a9fff5,var(--aqua2));color:#04211f;box-shadow:0 10px 40px -10px rgba(63,211,198,.7)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 18px 50px -12px rgba(63,211,198,.85)}
+.btn.g{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.03)}
+.btn.g:hover{background:rgba(255,255,255,.08)}
+.btn.sm{height:42px;padding:0 18px;font-size:14px}
+.btn svg{width:18px;height:18px}
+@media(max-width:900px){.nav{display:none}.hdr .wrap{height:64px}.hdr .btn.sm span{display:none}.hdr .btn.sm{width:42px;padding:0}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero:before{content:"";position:absolute;width:900px;height:900px;right:-260px;top:-180px;border-radius:50%;background:radial-gradient(closest-side,rgba(63,211,198,.16),transparent);filter:blur(10px)}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--ink))}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.02fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(36px,4.9vw,70px);margin:22px 0 24px}
+.hero h1 .l{display:block;white-space:nowrap}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.8,.15,1)}
+.ready .hero h1 .w>span{transform:none}
+.lead{font-size:18px;color:#b7c1d2;max-width:520px}
+.hcta{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 34px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:#c9d1de;background:rgba(255,255,255,.025)}
+.chip b{width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua)}
+.fade{opacity:0;transform:translateY(18px);transition:opacity 1s .5s,transform 1s .5s}
+.ready .fade{opacity:1;transform:none}
+.fade.d2{transition-delay:.7s}.fade.d3{transition-delay:.9s}
+
+.stage{position:relative;height:620px;perspective:1500px;perspective-origin:50% 30%}
+.floor{position:absolute;left:50%;top:58%;width:86%;height:44%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(14px)}
+.rugwrap{position:absolute;left:50%;top:46%;width:min(560px,92%);aspect-ratio:3/2;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(56deg) rotateZ(-24deg);transition:transform .25s ease-out}
+.rugbob{position:absolute;inset:0;transform-style:preserve-3d;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateZ(18px)}}
+.rugwrap canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:6px}
+#rugFx{pointer-events:none}
+#rugDirt{touch-action:none;cursor:crosshair}
+.rugedge{position:absolute;inset:0;border-radius:6px;transform:translateZ(-10px);background:#3a1418;box-shadow:0 40px 60px -10px rgba(0,0,0,.6)}
+.meter{position:absolute;left:0;bottom:22px;display:flex;align-items:center;gap:16px;padding:14px 18px 14px 14px;border-radius:18px;background:rgba(13,20,36,.72);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:3}
+.ring{width:54px;height:54px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:500 13px var(--disp)}
+.meter p{font-size:13px;color:var(--mut);line-height:1.35}.meter p b{display:block;color:var(--txt);font-size:14px}
+.hint{position:absolute;right:4%;top:6%;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .8s;z-index:3}
+.hint.on{opacity:1}
+.hint i{width:34px;height:34px;border-radius:50%;border:1px solid rgba(134,240,228,.5);position:relative}
+.hint i:after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--aqua);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.8);opacity:.3}}
+.reset{position:absolute;right:0;bottom:30px;z-index:3;font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:99px;border:1px solid var(--line);opacity:0;transition:opacity .5s}
+.reset.on{opacity:1}
+@media(max-width:900px){
+  .hero{padding:96px 0 40px;min-height:auto}
+  .hero .wrap{grid-template-columns:1fr;gap:6px}
+  .hero .wrap>div:first-child{display:contents}
+  .hero .eyebrow{order:1}.hero h1{order:2;margin-bottom:0}.stage{order:3}.lead{order:4}.hcta{order:5;margin:24px 0}.chips{order:6}
+  .stage{height:360px;margin:-10px -10px 0}
+  .rugwrap{width:min(420px,86%);top:44%}
+  .meter{bottom:6px;left:6px;padding:10px 14px 10px 10px}.ring{width:46px;height:46px}
+  .reset{bottom:14px;right:6px}
+  .lead{font-size:16px}
+}
+
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--ink)}
+.mq .t{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq span{font:300 clamp(22px,2.6vw,34px)/1 var(--disp);padding:0 34px;display:flex;align-items:center;gap:68px;white-space:nowrap;color:#cfd6e2}
+.mq span:after{content:"✦";font-size:.5em;color:var(--aqua)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative}
+.sec{padding:130px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.sh h2{font-size:clamp(32px,4.2vw,60px);max-width:760px;margin-top:18px}
+.sh p{max-width:380px;color:var(--mut)}
+.rv{opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1),filter 1s}
+.rv.in{opacity:1;transform:none;filter:none}
+@media(max-width:700px){.sec{padding:90px 0}.sh{margin-bottom:36px}}
+
+/* services */
+.tabs{display:inline-flex;padding:5px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.03);position:relative;margin-bottom:34px}
+.tabs button{position:relative;z-index:1;height:46px;padding:0 24px;border-radius:99px;font-weight:600;font-size:14px;color:var(--mut);transition:color .3s}
+.tabs button.on{color:#04211f}
+.tabs .pill{position:absolute;top:5px;bottom:5px;border-radius:99px;background:linear-gradient(135deg,#a9fff5,var(--aqua2));transition:left .45s cubic-bezier(.3,.9,.2,1),width .45s cubic-bezier(.3,.9,.2,1)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;padding:30px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));min-height:290px;display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .4s;overflow:hidden}
+.card:hover{border-color:rgba(134,240,228,.35)}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(134,240,228,.13),transparent 45%);opacity:0;transition:opacity .4s}
+.card:hover:before{opacity:1}
+.card .ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(134,240,228,.08);border:1px solid rgba(134,240,228,.2);margin-bottom:auto;transform:translateZ(30px)}
+.card .ic svg{width:28px;height:28px;stroke:var(--aqua);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font:500 21px/1.2 var(--disp);letter-spacing:-.02em;margin:40px 0 10px;transform:translateZ(20px)}
+.card p{color:var(--mut);font-size:15px;transform:translateZ(14px)}
+.card .pr{margin-top:18px;font-weight:700;color:var(--aqua);font-size:15px}
+.card .n{position:absolute;right:24px;top:22px;font:400 13px var(--disp);color:#4a5568}
+.panel{display:none}.panel.on{display:grid;animation:pin .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes pin{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.card{min-height:230px;padding:24px}.tabs{display:flex}.tabs button{flex:1;padding:0 10px}}
+
+/* microscope */
+.micro{height:420vh;background:linear-gradient(var(--ink),#050810 30%,#050810 70%,var(--ink))}
+.micro .pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
+.micro .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}
+.steps{list-style:none;margin-top:40px;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:54px 1fr;gap:6px;padding:18px 0;border-top:1px solid var(--line);opacity:.32;transition:opacity .5s}
+.steps li.on{opacity:1}
+.steps li span{font:400 14px var(--disp);color:var(--aqua)}
+.steps li b{display:block;font:500 19px/1.25 var(--disp);letter-spacing:-.01em;margin-bottom:6px}
+.steps li p{color:var(--mut);font-size:15px;max-height:0;overflow:hidden;transition:max-height .6s}
+.steps li.on p{max-height:120px}
+.lens{position:relative;width:min(560px,100%);aspect-ratio:1;margin-left:auto}
+.lens canvas{width:100%;height:100%;border-radius:50%}
+.lens:before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(134,240,228,.25);box-shadow:0 0 120px -20px rgba(63,211,198,.35)}
+.lens:after{content:"";position:absolute;inset:-34px;border-radius:50%;border:1px dashed rgba(255,255,255,.08);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.zoom{position:absolute;left:50%;bottom:-62px;transform:translateX(-50%);font:400 12px var(--disp);letter-spacing:.2em;color:var(--mut);white-space:nowrap}
+.pbar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line)}
+.pbar i{display:block;height:100%;width:0;background:var(--aqua);box-shadow:0 0 12px var(--aqua)}
+@media(max-width:900px){
+  .micro{height:380vh}
+  .micro .wrap{grid-template-columns:1fr;gap:18px}
+  .micro .txt{order:2}
+  .micro h2{font-size:26px!important}
+  .micro .eyebrow{display:none}
+  .lens{width:min(300px,72vw);margin:0 auto}
+  .zoom{display:none}
+  .steps{margin-top:14px;gap:0}
+  .steps li{padding:10px 0;grid-template-columns:40px 1fr}
+  .steps li b{font-size:15px;margin:0}
+  .steps li p{font-size:13.5px}
+  .steps li:not(.on){display:none}
+}
+
+/* before after */
+.ba{position:relative;aspect-ratio:16/8;border-radius:28px;overflow:hidden;border:1px solid var(--line);user-select:none;touch-action:pan-y;cursor:ew-resize}
+.ba canvas{position:absolute;inset:0;width:100%;height:100%}
+.ba .after{clip-path:inset(0 0 0 50%)}
+.ba .hand{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 20px rgba(255,255,255,.7)}
+.ba .hand i{position:absolute;top:50%;left:50%;width:62px;height:62px;border-radius:50%;transform:translate(-50%,-50%);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center}
+.ba .hand i:before{content:"‹  ›";font:500 22px var(--disp);letter-spacing:-.05em;margin-top:-4px}
+.ba .lab{position:absolute;top:22px;padding:8px 14px;border-radius:99px;font:500 12px var(--body);letter-spacing:.16em;text-transform:uppercase;background:rgba(0,0,0,.45);backdrop-filter:blur(8px)}
+.ba .l1{left:22px}.ba .l2{right:22px;background:rgba(134,240,228,.85);color:#04211f}
+@media(max-width:700px){.ba{aspect-ratio:4/3.4;border-radius:20px}}
+
+/* light section */
+.light{background:var(--cream);color:var(--dark)}
+.light .eyebrow{color:#6f7480}
+.light .sh p{color:#5f6572}
+.light em{color:#0f8f86}
+
+/* calc */
+.calc{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+.cbox{background:#fff;border-radius:28px;padding:34px;box-shadow:0 30px 80px -40px rgba(20,26,38,.25)}
+.ctabs{display:flex;gap:6px;padding:5px;border-radius:99px;background:#f0ebe1;margin-bottom:30px}
+.ctabs button{flex:1;height:46px;border-radius:99px;font-weight:600;font-size:14px;color:#6b7080;transition:.3s}
+.ctabs button.on{background:var(--dark);color:#fff}
+.f{margin-bottom:26px}
+.f>label{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:12px}
+.f>label b{font:500 15px var(--disp);color:#0f8f86}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:9px;background:linear-gradient(90deg,#0f8f86 var(--v,50%),#e8e2d6 var(--v,50%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:7px solid var(--dark);box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:grab}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:7px solid var(--dark)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{padding:11px 16px;border-radius:14px;border:1.5px solid #e6e0d4;font-size:14px;font-weight:600;transition:.25s;text-align:left;line-height:1.3}
+.opt small{display:block;font-weight:500;color:#8a8f9c;font-size:12px}
+.opt.on{border-color:var(--dark);background:var(--dark);color:#fff}.opt.on small{color:#9fe9e1}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid #efe9de;font-size:15px;cursor:pointer}
+.tg small{display:block;color:#8a8f9c;font-size:13px}
+.sw{flex:none;width:48px;height:28px;border-radius:99px;background:#e6e0d4;position:relative;transition:.3s}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:.3s}
+.tg.on .sw{background:#0f8f86}.tg.on .sw:after{left:23px}
+.cnt{display:flex;align-items:center;gap:10px}
+.cnt button{width:36px;height:36px;border-radius:50%;border:1.5px solid #e6e0d4;font-size:18px;line-height:1}
+.cnt b{min-width:22px;text-align:center;font:500 16px var(--disp)}
+.cpanel{display:none}.cpanel.on{display:block}
+.res{background:var(--dark);color:#fff;border-radius:28px;padding:34px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.res:before{content:"";position:absolute;width:420px;height:420px;right:-180px;top:-180px;border-radius:50%;background:radial-gradient(closest-side,rgba(134,240,228,.25),transparent)}
+.prev{position:relative;height:210px;display:grid;place-items:center;perspective:900px;margin-bottom:10px}
+.prev .rp{transform:rotateX(52deg) rotateZ(-18deg);transition:width .4s,height .4s;box-shadow:0 30px 40px -10px rgba(0,0,0,.6);border-radius:4px;overflow:hidden}
+.prev .rp canvas{width:100%;height:100%}
+.prev .dim{position:absolute;bottom:4px;font:400 13px var(--disp);color:#9aa6b8}
+.prev .room{display:none;width:200px;height:150px;transform:rotateX(52deg) rotateZ(-18deg);border-radius:6px;background:repeating-linear-gradient(90deg,#2a3346 0 30px,#222a3b 30px 60px);box-shadow:0 30px 40px -10px rgba(0,0,0,.6);position:relative}
+.prev .room:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0,rgba(134,240,228,.35) 50%,transparent 100%);background-size:200% 100%;animation:shine 2.6s linear infinite}
+@keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
+.res.cl .rp{display:none}.res.cl .room{display:block}
+.lines{position:relative;list-style:none;font-size:14px;color:#aab5c6;margin:10px 0 18px;min-height:110px}
+.lines li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.1)}
+.lines li b{color:#fff;font-weight:600}
+.tot{position:relative;margin-top:auto}
+.tot small{color:#8e9ab0;font-size:13px}
+.tot div{font:400 clamp(40px,4vw,54px)/1.1 var(--disp);letter-spacing:-.03em;margin:4px 0 20px}
+.tot .btn{width:100%}
+.note{font-size:12px;color:#748098;margin-top:12px;text-align:center}
+@media(max-width:900px){.calc{grid-template-columns:1fr}.cbox,.res{padding:24px;border-radius:22px}.prev{height:170px}}
+
+/* fears */
+.fears{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fear{border-radius:24px;padding:28px;background:#fff;position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column}
+.fear q{font:500 18px/1.3 var(--disp);letter-spacing:-.01em;color:var(--dark);quotes:"«" "»";margin-bottom:auto;padding-bottom:30px}
+.fear .x{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#b45360;font-weight:700;margin-bottom:14px}
+.fear p{font-size:15px;color:#4f5562;border-top:1px solid #eee7da;padding-top:18px}
+.fear p b{display:block;color:#0f8f86;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+@media(max-width:1000px){.fears{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.fears{grid-template-columns:1fr}.fear{min-height:0}}
+
+/* process */
+.proc{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:44px}
+.proc .ln{position:absolute;top:13px;left:0;right:0;height:2px;background:#e5dfd3}
+.proc .ln i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0f8f86,var(--aqua2));transition:width 1.8s cubic-bezier(.3,.8,.2,1)}
+.proc.in .ln i{width:100%}
+.ps{position:relative}
+.ps:before{content:"";position:absolute;top:-38px;left:0;width:16px;height:16px;border-radius:50%;background:var(--cream);border:2px solid #0f8f86}
+.ps span{font:400 13px var(--disp);color:#0f8f86}
+.ps h3{font:500 20px/1.25 var(--disp);letter-spacing:-.02em;margin:10px 0 10px}
+.ps p{color:#5f6572;font-size:15px}
+@media(max-width:800px){.proc{grid-template-columns:1fr;padding:0 0 0 36px;gap:34px}.proc .ln{top:0;bottom:0;left:7px;right:auto;width:2px;height:auto}.proc .ln i{width:100%!important;height:0;transition:height 1.8s}.proc.in .ln i{height:100%}.ps:before{top:4px;left:-36px}}
+
+/* faq */
+.faq{max-width:900px}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:26px 0;font:500 clamp(17px,1.7vw,21px)/1.35 var(--disp);letter-spacing:-.01em}
+.qa .pl{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .4s,background .4s}
+.qa .pl:before,.qa .pl:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.qa .pl:after{transform:translate(-50%,-50%) rotate(90deg)}
+.qa.open .pl{transform:rotate(45deg);background:var(--aqua);color:#04211f;border-color:var(--aqua)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 50px 26px 0;color:var(--mut)}
+
+/* final */
+.fin{padding:150px 0 120px;text-align:center;overflow:hidden}
+.fin h2{font-size:clamp(46px,9vw,150px);line-height:.95}
+.fin h2 em{display:inline-block;background:linear-gradient(100deg,var(--aqua) 20%,#fff 40%,var(--aqua) 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gl 4s linear infinite}
+@keyframes gl{from{background-position:200% 0}to{background-position:-200% 0}}
+.fin p{color:var(--mut);max-width:520px;margin:26px auto 36px;font-size:17px}
+.fin .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:80px;text-align:left}
+.contacts div{padding:24px;border:1px solid var(--line);border-radius:20px}
+.contacts small{display:block;color:var(--mut);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+.contacts b{font-weight:600;font-size:17px}
+@media(max-width:700px){.contacts{grid-template-columns:1fr}.fin{padding:100px 0 80px}}
+footer{border-top:1px solid var(--line);padding:30px 0;color:#5d6880;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -6px rgba(37,211,102,.6);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.fab.on{transform:scale(1)}
+.fab svg{width:30px;height:30px;fill:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#top" class="logo"><i></i><span>TAZA<small>АТЕЛЬЕ ЧИСТОТЫ</small></span></a>
+    <nav class="nav"><a href="#services">Услуги</a><a href="#tech">Технология</a><a href="#ba">До и после</a><a href="#calc">Цены</a><a href="#faq">Вопросы</a></nav>
+    <a class="btn g sm wa" href="#" data-msg="Здравствуйте! Хочу записаться на чистку."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.8-.7 13.6 13.6 0 0 1-5.2-4.6c-.4-.5-1.1-1.6-1.1-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5z"/></svg><span>Записаться</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas id="dust"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow fade">Химчистка ковров · клининг · Алматы</span>
+      <h1 class="disp" id="h1"><span class="l">Ковёр как</span><span class="l"><em>новый.</em></span><span class="l">Дом — <em>дышит.</em></span></h1>
+      <p class="lead fade d2">Заберём ковёр из дома, вымоем в цеху, высушим в камере и вернём через 3 дня. Квартиру или офис уберём в день обращения.</p>
+      <div class="hcta fade d2">
+        <a class="btn p" href="#calc">Рассчитать цену <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn g wa" href="#" data-msg="Здравствуйте! Хочу узнать про чистку ковра.">Написать в WhatsApp</a>
+      </div>
+      <div class="chips fade d3">
+        <span class="chip"><b></b>Забор и доставка бесплатно</span>
+        <span class="chip"><b></b>Цена фиксируется до работы</span>
+        <span class="chip"><b></b>Не понравилось — перемоем</span>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="floor"></div>
+      <div class="rugwrap" id="rugwrap"><div class="rugbob">
+        <div class="rugedge"></div>
+        <canvas id="rugClean"></canvas>
+        <canvas id="rugDirt"></canvas>
+        <canvas id="rugFx"></canvas>
+      </div></div>
+      <div class="hint" id="hint"><i></i>Проведите по ковру</div>
+      <div class="meter fade d3"><div class="ring"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" stroke="rgba(255,255,255,.1)" stroke-width="3" fill="none"/><circle id="ringC" cx="27" cy="27" r="23" stroke="#86f0e4" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><span id="pct">0%</span></div><p><b>Чистота ковра</b>до и после нашей мойки</p></div>
+      <button class="reset" id="reset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Ещё раз</button>
+    </div>
+  </div>
+</section>
+
+<div class="mq"><div class="t" id="mq"></div></div>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow rv">Услуги</span><h2 class="disp rv">Чистим то, что <em>обычной уборкой</em> не отмыть</h2></div>
+      <p class="rv">Два направления под одной крышей: цех химчистки ковров и выездная команда клининга.</p>
+    </div>
+    <div class="tabs rv" id="stabs"><span class="pill"></span><button class="on" data-p="0">Ковры и мебель</button><button data-p="1">Уборка помещений</button></div>
+    <div class="grid panel on" id="p0"></div>
+    <div class="grid panel" id="p1"></div>
+  </div>
+</section>
+
+<section class="micro" id="tech">
+  <div class="pin">
+    <div class="wrap">
+      <div class="txt">
+        <span class="eyebrow">Технология · под микроскопом</span>
+        <h2 class="disp" style="font-size:clamp(30px,3.6vw,52px);margin-top:16px">Что происходит с ковром <em>в нашем цеху</em></h2>
+        <ol class="steps" id="steps">
+          <li class="on"><span>01</span><div><b>Выбиваем пыль</b><p>Специальная машина выбивает из основы песок и пыль, которые пылесос не достаёт.</p></div></li>
+          <li><span>02</span><div><b>Моем шампунем</b><p>Мягкий шампунь подбираем под ворс: шерсть, шёлк, синтетика. Пена растворяет жир и старые пятна.</p></div></li>
+          <li><span>03</span><div><b>Отжим и сушка в камере</b><p>Центрифуга убирает воду, камера сушит ковёр ровно, без запаха сырости и плесени.</p></div></li>
+          <li><span>04</span><div><b>Антибактериальная обработка</b><p>Убираем клещей и бактерии. Ворс расчёсываем, ковёр упаковываем в плёнку.</p></div></li>
+        </ol>
+      </div>
+      <div class="lens"><canvas id="lens" width="900" height="900"></canvas><div class="zoom" id="zoom">УВЕЛИЧЕНИЕ ×40 · ВОРС</div></div>
+    </div>
+    <div class="pbar"><i id="pbar"></i></div>
+  </div>
+</section>
+
+<section class="sec" id="ba">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow rv">До и после</span><h2 class="disp rv">Потяните — <em>и сравните</em></h2></div>
+      <p class="rv">Шерстяной ковёр после 7 лет в гостиной и после одной нашей мойки. Цвет возвращается, ворс поднимается.</p>
+    </div>
+    <div class="ba rv" id="baBox"><canvas id="baB"></canvas><canvas id="baA" class="after"></canvas><div class="hand" id="baH"><i></i></div><span class="lab l1">До</span><span class="lab l2">После</span></div>
+  </div>
+</section>
+
+<section class="sec light" id="calc">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow rv">Цены</span><h2 class="disp rv">Цена за минуту, <em>без звонков</em></h2></div>
+      <p class="rv">Выберите параметры, и заявка с расчётом уйдёт нам в WhatsApp. Перезвоним и подтвердим время забора.</p>
+    </div>
+    <div class="calc rv">
+      <div class="cbox">
+        <div class="ctabs" id="ctabs"><button class="on" data-c="rug">Химчистка ковра</button><button data-c="cl">Уборка</button></div>
+        <div class="cpanel on" id="c-rug">
+          <div class="f"><label>Ширина <b id="wv">3,0 м</b></label><input type="range" id="rw" min="1" max="5" step="0.1" value="3"></div>
+          <div class="f"><label>Длина <b id="lv">4,0 м</b></label><input type="range" id="rl" min="1" max="8" step="0.1" value="4"></div>
+          <div class="f"><label>Тип ворса</label><div class="opts" id="pile"></div></div>
+          <div id="rx"></div>
+        </div>
+        <div class="cpanel" id="c-cl">
+          <div class="f"><label>Площадь <b id="av">60 м²</b></label><input type="range" id="ca" min="20" max="300" step="5" value="60"></div>
+          <div class="f"><label>Вид уборки</label><div class="opts" id="ctype"></div></div>
+          <div class="tg" data-c="win"><span>Мойка окон<small>2 500 ₸ за окно</small></span><div class="cnt"><button data-d="-1">−</button><b id="winN">0</b><button data-d="1">+</button></div></div>
+          <div class="tg" data-c="sofa"><span>Химчистка дивана<small>9 000 ₸ за диван</small></span><div class="cnt"><button data-d="-1">−</button><b id="sofaN">0</b><button data-d="1">+</button></div></div>
+          <div id="clx"></div>
+        </div>
+      </div>
+      <div class="res" id="res">
+        <div class="prev"><div class="rp" id="rp"><canvas id="rpC" width="400" height="260"></canvas></div><div class="room"></div><span class="dim" id="dim">3,0 × 4,0 м · 12,0 м²</span></div>
+        <ul class="lines" id="lines"></ul>
+        <div class="tot"><small>Итого, примерно</small><div id="total">0 ₸</div><a class="btn p" href="#" id="send">Отправить заявку в WhatsApp</a><p class="note">Точную цену мастер подтвердит до начала работ</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow rv">Честно о страхах</span><h2 class="disp rv">Чего боятся, <em>прежде чем</em> отдать ковёр</h2></div>
+      <p class="rv">Мы слышим эти вопросы каждый день. Вот что мы делаем, чтобы их не было.</p>
+    </div>
+    <div class="fears" id="fears"></div>
+  </div>
+</section>
+
+<section class="sec light" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow rv">Как это работает</span><h2 class="disp rv">От заявки до <em>чистого ковра</em></h2></div></div>
+    <div class="proc rv" id="proc"><div class="ln"><i></i></div>
+      <div class="ps"><span>01</span><h3>Заявка</h3><p>Рассчитываете цену на сайте и отправляете в WhatsApp. Отвечаем за 10 минут.</p></div>
+      <div class="ps"><span>02</span><h3>Забираем</h3><p>Курьер приезжает в удобное время, фотографирует ковёр и вешает бирку с номером.</p></div>
+      <div class="ps"><span>03</span><h3>Чистим</h3><p>Выбивание пыли, мойка, сушка в камере и антибактериальная обработка в нашем цеху.</p></div>
+      <div class="ps"><span>04</span><h3>Возвращаем</h3><p>Через 3 дня привозим ковёр упакованным. Оплата после того, как вы его увидите.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow rv">Вопросы</span><h2 class="disp rv">Коротко <em>о главном</em></h2></div></div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section class="fin">
+  <div class="wrap">
+    <h2 class="disp rv">Чисто.<br><em>Таза.</em></h2>
+    <p class="rv">Напишите нам, и уже сегодня курьер заберёт ковёр, а команда приедет на уборку.</p>
+    <div class="row rv"><a class="btn p wa" href="#" data-msg="Здравствуйте! Хочу заказать чистку.">Написать в WhatsApp</a><a class="btn g" href="tel:+77000000000">+7 700 000 00 00</a></div>
+    <div class="contacts rv">
+      <div><small>Цех</small><b>Алматы, ул. Примерная, 1</b></div>
+      <div><small>Режим</small><b>Ежедневно 9:00–21:00</b></div>
+      <div><small>Instagram</small><b>@taza.almaty</b></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© TAZA · Химчистка ковров и клининг в Алматы</span><span>Забор и доставка по всему городу</span></div></footer>
+<a class="fab wa" id="fab" href="#" data-msg="Здравствуйте! Хочу записаться на чистку." aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.8-.7 13.6 13.6 0 0 1-5.2-4.6c-.4-.5-1.1-1.6-1.1-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5z"/></svg></a>
+
+<script>
+(()=>{
+const WA='77000000000';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/ /g,' ');
+const isMob=matchMedia('(max-width:900px)').matches;
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+$$('.wa').forEach(a=>{a.href=wa(a.dataset.msg);a.target='_blank';a.rel='noopener'});
+
+/* ---------- seeded random ---------- */
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ---------- carpet generator ---------- */
+const PAL={
+  red:{field:'#9c1f2b',dark:'#1d2a4d',light:'#efe1c3',gold:'#d49b3f',acc:'#2f6f7a'},
+  navy:{field:'#1c2f57',dark:'#7e1b26',light:'#efe1c3',gold:'#d2a04a',acc:'#b8562d'}
+};
+function spiral(x,cx,cy,r,a0,dir,turn){x.beginPath();for(let i=0;i<=40;i++){const t=i/40,a=a0+dir*t*turn,rr=r*(1-t*.72);const px=cx+Math.cos(a)*rr,py=cy+Math.sin(a)*rr;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+function horn(x,cx,cy,s,ang,col,w){
+  x.save();x.translate(cx,cy);x.rotate(ang);x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';
+  x.beginPath();x.moveTo(0,0);x.lineTo(0,-s*.55);x.stroke();
+  const r=s*.28;spiral(x,r,-s*.55,r,Math.PI,1,Math.PI*2.1);spiral(x,-r,-s*.55,r,0,-1,Math.PI*2.1);
+  x.restore();
+}
+function rhomb(x,cx,cy,w,h){x.beginPath();x.moveTo(cx,cy-h);x.lineTo(cx+w,cy);x.lineTo(cx,cy+h);x.lineTo(cx-w,cy);x.closePath()}
+function makeCarpet(W,H,P,seed){
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),R=rng(seed);
+  const fx=W*.045,rx=fx,rw=W-2*fx;
+  // fringe
+  x.strokeStyle=P.light;x.lineWidth=Math.max(1,W/500);
+  for(let y=4;y<H-4;y+=W/170){x.globalAlpha=.55+R()*.4;x.beginPath();x.moveTo(2+R()*4,y+R()*2);x.lineTo(fx+1,y);x.stroke();x.beginPath();x.moveTo(W-fx-1,y);x.lineTo(W-2-R()*4,y+R()*2);x.stroke()}
+  x.globalAlpha=1;
+  const u=H/100; // unit
+  x.fillStyle=P.dark;x.fillRect(rx,0,rw,H);
+  x.strokeStyle=P.light;x.lineWidth=u*.5;x.strokeRect(rx+u*1.4,u*1.4,rw-u*2.8,H-u*2.8);
+  // border motif strip
+  const b0=u*2.6,b1=u*10.5;
+  x.fillStyle=P.acc;x.fillRect(rx+b0,b0,rw-2*b0,H-2*b0);
+  x.fillStyle=P.dark;x.fillRect(rx+b0+u*.8,b0+u*.8,rw-2*b0-u*1.6,H-2*b0-u*1.6);
+  const step=u*7.2;
+  const strip=(len,fn)=>{for(let t=step/2;t<len;t+=step)fn(t)};
+  const mid=(b0+b1)/2;
+  const mot=(px,py,a)=>{x.fillStyle=P.gold;rhomb(x,px,py,u*1.6,u*2.4);x.fill();horn(x,px,py+u*2.2,u*4.3,a,P.light,u*.75)};
+  strip(rw-2*b1+step,t=>{mot(rx+b1-step/2+t,mid,0);mot(rx+b1-step/2+t,H-mid,Math.PI)});
+  strip(H-2*b1+step,t=>{mot(rx+mid,b1-step/2+t,-Math.PI/2);mot(rx+rw-mid,b1-step/2+t,Math.PI/2)});
+  x.fillStyle=P.gold;x.fillRect(rx+b1,b1,rw-2*b1,H-2*b1);
+  // field
+  const f0=b1+u*.9;x.fillStyle=P.field;x.fillRect(rx+f0,f0,rw-2*f0,H-2*f0);
+  // lattice
+  x.save();x.beginPath();x.rect(rx+f0,f0,rw-2*f0,H-2*f0);x.clip();
+  const gx=u*12,gy=u*12;
+  for(let j=0,y=f0;y<H;y+=gy,j++)for(let i=0,X=rx+f0+(j%2?gx/2:0);X<W;X+=gx,i++){
+    x.fillStyle=(i+j)%3?P.dark:P.acc;x.globalAlpha=.9;rhomb(x,X,y,u*2.2,u*3.2);x.fill();
+    x.globalAlpha=1;x.fillStyle=P.light;rhomb(x,X,y,u*.8,u*1.2);x.fill();
+    x.strokeStyle=P.gold;x.globalAlpha=.35;x.lineWidth=u*.35;x.beginPath();x.moveTo(X-gx/2,y);x.lineTo(X-u*3,y);x.moveTo(X+u*3,y);x.lineTo(X+gx/2,y);x.stroke();x.globalAlpha=1;
+  }
+  // medallion
+  const cx=W/2,cy=H/2,mw=rw*.2,mh=H*.36;
+  x.fillStyle=P.gold;rhomb(x,cx,cy,mw+u*1.6,mh+u*1.6);x.fill();
+  x.fillStyle=P.dark;rhomb(x,cx,cy,mw,mh);x.fill();
+  x.strokeStyle=P.light;x.lineWidth=u*.5;rhomb(x,cx,cy,mw-u*2,mh-u*2);x.stroke();
+  for(let k=0;k<4;k++){const a=k*Math.PI/2;horn(x,cx+Math.sin(a)*u*3,cy-Math.cos(a)*u*3,u*11,a,P.light,u*1.1)}
+  x.fillStyle=P.field;rhomb(x,cx,cy,u*3.4,u*4.6);x.fill();x.fillStyle=P.gold;rhomb(x,cx,cy,u*1.6,u*2.2);x.fill();
+  // corner quarter medallions
+  [[rx+f0,f0,1,1],[rx+rw-f0,f0,-1,1],[rx+f0,H-f0,1,-1],[rx+rw-f0,H-f0,-1,-1]].forEach(([X,Y,sx,sy])=>{
+    x.fillStyle=P.dark;x.beginPath();x.moveTo(X,Y);x.lineTo(X+sx*u*16,Y);x.lineTo(X,Y+sy*u*16);x.closePath();x.fill();
+    horn(x,X+sx*u*4,Y+sy*u*4,u*7,Math.atan2(sy,sx)+Math.PI/2+Math.PI,P.light,u*.8);
+  });
+  x.restore();
+  // pile texture
+  for(let i=0;i<W*H/55;i++){const px=rx+R()*rw,py=R()*H;x.fillStyle=R()<.5?'rgba(255,255,255,.07)':'rgba(0,0,0,.09)';x.fillRect(px,py,1+R()*1.5,1+R()*2.5)}
+  const g=x.createRadialGradient(W/2,H/2,H*.2,W/2,H/2,W*.62);g.addColorStop(0,'rgba(255,255,255,.04)');g.addColorStop(1,'rgba(0,0,0,.28)');x.fillStyle=g;x.fillRect(rx,0,rw,H);
+  return c;
+}
+function makeDirt(W,H,seed,strength=1){
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),R=rng(seed);
+  const fx=W*.04;x.save();x.beginPath();x.rect(fx,0,W-2*fx,H);x.clip();
+  x.fillStyle=`rgba(92,78,58,${.66*strength})`;x.fillRect(0,0,W,H);
+  for(let i=0;i<46;i++){const px=R()*W,py=R()*H,r=H*(.04+R()*.18);const g=x.createRadialGradient(px,py,0,px,py,r);
+    const c1=R()<.6?'58,44,30':'140,132,118';g.addColorStop(0,`rgba(${c1},${(.25+R()*.3)*strength})`);g.addColorStop(1,`rgba(${c1},0)`);x.fillStyle=g;x.fillRect(px-r,py-r,2*r,2*r)}
+  for(let i=0;i<W*H/38;i++){x.fillStyle=R()<.5?`rgba(40,30,20,${.3*strength})`:`rgba(170,160,145,${.28*strength})`;x.fillRect(R()*W,R()*H,1.4,1.4)}
+  x.lineWidth=1.2;for(let i=0;i<26;i++){x.strokeStyle=`rgba(35,26,18,${.4*strength})`;x.beginPath();let px=R()*W,py=R()*H;x.moveTo(px,py);x.bezierCurveTo(px+R()*40-20,py+R()*40-20,px+R()*60-30,py+R()*60-30,px+R()*70-35,py+R()*70-35);x.stroke()}
+  x.restore();return c;
+}
+
+/* ---------- hero rug ---------- */
+const RW=isMob?720:960,RH=RW*2/3;
+const cl=$('#rugClean'),dt=$('#rugDirt'),fxc=$('#rugFx');
+[cl,dt,fxc].forEach(c=>{c.width=RW;c.height=RH});
+const clx=cl.getContext('2d'),dx=dt.getContext('2d'),fx=fxc.getContext('2d');
+clx.drawImage(makeCarpet(RW,RH,PAL.red,7),0,0);
+const dirtSrc=makeDirt(RW,RH,11);
+function dirty(){dx.globalCompositeOperation='source-over';dx.clearRect(0,0,RW,RH);dx.drawImage(dirtSrc,0,0)}
+dirty();
+function erase(px,py,r){const g=dx.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.6,'rgba(0,0,0,.85)');g.addColorStop(1,'rgba(0,0,0,0)');dx.globalCompositeOperation='destination-out';dx.fillStyle=g;dx.beginPath();dx.arc(px,py,r,0,7);dx.fill()}
+let bubbles=[],sparks=[];
+function foam(px,py,n){for(let i=0;i<n;i++)bubbles.push({x:px+(Math.random()-.5)*60,y:py+(Math.random()-.5)*60,r:2+Math.random()*7,l:1,v:.006+Math.random()*.014})}
+// progress measure
+let pct=0;const ringC=$('#ringC'),pctEl=$('#pct');
+const meas=document.createElement('canvas');meas.width=96;meas.height=64;const mx=meas.getContext('2d',{willReadFrequently:true});
+function measure(){mx.clearRect(0,0,96,64);mx.drawImage(dt,0,0,96,64);const d=mx.getImageData(5,0,86,64).data;let a=0,n=0;for(let i=3;i<d.length;i+=4){a+=d[i];n++}const base=.66*255;let p=1-a/n/base;p=Math.max(0,Math.min(1,(p-.02)/.9));return p}
+function setPct(p){pct=p;const v=Math.round(p*100);pctEl.textContent=v+'%';ringC.style.strokeDashoffset=144.5*(1-p)}
+// auto clean path
+let auto=null,autoT=0;
+function buildPath(){const pts=[],rows=6,x0=RW*.1,x1=RW*.9;for(let r=0;r<rows;r++){const y=RH*(.12+r*(.76/(rows-1)));pts.push([r%2?x1:x0,y],[r%2?x0:x1,y])}return pts}
+function startAuto(){auto=buildPath();autoT=0;$('#hint').classList.remove('on');$('#reset').classList.remove('on')}
+let head=null;
+function stepAuto(dtm){
+  if(!auto)return;autoT+=dtm*(isMob?1.05:.9);
+  const segs=auto.length-1,tot=segs;let t=Math.min(autoT/1.15,tot);
+  const i=Math.min(Math.floor(t),segs-1),f=t-i;const a=auto[i],b=auto[i+1];
+  const e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
+  const px=a[0]+(b[0]-a[0])*e,py=a[1]+(b[1]-a[1])*e;
+  head={x:px,y:py};erase(px,py,RH*.2);if(Math.random()<.8)foam(px,py,2);
+  if(t>=tot){auto=null;head=null;$('#hint').classList.add('on');$('#reset').classList.add('on')}
+}
+let rot=0;
+function drawFx(){
+  fx.clearRect(0,0,RW,RH);
+  for(const b of bubbles){b.l-=b.v;b.y-=.2;if(b.l<=0)continue;fx.globalAlpha=b.l*.9;fx.strokeStyle='rgba(255,255,255,.9)';fx.lineWidth=1.2;fx.fillStyle='rgba(230,250,255,.35)';fx.beginPath();fx.arc(b.x,b.y,b.r*(1.3-b.l*.3),0,7);fx.fill();fx.stroke();fx.fillStyle='#fff';fx.beginPath();fx.arc(b.x-b.r*.35,b.y-b.r*.35,b.r*.22,0,7);fx.fill()}
+  bubbles=bubbles.filter(b=>b.l>0);fx.globalAlpha=1;
+  for(const s of sparks){s.l-=.02;if(s.l<=0)continue;fx.globalAlpha=s.l;fx.fillStyle='#fff';const r=s.r*s.l;fx.beginPath();fx.moveTo(s.x,s.y-r*3);fx.lineTo(s.x+r*.5,s.y);fx.lineTo(s.x,s.y+r*3);fx.lineTo(s.x-r*.5,s.y);fx.closePath();fx.fill();fx.beginPath();fx.moveTo(s.x-r*3,s.y);fx.lineTo(s.x,s.y+r*.5);fx.lineTo(s.x+r*3,s.y);fx.lineTo(s.x,s.y-r*.5);fx.closePath();fx.fill()}
+  sparks=sparks.filter(s=>s.l>0);fx.globalAlpha=1;
+  if(head){rot+=.35;const r=RH*.13;fx.save();fx.translate(head.x,head.y);
+    const g=fx.createRadialGradient(0,0,r*.2,0,0,r*1.6);g.addColorStop(0,'rgba(134,240,228,.35)');g.addColorStop(1,'rgba(134,240,228,0)');fx.fillStyle=g;fx.beginPath();fx.arc(0,0,r*1.6,0,7);fx.fill();
+    fx.fillStyle='rgba(20,28,44,.92)';fx.beginPath();fx.arc(0,0,r,0,7);fx.fill();
+    fx.strokeStyle='rgba(134,240,228,.9)';fx.lineWidth=3;fx.beginPath();fx.arc(0,0,r,0,7);fx.stroke();
+    fx.rotate(rot);fx.strokeStyle='rgba(255,255,255,.55)';fx.lineWidth=2;for(let k=0;k<10;k++){fx.rotate(Math.PI/5);fx.beginPath();fx.moveTo(r*.25,0);fx.lineTo(r*.86,0);fx.stroke()}
+    fx.fillStyle='#86f0e4';fx.beginPath();fx.arc(0,0,r*.16,0,7);fx.fill();fx.restore()}
+}
+// pointer erase
+let down=false,last=null;
+function local(e){const r=dt.getBoundingClientRect();return{x:e.offsetX*RW/dt.clientWidth,y:e.offsetY*RH/dt.clientHeight}}
+dt.addEventListener('pointerdown',e=>{if(auto)return;down=true;dt.setPointerCapture(e.pointerId);last=local(e)});
+dt.addEventListener('pointermove',e=>{if(!down&&e.pointerType!=='mouse')return;if(auto)return;const p=local(e);
+  if(e.pointerType==='mouse'&&!down){erase(p.x,p.y,RH*.11);if(Math.random()<.5)foam(p.x,p.y,1);return}
+  if(last){const d=Math.hypot(p.x-last.x,p.y-last.y),n=Math.ceil(d/12);for(let i=1;i<=n;i++){const q={x:last.x+(p.x-last.x)*i/n,y:last.y+(p.y-last.y)*i/n};erase(q.x,q.y,RH*.15)}}
+  foam(p.x,p.y,2);last=p});
+const up=()=>{down=false;last=null};dt.addEventListener('pointerup',up);dt.addEventListener('pointercancel',up);
+$('#reset').onclick=()=>{dirty();setPct(0);done=false;startAuto()};
+let done=false;
+// tilt with mouse
+const rugwrap=$('#rugwrap');let tx=0,ty=0,cx0=0,cy0=0;
+if(!isMob)addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)});
+/* ---------- dust particles in hero ---------- */
+const dc=$('#dust'),dcx=dc.getContext('2d');let motes=[];
+function sizeDust(){dc.width=dc.clientWidth*Math.min(2,devicePixelRatio);dc.height=dc.clientHeight*Math.min(2,devicePixelRatio);motes=Array.from({length:isMob?40:80},()=>({x:Math.random()*dc.width,y:Math.random()*dc.height,r:.6+Math.random()*2.2,v:.15+Math.random()*.5,p:Math.random()*6}))}
+sizeDust();addEventListener('resize',sizeDust);
+function drawDust(t){dcx.clearRect(0,0,dc.width,dc.height);for(const m of motes){m.y-=m.v;m.x+=Math.sin(t/1400+m.p)*.3;if(m.y<-10){m.y=dc.height+10;m.x=Math.random()*dc.width}
+  const a=.25+.35*Math.sin(t/900+m.p*3)**2;dcx.fillStyle=`rgba(180,245,238,${a*pct+ .12})`;dcx.beginPath();dcx.arc(m.x,m.y,m.r*(1+pct*.6),0,7);dcx.fill()}}
+
+/* ---------- microscope ---------- */
+const lc=$('#lens'),lx=lc.getContext('2d'),LS=900;
+const fibers=[],dirtP=[];{const R=rng(5);const cols=['#a3242f','#8c1c27','#1f2e55','#2c3f6e','#e9dbbd','#d49b3f','#2f6f7a'];
+  for(let i=0;i<120;i++){const ci=Math.floor(R()*cols.length);fibers.push({x:R()*LS,w:10+R()*16,c:cols[ci],ph:R()*6,h:.55+R()*.45,bend:(R()-.5)*120})}
+  fibers.sort((a,b)=>a.h-b.h);
+  for(let i=0;i<150;i++){const t=R();dirtP.push({x:R()*LS,y:LS*.15+R()*LS*.8,r:t<.5?6+R()*16:3+R()*6,type:t<.5?'dust':t<.92?'grit':'mite',vx:(R()-.5)*3,vy:-2-R()*5,rot:R()*6,ph:R()})}}
+let lp=0;
+function drawLens(t){
+  const x=lx;x.clearRect(0,0,LS,LS);x.save();x.beginPath();x.arc(LS/2,LS/2,LS/2,0,7);x.clip();
+  const bg=x.createLinearGradient(0,0,0,LS);bg.addColorStop(0,'#0c1020');bg.addColorStop(1,'#1a0d12');x.fillStyle=bg;x.fillRect(0,0,LS,LS);
+  const s1=Math.min(1,lp/.25),s2=Math.max(0,Math.min(1,(lp-.25)/.25)),s3=Math.max(0,Math.min(1,(lp-.5)/.25)),s4=Math.max(0,Math.min(1,(lp-.75)/.25));
+  const fluff=1-s4*.0;
+  // fibers
+  for(const f of fibers){const sway=Math.sin(t/1600+f.ph)*10*(1+s4*1.5);const top=LS*(1-f.h);
+    const lift=s4*30;
+    x.lineCap='round';x.strokeStyle=f.c;x.lineWidth=f.w;x.beginPath();x.moveTo(f.x,LS+20);x.bezierCurveTo(f.x,LS*.8,f.x+f.bend*.5+sway,top+LS*.25,f.x+f.bend+sway,top-lift);x.stroke();
+    x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=f.w*.28;x.beginPath();x.moveTo(f.x-f.w*.2,LS+20);x.bezierCurveTo(f.x-f.w*.2,LS*.8,f.x+f.bend*.5+sway-f.w*.2,top+LS*.25,f.x+f.bend+sway-f.w*.2,top-lift+4);x.stroke()}
+  // grime tint
+  const grime=.62*(1-s2)*(1-s1*.25);
+  if(grime>0){x.fillStyle=`rgba(70,58,40,${grime})`;x.fillRect(0,0,LS,LS)}
+  // water droplets (stage 2-3)
+  const wet=Math.min(s2*1.4,1)*(1-s3);
+  if(wet>0){const R=rng(9);for(let i=0;i<70;i++){const px=R()*LS,py=LS*.2+R()*LS*.75,r=(4+R()*10)*wet;x.fillStyle=`rgba(180,230,255,${.35*wet})`;x.beginPath();x.arc(px,py,r,0,7);x.fill();x.fillStyle=`rgba(255,255,255,${.7*wet})`;x.beginPath();x.arc(px-r*.3,py-r*.3,r*.28,0,7);x.fill()}}
+  // dirt particles
+  for(const p of dirtP){let a=1,ox=0,oy=0;
+    if(p.type==='dust'){a=1-s1;oy=p.vy*s1*90;ox=p.vx*s1*60}
+    else if(p.type==='grit'){a=1-s2;oy=s2*160;ox=p.vx*s2*20}
+    else{a=1-s4;}
+    if(a<=0)continue;x.globalAlpha=a;const X=p.x+ox,Y=p.y+oy;
+    if(p.type==='dust'){const g=x.createRadialGradient(X,Y,0,X,Y,p.r*1.6);g.addColorStop(0,'rgba(190,180,165,.9)');g.addColorStop(1,'rgba(190,180,165,0)');x.fillStyle=g;x.beginPath();x.arc(X,Y,p.r*1.6,0,7);x.fill()}
+    else if(p.type==='grit'){x.fillStyle='#3a2a1c';x.beginPath();x.ellipse(X,Y,p.r,p.r*.7,p.rot,0,7);x.fill()}
+    else{x.save();x.translate(X,Y);x.rotate(p.rot+Math.sin(t/300+p.ph*9)*.2);x.fillStyle='#c8b28a';x.beginPath();x.ellipse(0,0,9,6,0,0,7);x.fill();x.strokeStyle='#c8b28a';x.lineWidth=1.6;for(let k=0;k<4;k++){x.beginPath();x.moveTo(-3+k*2,-4);x.lineTo(-7+k*4,-11);x.moveTo(-3+k*2,4);x.lineTo(-7+k*4,11);x.stroke()}x.restore()}
+  }
+  x.globalAlpha=1;
+  // foam (stage 2)
+  const fm=Math.sin(Math.min(1,s2*1.2)*Math.PI);
+  if(fm>0){const R=rng(3);for(let i=0;i<90;i++){const px=R()*LS,py=LS*.25+R()*LS*.7+Math.sin(t/700+i)*4,r=(8+R()*26)*fm;x.fillStyle=`rgba(240,250,255,${.22*fm})`;x.strokeStyle=`rgba(255,255,255,${.6*fm})`;x.lineWidth=1.5;x.beginPath();x.arc(px,py,r,0,7);x.fill();x.stroke()}}
+  // UV sweep (stage 4)
+  if(s4>0&&s4<1){const yy=LS*(1-s4)*1.1;const g=x.createLinearGradient(0,yy-80,0,yy+80);g.addColorStop(0,'rgba(150,110,255,0)');g.addColorStop(.5,'rgba(150,110,255,.45)');g.addColorStop(1,'rgba(150,110,255,0)');x.fillStyle=g;x.fillRect(0,yy-80,LS,160)}
+  if(s4>.6){const R=rng(21);for(let i=0;i<26;i++){const px=R()*LS,py=R()*LS*.8+LS*.1,tw=Math.sin(t/300+i)**2*(s4-.6)/.4,r=3+R()*5;x.globalAlpha=tw;x.fillStyle='#fff';x.beginPath();x.moveTo(px,py-r*3);x.lineTo(px+r*.5,py);x.lineTo(px,py+r*3);x.lineTo(px-r*.5,py);x.fill();x.beginPath();x.moveTo(px-r*3,py);x.lineTo(px,py+r*.5);x.lineTo(px+r*3,py);x.lineTo(px,py-r*.5);x.fill()}x.globalAlpha=1}
+  // lens vignette + glass
+  const v=x.createRadialGradient(LS/2,LS/2,LS*.3,LS/2,LS/2,LS*.5);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.7)');x.fillStyle=v;x.fillRect(0,0,LS,LS);
+  const gl=x.createLinearGradient(0,0,LS,LS);gl.addColorStop(0,'rgba(255,255,255,.13)');gl.addColorStop(.35,'rgba(255,255,255,0)');x.fillStyle=gl;x.beginPath();x.ellipse(LS*.36,LS*.3,LS*.3,LS*.18,-.6,0,7);x.fill();
+  // crosshair
+  x.strokeStyle='rgba(134,240,228,.25)';x.lineWidth=1.5;x.beginPath();x.moveTo(LS/2-30,LS/2);x.lineTo(LS/2+30,LS/2);x.moveTo(LS/2,LS/2-30);x.lineTo(LS/2,LS/2+30);x.stroke();
+  x.restore();
+}
+const micro=$('.micro'),stepsEl=$$('#steps li'),pbar=$('#pbar');let lensVis=false;
+new IntersectionObserver(e=>{lensVis=e[0].isIntersecting},{rootMargin:'100px'}).observe(micro);
+function microScroll(){const r=micro.getBoundingClientRect(),tot=r.height-innerHeight;lp=Math.max(0,Math.min(1,-r.top/tot));pbar.style.width=lp*100+'%';const k=Math.min(3,Math.floor(lp*4));stepsEl.forEach((li,i)=>li.classList.toggle('on',i===k))}
+
+/* ---------- before / after ---------- */
+const baB=$('#baB'),baA=$('#baA'),BW=isMob?900:1600,BH=isMob?765:800;
+[baB,baA].forEach(c=>{c.width=BW;c.height=BH});
+{const car=makeCarpet(BW,BH,PAL.navy,31);const a=baA.getContext('2d');a.drawImage(car,0,0);
+ const b=baB.getContext('2d');b.filter='saturate(.45) brightness(.82) contrast(.9)';b.drawImage(car,0,0);b.filter='none';b.drawImage(makeDirt(BW,BH,44,.85),0,0)}
+const box=$('#baBox'),hand=$('#baH');let baDrag=false,baPos=.5,baShown=false;
+function setBA(p){baPos=Math.max(0,Math.min(1,p));baA.style.clipPath=`inset(0 0 0 ${baPos*100}%)`;hand.style.left=baPos*100+'%'}
+const baMove=e=>{const r=box.getBoundingClientRect();setBA((e.clientX-r.left)/r.width)};
+box.addEventListener('pointerdown',e=>{baDrag=true;baMove(e)});addEventListener('pointermove',e=>{if(baDrag)baMove(e)});addEventListener('pointerup',()=>baDrag=false);
+new IntersectionObserver(e=>{if(e[0].isIntersecting&&!baShown){baShown=true;const t0=performance.now();const an=t=>{const p=Math.min(1,(t-t0)/1800);setBA(.92-.6*Math.sin(p*Math.PI)*(1-p*.3)-.0*p);if(p<1&&!baDrag)requestAnimationFrame(an);else if(!baDrag)setBA(.5)};requestAnimationFrame(an)}},{threshold:.5}).observe(box);
+
+/* ---------- services ---------- */
+const IC={
+ rug:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 6h16M4 18h16M12 8l3 4-3 4-3-4z"/></svg>',
+ sofa:'<svg viewBox="0 0 24 24"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 12a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 17v2M19 17v2"/></svg>',
+ bed:'<svg viewBox="0 0 24 24"><path d="M3 18V8M21 18v-5a3 3 0 0 0-3-3H10v8M3 14h18"/><circle cx="6.5" cy="11" r="1.5"/></svg>',
+ home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+ spark:'<svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 3v4M17 5h4"/></svg>',
+ brush:'<svg viewBox="0 0 24 24"><path d="M14 4l6 6-8 8H6v-6z"/><path d="M11 7l6 6M6 18l-3 3"/></svg>',
+ win:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg>',
+ office:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>',
+ shield:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>'};
+const S=[[
+ ['rug','Ковры и паласы','Синтетика, шерсть, ручная работа. Мойка в цеху с забором и доставкой.','от 1 300 ₸/м²'],
+ ['spark','Шёлк и ручная работа','Деликатная мойка вручную, тест на линьку красок перед стиркой.','от 3 200 ₸/м²'],
+ ['sofa','Диваны и кресла','Выездная химчистка мягкой мебели экстрактором, сохнет за 4–6 часов.','от 9 000 ₸'],
+ ['bed','Матрасы','Глубокая чистка и удаление клещей. Важно для детей и аллергиков.','от 7 000 ₸'],
+ ['shield','Запахи и пятна','Выводим следы животных, вина, кофе и старые пятна. Без агрессивной химии.','от 300 ₸/м²'],
+ ['brush','Шторы и пледы','Снимем, почистим и повесим обратно. Пледы и покрывала — в цеху.','от 2 500 ₸']
+],[
+ ['home','Поддерживающая уборка','Пыль, полы, кухня и санузлы. Приезжаем со своими средствами.','от 200 ₸/м²'],
+ ['spark','Генеральная уборка','Всё, включая шкафы внутри, плитку, технику и труднодоступные места.','от 400 ₸/м²'],
+ ['brush','После ремонта','Строительная пыль, затирка, краска и клей. Сдаём квартиру под заселение.','от 550 ₸/м²'],
+ ['win','Мойка окон','Окна, рамы, подоконники и балконное остекление с двух сторон.','от 2 500 ₸'],
+ ['office','Офисы и коммерция','Ежедневная или разовая уборка офисов, кафе и магазинов по договору.','по договору'],
+ ['sofa','Химчистка мебели на месте','Диваны, кресла и стулья прямо у вас дома во время уборки.','от 9 000 ₸']
+]];
+S.forEach((l,i)=>{$('#p'+i).innerHTML=l.map((c,k)=>`<div class="card"><span class="n">0${k+1}</span><div class="ic">${IC[c[0]]}</div><h3>${c[1]}</h3><p>${c[2]}</p><div class="pr">${c[3]}</div></div>`).join('')});
+const st=$('#stabs'),pill=st.querySelector('.pill');
+function movePill(b){pill.style.left=b.offsetLeft+'px';pill.style.width=b.offsetWidth+'px'}
+st.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));movePill(b);$$('.panel').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.p));bindCards()});
+function bindCards(){$$('.card').forEach(c=>{if(c._b)return;c._b=1;c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.style.transform=`perspective(900px) rotateY(${(px-.5)*10}deg) rotateX(${(.5-py)*10}deg)`;c.style.setProperty('--mx',px*100+'%');c.style.setProperty('--my',py*100+'%')});c.addEventListener('pointerleave',()=>c.style.transform='')})}
+bindCards();
+
+/* ---------- marquee ---------- */
+const mw=['Ковры','Диваны','Матрасы','Генеральная уборка','После ремонта','Мойка окон','Шёлк и шерсть','Офисы'];
+$('#mq').innerHTML=(mw.map(w=>`<span>${w}</span>`).join('')).repeat(4);
+
+/* ---------- calculator ---------- */
+const PILE=[['short','Короткий ворс','1 300 ₸/м²',1300],['long','Длинный ворс','1 800 ₸/м²',1800],['wool','Шерсть','2 200 ₸/м²',2200],['silk','Шёлк, ручная','3 200 ₸/м²',3200]];
+const RX=[['stain','Выведение пятен','+300 ₸/м²'],['smell','Удаление запаха животных','+400 ₸/м²'],['fast','Срочно за 24 часа','+30% к цене']];
+const CT=[['sup','Поддерживающая','200 ₸/м²',200],['gen','Генеральная','400 ₸/м²',400],['rem','После ремонта','550 ₸/м²',550]];
+const CX=[['balc','Уборка балкона','+5 000 ₸'],['fridge','Мойка холодильника и духовки','+6 000 ₸']];
+let shown=0,target=0,msg='';
+const st2={mode:'rug',w:3,l:4,pile:'short',stain:0,smell:0,fast:0,a:60,type:'sup',win:0,sofa:0,balc:0,fridge:0};
+$('#pile').innerHTML=PILE.map(p=>`<button class="opt${p[0]==st2.pile?' on':''}" data-v="${p[0]}">${p[1]}<small>${p[2]}</small></button>`).join('');
+$('#ctype').innerHTML=CT.map(p=>`<button class="opt${p[0]==st2.type?' on':''}" data-v="${p[0]}">${p[1]}<small>${p[2]}</small></button>`).join('');
+const tgl=(arr,el)=>{el.innerHTML=arr.map(t=>`<div class="tg" data-k="${t[0]}"><span>${t[1]}<small>${t[2]}</small></span><div class="sw"></div></div>`).join('')};
+tgl(RX,$('#rx'));tgl(CX,$('#clx'));
+$$('#pile .opt').forEach(b=>b.onclick=()=>{st2.pile=b.dataset.v;$$('#pile .opt').forEach(x=>x.classList.toggle('on',x===b));calc()});
+$$('#ctype .opt').forEach(b=>b.onclick=()=>{st2.type=b.dataset.v;$$('#ctype .opt').forEach(x=>x.classList.toggle('on',x===b));calc()});
+$$('.tg[data-k]').forEach(t=>t.onclick=()=>{const k=t.dataset.k;st2[k]=st2[k]?0:1;t.classList.toggle('on',!!st2[k]);calc()});
+$$('.tg[data-c] .cnt button').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.closest('.tg').dataset.c;st2[k]=Math.max(0,Math.min(20,st2[k]+ +b.dataset.d));$('#'+k+'N').textContent=st2[k];calc()});
+const rng2=(id,k,f)=>{const el=$(id);const u=()=>{st2[k]=+el.value;el.style.setProperty('--v',(el.value-el.min)/(el.max-el.min)*100+'%');f();calc()};el.oninput=u;u()};
+const dec=v=>v.toFixed(1).replace('.',',');
+rng2('#rw','w',()=>$('#wv').textContent=dec(st2.w)+' м');
+rng2('#rl','l',()=>$('#lv').textContent=dec(st2.l)+' м');
+rng2('#ca','a',()=>$('#av').textContent=st2.a+' м²');
+$$('#ctabs button').forEach(b=>b.onclick=()=>{st2.mode=b.dataset.c;$$('#ctabs button').forEach(x=>x.classList.toggle('on',x===b));$('#c-rug').classList.toggle('on',st2.mode=='rug');$('#c-cl').classList.toggle('on',st2.mode=='cl');$('#res').classList.toggle('cl',st2.mode=='cl');calc()});
+$('#rpC').getContext('2d').drawImage(makeCarpet(400,260,PAL.red,7),0,0);
+function calc(){
+  const L=[];let tot=0;
+  if(st2.mode=='rug'){
+    const ar=st2.w*st2.l,p=PILE.find(p=>p[0]==st2.pile);let base=ar*p[3];L.push([p[1]+', '+dec(ar)+' м²',base]);
+    if(st2.stain)L.push(['Выведение пятен',ar*300]);if(st2.smell)L.push(['Удаление запаха',ar*400]);
+    tot=L.reduce((s,l)=>s+l[1],0);if(st2.fast){L.push(['Срочно за 24 часа',tot*.3]);tot*=1.3}
+    const dl=ar>=10?0:2000;L.push(['Забор и доставка',dl]);tot=Math.max(tot+dl,6000);
+    const mx=150,sc=mx/Math.max(st2.w,st2.l);const rp=$('#rp');rp.style.width=st2.l*sc+'px';rp.style.height=st2.w*sc+'px';
+    $('#dim').textContent=dec(st2.w)+' × '+dec(st2.l)+' м · '+dec(ar)+' м²';
+    msg=`Здравствуйте! Хочу заказать химчистку ковра.\n• Размер: ${dec(st2.w)} × ${dec(st2.l)} м (${dec(ar)} м²)\n• Ворс: ${p[1]}${st2.stain?'\n• Выведение пятен':''}${st2.smell?'\n• Удаление запаха':''}${st2.fast?'\n• Срочно за 24 часа':''}\n• Расчёт на сайте: ${fmt(tot)} ₸\nКогда можно забрать ковёр?`;
+  }else{
+    const t=CT.find(c=>c[0]==st2.type);L.push([t[1]+', '+st2.a+' м²',st2.a*t[3]]);
+    if(st2.win)L.push(['Окна × '+st2.win,st2.win*2500]);if(st2.sofa)L.push(['Диваны × '+st2.sofa,st2.sofa*9000]);
+    if(st2.balc)L.push(['Балкон',5000]);if(st2.fridge)L.push(['Холодильник и духовка',6000]);
+    tot=Math.max(15000,L.reduce((s,l)=>s+l[1],0));
+    $('#dim').textContent=st2.a+' м² · '+t[1].toLowerCase();
+    msg=`Здравствуйте! Хочу заказать уборку.\n• ${t[1]}, ${st2.a} м²${st2.win?'\n• Мойка окон: '+st2.win:''}${st2.sofa?'\n• Химчистка диванов: '+st2.sofa:''}${st2.balc?'\n• Уборка балкона':''}${st2.fridge?'\n• Холодильник и духовка':''}\n• Расчёт на сайте: ${fmt(tot)} ₸\nКогда можете приехать?`;
+  }
+  $('#lines').innerHTML=L.map(l=>`<li><span>${l[0]}</span><b>${l[1]?fmt(l[1])+' ₸':'бесплатно'}</b></li>`).join('');
+  target=tot;$('#send').href=wa(msg);
+}
+$('#send').target='_blank';
+calc();shown=target;$('#total').textContent=fmt(target)+' ₸';
+
+/* ---------- fears ---------- */
+const F=[['Испортят цвет или ворс','Перед мойкой делаем тест на линьку красок и подбираем шампунь под тип ворса.'],['Ковёр потеряют или подменят','При заборе фотографируем ковёр при вас и вешаем бирку с номером заказа.'],['Останется сырость и запах','Сушим в камере с контролем влажности. Ковёр приезжает сухим, без запаха плесени.'],['Назовут одну цену, возьмут другую','Цену фиксируем до начала работ. Оплата — только после того, как вы увидите ковёр.']];
+$('#fears').innerHTML=F.map((f,i)=>`<div class="fear rv" style="transition-delay:${i*.1}s"><span class="x">Страх 0${i+1}</span><q>${f[0]}</q><p><b>Что делаем мы</b>${f[1]}</p></div>`).join('');
+
+/* ---------- faq ---------- */
+const Q=[['Сколько времени занимает химчистка ковра?','Обычно 3 дня: мойка, сушка в камере и обработка. Есть срочная чистка за 24 часа.'],['Забор и доставка правда бесплатные?','Да, по Алматы бесплатно для заказов от 10 м². Для небольших ковров — 2 000 ₸ в обе стороны.'],['Отмоете старое пятно?','Большинство пятен выводится полностью. Если пятно старое и въелось, мастер честно скажет до работы, на какой результат рассчитывать.'],['Чистите ковры ручной работы и шёлк?','Да. Такие ковры моем вручную, деликатными средствами, после теста на линьку красок.'],['Приезжаете на уборку со своими средствами?','Да, привозим всё: профессиональные средства, пылесосы, парогенератор и стремянку.'],['Как оплатить?','Kaspi, наличными или переводом — после того, как вы приняли работу.']];
+$('#faqList').innerHTML=Q.map(q=>`<div class="qa rv"><button><span>${q[0]}</span><span class="pl"></span></button><div class="ans"><div><p>${q[1]}</p></div></div></div>`).join('');
+$$('.qa button').forEach(b=>b.onclick=()=>{const q=b.parentNode,o=q.classList.contains('open');$$('.qa').forEach(x=>x.classList.remove('open'));if(!o)q.classList.add('open')});
+
+/* ---------- headline split ---------- */
+let wi=0;
+$$('#h1 .l').forEach(l=>{l.innerHTML=l.innerHTML.split(/ (?![^<]*>)/).map(w=>`<span class="w"><span style="transition-delay:${.09*wi++}s">${w}</span></span>`).join(' ')});
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px'});
+$$('.rv,#proc').forEach(el=>io.observe(el));
+
+/* ---------- header / fab ---------- */
+const hdr=$('#hdr'),fab=$('#fab');
+function onScroll(){const y=scrollY;hdr.classList.toggle('s',y>30);fab.classList.toggle('on',y>innerHeight*.8);microScroll()}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- loop ---------- */
+let heroVis=true;new IntersectionObserver(e=>heroVis=e[0].isIntersecting).observe($('.hero'));
+let lt=performance.now(),mt=0;
+function loop(t){const d=Math.min(.05,(t-lt)/1000);lt=t;
+  if(heroVis){stepAuto(d);if(Math.random()<.25&&pct>.5){sparks.push({x:RW*.1+Math.random()*RW*.8,y:RH*.1+Math.random()*RH*.8,r:2+Math.random()*3,l:1})}
+    drawFx();drawDust(t);
+    cx0+=(tx-cx0)*.06;cy0+=(ty-cy0)*.06;
+    rugwrap.style.transform=`translate(-50%,-50%) rotateX(${56-cy0*14}deg) rotateZ(${-24+cx0*18}deg)`;
+    if(t-mt>180){mt=t;const p=measure();setPct(p);if(p>.985&&!done){done=true;dx.clearRect(0,0,RW,RH);setPct(1);for(let i=0;i<30;i++)sparks.push({x:Math.random()*RW,y:Math.random()*RH,r:3+Math.random()*4,l:1})}}}
+  if(lensVis)drawLens(t);
+  if(Math.abs(target-shown)>1){shown+=(target-shown)*.14;$('#total').textContent=fmt(shown)+' ₸'}else if(shown!==target){shown=target;$('#total').textContent=fmt(shown)+' ₸'}
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const go=()=>{document.body.classList.add('ready');movePill(st.querySelector('button.on'));setTimeout(startAuto,900)};
+document.fonts&&document.fonts.ready?document.fonts.ready.then(go):addEventListener('load',go);
+addEventListener('resize',()=>movePill(st.querySelector('button.on')));
+})();
+</script>
+</body>
+</html>
