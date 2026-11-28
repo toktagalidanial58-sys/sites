@@ -50,57 +50,45 @@ em{font-style:normal;color:var(--aqua)}
 @media(max-width:900px){.nav{display:none}.hdr .wrap{height:64px}.hdr .btn.sm span{display:none}.hdr .btn.sm{width:42px;padding:0}}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden}
-#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero:before{content:"";position:absolute;width:900px;height:900px;right:-260px;top:-180px;border-radius:50%;background:radial-gradient(closest-side,rgba(63,211,198,.16),transparent);filter:blur(10px)}
-.hero:after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--ink))}
-.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.02fr 1fr;gap:30px;align-items:center}
-.hero h1{font-size:clamp(36px,4.9vw,70px);margin:22px 0 24px}
+.hero{position:relative;min-height:100svh;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;display:flex;background:#1a1410}
+#hc{position:absolute;inset:0;width:100%;height:100%}
+.scrim{position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(7,11,20,.94) 0%,rgba(7,11,20,.7) 24%,rgba(7,11,20,0) 42%,rgba(7,11,20,0) 56%,rgba(7,11,20,.78) 74%,var(--ink) 100%)}
+.split{position:absolute;top:0;bottom:0;left:100%;z-index:2;width:0;pointer-events:none}
+.split:before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:linear-gradient(transparent,#fff 18%,#fff 82%,transparent);box-shadow:0 0 22px 2px rgba(134,240,228,.9)}
+.knob{position:absolute;left:0;top:49%;width:58px;height:58px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(255,255,255,.2);border:1.5px solid #fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.knob:before,.knob:after{content:"";position:absolute;top:50%;width:9px;height:9px;border:solid #fff;border-width:0 0 2px 2px}
+.knob:before{left:14px;transform:translateY(-50%) rotate(45deg)}.knob:after{right:14px;transform:translateY(-50%) rotate(-135deg)}
+.lb{position:absolute;top:49%;transform:translateY(-50%);font:700 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;padding:9px 13px;border-radius:99px;white-space:nowrap;transition:opacity .3s}
+.lb.l{right:42px;background:rgba(20,14,8,.7);color:#e8dcc8}.lb.r{left:42px;background:rgba(134,240,228,.92);color:#04211f}
+.hin{position:relative;z-index:3;width:min(1240px,100% - 40px);margin:0 auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:34px;padding:120px 0 70px;pointer-events:none}
+.hin a,.hin button{pointer-events:auto}
+.htop,.hbot{max-width:600px}
+.hero h1{font-size:clamp(36px,5vw,72px);margin:20px 0 0;text-shadow:0 4px 30px rgba(0,0,0,.5)}
 .hero h1 .l{display:block;white-space:nowrap}
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .hero h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.8,.15,1)}
 .ready .hero h1 .w>span{transform:none}
-.lead{font-size:18px;color:#b7c1d2;max-width:520px}
-.hcta{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 34px}
+.lead{font-size:18px;color:#c9d1de;max-width:520px;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.hcta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 26px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{display:flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:#c9d1de;background:rgba(255,255,255,.025)}
+.chip{display:flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:#c9d1de;background:rgba(7,11,20,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .chip b{width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua)}
 .fade{opacity:0;transform:translateY(18px);transition:opacity 1s .5s,transform 1s .5s}
 .ready .fade{opacity:1;transform:none}
 .fade.d2{transition-delay:.7s}.fade.d3{transition-delay:.9s}
-
-.stage{position:relative;height:620px;perspective:1500px;perspective-origin:50% 30%}
-.floor{position:absolute;left:50%;top:58%;width:86%;height:44%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(14px)}
-.rugwrap{position:absolute;left:50%;top:46%;width:min(560px,92%);aspect-ratio:3/2;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(56deg) rotateZ(-24deg);transition:transform .25s ease-out}
-.rugbob{position:absolute;inset:0;transform-style:preserve-3d;animation:bob 6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateZ(18px)}}
-.rugwrap canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:6px}
-#rugFx{pointer-events:none}
-#rugDirt{touch-action:none;cursor:crosshair}
-.rugedge{position:absolute;inset:0;border-radius:6px;transform:translateZ(-10px);background:#3a1418;box-shadow:0 40px 60px -10px rgba(0,0,0,.6)}
-.meter{position:absolute;left:0;bottom:22px;display:flex;align-items:center;gap:16px;padding:14px 18px 14px 14px;border-radius:18px;background:rgba(13,20,36,.72);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:3}
-.ring{width:54px;height:54px;position:relative}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring span{position:absolute;inset:0;display:grid;place-items:center;font:500 13px var(--disp)}
-.meter p{font-size:13px;color:var(--mut);line-height:1.35}.meter p b{display:block;color:var(--txt);font-size:14px}
-.hint{position:absolute;right:4%;top:6%;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .8s;z-index:3}
-.hint.on{opacity:1}
-.hint i{width:34px;height:34px;border-radius:50%;border:1px solid rgba(134,240,228,.5);position:relative}
-.hint i:after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--aqua);animation:pulse 1.6s infinite}
-@keyframes pulse{50%{transform:scale(1.8);opacity:.3}}
-.reset{position:absolute;right:0;bottom:30px;z-index:3;font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:99px;border:1px solid var(--line);opacity:0;transition:opacity .5s}
-.reset.on{opacity:1}
-@media(max-width:900px){
-  .hero{padding:96px 0 40px;min-height:auto}
-  .hero .wrap{grid-template-columns:1fr;gap:6px}
-  .hero .wrap>div:first-child{display:contents}
-  .hero .eyebrow{order:1}.hero h1{order:2;margin-bottom:0}.stage{order:3}.lead{order:4}.hcta{order:5;margin:24px 0}.chips{order:6}
-  .stage{height:360px;margin:-10px -10px 0}
-  .rugwrap{width:min(420px,86%);top:44%}
-  .meter{bottom:6px;left:6px;padding:10px 14px 10px 10px}.ring{width:46px;height:46px}
-  .reset{bottom:14px;right:6px}
-  .lead{font-size:16px}
+@media(min-width:901px){
+  .scrim{background:linear-gradient(90deg,rgba(7,11,20,.95) 0%,rgba(7,11,20,.78) 30%,rgba(7,11,20,.15) 52%,rgba(7,11,20,0) 62%),linear-gradient(180deg,rgba(7,11,20,.5),transparent 18%,transparent 80%,var(--ink))}
+  .knob,.lb{top:52%}
 }
+@media(max-width:900px){
+  .hin{justify-content:space-between;gap:0;padding:86px 0 26px}
+  .hero h1{font-size:clamp(34px,10vw,46px)}
+  .lead{font-size:15px;line-height:1.5}
+  .hcta{margin:16px 0 0;gap:10px}.hcta .btn{flex:1;padding:0 14px;height:50px;font-size:14px}
+  .hero .chips{display:none}
+}
+.mchips{display:none}
+@media(max-width:900px){.mchips{display:flex;gap:8px;overflow-x:auto;padding:16px 20px 6px;scrollbar-width:none}.mchips::-webkit-scrollbar{display:none}.mchips .chip{flex:none}}
 
 /* marquee */
 .mq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--ink)}
@@ -297,22 +285,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a href="#top" class="logo"><i></i><span>TAZA<small>АТЕЛЬЕ ЧИСТОТЫ</small></span></a>
-    <nav class="nav"><a href="#services">Услуги</a><a href="#tech">Технология</a><a href="#ba">До и после</a><a href="#calc">Цены</a><a href="#faq">Вопросы</a></nav>
+    <nav class="nav"><a href="#services">Услуги</a><a href="#tech">Технология</a><a href="#calc">Цены</a><a href="#faq">Вопросы</a></nav>
     <a class="btn g sm wa" href="#" data-msg="Здравствуйте! Хочу записаться на чистку."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.8-.7 13.6 13.6 0 0 1-5.2-4.6c-.4-.5-1.1-1.6-1.1-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5z"/></svg><span>Записаться</span></a>
   </div>
 </header>
 
 <main id="top">
-<section class="hero">
-  <canvas id="dust"></canvas>
-  <div class="wrap">
-    <div>
+<section class="hero" id="hero">
+  <canvas id="hc"></canvas>
+  <div class="scrim"></div>
+  <div class="split" id="split"><span class="lb l" id="lbl">Было</span><span class="lb r" id="lbr">Стало</span><i class="knob"></i></div>
+  <div class="hin">
+    <div class="htop">
       <span class="eyebrow fade">Химчистка ковров · клининг · Алматы</span>
       <h1 class="disp" id="h1"><span class="l">Ковёр как</span><span class="l"><em>новый.</em></span><span class="l">Дом — <em>дышит.</em></span></h1>
-      <p class="lead fade d2">Заберём ковёр из дома, вымоем в цеху, высушим в камере и вернём через 3 дня. Квартиру или офис уберём в день обращения.</p>
+    </div>
+    <div class="hbot">
+      <p class="lead fade d2">Заберём ковёр, вымоем в цеху и вернём через 3 дня. Квартиру или офис уберём в день обращения.</p>
       <div class="hcta fade d2">
         <a class="btn p" href="#calc">Рассчитать цену <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn g wa" href="#" data-msg="Здравствуйте! Хочу узнать про чистку ковра.">Написать в WhatsApp</a>
+        <a class="btn g wa" href="#" data-msg="Здравствуйте! Хочу узнать про чистку ковра.">WhatsApp</a>
       </div>
       <div class="chips fade d3">
         <span class="chip"><b></b>Забор и доставка бесплатно</span>
@@ -320,20 +312,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <span class="chip"><b></b>Не понравилось — перемоем</span>
       </div>
     </div>
-    <div class="stage" id="stage">
-      <div class="floor"></div>
-      <div class="rugwrap" id="rugwrap"><div class="rugbob">
-        <div class="rugedge"></div>
-        <canvas id="rugClean"></canvas>
-        <canvas id="rugDirt"></canvas>
-        <canvas id="rugFx"></canvas>
-      </div></div>
-      <div class="hint" id="hint"><i></i>Проведите по ковру</div>
-      <div class="meter fade d3"><div class="ring"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" stroke="rgba(255,255,255,.1)" stroke-width="3" fill="none"/><circle id="ringC" cx="27" cy="27" r="23" stroke="#86f0e4" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><span id="pct">0%</span></div><p><b>Чистота ковра</b>до и после нашей мойки</p></div>
-      <button class="reset" id="reset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Ещё раз</button>
-    </div>
   </div>
 </section>
+<div class="mchips"><span class="chip"><b></b>Забор и доставка бесплатно</span><span class="chip"><b></b>Цена фиксируется до работы</span><span class="chip"><b></b>Не понравилось — перемоем</span></div>
 
 <div class="mq"><div class="t" id="mq"></div></div>
 
@@ -365,16 +346,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="lens"><canvas id="lens" width="900" height="900"></canvas><div class="zoom" id="zoom">УВЕЛИЧЕНИЕ ×40 · ВОРС</div></div>
     </div>
     <div class="pbar"><i id="pbar"></i></div>
-  </div>
-</section>
-
-<section class="sec" id="ba">
-  <div class="wrap">
-    <div class="sh">
-      <div><span class="eyebrow rv">До и после</span><h2 class="disp rv">Потяните — <em>и сравните</em></h2></div>
-      <p class="rv">Шерстяной ковёр после 7 лет в гостиной и после одной нашей мойки. Цвет возвращается, ворс поднимается.</p>
-    </div>
-    <div class="ba rv" id="baBox"><canvas id="baB"></canvas><canvas id="baA" class="after"></canvas><div class="hand" id="baH"><i></i></div><span class="lab l1">До</span><span class="lab l2">После</span></div>
   </div>
 </section>
 
@@ -540,71 +511,46 @@ function makeDirt(W,H,seed,strength=1){
   x.restore();return c;
 }
 
-/* ---------- hero rug ---------- */
-const RW=isMob?720:960,RH=RW*2/3;
-const cl=$('#rugClean'),dt=$('#rugDirt'),fxc=$('#rugFx');
-[cl,dt,fxc].forEach(c=>{c.width=RW;c.height=RH});
-const clx=cl.getContext('2d'),dx=dt.getContext('2d'),fx=fxc.getContext('2d');
-clx.drawImage(makeCarpet(RW,RH,PAL.red,7),0,0);
-const dirtSrc=makeDirt(RW,RH,11);
-function dirty(){dx.globalCompositeOperation='source-over';dx.clearRect(0,0,RW,RH);dx.drawImage(dirtSrc,0,0)}
-dirty();
-function erase(px,py,r){const g=dx.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.6,'rgba(0,0,0,.85)');g.addColorStop(1,'rgba(0,0,0,0)');dx.globalCompositeOperation='destination-out';dx.fillStyle=g;dx.beginPath();dx.arc(px,py,r,0,7);dx.fill()}
-let bubbles=[],sparks=[];
-function foam(px,py,n){for(let i=0;i<n;i++)bubbles.push({x:px+(Math.random()-.5)*60,y:py+(Math.random()-.5)*60,r:2+Math.random()*7,l:1,v:.006+Math.random()*.014})}
-// progress measure
-let pct=0;const ringC=$('#ringC'),pctEl=$('#pct');
-const meas=document.createElement('canvas');meas.width=96;meas.height=64;const mx=meas.getContext('2d',{willReadFrequently:true});
-function measure(){mx.clearRect(0,0,96,64);mx.drawImage(dt,0,0,96,64);const d=mx.getImageData(5,0,86,64).data;let a=0,n=0;for(let i=3;i<d.length;i+=4){a+=d[i];n++}const base=.66*255;let p=1-a/n/base;p=Math.max(0,Math.min(1,(p-.02)/.9));return p}
-function setPct(p){pct=p;const v=Math.round(p*100);pctEl.textContent=v+'%';ringC.style.strokeDashoffset=144.5*(1-p)}
-// auto clean path
-let auto=null,autoT=0;
-function buildPath(){const pts=[],rows=6,x0=RW*.1,x1=RW*.9;for(let r=0;r<rows;r++){const y=RH*(.12+r*(.76/(rows-1)));pts.push([r%2?x1:x0,y],[r%2?x0:x1,y])}return pts}
-function startAuto(){auto=buildPath();autoT=0;$('#hint').classList.remove('on');$('#reset').classList.remove('on')}
-let head=null;
-function stepAuto(dtm){
-  if(!auto)return;autoT+=dtm*(isMob?1.05:.9);
-  const segs=auto.length-1,tot=segs;let t=Math.min(autoT/1.15,tot);
-  const i=Math.min(Math.floor(t),segs-1),f=t-i;const a=auto[i],b=auto[i+1];
-  const e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
-  const px=a[0]+(b[0]-a[0])*e,py=a[1]+(b[1]-a[1])*e;
-  head={x:px,y:py};erase(px,py,RH*.2);if(Math.random()<.8)foam(px,py,2);
-  if(t>=tot){auto=null;head=null;$('#hint').classList.add('on');$('#reset').classList.add('on')}
+/* ---------- hero: full-screen before/after carpet ---------- */
+const hero=$('#hero'),hc=$('#hc'),hx=hc.getContext('2d'),split=$('#split'),lbl=$('#lbl'),lbr=$('#lbr');
+let HW=0,HH=0,cleanC=null,dirtyC=null,hDpr=1,splitX=1.02,userX=null,dragging=false,anim0=null,lastW=0;
+function rot(c){const r=document.createElement('canvas');r.width=c.height;r.height=c.width;const x=r.getContext('2d');x.translate(r.width,0);x.rotate(Math.PI/2);x.drawImage(c,0,0);return r}
+function buildHero(){
+  hDpr=Math.min(1.6,devicePixelRatio||1);HW=Math.round(hero.clientWidth*hDpr);HH=Math.round(hero.clientHeight*hDpr);hc.width=HW;hc.height=HH;lastW=hero.clientWidth;
+  const port=HH>HW,LW=port?HH:HW,LH=port?HW:HH;
+  // carpet slightly larger than screen so fringe sits off-edge
+  const car=makeCarpet(Math.round(LW*1.06),Math.round(LH*1.0),PAL.red,7);
+  const cl=document.createElement('canvas');cl.width=LW;cl.height=LH;const c1=cl.getContext('2d');c1.fillStyle='#1a1410';c1.fillRect(0,0,LW,LH);c1.drawImage(car,-LW*.03,0);
+  const dr=document.createElement('canvas');dr.width=LW;dr.height=LH;const c2=dr.getContext('2d');c2.filter='saturate(.3) brightness(.62) sepia(.35) contrast(.9)';c2.drawImage(cl,0,0);c2.filter='none';
+  c2.drawImage(makeDirt(LW,LH,11,1.1),0,0);c2.drawImage(makeDirt(LW,LH,23,.6),0,0);
+  cleanC=port?rot(cl):cl;dirtyC=port?rot(dr):dr;
 }
-let rot=0;
-function drawFx(){
-  fx.clearRect(0,0,RW,RH);
-  for(const b of bubbles){b.l-=b.v;b.y-=.2;if(b.l<=0)continue;fx.globalAlpha=b.l*.9;fx.strokeStyle='rgba(255,255,255,.9)';fx.lineWidth=1.2;fx.fillStyle='rgba(230,250,255,.35)';fx.beginPath();fx.arc(b.x,b.y,b.r*(1.3-b.l*.3),0,7);fx.fill();fx.stroke();fx.fillStyle='#fff';fx.beginPath();fx.arc(b.x-b.r*.35,b.y-b.r*.35,b.r*.22,0,7);fx.fill()}
-  bubbles=bubbles.filter(b=>b.l>0);fx.globalAlpha=1;
-  for(const s of sparks){s.l-=.02;if(s.l<=0)continue;fx.globalAlpha=s.l;fx.fillStyle='#fff';const r=s.r*s.l;fx.beginPath();fx.moveTo(s.x,s.y-r*3);fx.lineTo(s.x+r*.5,s.y);fx.lineTo(s.x,s.y+r*3);fx.lineTo(s.x-r*.5,s.y);fx.closePath();fx.fill();fx.beginPath();fx.moveTo(s.x-r*3,s.y);fx.lineTo(s.x,s.y+r*.5);fx.lineTo(s.x+r*3,s.y);fx.lineTo(s.x,s.y-r*.5);fx.closePath();fx.fill()}
-  sparks=sparks.filter(s=>s.l>0);fx.globalAlpha=1;
-  if(head){rot+=.35;const r=RH*.13;fx.save();fx.translate(head.x,head.y);
-    const g=fx.createRadialGradient(0,0,r*.2,0,0,r*1.6);g.addColorStop(0,'rgba(134,240,228,.35)');g.addColorStop(1,'rgba(134,240,228,0)');fx.fillStyle=g;fx.beginPath();fx.arc(0,0,r*1.6,0,7);fx.fill();
-    fx.fillStyle='rgba(20,28,44,.92)';fx.beginPath();fx.arc(0,0,r,0,7);fx.fill();
-    fx.strokeStyle='rgba(134,240,228,.9)';fx.lineWidth=3;fx.beginPath();fx.arc(0,0,r,0,7);fx.stroke();
-    fx.rotate(rot);fx.strokeStyle='rgba(255,255,255,.55)';fx.lineWidth=2;for(let k=0;k<10;k++){fx.rotate(Math.PI/5);fx.beginPath();fx.moveTo(r*.25,0);fx.lineTo(r*.86,0);fx.stroke()}
-    fx.fillStyle='#86f0e4';fx.beginPath();fx.arc(0,0,r*.16,0,7);fx.fill();fx.restore()}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function restX(){return isMob?.5:.62}
+function drawHero(t){
+  if(!cleanC)return;
+  if(anim0!==null&&userX===null){const e=(t-anim0)/1000;
+    if(e<0)splitX=1.02;else if(e<1.7)splitX=1.02-(1.02-.1)*ease(e/1.7);else if(e<2.7)splitX=.1+(restX()-.1)*ease((e-1.7)/1);else{splitX=restX()+Math.sin((e-2.7)*1.3)*.025*Math.min(1,(e-2.7)/2)}}
+  else if(userX!==null)splitX+=(userX-splitX)*.35;
+  const X=Math.max(0,Math.min(1,splitX))*HW;
+  hx.drawImage(dirtyC,0,0);
+  if(X<HW){hx.save();hx.beginPath();hx.rect(X,0,HW-X,HH);hx.clip();hx.drawImage(cleanC,0,0);
+    // sparkles on clean side
+    for(let i=0;i<14;i++){const px=X+((i*977+Math.floor(t/1700)*131)%1000)/1000*(HW-X),py=((i*613+Math.floor(t/1700)*97)%1000)/1000*HH,tw=Math.sin(t/260+i*1.7);if(tw<.2)continue;const r=(3+i%4)*hDpr*tw;hx.globalAlpha=tw*.9;hx.fillStyle='#fff';hx.beginPath();hx.moveTo(px,py-r*3);hx.lineTo(px+r*.45,py);hx.lineTo(px,py+r*3);hx.lineTo(px-r*.45,py);hx.fill();hx.beginPath();hx.moveTo(px-r*3,py);hx.lineTo(px,py+r*.45);hx.lineTo(px+r*3,py);hx.lineTo(px,py-r*.45);hx.fill()}
+    hx.globalAlpha=1;hx.restore()}
+  // foam edge
+  if(X>0&&X<HW){const g=hx.createLinearGradient(X-60*hDpr,0,X+30*hDpr,0);g.addColorStop(0,'rgba(240,252,255,0)');g.addColorStop(.75,'rgba(240,252,255,.28)');g.addColorStop(1,'rgba(240,252,255,0)');hx.fillStyle=g;hx.fillRect(X-60*hDpr,0,90*hDpr,HH);
+    for(let y=0;y<HH;y+=11*hDpr){const j=Math.sin(y*.05+t/300)*6*hDpr,r=(3+Math.abs(Math.sin(y*.13+t/500))*7)*hDpr,px=X-8*hDpr+j;hx.fillStyle='rgba(255,255,255,.55)';hx.beginPath();hx.arc(px,y,r,0,7);hx.fill();hx.fillStyle='rgba(255,255,255,.9)';hx.beginPath();hx.arc(px-r*.3,y-r*.3,r*.25,0,7);hx.fill()}}
+  const p=Math.max(0,Math.min(1,splitX));split.style.left=(p*100)+'%';lbl.style.opacity=p>.2?1:0;lbr.style.opacity=p<.8?1:0;
 }
-// pointer erase
-let down=false,last=null;
-function local(e){const r=dt.getBoundingClientRect();return{x:e.offsetX*RW/dt.clientWidth,y:e.offsetY*RH/dt.clientHeight}}
-dt.addEventListener('pointerdown',e=>{if(auto)return;down=true;dt.setPointerCapture(e.pointerId);last=local(e)});
-dt.addEventListener('pointermove',e=>{if(!down&&e.pointerType!=='mouse')return;if(auto)return;const p=local(e);
-  if(e.pointerType==='mouse'&&!down){erase(p.x,p.y,RH*.11);if(Math.random()<.5)foam(p.x,p.y,1);return}
-  if(last){const d=Math.hypot(p.x-last.x,p.y-last.y),n=Math.ceil(d/12);for(let i=1;i<=n;i++){const q={x:last.x+(p.x-last.x)*i/n,y:last.y+(p.y-last.y)*i/n};erase(q.x,q.y,RH*.15)}}
-  foam(p.x,p.y,2);last=p});
-const up=()=>{down=false;last=null};dt.addEventListener('pointerup',up);dt.addEventListener('pointercancel',up);
-$('#reset').onclick=()=>{dirty();setPct(0);done=false;startAuto()};
-let done=false;
-// tilt with mouse
-const rugwrap=$('#rugwrap');let tx=0,ty=0,cx0=0,cy0=0;
-if(!isMob)addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)});
-/* ---------- dust particles in hero ---------- */
-const dc=$('#dust'),dcx=dc.getContext('2d');let motes=[];
-function sizeDust(){dc.width=dc.clientWidth*Math.min(2,devicePixelRatio);dc.height=dc.clientHeight*Math.min(2,devicePixelRatio);motes=Array.from({length:isMob?40:80},()=>({x:Math.random()*dc.width,y:Math.random()*dc.height,r:.6+Math.random()*2.2,v:.15+Math.random()*.5,p:Math.random()*6}))}
-sizeDust();addEventListener('resize',sizeDust);
-function drawDust(t){dcx.clearRect(0,0,dc.width,dc.height);for(const m of motes){m.y-=m.v;m.x+=Math.sin(t/1400+m.p)*.3;if(m.y<-10){m.y=dc.height+10;m.x=Math.random()*dc.width}
-  const a=.25+.35*Math.sin(t/900+m.p*3)**2;dcx.fillStyle=`rgba(180,245,238,${a*pct+ .12})`;dcx.beginPath();dcx.arc(m.x,m.y,m.r*(1+pct*.6),0,7);dcx.fill()}}
+// drag
+let ds=null;
+hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;ds={x:e.clientX,y:e.clientY,id:e.pointerId};});
+addEventListener('pointermove',e=>{if(!ds)return;const dx=e.clientX-ds.x,dy=e.clientY-ds.y;if(!dragging&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){dragging=true}
+  if(dragging){const r=hero.getBoundingClientRect();userX=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))}});
+addEventListener('pointerup',()=>{ds=null;dragging=false});addEventListener('pointercancel',()=>{ds=null;dragging=false});
+buildHero();
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(Math.abs(hero.clientWidth-lastW)>40||!isMob)buildHero()},250)});
 
 /* ---------- microscope ---------- */
 const lc=$('#lens'),lx=lc.getContext('2d'),LS=900;
@@ -656,17 +602,6 @@ function drawLens(t){
 const micro=$('.micro'),stepsEl=$$('#steps li'),pbar=$('#pbar');let lensVis=false;
 new IntersectionObserver(e=>{lensVis=e[0].isIntersecting},{rootMargin:'100px'}).observe(micro);
 function microScroll(){const r=micro.getBoundingClientRect(),tot=r.height-innerHeight;lp=Math.max(0,Math.min(1,-r.top/tot));pbar.style.width=lp*100+'%';const k=Math.min(3,Math.floor(lp*4));stepsEl.forEach((li,i)=>li.classList.toggle('on',i===k))}
-
-/* ---------- before / after ---------- */
-const baB=$('#baB'),baA=$('#baA'),BW=isMob?900:1600,BH=isMob?765:800;
-[baB,baA].forEach(c=>{c.width=BW;c.height=BH});
-{const car=makeCarpet(BW,BH,PAL.navy,31);const a=baA.getContext('2d');a.drawImage(car,0,0);
- const b=baB.getContext('2d');b.filter='saturate(.45) brightness(.82) contrast(.9)';b.drawImage(car,0,0);b.filter='none';b.drawImage(makeDirt(BW,BH,44,.85),0,0)}
-const box=$('#baBox'),hand=$('#baH');let baDrag=false,baPos=.5,baShown=false;
-function setBA(p){baPos=Math.max(0,Math.min(1,p));baA.style.clipPath=`inset(0 0 0 ${baPos*100}%)`;hand.style.left=baPos*100+'%'}
-const baMove=e=>{const r=box.getBoundingClientRect();setBA((e.clientX-r.left)/r.width)};
-box.addEventListener('pointerdown',e=>{baDrag=true;baMove(e)});addEventListener('pointermove',e=>{if(baDrag)baMove(e)});addEventListener('pointerup',()=>baDrag=false);
-new IntersectionObserver(e=>{if(e[0].isIntersecting&&!baShown){baShown=true;const t0=performance.now();const an=t=>{const p=Math.min(1,(t-t0)/1800);setBA(.92-.6*Math.sin(p*Math.PI)*(1-p*.3)-.0*p);if(p<1&&!baDrag)requestAnimationFrame(an);else if(!baDrag)setBA(.5)};requestAnimationFrame(an)}},{threshold:.5}).observe(box);
 
 /* ---------- services ---------- */
 const IC={
@@ -775,18 +710,13 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* ---------- loop ---------- */
 let heroVis=true;new IntersectionObserver(e=>heroVis=e[0].isIntersecting).observe($('.hero'));
-let lt=performance.now(),mt=0;
-function loop(t){const d=Math.min(.05,(t-lt)/1000);lt=t;
-  if(heroVis){stepAuto(d);if(Math.random()<.25&&pct>.5){sparks.push({x:RW*.1+Math.random()*RW*.8,y:RH*.1+Math.random()*RH*.8,r:2+Math.random()*3,l:1})}
-    drawFx();drawDust(t);
-    cx0+=(tx-cx0)*.06;cy0+=(ty-cy0)*.06;
-    rugwrap.style.transform=`translate(-50%,-50%) rotateX(${56-cy0*14}deg) rotateZ(${-24+cx0*18}deg)`;
-    if(t-mt>180){mt=t;const p=measure();setPct(p);if(p>.985&&!done){done=true;dx.clearRect(0,0,RW,RH);setPct(1);for(let i=0;i<30;i++)sparks.push({x:Math.random()*RW,y:Math.random()*RH,r:3+Math.random()*4,l:1})}}}
+function loop(t){
+  if(heroVis)drawHero(t);
   if(lensVis)drawLens(t);
   if(Math.abs(target-shown)>1){shown+=(target-shown)*.14;$('#total').textContent=fmt(shown)+' ₸'}else if(shown!==target){shown=target;$('#total').textContent=fmt(shown)+' ₸'}
   requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-const go=()=>{document.body.classList.add('ready');movePill(st.querySelector('button.on'));setTimeout(startAuto,900)};
+const go=()=>{document.body.classList.add('ready');movePill(st.querySelector('button.on'));anim0=performance.now()+700};
 document.fonts&&document.fonts.ready?document.fonts.ready.then(go):addEventListener('load',go);
 addEventListener('resize',()=>movePill(st.querySelector('button.on')));
 })();
