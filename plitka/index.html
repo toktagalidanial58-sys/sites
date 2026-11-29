@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÖRNEK — тротуарная плитка и брусчатка в Алматы</title>
+<meta name="description" content="Производство тротуарной плитки и брусчатки в Алматы. Подберите раскладку и цвет, узнайте цену за ваш двор за минуту. Доставка и укладка под ключ.">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 34%22%3E%3Crect width=%2234%22 height=%2234%22 rx=%228%22 fill=%22%23121212%22/%3E%3Crect x=%225%22 y=%227%22 width=%2212%22 height=%226%22 rx=%221.5%22 fill=%22%23d9c4a3%22/%3E%3Crect x=%2219%22 y=%227%22 width=%2210%22 height=%226%22 rx=%221.5%22 fill=%22%23c4663f%22/%3E%3Crect x=%225%22 y=%2216%22 width=%226%22 height=%2211%22 rx=%221.5%22 fill=%22%23c4663f%22/%3E%3Crect x=%2214%22 y=%2216%22 width=%2215%22 height=%2211%22 rx=%221.5%22 fill=%22%23efe9df%22/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/lora.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/montserrat.woff" as="font" type="font/woff" crossorigin>
+<style>
+/* VOICE: солидно и спокойно, как каталог каменной мастерской
+   IDEA: образец камня на бархате — двор собирается на глазах
+   PICTURE: 3D-брусчатка в тёплом вечернем свете, раскладка и цвет меняются вживую
+   COLOUR: базальт, песчаник, терракотовый акцент
+   TYPE: Lora (заголовки, курсив для акцентов) + Montserrat (текст и интерфейс) */
+@font-face{font-family:Lora;src:url(fonts/lora.woff) format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:Lora;src:url(fonts/lora-italic.woff) format("woff");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{--bg:#121212;--bg2:#181716;--bg3:#201e1c;--ink:#efe9df;--mute:#a39b90;--line:rgba(239,233,223,.12);--sand:#d9c4a3;--terra:#c4663f;--terra2:#d97b52;--r:18px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:22px}
+em{font-style:italic;color:var(--sand)}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.lead{font-size:17px;color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 15px/1 Montserrat,sans-serif;text-decoration:none;cursor:pointer;border:0;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+.btn-main{background:var(--terra);color:#fff;box-shadow:0 10px 30px -10px rgba(196,102,63,.7)}
+.btn-main:hover{background:var(--terra2);transform:translateY(-2px)}
+.btn-ghost{background:rgba(239,233,223,.06);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(239,233,223,.12)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* шапка */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(18,18,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{font:600 22px/1 Lora,serif;letter-spacing:.02em}
+.logo small{display:block;font-size:11px;color:var(--mute);margin-top:3px}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:28px;font-size:14px}
+nav a{text-decoration:none;color:var(--mute);transition:color .2s}
+nav a:hover{color:var(--ink)}
+.hd .btn{min-height:44px;padding:0 18px;font-size:14px}
+@media(max-width:900px){nav{display:none}}
+@media(max-width:480px){.hd .btn span{display:none}.hd .btn{padding:0 14px}}
+
+/* герой */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 75% 40%,#2a2520 0%,#151413 55%,#101010 100%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
+.ready3d #scene{opacity:1}
+.no3d .hero{background:radial-gradient(120% 90% at 75% 40%,#2a2520,#121212 70%)}
+.no3d .fallback{display:block}
+.fallback{display:none;position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,16,16,.95) 0%,rgba(16,16,16,.82) 34%,rgba(16,16,16,.3) 52%,rgba(16,16,16,0) 64%),linear-gradient(0deg,#121212 0%,rgba(18,18,18,0) 22%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:110px;padding-bottom:40px}
+.hero-txt{max-width:600px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--sand);padding:8px 14px;border:1px solid rgba(217,196,163,.3);border-radius:999px;background:rgba(217,196,163,.06)}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--terra2);box-shadow:0 0 0 4px rgba(217,123,82,.2)}
+.hero h1{font-size:clamp(40px,6.2vw,82px);margin:22px 0 22px;letter-spacing:-.01em}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.hero h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.loaded .hero h1 .w>span{transform:none}
+.hero .lead{font-size:18px;margin-bottom:30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px}
+.facts div{font-size:13px;color:var(--mute)}
+.facts b{display:block;font:500 26px/1.1 Lora,serif;color:var(--ink);margin-bottom:4px}
+
+/* конфигуратор в герое */
+.studio{position:relative;z-index:3;margin-top:34px;display:inline-flex;flex-wrap:wrap;gap:18px 26px;align-items:center;padding:16px 20px;border:1px solid var(--line);border-radius:22px;background:rgba(22,21,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.studio .lbl{font-size:12px;color:var(--mute);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 13px Montserrat,sans-serif;cursor:pointer;transition:.2s}
+.chip:hover{border-color:rgba(239,233,223,.35)}
+.chip[aria-pressed=true]{background:var(--ink);color:#141414;border-color:var(--ink)}
+.sw{display:flex;gap:8px}
+.sw button{width:38px;height:38px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;position:relative;transition:transform .2s}
+.sw button:hover{transform:scale(1.08)}
+.sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px #161514 inset}
+.sw button span{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);font-size:11px;color:var(--mute);white-space:nowrap;opacity:0;transition:.2s;pointer-events:none}
+.sw button:hover span,.sw button[aria-pressed=true] span{opacity:1}
+.scroll-hint{position:absolute;left:50%;bottom:22px;z-index:3;transform:translateX(-50%);font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint i{width:1px;height:34px;background:linear-gradient(var(--sand),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:860px){
+  .hero{align-items:end}
+  .hero:after{display:none}
+  #scene{height:56svh;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+  .hero .wrap{padding-top:52svh}
+  .facts{gap:20px}.facts b{font-size:22px}
+  .scroll-hint{display:none}
+}
+
+/* полоса доверия */
+.trust{border-block:1px solid var(--line);background:var(--bg2)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:28px}
+.trust div{display:flex;gap:14px;align-items:center;font-size:14px;color:var(--mute)}
+.trust svg{width:38px;height:38px;flex:none;color:var(--sand)}
+.trust b{color:var(--ink);font-weight:600;display:block}
+@media(max-width:900px){.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.trust .wrap{grid-template-columns:1fr}}
+
+/* каталог */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px;flex-wrap:wrap}
+.sec-head .lead{max-width:44ch}
+.cat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1060px){.cat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cat{grid-template-columns:1fr}}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:rgba(217,196,163,.35)}
+.tex{position:relative;aspect-ratio:1/1;overflow:hidden;background:#1b1b1d;perspective:700px}
+.tex canvas{position:absolute;inset:-12%;width:124%;height:124%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .tex canvas{transform:rotateX(18deg) scale(1.06)}
+.tex .tag{position:absolute;left:14px;top:14px;font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(18,18,18,.75);backdrop-filter:blur(6px)}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .spec{font-size:13px;color:var(--mute)}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+.price{font:500 24px/1 Lora,serif;white-space:nowrap}
+.price small{font:500 13px Montserrat,sans-serif;color:var(--mute)}
+.card .mini{display:flex;gap:6px}
+.card .mini button{width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.2);cursor:pointer;padding:0}
+.card .mini button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.card .pick{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font:600 13px Montserrat;cursor:pointer;transition:.2s;white-space:nowrap}
+.card .pick:hover{background:var(--ink);color:#141414}
+
+/* разрез */
+.layers{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+@media(max-width:900px){.layers{grid-template-columns:1fr}}
+.cut{position:relative;width:100%;aspect-ratio:5/4}
+.cut svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cut .ly{transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity 1s}
+.cut:not(.in) .ly{opacity:0;transform:translateY(-40px)}
+.cut .ly:nth-of-type(2){transition-delay:.15s}.cut .ly:nth-of-type(3){transition-delay:.3s}.cut .ly:nth-of-type(4){transition-delay:.45s}
+.ll{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:4px}
+.ll li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.ll li b{font:500 28px/1 Lora,serif;color:var(--sand)}
+.ll li strong{display:block;margin-bottom:4px}
+.ll li span{color:var(--mute);font-size:15px}
+
+/* калькулятор */
+.calc-band{background:var(--bg2);border-block:1px solid var(--line)}
+.calc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;margin-top:48px}
+@media(max-width:960px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--bg3);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px)}
+.field{margin-bottom:26px}
+.field>label,.field>.lbl{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:12px}
+.field>label output,.field>.lbl output{color:var(--ink);font-weight:600}
+.area-row{display:flex;gap:14px;align-items:center}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--terra) var(--p,30%),rgba(239,233,223,.15) var(--p,30%));outline-offset:8px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ink);border:6px solid var(--terra);cursor:grab}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ink);border:6px solid var(--terra);cursor:grab}
+.num{width:112px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#141312;color:var(--ink);font:600 16px Montserrat;padding:0 12px;text-align:right}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;background:#141312;padding:5px;border-radius:14px;border:1px solid var(--line)}
+.seg button{min-height:46px;border:0;border-radius:10px;background:transparent;color:var(--mute);font:600 13px/1.2 Montserrat;cursor:pointer;padding:4px 6px;transition:.2s}
+.seg button small{display:block;font-weight:500;font-size:11px;opacity:.75}
+.seg button[aria-pressed=true]{background:var(--ink);color:#141414}
+@media(max-width:520px){.seg.pat{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line);cursor:pointer}
+.tog input{position:absolute;opacity:0;pointer-events:none}
+.tog .t{font-size:15px}.tog .t small{display:block;color:var(--mute);font-size:13px}
+.sl{flex:none;width:52px;height:30px;border-radius:30px;background:rgba(239,233,223,.15);position:relative;transition:.25s}
+.sl:after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:.25s}
+.tog input:checked+.sl{background:var(--terra)}
+.tog input:checked+.sl:after{transform:translateX(22px)}
+.tog input:focus-visible+.sl{outline:2px solid var(--sand);outline-offset:3px}
+.kerb-len{display:none;margin-top:-4px;padding-bottom:14px}
+.kerb-len.on{display:flex}
+.result{position:sticky;top:96px;display:flex;flex-direction:column}
+.result .big{font:500 clamp(44px,5vw,64px)/1 Lora,serif;margin:10px 0 6px;white-space:nowrap}
+.result .per{color:var(--mute);font-size:14px}
+.prev{height:150px;border-radius:16px;overflow:hidden;margin:22px 0 6px;position:relative}
+.prev canvas{width:100%;height:100%;display:block}
+.lines{list-style:none;padding:0;margin:16px 0 22px;font-size:14px}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);color:var(--mute)}
+.lines li b{color:var(--ink);font-weight:600;white-space:nowrap}
+.form{display:grid;gap:10px}
+.form input{min-height:52px;border-radius:14px;border:1px solid var(--line);background:#141312;color:var(--ink);font:16px Montserrat;padding:0 16px;width:100%}
+.form input::placeholder{color:#7d766d}
+.consent{font-size:12px;color:var(--mute);margin-top:4px;line-height:1.5}
+.note{font-size:12px;color:var(--mute);margin-top:14px}
+
+/* этапы */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px;counter-reset:s}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{padding:26px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(160deg,rgba(217,196,163,.06),transparent 60%)}
+.step .n{font:italic 500 44px/1 Lora,serif;color:var(--sand);margin-bottom:22px;display:block}
+.step h3{margin-bottom:10px}
+.step p{color:var(--mute);font-size:15px}
+
+/* вопросы */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px)}
+@media(max-width:900px){.faq{grid-template-columns:1fr}}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font:500 20px/1.3 Lora,serif;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:4px;top:18px;font:300 28px Montserrat;color:var(--sand);transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 0 22px;max-width:62ch}
+
+/* финал */
+.final{position:relative;overflow:hidden;border-radius:30px;margin:0 max(5vw,18px);padding:clamp(48px,7vw,96px) clamp(24px,5vw,72px);background:#1c1a18}
+.final canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.final:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,19,18,.96) 30%,rgba(20,19,18,.55));z-index:1}
+.final>div{position:relative;z-index:2;max-width:640px}
+.final h2{margin-bottom:18px}
+.final .hero-cta{margin-top:30px}
+
+footer{padding:64px 0 40px;color:var(--mute);font-size:14px}
+.ft{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:30px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+@media(max-width:860px){.ft{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ft{grid-template-columns:1fr}}
+.ft b{display:block;color:var(--ink);margin-bottom:10px;font-weight:600}
+.ft a{text-decoration:none}.ft a:hover{color:var(--ink)}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;font-size:12px}
+
+/* появление */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);transition:transform .2s}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float svg{width:30px;height:30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv,.cut .ly,.hero h1 .w>span{opacity:1!important;transform:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="ÖRNEK — на главную">
+      <svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect x="1" y="1" width="14" height="7" rx="1.5" fill="#d9c4a3"/><rect x="19" y="1" width="14" height="7" rx="1.5" fill="#c4663f"/><rect x="1" y="12" width="7" height="14" rx="1.5" fill="#c4663f"/><rect x="12" y="12" width="14" height="7" rx="1.5" fill="#d9c4a3"/><rect x="12" y="23" width="21" height="10" rx="1.5" fill="#efe9df" opacity=".9"/><rect x="1" y="30" width="7" height="3" rx="1" fill="#d9c4a3"/><rect x="30" y="12" width="3" height="7" rx="1" fill="#efe9df" opacity=".6"/></svg>
+      <span><b>ÖRNEK</b><small>плитка и брусчатка</small></span>
+    </a>
+    <nav aria-label="Разделы">
+      <a href="#catalog">Каталог</a><a href="#base">Технология</a><a href="#calc">Расчёт</a><a href="#steps">Как работаем</a><a href="#faq">Вопросы</a>
+    </nav>
+    <a class="btn btn-main js-wa" href="#" data-msg="hello"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4Z"/></svg><span>WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Главный экран">
+  <canvas id="scene" aria-label="3D-модель брусчатки, раскладка меняется по кнопкам ниже"></canvas>
+  <canvas class="fallback" id="fallback" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-txt">
+      <span class="kicker"><i></i>Собственное производство в Алматы</span>
+      <h1 id="h1">Брусчатка, которая <em>переживёт</em> ваш дом</h1>
+      <p class="lead">Делаем тротуарную плитку на вибропрессе, привозим и укладываем под ключ. Соберите свой двор прямо здесь: выберите раскладку и цвет и сразу узнайте цену.</p>
+      <div class="hero-cta">
+        <a class="btn btn-main" href="#calc">Рассчитать мой двор</a>
+        <a class="btn btn-ghost js-wa" href="#" data-msg="hello">Написать в WhatsApp</a>
+      </div>
+    </div>
+    <div class="studio" role="group" aria-label="Соберите двор">
+      <div><div class="lbl">Раскладка</div><div class="chips" id="patChips"></div></div>
+      <div><div class="lbl">Цвет</div><div class="sw" id="colSw"></div></div>
+    </div>
+    <div class="facts">
+      <div><b>от 3 900 ₸</b>за м² плитки</div>
+      <div><b>от 30 м²</b>бесплатная доставка</div>
+      <div><b>F200</b>морозостойкость</div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">листайте<i></i></div>
+</section>
+
+<section class="trust" aria-label="Преимущества">
+  <div class="wrap">
+    <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="14" width="28" height="18" rx="2"/><path d="M10 14V8h20v6M14 22h12"/></svg><span><b>Своё производство</b>без перекупщиков</span></div>
+    <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 4v32M8 11l24 18M32 11 8 29"/><circle cx="20" cy="20" r="4"/></svg><span><b>Не боится мороза</b>и реагентов</span></div>
+    <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 26h20V12h7l5 7v7h-4"/><circle cx="11" cy="28" r="3"/><circle cx="29" cy="28" r="3"/></svg><span><b>Доставка манипулятором</b>по Алматы и области</span></div>
+    <div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 4l13 5v10c0 8-6 14-13 17C13 33 7 27 7 19V9z"/><path d="m14 20 4 4 8-8"/></svg><span><b>Гарантия на укладку</b>по договору</span></div>
+  </div>
+</section>
+
+<section class="band" id="catalog">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Четыре раскладки, <em>пять цветов</em></h2>
+      <p class="lead">Наведите на образец, чтобы рассмотреть фактуру. Цвет переключается кружками, а кнопка «В расчёт» сразу подставит плитку в калькулятор.</p>
+    </div>
+    <div class="cat" id="cat"></div>
+  </div>
+</section>
+
+<section class="band" id="base" style="padding-top:0">
+  <div class="wrap layers">
+    <div class="cut rv" id="cut">
+      <svg viewBox="20 115 520 290" role="img" aria-label="Разрез дорожки: плитка, песчано-цементная смесь, щебень, геотекстиль">
+        <defs>
+          <pattern id="gr" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="2.6" fill="#6d665e"/><circle cx="10" cy="10" r="3.2" fill="#5a544d"/><circle cx="11" cy="3" r="1.6" fill="#7b746b"/></pattern>
+          <pattern id="sd" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#b49a74"/><circle cx="2" cy="2" r=".8" fill="#9c8360"/><circle cx="5" cy="4.5" r=".7" fill="#cbb38d"/></pattern>
+          <linearGradient id="tl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e2cfae"/><stop offset="1" stop-color="#b79c76"/></linearGradient>
+        </defs>
+        <g class="ly"><path d="M40 300 L250 360 L460 300 L460 340 L250 400 L40 340Z" fill="#3a3632"/><path d="M40 300 L250 240 L460 300 L250 360Z" fill="#4a4540"/></g>
+        <g class="ly"><path d="M40 250 L250 310 L460 250 L460 300 L250 360 L40 300Z" fill="url(#gr)"/><path d="M40 250 L250 190 L460 250 L250 310Z" fill="#6a635b"/></g>
+        <g class="ly"><path d="M40 222 L250 282 L460 222 L460 250 L250 310 L40 250Z" fill="url(#sd)"/><path d="M40 222 L250 162 L460 222 L250 282Z" fill="#c2a881"/></g>
+        <g class="ly" id="cutTiles"></g>
+        <g font-family="Montserrat,sans-serif" font-size="13" fill="#efe9df">
+          <text x="468" y="208">60 мм</text><text x="468" y="240">30 мм</text><text x="468" y="282">150 мм</text><text x="468" y="326">грунт</text>
+        </g>
+      </svg>
+    </div>
+    <div class="rv">
+      <h2>Под красивой плиткой — <em>правильный пирог</em></h2>
+      <p class="lead" style="margin-top:18px">Плитка служит десятилетиями, только если под ней всё сделано верно. Мы укладываем по технологии, а не «на песочек».</p>
+      <ul class="ll">
+        <li><b>01</b><div><strong>Плитка 60 мм</strong><span>Вибропрессование и бетон М500: выдерживает легковую машину и не крошится после зимы.</span></div></li>
+        <li><b>02</b><div><strong>Песчано-цементная смесь</strong><span>Выравнивает основание и не даёт плитке «гулять».</span></div></li>
+        <li><b>03</b><div><strong>Щебень 150 мм</strong><span>Несущий слой, который уводит воду и держит нагрузку.</span></div></li>
+        <li><b>04</b><div><strong>Геотекстиль</strong><span>Не даёт слоям смешиваться с грунтом и прорастать траве.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band calc-band" id="calc">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:0">
+      <h2>Цена вашего двора — <em>за минуту</em></h2>
+      <p class="lead">Укажите площадь и выберите плитку. Расчёт уйдёт нам в WhatsApp, а мы перезвоним и подтвердим цену после замера.</p>
+    </div>
+    <div class="calc">
+      <div class="panel rv">
+        <div class="field">
+          <label for="area">Площадь <output id="areaOut">80 м²</output></label>
+          <div class="area-row"><input type="range" id="area" min="5" max="400" step="1" value="80" aria-label="Площадь в квадратных метрах"><input class="num" id="areaNum" type="number" inputmode="numeric" min="1" max="5000" value="80" aria-label="Площадь, м²"></div>
+        </div>
+        <div class="field"><div class="lbl">Раскладка</div><div class="seg pat" id="cPat"></div></div>
+        <div class="field"><div class="lbl">Цвет <output id="colOut"></output></div><div class="sw" id="cCol"></div></div>
+        <div class="field"><div class="lbl">Толщина</div><div class="seg" id="cTh"></div></div>
+        <label class="tog"><span class="t">Укладка под ключ<small>основание, песок, щебень, геотекстиль, работа</small></span><input type="checkbox" id="lay" checked><span class="sl"></span></label>
+        <label class="tog"><span class="t">Бордюр<small>садовый бордюр по краю</small></span><input type="checkbox" id="kerb"><span class="sl"></span></label>
+        <div class="kerb-len area-row" id="kerbRow"><input type="range" id="kerbLen" min="5" max="200" value="40" aria-label="Длина бордюра"><input class="num" id="kerbNum" type="number" min="1" max="2000" value="40" aria-label="Длина бордюра, м"></div>
+        <label class="tog"><span class="t">Демонтаж старого покрытия<small>асфальт, бетон, старая плитка</small></span><input type="checkbox" id="dem"><span class="sl"></span></label>
+      </div>
+      <div class="panel result rv" aria-live="polite">
+        <div class="per">Предварительная стоимость</div>
+        <div class="big" id="total">0 ₸</div>
+        <div class="per" id="perM"></div>
+        <div class="prev"><canvas id="prev" aria-hidden="true"></canvas></div>
+        <ul class="lines" id="lines"></ul>
+        <form class="form" id="form" novalidate>
+          <input id="nm" autocomplete="name" placeholder="Ваше имя" aria-label="Ваше имя">
+          <input id="ds" placeholder="Район или посёлок" aria-label="Район или посёлок">
+          <button class="btn btn-main" type="submit">Отправить расчёт в WhatsApp</button>
+          <p class="consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+        </form>
+        <p class="note">Цены примерные. Точную стоимость назовём после бесплатного замера.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="steps">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:0"><h2>Как мы работаем</h2><p class="lead">От заявки до готового двора без лишних звонков и сюрпризов в смете.</p></div>
+    <div class="steps">
+      <div class="step rv"><span class="n">01</span><h3>Расчёт</h3><p>Вы уже видите цену на сайте. Пишете нам, и мы уточняем детали в WhatsApp.</p></div>
+      <div class="step rv"><span class="n">02</span><h3>Замер</h3><p>Приезжаем бесплатно, привозим образцы плитки и фиксируем цену в договоре.</p></div>
+      <div class="step rv"><span class="n">03</span><h3>Производство</h3><p>Делаем плитку под ваш объём в нужном цвете. Партия из одного замеса, без разнотона.</p></div>
+      <div class="step rv"><span class="n">04</span><h3>Укладка</h3><p>Готовим основание и укладываем плитку. Вы принимаете работу и только потом платите остаток.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <div class="rv"><h2>Частые <em>вопросы</em></h2><p class="lead" style="margin-top:18px">Не нашли ответ? Напишите нам, ответим в течение часа в рабочее время.</p></div>
+    <div class="rv">
+      <details><summary>Можно ли ставить машину на плитку?</summary><p>Да. Для двора с легковой машиной берите толщину 60 мм, для грузовой техники 80 мм. Главное — правильное основание, и его мы делаем сами.</p></details>
+      <details><summary>Сколько плитки брать с запасом?</summary><p>На прямую раскладку хватит 5%, на «ёлочку» и сложные узоры лучше 7–10%: часть уходит на подрезку по краям. Калькулятор уже учитывает запас.</p></details>
+      <details><summary>Можно приехать и посмотреть плитку вживую?</summary><p>Конечно. Приезжайте на производство, покажем все цвета и фактуры. Или привезём образцы вам на замер.</p></details>
+      <details><summary>Укладываете зимой?</summary><p>Зимой принимаем заказы, делаем замер и производим плитку по зимней цене. Укладку начинаем с первым теплом, и ваш двор будет готов к лету одним из первых.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final rv" aria-label="Связаться">
+  <canvas id="finalTex" aria-hidden="true"></canvas>
+  <div>
+    <h2>Закажите сейчас — <em>уложим первыми</em> весной</h2>
+    <p class="lead">Пока зима, фиксируем цену и ставим вас в очередь на укладку. Весной цены и очереди растут.</p>
+    <div class="hero-cta"><a class="btn btn-main js-wa" href="#" data-msg="spring">Записаться на весну</a><a class="btn btn-ghost" href="#calc">Сначала посчитать</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><a class="logo" href="#top"><span><b>ÖRNEK</b><small>плитка и брусчатка в Алматы</small></span></a></div>
+      <div><b>Связь</b><a class="js-wa" href="#" data-msg="hello">WhatsApp</a><br><span>+7 700 000 00 00</span></div>
+      <div><b>Производство</b>Алматы<br>Пн–Сб, 9:00–19:00</div>
+      <div><b>Разделы</b><a href="#catalog">Каталог</a><br><a href="#calc">Расчёт</a><br><a href="#faq">Вопросы</a></div>
+    </div>
+    <div class="legal"><span>© ÖRNEK, 2026</span><span>Демо-версия сайта: цены, адрес и телефон примерные.</span></div>
+  </div>
+</footer>
+
+<a class="wa-float js-wa" href="#" data-msg="hello" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4Z"/></svg></a>
+
+<script src="js/patterns.js"></script>
+<script type="module" src="js/hero.js"></script>
+<script>
+{
+const WA = '77000000000';
+const O = window.ORNEK;
+const $ = s => document.querySelector(s);
+const fmt = n => Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- данные ---------- */
+const PAT = {
+  elka:    { size: '200×100 мм', price: 4200, waste: .08, pcs: 50, desc: 'Классика для дворов. Укладка под 45° визуально расширяет площадь.' },
+  kirpich: { size: '200×100 мм', price: 3900, waste: .05, pcs: 50, desc: 'Самая прочная к нагрузке раскладка. Хороша для подъезда к гаражу.' },
+  pletenka:{ size: '200×100 мм', price: 4200, waste: .05, pcs: 50, desc: 'Спокойный ритм «корзинкой». Смотрится дорого на террасах.' },
+  kvadrat: { size: '300×300 мм', price: 4600, waste: .07, pcs: 11.1, desc: 'Крупный формат по диагонали. Для зон отдыха и бассейна.' }
+};
+const COLK = Object.keys(O.COLORS);
+const COLX = { grafit: 1.08, pesok: 1.08, terra: 1.08, osen: 1.15, seryi: 1 };
+const TH = [{ k: 40, t: '40 мм', s: 'дорожки', x: .85 }, { k: 60, t: '60 мм', s: 'двор, авто', x: 1 }, { k: 80, t: '80 мм', s: 'грузовые', x: 1.3 }];
+const LAY = 4500, DEM = 1800, KERB = 1900, DELIV = 15000;
+const state = { area: 80, pat: 'elka', col: 'pesok', th: 60, lay: true, kerb: false, kerbLen: 40, dem: false };
+
+/* ---------- заголовок: слова поднимаются ---------- */
+const h1 = $('#h1');
+h1.innerHTML = h1.innerHTML.split(/(<em>.*?<\/em>|\s+)/).filter(Boolean).map((w, i) =>
+  /^\s+$/.test(w) ? ' ' : `<span class="w"><span style="transition-delay:${.08 * i + .15}s">${w}</span></span>`).join('');
+requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('loaded')));
+
+/* ---------- шапка ---------- */
+const hd = $('#hd');
+const onScroll = () => hd.classList.toggle('solid', scrollY > 30);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* ---------- кнопки выбора ---------- */
+function swatches(box, onPick) {
+  box.innerHTML = COLK.map(k => {
+    const c = O.COLORS[k].c;
+    const bg = c.length > 4 ? `conic-gradient(${c.join(',')})` : `linear-gradient(135deg,${c[2]},${c[0]} 55%,${c[1]})`;
+    return `<button type="button" data-k="${k}" style="background:${bg}" aria-label="${O.COLORS[k].name}"><span>${O.COLORS[k].name}</span></button>`;
+  }).join('');
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) onPick(b.dataset.k); });
+}
+function chips(box, cls, onPick, sub) {
+  box.innerHTML = Object.keys(PAT).map(k => `<button type="button" class="${cls}" data-k="${k}">${O.PATTERNS[k].name}${sub ? `<small>${PAT[k].size}</small>` : ''}</button>`).join('');
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) onPick(b.dataset.k); });
+}
+const press = (box, k) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k == k));
+
+function setPat(k) { state.pat = k; sync(); }
+function setCol(k) { state.col = k; sync(); }
+chips($('#patChips'), 'chip', setPat);
+swatches($('#colSw'), setCol);
+chips($('#cPat'), '', setPat, true);
+swatches($('#cCol'), setCol);
+$('#cTh').innerHTML = TH.map(t => `<button type="button" data-k="${t.k}">${t.t}<small>${t.s}</small></button>`).join('');
+$('#cTh').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.th = +b.dataset.k; sync(); } });
+
+/* ---------- каталог ---------- */
+const cat = $('#cat');
+cat.innerHTML = Object.keys(PAT).map((k, i) => `
+  <article class="card rv" data-k="${k}">
+    <div class="tex"><canvas width="600" height="600"></canvas><span class="tag">${PAT[k].size}</span></div>
+    <div class="body">
+      <h3>${O.PATTERNS[k].name}</h3>
+      <p class="spec">${PAT[k].desc}</p>
+      <div class="mini">${COLK.map((c, j) => `<button type="button" data-c="${c}" aria-label="${O.COLORS[c].name}" style="background:${O.COLORS[c].c[0]}" aria-pressed="${j == (i + 1) % COLK.length}"></button>`).join('')}</div>
+      <div class="row"><span class="price"><small>от</small> ${fmt(PAT[k].price)}<small>/м²</small></span><button type="button" class="pick">В расчёт</button></div>
+    </div>
+  </article>`).join('');
+const drawCard = (card, c) => { const cv = card.querySelector('canvas'); O.draw2d(cv.getContext('2d'), 600, 600, card.dataset.k, c, 46, 11); card.dataset.c = c; };
+cat.querySelectorAll('.card').forEach((card, i) => drawCard(card, COLK[(i + 1) % COLK.length]));
+cat.addEventListener('click', e => {
+  const card = e.target.closest('.card'); if (!card) return;
+  const m = e.target.closest('.mini button');
+  if (m) { card.querySelectorAll('.mini button').forEach(b => b.setAttribute('aria-pressed', b === m)); drawCard(card, m.dataset.c); return; }
+  if (e.target.closest('.pick')) { state.pat = card.dataset.k; state.col = card.dataset.c; sync(); $('#calc').scrollIntoView({ behavior: 'smooth' }); }
+});
+
+/* ---------- разрез: плитка сверху ---------- */
+(() => {
+  const g = $('#cutTiles'); let s = '';
+  for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) {
+    const u = i / 7, v = j / 7, u2 = (i + .92) / 7, v2 = (j + .92) / 7;
+    const P = (a, b) => [40 + 210 * a + 210 * b, 192 - 60 * b + 60 * a];
+    const [a, b, c, d] = [P(u, v), P(u2, v), P(u2, v2), P(u, v2)];
+    const shade = ['#dcc7a4', '#cfb894', '#e4d3b4', '#c8ae88'][(i * 3 + j * 5) % 4];
+    s += `<path d="M${a} L${b} L${c} L${d}Z" fill="${shade}"/>`;
+  }
+  g.innerHTML = `<path d="M40 192 L250 252 L460 192 L460 222 L250 282 L40 222Z" fill="url(#tl)"/>` + s;
+})();
+
+/* ---------- калькулятор ---------- */
+const area = $('#area'), areaNum = $('#areaNum'), kerbLen = $('#kerbLen'), kerbNum = $('#kerbNum');
+const fill = r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
+function setArea(v, from) { v = Math.max(1, Math.min(5000, Math.round(+v || 0))); state.area = v; if (from != 'num') areaNum.value = v; area.value = Math.min(v, 400); fill(area); sync(); }
+area.addEventListener('input', () => setArea(area.value));
+areaNum.addEventListener('input', () => { if (areaNum.value !== '') setArea(areaNum.value, 'num'); });
+areaNum.addEventListener('blur', () => setArea(areaNum.value));
+function setKerb(v, from) { v = Math.max(1, Math.min(2000, Math.round(+v || 0))); state.kerbLen = v; if (from != 'num') kerbNum.value = v; kerbLen.value = Math.min(v, 200); fill(kerbLen); sync(); }
+kerbLen.addEventListener('input', () => setKerb(kerbLen.value));
+kerbNum.addEventListener('input', () => { if (kerbNum.value !== '') setKerb(kerbNum.value, 'num'); });
+kerbNum.addEventListener('blur', () => setKerb(kerbNum.value));
+$('#lay').addEventListener('change', e => { state.lay = e.target.checked; sync(); });
+$('#kerb').addEventListener('change', e => { state.kerb = e.target.checked; $('#kerbRow').classList.toggle('on', state.kerb); sync(); });
+$('#dem').addEventListener('change', e => { state.dem = e.target.checked; sync(); });
+
+function calc() {
+  const p = PAT[state.pat], th = TH.find(t => t.k == state.th);
+  const m2 = state.area * (1 + p.waste);
+  const tile = m2 * p.price * COLX[state.col] * th.x;
+  const lay = state.lay ? state.area * LAY : 0;
+  const dem = state.dem ? state.area * DEM : 0;
+  const kerb = state.kerb ? state.kerbLen * KERB : 0;
+  const deliv = state.area >= 30 ? 0 : DELIV;
+  return { m2, pcs: Math.ceil(m2 * p.pcs), pal: Math.ceil(m2 / 10), tile, lay, dem, kerb, deliv, total: tile + lay + dem + kerb + deliv };
+}
+
+let shown = 0, anim = 0;
+function countTo(v) {
+  cancelAnimationFrame(anim);
+  const from = shown, t0 = performance.now(), el = $('#total');
+  const step = t => { const k = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - k, 3); shown = from + (v - from) * e; el.textContent = fmt(shown); if (k < 1) anim = requestAnimationFrame(step); };
+  anim = requestAnimationFrame(step);
+}
+
+const prevCv = $('#prev');
+function drawPrev() {
+  const r = prevCv.getBoundingClientRect(); if (!r.width) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  prevCv.width = r.width * dpr; prevCv.height = r.height * dpr;
+  O.draw2d(prevCv.getContext('2d'), prevCv.width, prevCv.height, state.pat, state.col, 34 * dpr, 5);
+}
+new ResizeObserver(drawPrev).observe(prevCv);
+
+let lastKey = '';
+function sync() {
+  press($('#patChips'), state.pat); press($('#cPat'), state.pat);
+  press($('#colSw'), state.col); press($('#cCol'), state.col);
+  press($('#cTh'), state.th);
+  $('#areaOut').textContent = state.area + ' м²';
+  $('#colOut').textContent = O.COLORS[state.col].name;
+  const key = state.pat + state.col;
+  if (key !== lastKey) { lastKey = key; drawPrev(); if (window.ORNEK3D) window.ORNEK3D.set(state.pat, state.col); }
+  const c = calc();
+  countTo(c.total);
+  $('#perM').textContent = `≈ ${fmt(c.total / state.area)} за м² с работой`;
+  const L = [
+    [`Плитка «${O.PATTERNS[state.pat].name}», ${state.th} мм, ${c.m2.toFixed(1)} м² с запасом`, c.tile],
+    [`Это примерно ${c.pcs.toLocaleString('ru-RU')} шт. · ${c.pal} поддон${c.pal % 10 == 1 && c.pal % 100 != 11 ? '' : c.pal % 10 >= 2 && c.pal % 10 <= 4 && (c.pal % 100 < 10 || c.pal % 100 >= 20) ? 'а' : 'ов'}`, null],
+    state.lay && ['Укладка под ключ', c.lay],
+    state.dem && ['Демонтаж', c.dem],
+    state.kerb && [`Бордюр, ${state.kerbLen} м`, c.kerb],
+    ['Доставка', c.deliv]
+  ].filter(Boolean);
+  $('#lines').innerHTML = L.map(([t, v]) => `<li><span>${esc(t)}</span><b>${v === null ? '' : v === 0 ? 'бесплатно' : fmt(v)}</b></li>`).join('');
+  try { localStorage.setItem('ornek_calc', JSON.stringify(state)); } catch (e) {}
+}
+
+/* восстановить прошлый расчёт */
+try { const s = JSON.parse(localStorage.getItem('ornek_calc') || 'null'); if (s && PAT[s.pat] && O.COLORS[s.col]) Object.assign(state, s); } catch (e) {}
+$('#lay').checked = state.lay; $('#kerb').checked = state.kerb; $('#dem').checked = state.dem; $('#kerbRow').classList.toggle('on', state.kerb);
+kerbNum.value = state.kerbLen; kerbLen.value = Math.min(state.kerbLen, 200); fill(kerbLen);
+setArea(state.area);
+/* когда 3D загрузилось — показать выбранное */
+const wait3d = setInterval(() => { if (window.ORNEK3D) { clearInterval(wait3d); window.ORNEK3D.set(state.pat, state.col); } }, 200);
+setTimeout(() => clearInterval(wait3d), 15000);
+
+/* ---------- WhatsApp ---------- */
+const MSG = {
+  hello: 'Здравствуйте! Интересует тротуарная плитка, подскажите по цене и наличию.',
+  spring: 'Здравствуйте! Хочу записаться на укладку плитки весной.'
+};
+const waUrl = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+document.querySelectorAll('.js-wa').forEach(a => { a.href = waUrl(MSG[a.dataset.msg] || MSG.hello); a.target = '_blank'; a.rel = 'noopener'; });
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const c = calc(), nm = $('#nm').value.trim(), ds = $('#ds').value.trim();
+  const t = [
+    'Здравствуйте! Хочу заказать плитку.',
+    `Раскладка: ${O.PATTERNS[state.pat].name}, цвет: ${O.COLORS[state.col].name}, толщина ${state.th} мм`,
+    `Площадь: ${state.area} м²`,
+    `Укладка: ${state.lay ? 'да' : 'нет'}${state.kerb ? `, бордюр ${state.kerbLen} м` : ''}${state.dem ? ', демонтаж' : ''}`,
+    `Расчёт на сайте: ${fmt(c.total)}`,
+    nm && `Имя: ${nm}`, ds && `Район: ${ds}`
+  ].filter(Boolean).join('\n');
+  location.href = waUrl(t);
+});
+
+/* ---------- запасной фон без 3D и фон финального блока ---------- */
+function bgTex(cv, pat, col, unit) {
+  const r = cv.getBoundingClientRect(); if (!r.width) return;
+  cv.width = r.width; cv.height = r.height;
+  O.draw2d(cv.getContext('2d'), cv.width, cv.height, pat, col, unit, 3);
+}
+const ft = $('#finalTex'); new ResizeObserver(() => bgTex(ft, 'elka', 'osen', 40)).observe(ft);
+const fb = $('#fallback'); new ResizeObserver(() => { if (document.documentElement.classList.contains('no3d')) bgTex(fb, 'elka', 'pesok', 44); }).observe(fb);
+
+/* ---------- появление при прокрутке ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.rv,.cut').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
