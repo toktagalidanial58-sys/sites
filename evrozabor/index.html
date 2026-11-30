@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Еврозабор Элит Шымкент — еврозабор орнату кілтке дейін</title>
-<meta name="description" content="Еврозабор Шымкент: орнатумен 18 000 ₸ бастап, 1 аралық (2 м). Биіктігі 1,5 / 2 / 2,5 м. 13 өрнек. Шымкент бойынша жеткізу тегін. +7 700 500 79 77">
+<meta name="description" content="Еврозабор Шымкент: орнатумен 18 000 ₸ бастап, 1 аралық (2 м). Биіктігі 1,5 / 2 / 2,5 м. Алуан түрлі өрнек. Шымкент бойынша жеткізу тегін. +7 700 500 79 77">
 <meta property="og:title" content="Еврозабор Элит Шымкент — кілтке дейін">
 <meta property="og:description" content="Еврозабор орнату кілтке дейін. Шымкент бойынша жеткізу тегін. Орнатумен 18 000 ₸ бастап.">
 <meta property="og:image" content="img/hero.jpg">
@@ -263,12 +263,33 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 /* reviews */
 #rev[hidden]{display:none}
-.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
-.rc{border:1px solid var(--line);background:var(--card);padding:34px 30px}
-.rc .stars{color:var(--g2);letter-spacing:.2em;font-size:14px}
-.rc p{margin:18px 0 22px;color:#cfccc5;font-size:15px}
-.rc b{font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-@media(max-width:960px){.revs{grid-template-columns:1fr}}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:56px}
+.rc{position:relative;border:1px solid var(--line);background:#0b141a;overflow:hidden;min-height:250px;display:flex;flex-direction:column;transition:transform .7s var(--ease),border-color .6s}
+.rc:hover{transform:translateY(-6px);border-color:rgba(212,173,95,.45)}
+.rc-h{display:flex;align-items:center;gap:12px;padding:16px 18px;background:#1f2c34}
+.rc-h .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#3b4a54,#2a363e);display:grid;place-items:center;flex:none}
+.rc-h .av svg{width:20px;height:20px;fill:#8696a0}
+.rc-h b{display:block;font-size:14px;font-weight:600;color:#e9edef}
+.rc-h small{display:block;font-size:11px;color:#8696a0;transition:color .3s}
+.rc-h small.typ{color:#25d366}
+.rc-b{flex:1;padding:22px 16px 26px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#0b141a radial-gradient(circle at 20% 20%,rgba(255,255,255,.025) 0 2px,transparent 3px) 0 0/26px 26px}
+.bub{position:relative;max-width:88%;background:#1f2c34;color:#e9edef;font-size:15.5px;line-height:1.4;padding:9px 12px 20px;border-radius:0 12px 12px 12px;opacity:0;transform:translateY(14px) scale(.92);transform-origin:0 0;transition:opacity .5s var(--ease),transform .7s cubic-bezier(.34,1.56,.64,1)}
+.bub+.bub{border-radius:12px}
+.bub:before{content:"";position:absolute;left:-8px;top:0;border:8px solid transparent;border-top-color:#1f2c34;border-right-color:#1f2c34;border-width:0 8px 10px 0}
+.bub+.bub:before{display:none}
+.bub i{position:absolute;right:10px;bottom:4px;font-style:normal;font-size:10.5px;color:#8696a0}
+.bub mark{background:rgba(212,173,95,.0);color:inherit;transition:background 1s .6s,color 1s .6s;border-radius:3px;padding:0 2px}
+.bub.on{opacity:1;transform:none}
+.bub.on mark{background:rgba(212,173,95,.85);color:#141007}
+.dots{display:flex;gap:4px;background:#1f2c34;padding:12px 14px;border-radius:0 12px 12px 12px;opacity:0;transform:scale(.8);transition:.35s var(--ease)}
+.dots.on{opacity:1;transform:none}
+.dots span{width:7px;height:7px;border-radius:50%;background:#8696a0;animation:dt 1.1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dt{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.rx{margin-top:-14px;margin-left:10px;background:#1f2c34;border:2px solid #0b141a;border-radius:20px;padding:2px 7px;font-size:15px;opacity:0;transform:scale(0) rotate(-30deg);transition:transform .6s cubic-bezier(.34,1.8,.64,1),opacity .3s}
+.rx.on{opacity:1;transform:none}
+.rv-note{margin-top:26px;font-size:12px;color:var(--mut);letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.rv-note:before{content:"";width:8px;height:8px;border-radius:50%;background:#25d366}
 /* faq */
 .faq{margin-top:56px;border-top:1px solid var(--line)}
 .fq{border-bottom:1px solid var(--line)}
@@ -386,7 +407,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 110px}
         <span class="l"><span class="h1b" data-i="h1b">кілтке дейін орнату</span></span>
         <span class="l"><span class="h1c gt">ЭЛИТ · ШЫМКЕНТ</span></span>
       </h1>
-      <p class="lead fade d2" data-i="h_lead">Берік бетон қоршау — 13 өрнек, 3 биіктік. Әкелеміз, орнатамыз, тапсырамыз. Ұзындығын жазыңыз — 2 минутта нақты баға.</p>
+      <p class="lead fade d2" data-i="h_lead">Берік бетон қоршау — алуан түрлі өрнек, 3 биіктік. Әкелеміз, орнатамыз, тапсырамыз. Ұзындығын жазыңыз — 2 минутта нақты баға.</p>
       <div class="hero-b fade d3">
         <a class="btn btn-g" href="#cfg"><span data-i="h_b1">3D-да құрастыру</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-o wa-link" data-msg="hi" href="#"><span data-i="h_b2">WhatsApp</span></a>
@@ -400,7 +421,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 110px}
     <hr>
     <div class="r"><span data-i="hc_1">Жеткізу</span><span class="gt" data-i="hc_1v">Тегін</span></div>
     <div class="r"><span data-i="hc_2">Биіктігі</span><span>1,5 · 2 · 2,5 м</span></div>
-    <div class="r"><span data-i="hc_3">Өрнек</span><span>13</span></div>
+    <div class="r"><span data-i="hc_3">Өрнек</span><span data-i="hc_3v">Алуан түрлі</span></div>
   </div>
   <div class="scroll"></div>
 </section>
@@ -412,8 +433,8 @@ footer{border-top:1px solid var(--line);padding:70px 0 110px}
     <div class="eyebrow rv" data-i="a_tag">Неге біз</div>
     <h2 class="rv" data-i="a_h">Қоршау — <em>бір рет</em>,<br>ондаған жылға</h2>
     <div class="nums">
-      <div class="rv"><b class="gt"><span class="cnt" data-to="13">0</span></b><span data-i="nm1">өрнек түрі</span></div>
-      <div class="rv"><b><span class="cnt" data-to="2">0</span> м</b><span data-i="nm2">1 аралықтың ұзындығы</span></div>
+      <div class="rv"><b class="gt" data-i="nm1b">Алуан</b><span data-i="nm1">түрлі өрнектер бар</span></div>
+      <div class="rv"><b>2 м</b><span data-i="nm2">1 аралықтың ұзындығы</span></div>
       <div class="rv"><b>2,5 м</b><span data-i="nm3">ең биік қоршау</span></div>
       <div class="rv"><b class="gt">0 ₸</b><span data-i="nm4">Шымкент бойынша жеткізу</span></div>
     </div>
@@ -461,7 +482,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 110px}
 <section id="cat">
   <div class="w">
     <div class="eyebrow rv" data-i="g_tag">Каталог</div>
-    <h2 class="rv" data-i="g_h">13 өрнек — <em>үйіңізге лайық</em></h2>
+    <h2 class="rv" data-i="g_h">Алуан түрлі өрнек — <em>үйіңізге лайық</em></h2>
     <div class="tabs rv" id="tabs">
       <button class="on" data-f="all" data-i="t0">Барлығы</button>
       <button data-f="brick" data-i="t1">Кірпіш</button>
@@ -542,6 +563,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 110px}
     <div class="eyebrow rv" data-i="r_tag">Пікірлер</div>
     <h2 class="rv" data-i="r_h">Клиенттер <em>не дейді</em></h2>
     <div class="revs" id="revs"></div>
+    <div class="rv-note rv" data-i="r_note">Клиенттердің WhatsApp-тағы нақты хабарламалары</div>
   </div>
 </section>
 
@@ -604,7 +626,12 @@ footer{border-top:1px solid var(--line);padding:70px 0 110px}
 var PH="77005007977";
 /* ---------- data ---------- */
 // Reviews: fill ONLY with real client reviews. Empty = section hidden.
-var REVIEWS=[];
+var REVIEWS=[
+ {m:[["Уағалейкумассалам жаксы озиниз","11:36"],["Болд рахмет Асеке","11:36"]]},
+ {m:[["Забордын ақшасын беріп жібердік рахмет","21:52"]]},
+ {m:[["Рахмет берекесін берсін Алла","20:43"]],rx:"🤲"},
+ {m:[["Уағалайкумассалам болды рахмет","13:18"]]},
+ {m:[["Рахмет Әсет, берекесін берсін","14:10"]],rx:"🤲"}];
 var MODELS=[
  {k:"brick",img:"m-brick",kk:"Кәдімгі кірпіш",ru:"Кирпич обычный"},
  {k:"brick",img:"m-brick-arch",kk:"Әдемі аркалы кірпіш",ru:"Кирпич с красивой аркой"},
@@ -632,29 +659,29 @@ ru:[["Как рассчитывается цена?","Цена указана з
 ["Забор окрашен?","Нет, все заборы поставляются в натуральном бетонном цвете, без покраски. Фото в каталоге показывают узор."],
 ["Что входит в 1 пролёт?","При высоте 2 м: длина 2 метра, 1 столб и 4 плиты. При 1,5 м — 3 плиты, при 2,5 м — 5 плит."]]};
 var T={
-kk:{n0:"3D",n1:"Үлгілер",n2:"Бағалар",n3:"Сұрақтар",n4:"Байланыс",n5:"Фото",h_tag:"Шымкент · Кілтке дейін",h1b:"кілтке дейін орнату",h_lead:"Берік бетон қоршау — 13 өрнек, 3 биіктік. Әкелеміз, орнатамыз, тапсырамыз. Ұзындығын жазыңыз — 2 минутта нақты баға.",h_b1:"3D-да құрастыру",h_b2:"WhatsApp",hc_t:"1 аралық · 2 м",hc_p:"орнатумен, бастап",hc_1:"Жеткізу",hc_1v:"Тегін",hc_2:"Биіктігі",hc_3:"Өрнек",
-mq:["Кілтке дейін","Жеткізу тегін","13 өрнек","Биіктігі 2,5 м дейін","Орнатумен 18 000 ₸ бастап","Шымкент"],
-a_tag:"Неге біз",a_h:"Қоршау — <em>бір рет</em>,<br>ондаған жылға",nm1:"өрнек түрі",nm2:"1 аралықтың ұзындығы",nm3:"ең биік қоршау",nm4:"Шымкент бойынша жеткізу",a1h:"Кілтке дейін",a1p:"Әкелеміз, орнатамыз, тапсырамыз. Сізге тек дайын қоршауды қабылдау қалады.",a2h:"Жеткізу тегін",a2p:"Шымкент қаласы бойынша жеткізу — ақысыз.",a3h:"Берік бетон",a3p:"Желге, күнге, аязға төзімді. Боялмайды — табиғи бетон түсі.",a4h:"Баға 2 минутта",a4p:"Ұзындығын жазыңыз — бірден нақты соманы айтамыз.",
+kk:{n0:"3D",n1:"Үлгілер",n2:"Бағалар",n3:"Сұрақтар",n4:"Байланыс",n5:"Фото",h_tag:"Шымкент · Кілтке дейін",h1b:"кілтке дейін орнату",h_lead:"Берік бетон қоршау — алуан түрлі өрнек, 3 биіктік. Әкелеміз, орнатамыз, тапсырамыз. Ұзындығын жазыңыз — 2 минутта нақты баға.",h_b1:"3D-да құрастыру",h_b2:"WhatsApp",hc_t:"1 аралық · 2 м",hc_p:"орнатумен, бастап",hc_1:"Жеткізу",hc_1v:"Тегін",hc_2:"Биіктігі",hc_3:"Өрнек",hc_3v:"Алуан түрлі",
+mq:["Кілтке дейін","Жеткізу тегін","Алуан түрлі өрнек","Биіктігі 2,5 м дейін","Орнатумен 18 000 ₸ бастап","Шымкент"],
+a_tag:"Неге біз",a_h:"Қоршау — <em>бір рет</em>,<br>ондаған жылға",nm1b:"Алуан",nm1:"түрлі өрнектер бар",nm2:"1 аралықтың ұзындығы",nm3:"ең биік қоршау",nm4:"Шымкент бойынша жеткізу",a1h:"Кілтке дейін",a1p:"Әкелеміз, орнатамыз, тапсырамыз. Сізге тек дайын қоршауды қабылдау қалады.",a2h:"Жеткізу тегін",a2p:"Шымкент қаласы бойынша жеткізу — ақысыз.",a3h:"Берік бетон",a3p:"Желге, күнге, аязға төзімді. Боялмайды — табиғи бетон түсі.",a4h:"Баға 2 минутта",a4p:"Ұзындығын жазыңыз — бірден нақты соманы айтамыз.",
 c_tag:"3D конфигуратор",c_h:"Қоршауыңызды <em>құрастырыңыз</em>",c_lead:"Өрнекті, биіктікті, ұзындықты таңдаңыз — қоршау көз алдыңызда жиналып, бағасы бірден есептеледі.",c_hint:"Айналдыру үшін тартыңыз",c_dim:"Биіктігі",c_mod:"Өрнек",c_hgt:"Биіктігі",c_len:"Қоршау ұзындығы",c_y:"Орнатумен",c_n:"Орнатусыз",c_tot:"Шамамен құны",c_btn:"Есепті WhatsApp-қа жіберу",c_note:"Алдын ала есеп. Нақты соманы менеджер растайды.",c_det:"{s} аралық × {p} · плита: {pl} дана · жеткізу тегін",
-g_tag:"Каталог",g_h:"13 өрнек — <em>үйіңізге лайық</em>",t0:"Барлығы",t1:"Кірпіш",t2:"Тас · Сланец",t3:"Өрме",t4:"Толқын · Сайдинг",g_more:"Толығырақ",g_note:"Барлық қоршау табиғи бетон түсінде жеткізіледі, боялмайды. Суреттер өрнекті көрсетеді.",
+g_tag:"Каталог",g_h:"Алуан түрлі өрнек — <em>үйіңізге лайық</em>",t0:"Барлығы",t1:"Кірпіш",t2:"Тас · Сланец",t3:"Өрме",t4:"Толқын · Сайдинг",g_more:"Толығырақ",g_note:"Барлық қоршау табиғи бетон түсінде жеткізіледі, боялмайды. Суреттер өрнекті көрсетеді.",
 lb_t:"Модель",lb_1:"1,5 м · орнатумен",lb_2:"2,0 м · орнатумен",lb_3:"2,5 м · орнатумен",lb_b:"Осы модельге тапсырыс",
 p_tag:"Прайс 2026",p_h:"Бағалар — <em>1 аралық үшін</em>",p_lead:"1 жинақ (аралық) — ұзындығы 2 метр. Орнатумен немесе орнатусыз — өзіңіз таңдайсыз.",p_hgt:"Биіктігі",p_s1:"3 плита",p_s2:"4 плита",p_s3:"5 плита",p_w:"Орнатумен",p_wo:"Орнатусыз",p_btn:"Тапсырыс беру",p_pop:"Ең көп таңдалады",p_max:"Максималды қорғаныс",k0:"1 жинақ (2 м биіктік)<b>= 1 аралық</b>",k1:"Ұзындығы<b>2 м</b>",k2:"Бағана<b>1 дана</b>",k3:"Плита<b>4 дана</b>",
 b_tag:"Шымкент",b_h:"Әкелеміз. Орнатамыз.<br><em>Жеткізу — тегін.</em>",b_btn:"Есептеу алу",
 s_tag:"Қалай жұмыс істейміз",s_h:"4 қадам — <em>қоршау дайын</em>",s1h:"Өтінім",s1p:"WhatsApp-қа ұзындық пен биіктікті жазасыз.",s2h:"Есеп",s2p:"2 минутта нақты бағаны айтамыз.",s3h:"Жеткізу",s3p:"Шымкент бойынша тегін әкелеміз.",s4h:"Орнату",s4p:"Шеберлер қоршауды кілтке дейін орнатады.",
-w_tag:"Фотогалерея",w_h:"Біздің <em>жұмыстар</em>",w_lead:"Орнатылған қоршаулар мен өрнектер — 25 фото.",w_more:"Барлық фотоны көрсету",r_tag:"Пікірлер",r_h:"Клиенттер <em>не дейді</em>",q_tag:"Сұрақтар",q_h:"Жиі қойылатын <em>5 сұрақ</em>",
+w_tag:"Фотогалерея",w_h:"Біздің <em>жұмыстар</em>",w_lead:"Орнатылған қоршаулар мен өрнектер — 25 фото.",w_more:"Барлық фотоны көрсету",r_tag:"Пікірлер",r_h:"Клиенттер <em>не дейді</em>",r_cl:"Клиент",r_on:"WhatsApp",r_typ:"жазып жатыр...",r_note:"Клиенттердің WhatsApp-тағы нақты хабарламалары",q_tag:"Сұрақтар",q_h:"Жиі қойылатын <em>5 сұрақ</em>",
 f_tag:"Байланыс",f_h:"Есептеуге <em>өтінім қалдырыңыз</em>",f_fast:"2 сағат ішінде жауап береміз",f_name:"Атыңыз",f_phone:"Телефон",f_len:"Қоршау ұзындығы, м",f_hgt:"Биіктігі",f_btn:"Өтінім жіберу",f_cons:"Батырманы басу арқылы сіз дербес деректерді өңдеуге келісім бересіз",f_ph:"Телефон",f_ad:"Мекенжай",f_adv:"Шымкент, ПМК-49 көшесі, 49/1",f_dl:"Жеткізу",f_dlv:"Шымкент бойынша — тегін",
 m_tag:"Қалай жетуге болады",m_h:"Шымкент, ПМК-49 көшесі, 49/1",m_p:"Қатын көпір ауданы. Келер алдында WhatsApp-қа жазыңыз — күтіп аламыз.",m_b1:"2ГИС-те маршрут",m_b2:"Google Maps",ft:"Еврозабор орнату кілтке дейін",
 m_hi:"Сәлеметсіз бе! Еврозабор бойынша жазып тұрмын.",m_h20:"Сәлеметсіз бе! Биіктігі {h} м еврозаборға тапсырыс бергім келеді. Қоршау ұзындығы: ",m_mod:"Сәлеметсіз бе! «{m}» моделі қызықтырады. Қоршау ұзындығы: ",m_c:"Сәлеметсіз бе! Сайттағы 3D калькулятор бойынша:\nӨрнек: {m}\nҰзындығы: {l} м\nБиіктігі: {h} м\n{i}\nШамамен: {s}\nНақты бағасын айтып жібересіз бе?",m_y:"Орнатумен",m_n:"Орнатусыз",m_f:"Сәлеметсіз бе! Сайттан өтінім:\nАты: {n}\nТелефон: {p}\nҰзындығы: {l} м\nБиіктігі: {h} м",e:"Атыңызды және телефоныңызды толық жазыңыз"},
-ru:{n0:"3D",n1:"Модели",n2:"Цены",n3:"Вопросы",n4:"Контакты",n5:"Фото",h_tag:"Шымкент · Под ключ",h1b:"установка под ключ",h_lead:"Прочный бетонный забор — 13 узоров, 3 высоты. Привезём, установим, сдадим. Напишите длину — точная цена за 2 минуты.",h_b1:"Собрать в 3D",h_b2:"WhatsApp",hc_t:"1 пролёт · 2 м",hc_p:"с установкой, от",hc_1:"Доставка",hc_1v:"Бесплатно",hc_2:"Высота",hc_3:"Узоров",
-mq:["Под ключ","Бесплатная доставка","13 узоров","Высота до 2,5 м","С установкой от 18 000 ₸","Шымкент"],
-a_tag:"Почему мы",a_h:"Забор — <em>один раз</em>,<br>на десятилетия",nm1:"видов узора",nm2:"длина 1 пролёта",nm3:"самый высокий забор",nm4:"доставка по Шымкенту",a1h:"Под ключ",a1p:"Привезём, установим, сдадим. Вам останется только принять готовый забор.",a2h:"Бесплатная доставка",a2p:"Доставка по Шымкенту — бесплатно.",a3h:"Прочный бетон",a3p:"Не боится ветра, солнца и мороза. Без покраски — натуральный цвет бетона.",a4h:"Цена за 2 минуты",a4p:"Напишите длину — сразу назовём точную сумму.",
+ru:{n0:"3D",n1:"Модели",n2:"Цены",n3:"Вопросы",n4:"Контакты",n5:"Фото",h_tag:"Шымкент · Под ключ",h1b:"установка под ключ",h_lead:"Прочный бетонный забор — множество узоров, 3 высоты. Привезём, установим, сдадим. Напишите длину — точная цена за 2 минуты.",h_b1:"Собрать в 3D",h_b2:"WhatsApp",hc_t:"1 пролёт · 2 м",hc_p:"с установкой, от",hc_1:"Доставка",hc_1v:"Бесплатно",hc_2:"Высота",hc_3:"Узоры",hc_3v:"Много видов",
+mq:["Под ключ","Бесплатная доставка","Множество узоров","Высота до 2,5 м","С установкой от 18 000 ₸","Шымкент"],
+a_tag:"Почему мы",a_h:"Забор — <em>один раз</em>,<br>на десятилетия",nm1b:"Множество",nm1:"видов узоров",nm2:"длина 1 пролёта",nm3:"самый высокий забор",nm4:"доставка по Шымкенту",a1h:"Под ключ",a1p:"Привезём, установим, сдадим. Вам останется только принять готовый забор.",a2h:"Бесплатная доставка",a2p:"Доставка по Шымкенту — бесплатно.",a3h:"Прочный бетон",a3p:"Не боится ветра, солнца и мороза. Без покраски — натуральный цвет бетона.",a4h:"Цена за 2 минуты",a4p:"Напишите длину — сразу назовём точную сумму.",
 c_tag:"3D конфигуратор",c_h:"Соберите <em>свой забор</em>",c_lead:"Выберите узор, высоту и длину — забор соберётся у вас на глазах, а цена посчитается сразу.",c_hint:"Потяните, чтобы повернуть",c_dim:"Высота",c_mod:"Узор",c_hgt:"Высота",c_len:"Длина забора",c_y:"С установкой",c_n:"Без установки",c_tot:"Примерная стоимость",c_btn:"Отправить расчёт в WhatsApp",c_note:"Предварительный расчёт. Точную сумму подтвердит менеджер.",c_det:"{s} пролётов × {p} · плит: {pl} шт · доставка бесплатно",
-g_tag:"Каталог",g_h:"13 узоров — <em>достойных вашего дома</em>",t0:"Все",t1:"Кирпич",t2:"Камень · Сланец",t3:"Плетёнка",t4:"Волна · Сайдинг",g_more:"Подробнее",g_note:"Все заборы поставляются в натуральном бетонном цвете, без покраски. Фото показывают узор.",
+g_tag:"Каталог",g_h:"Множество узоров — <em>для вашего дома</em>",t0:"Все",t1:"Кирпич",t2:"Камень · Сланец",t3:"Плетёнка",t4:"Волна · Сайдинг",g_more:"Подробнее",g_note:"Все заборы поставляются в натуральном бетонном цвете, без покраски. Фото показывают узор.",
 lb_t:"Модель",lb_1:"1,5 м · с установкой",lb_2:"2,0 м · с установкой",lb_3:"2,5 м · с установкой",lb_b:"Заказать эту модель",
 p_tag:"Прайс 2026",p_h:"Цены — <em>за 1 пролёт</em>",p_lead:"1 комплект (пролёт) — длина 2 метра. С установкой или без — выбираете сами.",p_hgt:"Высота",p_s1:"3 плиты",p_s2:"4 плиты",p_s3:"5 плит",p_w:"С установкой",p_wo:"Без установки",p_btn:"Заказать",p_pop:"Выбирают чаще всего",p_max:"Максимальная защита",k0:"1 комплект (высота 2 м)<b>= 1 пролёт</b>",k1:"Длина<b>2 м</b>",k2:"Столб<b>1 шт</b>",k3:"Плиты<b>4 шт</b>",
 b_tag:"Шымкент",b_h:"Привезём. Установим.<br><em>Доставка — бесплатно.</em>",b_btn:"Получить расчёт",
 s_tag:"Как мы работаем",s_h:"4 шага — <em>и забор готов</em>",s1h:"Заявка",s1p:"Пишете в WhatsApp длину и высоту.",s2h:"Расчёт",s2p:"За 2 минуты называем точную цену.",s3h:"Доставка",s3p:"Бесплатно привозим по Шымкенту.",s4h:"Установка",s4p:"Мастера устанавливают забор под ключ.",
-w_tag:"Фотогалерея",w_h:"Наши <em>работы</em>",w_lead:"Установленные заборы и узоры — 25 фото.",w_more:"Показать все фото",r_tag:"Отзывы",r_h:"Что говорят <em>клиенты</em>",q_tag:"Вопросы",q_h:"5 частых <em>вопросов</em>",
+w_tag:"Фотогалерея",w_h:"Наши <em>работы</em>",w_lead:"Установленные заборы и узоры — 25 фото.",w_more:"Показать все фото",r_tag:"Отзывы",r_h:"Что говорят <em>клиенты</em>",r_cl:"Клиент",r_on:"WhatsApp",r_typ:"печатает...",r_note:"Настоящие сообщения клиентов в WhatsApp",q_tag:"Вопросы",q_h:"5 частых <em>вопросов</em>",
 f_tag:"Контакты",f_h:"Оставьте <em>заявку на расчёт</em>",f_fast:"Ответим в течение 2 часов",f_name:"Ваше имя",f_phone:"Телефон",f_len:"Длина забора, м",f_hgt:"Высота",f_btn:"Отправить заявку",f_cons:"Нажимая кнопку, вы соглашаетесь на обработку персональных данных",f_ph:"Телефон",f_ad:"Адрес",f_adv:"Шымкент, ул. ПМК-49, 49/1",f_dl:"Доставка",f_dlv:"По Шымкенту — бесплатно",
 m_tag:"Как добраться",m_h:"Шымкент, ул. ПМК-49, 49/1",m_p:"Район Катын копир. Перед приездом напишите в WhatsApp — встретим.",m_b1:"Маршрут в 2ГИС",m_b2:"Google Maps",ft:"Установка еврозабора под ключ",
 m_hi:"Здравствуйте! Пишу по поводу еврозабора.",m_h20:"Здравствуйте! Хочу заказать еврозабор высотой {h} м. Длина забора: ",m_mod:"Здравствуйте! Интересует модель «{m}». Длина забора: ",m_c:"Здравствуйте! Расчёт в 3D-калькуляторе на сайте:\nУзор: {m}\nДлина: {l} м\nВысота: {h} м\n{i}\nПримерно: {s}\nПодскажете точную цену?",m_y:"С установкой",m_n:"Без установки",m_f:"Здравствуйте! Заявка с сайта:\nИмя: {n}\nТелефон: {p}\nДлина: {l} м\nВысота: {h} м",e:"Укажите имя и телефон полностью"}};
@@ -672,7 +699,16 @@ gal.innerHTML=MODELS.map(function(m,i){return'<div class="gi rv" data-c="'+m.k+'
 function buildFaq(){$("#fq").innerHTML=FAQ[L].map(function(q,i){return'<div class="fq'+(i===0?" on":"")+'"><button type="button" aria-expanded="'+(i===0)+'"><span>'+esc(q[0])+'</span><i></i></button><div class="a"><div><p>'+esc(q[1])+'</p></div></div></div>'}).join("");
  $$(".fq button").forEach(function(b){b.onclick=function(){var p=b.parentNode,o=p.classList.toggle("on");b.setAttribute("aria-expanded",o)}})}
 /* ---------- reviews ---------- */
-if(REVIEWS.length){$("#rev").hidden=false;$("#revs").innerHTML=REVIEWS.map(function(r){return'<div class="rc rv"><div class="stars">★★★★★</div><p>'+esc(r.text)+'</p><b>'+esc(r.name)+'</b></div>'}).join("")}
+if(REVIEWS.length){$("#rev").hidden=false;
+ var AV='<div class="av"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6z"/></svg></div>';
+ $("#revs").innerHTML=REVIEWS.map(function(r){return'<div class="rc rv"><div class="rc-h">'+AV+'<div><b class="rcn"></b><small class="rcs"></small></div></div><div class="rc-b"><div class="dots"><span></span><span></span><span></span></div>'+r.m.map(function(m){return'<div class="bub">'+esc(m[0]).replace(/(Рахмет|рахмет)/,"<mark>$1</mark>")+'<i>'+esc(m[1])+'</i></div>'}).join("")+(r.rx?'<div class="rx">'+r.rx+'</div>':'')+'</div></div>'}).join("");
+ var rio=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;rio.unobserve(x.target);play(x.target,+x.target.dataset.k)})},{threshold:.45});
+ $$("#revs .rc").forEach(function(c,i){c.dataset.k=i;rio.observe(c)});
+ function play(c,i){var d=T[L],st=$(".rcs",c),dots=$(".dots",c),bs=$$(".bub",c),rx=$(".rx",c),t=i*350+(RM?0:300);
+  if(RM){bs.forEach(function(b){b.classList.add("on")});dots.remove();if(rx)rx.classList.add("on");return}
+  setTimeout(function(){dots.classList.add("on");st.textContent=d.r_typ;st.classList.add("typ")},t);
+  setTimeout(function(){dots.remove();st.textContent=d.r_on;st.classList.remove("typ");bs.forEach(function(b,j){setTimeout(function(){b.classList.add("on")},j*650)});if(rx)setTimeout(function(){rx.classList.add("on")},bs.length*650+250)},t+1500)}
+}
 /* ---------- i18n ---------- */
 function apply(){
  var d=T[L];document.documentElement.lang=L;
@@ -681,6 +717,7 @@ function apply(){
  var m=d.mq.map(function(x){return"<span>"+esc(x)+"</span><span class=\"g\">◆</span>"}).join("");$("#mq").innerHTML=m+m+m+m;
  $$(".gi").forEach(function(g){var md=MODELS[+g.dataset.ix];$(".mn",g).textContent=md[L];$(".gm",g).textContent=d.g_more});
  $$(".wa-link").forEach(function(a){var k=a.dataset.msg,t=d.m_hi;if(k&&k!=="hi"){t=d.m_h20.replace("{h}",k[1]+","+k[2])}a.href=wa(t);a.target="_blank";a.rel="noopener noreferrer"});
+ $$(".rcn").forEach(function(e){e.textContent=d.r_cl});$$(".rcs").forEach(function(e){if(!e.textContent||e.textContent===T[L==="kk"?"ru":"kk"].r_on)e.textContent=d.r_on});
  buildFaq();buildChips();calc();
 }
 $$(".lang button").forEach(function(b){b.onclick=function(){L=b.dataset.l;try{localStorage.setItem("ez_l",L)}catch(e){}apply()}});
