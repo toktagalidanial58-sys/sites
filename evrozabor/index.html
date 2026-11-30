@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Еврозабор Элит Шымкент — еврозабор орнату кілтке дейін</title>
+<meta name="description" content="Еврозабор Шымкент: орнатумен 18 000 ₸ бастап, 1 аралық (2 м). Биіктігі 1,5 / 2 / 2,5 м. 13 өрнек. Шымкент бойынша жеткізу тегін. +7 700 500 79 77">
+<meta property="og:title" content="Еврозабор Элит Шымкент — кілтке дейін">
+<meta property="og:description" content="Еврозабор орнату кілтке дейін. Шымкент бойынша жеткізу тегін. Орнатумен 18 000 ₸ бастап.">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="img/logo-mark.png">
+<link rel="preload" href="fonts/montserrat.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"M";src:url("fonts/montserrat.woff") format("woff");font-weight:100 900;font-display:swap}
+:root{
+--bg:#0a0a0b;--bg2:#0f0f11;--card:#141416;--line:rgba(255,255,255,.08);--tx:#efede8;--mut:#8f8d88;
+--g1:#f6e3b4;--g2:#d4ad5f;--g3:#8c6a2d;--s1:#f4f4f5;--s2:#a3a5aa;
+--gold:linear-gradient(135deg,#f6e3b4 0%,#d4ad5f 40%,#9b7633 70%,#e8c987 100%);
+--silver:linear-gradient(180deg,#ffffff 0%,#d9dadd 45%,#8e9095 100%);
+--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"M",system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+body:after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:200;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:inherit}
+.w{width:min(1240px,92vw);margin:0 auto;position:relative}
+section{padding:130px 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:600;color:var(--g2)}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
+h2{font-size:clamp(30px,4.4vw,58px);line-height:1.05;font-weight:500;letter-spacing:.01em;text-transform:uppercase;margin:20px 0 22px}
+h2 em{font-style:normal;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
+.lead{color:var(--mut);font-size:17px;max-width:620px}
+.gt{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:19px 32px;border-radius:2px;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;border:0;cursor:pointer;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.btn-g{background:var(--gold);background-size:200% 100%;color:#141007;box-shadow:0 14px 40px -14px rgba(212,173,95,.65)}
+.btn-g:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:shine 4.5s 2s infinite}
+@keyframes shine{0%{left:-60%}22%,100%{left:130%}}
+.btn-g:hover{transform:translateY(-3px);box-shadow:0 22px 50px -14px rgba(212,173,95,.8)}
+.btn-o{color:var(--tx);border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.02);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-o:hover{border-color:var(--g2);color:var(--g1)}
+.btn svg{width:18px;height:18px;flex:none}
+/* loader */
+#ld{position:fixed;inset:0;z-index:300;background:#050506;display:grid;place-items:center;transition:clip-path 1.1s var(--ease);clip-path:inset(0 0 0 0)}
+#ld.out{clip-path:inset(0 0 100% 0)}
+.ld-in{width:min(320px,70vw);position:relative}
+.ld-in img{width:100%;animation:ldrev 1.4s var(--ease) both}
+@keyframes ldrev{from{clip-path:inset(100% 0 0 0);transform:translateY(20px)}to{clip-path:inset(0 0 0 0);transform:none}}
+.ld-in:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);background-size:250% 100%;mix-blend-mode:overlay;animation:ldsh 1.6s .9s var(--ease) both;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat}
+@keyframes ldsh{from{background-position:150% 0}to{background-position:-50% 0}}
+.ld-bar{position:absolute;left:0;right:0;bottom:-40px;height:1px;background:rgba(255,255,255,.08);overflow:hidden}
+.ld-bar i{position:absolute;inset:0;background:var(--gold);transform-origin:left;animation:ldb 1.6s var(--ease) both}
+@keyframes ldb{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:80;transition:background .5s,border-color .5s,transform .5s var(--ease);border-bottom:1px solid transparent}
+header.s{background:rgba(8,8,9,.72);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-color:var(--line)}
+header.h{transform:translateY(-100%)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo img{height:38px;width:auto}
+.logo span{font-size:13px;font-weight:600;letter-spacing:.28em;line-height:1.25}
+.logo small{display:block;font-size:9px;letter-spacing:.42em;color:var(--g2);font-weight:500}
+nav{display:flex;gap:34px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+nav a{position:relative;padding:6px 0}
+nav a:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+nav a:hover{color:var(--tx)}nav a:hover:after{transform:scaleX(1);transform-origin:left}
+.hr{display:flex;align-items:center;gap:16px}
+.hphone{font-weight:600;font-size:14px;letter-spacing:.06em}
+.lang{display:flex;border:1px solid var(--line);border-radius:2px;padding:3px}
+.lang button{background:none;border:0;color:var(--mut);font-weight:600;font-size:11px;letter-spacing:.12em;padding:7px 10px;cursor:pointer;transition:.3s}
+.lang button.on{background:var(--gold);color:#141007}
+@media(max-width:1020px){nav,.hphone{display:none}.logo span{display:none}}
+/* hero */
+.hero{height:100vh;min-height:680px;padding:0;overflow:hidden;display:flex;align-items:flex-end}
+.hero-bg{position:absolute;inset:-6%;will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.18);animation:kb 14s var(--ease) forwards;filter:saturate(.82) contrast(1.06)}
+@keyframes kb{to{transform:scale(1.02)}}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,10,11,.96) 0%,rgba(10,10,11,.78) 38%,rgba(10,10,11,.15) 72%,rgba(10,10,11,.35) 100%),linear-gradient(0deg,rgba(10,10,11,1) 0%,rgba(10,10,11,0) 40%)}
+.hero .hd-sh{position:absolute;left:0;right:0;top:0;height:180px;z-index:2;background:linear-gradient(180deg,rgba(10,10,11,.75),transparent);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(105deg,transparent 35%,rgba(246,227,180,.13) 48%,transparent 60%);background-size:300% 100%;animation:sweep 9s 2.2s ease-in-out infinite;mix-blend-mode:screen;pointer-events:none}
+@keyframes sweep{0%{background-position:120% 0}45%,100%{background-position:-60% 0}}
+.hero .w{z-index:3;padding-bottom:9vh}
+.hero-k{max-width:940px;will-change:transform}
+.hero h1{font-weight:500;text-transform:uppercase;line-height:.98;margin:26px 0 28px}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l>span{display:inline-block;transform:translateY(110%);transition:transform 1.4s var(--ease)}
+.on-load .hero h1 .l>span{transform:none}
+.hero h1 .l:nth-child(2)>span{transition-delay:.12s}.hero h1 .l:nth-child(3)>span{transition-delay:.24s}
+.h1a{font-size:clamp(40px,7.2vw,104px);letter-spacing:.06em;font-weight:600}
+.h1b{font-size:clamp(22px,3.3vw,44px);letter-spacing:.2em;font-weight:400;color:var(--tx)}
+.h1c{font-size:clamp(14px,1.4vw,18px);letter-spacing:.42em;font-weight:500;margin-top:14px}
+.hero .lead{font-size:17px;max-width:520px;margin-bottom:38px;color:#b9b7b1}
+.fade{opacity:0;transform:translateY(24px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.on-load .fade{opacity:1;transform:none}
+.on-load .fade.d1{transition-delay:.45s}.on-load .fade.d2{transition-delay:.6s}.on-load .fade.d3{transition-delay:.75s}.on-load .fade.d4{transition-delay:.9s}
+.hero-b{display:flex;flex-wrap:wrap;gap:14px}
+.hero-card{position:absolute;right:4vw;bottom:13vh;z-index:3;width:290px;padding:26px 26px 24px;background:rgba(14,14,16,.55);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.1);will-change:transform}
+.hero-card:before{content:"";position:absolute;inset:-1px;padding:1px;background:linear-gradient(140deg,rgba(246,227,180,.7),transparent 40%,transparent 60%,rgba(212,173,95,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.hero-card small{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.hero-card b{display:block;font-size:44px;font-weight:600;letter-spacing:.02em;margin:6px 0 2px}
+.hero-card p{font-size:13px;color:var(--mut)}
+.hero-card hr{border:0;height:1px;background:var(--line);margin:16px 0}
+.hero-card .r{display:flex;justify-content:space-between;font-size:13px;color:#c7c5bf;padding:3px 0}
+.scroll{position:absolute;left:50%;bottom:26px;z-index:3;width:1px;height:56px;background:rgba(255,255,255,.12);overflow:hidden}
+.scroll:after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--gold);animation:sc 2.2s var(--ease) infinite}
+@keyframes sc{to{top:110%}}
+@media(max-width:1020px){.hero-card{display:none}.hero:before{background:linear-gradient(0deg,rgba(10,10,11,1) 0%,rgba(10,10,11,.8) 50%,rgba(10,10,11,.35) 100%)}}
+/* marquee */
+.mq{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;background:var(--bg2)}
+.mq-t{display:flex;gap:56px;width:max-content;animation:mq 42s linear infinite;font-weight:500;font-size:clamp(18px,2vw,26px);text-transform:uppercase;letter-spacing:.18em;white-space:nowrap}
+.mq-t span{color:transparent;-webkit-text-stroke:1px rgba(239,237,232,.35)}
+.mq-t span.g{color:var(--g2);-webkit-text-stroke:0;font-size:.6em;align-self:center}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* reveal */
+.rv{opacity:0;transform:translateY(46px);transition:opacity 1.3s var(--ease),transform 1.3s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rm{clip-path:inset(0 0 100% 0);transition:clip-path 1.5s var(--ease)}
+.rm.in{clip-path:inset(0 0 0 0)}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:60px}
+.nums div{padding:38px 28px;border-right:1px solid var(--line)}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font-size:clamp(36px,4.2vw,56px);font-weight:500;line-height:1;letter-spacing:.02em}
+.nums span{display:block;margin-top:12px;font-size:13px;color:var(--mut);letter-spacing:.04em}
+@media(max-width:860px){.nums{grid-template-columns:1fr 1fr}.nums div:nth-child(2){border-right:0}.nums div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+/* advantages */
+.adv{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:70px}
+.ad{background:var(--bg);padding:42px 32px 46px;position:relative;overflow:hidden;transition:background .6s}
+.ad:before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(212,173,95,.12),transparent 60%);opacity:0;transition:opacity .5s}
+.ad:hover:before{opacity:1}
+.ad i{font-style:normal;font-size:12px;letter-spacing:.3em;color:var(--g2)}
+.ad h3{font-size:19px;font-weight:600;margin:26px 0 12px;letter-spacing:.02em}
+.ad p{font-size:14px;color:var(--mut)}
+.ad svg{position:absolute;right:26px;top:34px;width:34px;height:34px;stroke:url(#gg);opacity:.9}
+@media(max-width:1020px){.adv{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.adv{grid-template-columns:1fr}}
+/* configurator */
+#cfg{background:radial-gradient(ellipse 80% 60% at 30% 40%,#18171a 0%,var(--bg) 70%)}
+.cfg{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:stretch;margin-top:50px}
+.scene{position:relative;height:600px;perspective:1700px;perspective-origin:50% 38%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse 70% 55% at 50% 45%,#232226 0%,#0d0d0f 75%)}
+.scene:active{cursor:grabbing}
+.scene:before{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent)}
+.rig{position:absolute;left:50%;top:68%;width:0;height:0;transform-style:preserve-3d}
+.box{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transition:transform 1.1s var(--ease)}
+.f{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-repeat:no-repeat}
+.post .f{background-color:#9a978f;background-image:linear-gradient(rgba(0,0,0,var(--sh,0)),rgba(0,0,0,var(--sh,0))),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .48 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-repeat:repeat}
+.floor{position:absolute;left:-900px;top:-900px;width:1800px;height:1800px;transform:rotateX(90deg);background:radial-gradient(closest-side,rgba(0,0,0,.75) 0%,rgba(0,0,0,.35) 30%,transparent 70%),radial-gradient(closest-side,rgba(212,173,95,.07),transparent 60%)}
+.floor:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px;-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent)}
+.scene-hint{position:absolute;left:22px;top:20px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:10px}
+.scene-hint:before{content:"";width:22px;height:22px;border:1px solid var(--line);border-radius:50%;background:radial-gradient(circle,var(--g2) 0 2px,transparent 3px);animation:ping 2s infinite}
+@keyframes ping{50%{box-shadow:0 0 0 6px rgba(212,173,95,.12)}}
+.scene-dim{position:absolute;right:22px;top:20px;text-align:right}
+.scene-dim small{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.scene-dim b{font-size:26px;font-weight:500;letter-spacing:.04em}
+.scene-name{position:absolute;left:22px;bottom:20px;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+.panel-c{border:1px solid var(--line);background:var(--card);padding:34px 32px;display:flex;flex-direction:column}
+.lbl{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-bottom:14px;display:flex;justify-content:space-between}
+.lbl b{color:var(--tx);font-size:12px;letter-spacing:.1em}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:28px}
+.chip{position:relative;height:64px;border:1px solid var(--line);background-size:cover;background-position:center;cursor:pointer;overflow:hidden;transition:border-color .4s}
+.chip:after{content:attr(data-n);position:absolute;inset:0;display:flex;align-items:flex-end;padding:8px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.05))}
+.chip.on{border-color:var(--g2);box-shadow:inset 0 0 0 1px var(--g2)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:28px}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg button{background:transparent;border:1px solid var(--line);color:var(--tx);font-weight:500;font-size:14px;letter-spacing:.06em;padding:14px 6px;cursor:pointer;transition:.35s}
+.seg button.on{border-color:var(--g2);background:rgba(212,173,95,.1);color:var(--g1)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:linear-gradient(90deg,var(--g2) var(--p,15%),rgba(255,255,255,.12) var(--p,15%));margin:12px 0 30px;outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid #141416;box-shadow:0 0 0 1px var(--g2);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#d4ad5f;border:3px solid #141416;cursor:pointer}
+.tot{border-top:1px solid var(--line);padding-top:22px;margin-top:auto}
+.tot small{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.tot .sum{font-size:clamp(38px,4vw,54px);font-weight:500;letter-spacing:.01em;line-height:1.1;margin:6px 0 4px}
+.tot .det{font-size:13px;color:var(--mut);margin-bottom:22px}
+.tot .btn{width:100%}
+.tot p{font-size:11px;color:var(--mut);margin-top:12px;text-align:center}
+@media(max-width:1020px){.cfg{grid-template-columns:1fr}.scene{height:420px}}
+@media(max-width:600px){.scene-hint{display:none}}
+/* catalog */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 44px}
+.tabs button{background:none;border:1px solid var(--line);color:var(--mut);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:12px 20px;cursor:pointer;transition:.35s}
+.tabs button.on,.tabs button:hover{color:#141007;background:var(--gold);border-color:transparent}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.gi{position:relative;perspective:1000px;cursor:pointer}
+.gi.hide{display:none}
+.gi-in{position:relative;aspect-ratio:4/5;overflow:hidden;transform-style:preserve-3d;transition:transform .7s var(--ease);background:var(--card)}
+.gi img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.4s var(--ease),filter 1s;filter:saturate(.85)}
+.gi:hover img{transform:scale(1.02);filter:saturate(1)}
+.gi-in:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(8,8,9,.92) 0%,rgba(8,8,9,.1) 50%,transparent)}
+.gi-in:after{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(246,227,180,.18),transparent 55%);opacity:0;transition:opacity .5s;pointer-events:none}
+.gi:hover .gi-in:after{opacity:1}
+.gi-t{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:26px 24px;transform:translateZ(40px)}
+.gi-t small{font-size:10px;letter-spacing:.32em;color:var(--g2);text-transform:uppercase}
+.gi-t h3{font-size:19px;font-weight:600;letter-spacing:.03em;margin-top:6px;text-transform:uppercase;line-height:1.25}
+.gi-t span{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);transition:color .4s}
+.gi:hover .gi-t span{color:var(--g1)}
+.gi-t span:after{content:"";width:24px;height:1px;background:currentColor;transition:width .5s var(--ease)}
+.gi:hover .gi-t span:after{width:44px}
+.gi-num{position:absolute;right:20px;top:18px;z-index:3;font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.55)}
+.note{margin-top:34px;display:flex;gap:16px;align-items:center;font-size:14px;color:#bdbab3;border:1px solid rgba(212,173,95,.3);padding:18px 22px;background:rgba(212,173,95,.04)}
+.note b{font-size:22px}
+@media(max-width:960px){.gal{grid-template-columns:1fr 1fr;gap:14px}.gi-t{padding:18px 16px}.gi-t h3{font-size:15px}}
+@media(max-width:520px){.gal{grid-template-columns:1fr}.gi-in{aspect-ratio:4/4}}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:150;background:rgba(5,5,6,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .5s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb-in{display:grid;grid-template-columns:1.4fr 1fr;max-width:1100px;width:100%;background:var(--card);border:1px solid var(--line);transform:scale(.96);transition:transform .6s var(--ease)}
+.lb.on .lb-in{transform:none}
+.lb-in img{width:100%;height:100%;max-height:80vh;object-fit:cover}
+.lb-c{padding:40px 34px;display:flex;flex-direction:column;justify-content:center}
+.lb-c h3{font-size:26px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 18px}
+.lb-c ul{list-style:none;margin-bottom:28px}
+.lb-c li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}
+.lb-c li b{color:var(--tx);font-weight:600}
+.lb-x{position:absolute;top:20px;right:20px;width:50px;height:50px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font-size:24px;cursor:pointer}
+@media(max-width:760px){.lb-in{grid-template-columns:1fr}.lb-in img{max-height:42vh}.lb-c{padding:26px 22px}}
+/* prices */
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
+.pc{position:relative;padding:44px 36px 38px;background:var(--card);border:1px solid var(--line);transition:transform .7s var(--ease)}
+.pc:hover{transform:translateY(-8px)}
+.pc.top{background:linear-gradient(170deg,#1f1b14 0%,#141416 55%);border-color:transparent}
+.pc.top:before{content:"";position:absolute;inset:-1px;padding:1px;background:conic-gradient(from var(--a,0deg),#d4ad5f,transparent 25%,transparent 50%,#f6e3b4 75%,#d4ad5f);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 6s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes rot{to{--a:360deg}}
+.pc .bd{position:absolute;top:-1px;right:28px;transform:translateY(-50%);background:var(--gold);color:#141007;font-size:10px;font-weight:700;padding:7px 12px;letter-spacing:.18em;text-transform:uppercase}
+.pc h3{font-size:10px;letter-spacing:.32em;color:var(--mut);font-weight:600;text-transform:uppercase}
+.pc .h{font-size:72px;font-weight:300;line-height:1;margin:14px 0 6px;letter-spacing:-.01em}
+.pc .h small{font-size:20px;color:var(--mut)}
+.pc .sub{font-size:13px;color:var(--mut);margin-bottom:26px}
+.row{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.row b{font-size:24px;font-weight:600;color:var(--tx);letter-spacing:.02em}
+.pc.top .row:first-of-type b{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc .btn{width:100%;margin-top:24px}
+.kit{display:flex;flex-wrap:wrap;gap:0;margin-top:32px;border:1px solid var(--line)}
+.kit div{flex:1 1 200px;padding:22px 24px;border-right:1px solid var(--line);font-size:13px;color:var(--mut)}
+.kit div:last-child{border-right:0}
+.kit b{display:block;font-size:22px;color:var(--tx);font-weight:500;margin-top:4px}
+@media(max-width:960px){.pr{grid-template-columns:1fr}}
+/* banner */
+.ban{height:78vh;min-height:520px;overflow:hidden;display:flex;align-items:center;padding:0}
+.ban-bg{position:absolute;inset:-12% 0;will-change:transform}
+.ban-bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.75) contrast(1.05)}
+.ban:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,10,11,.92),rgba(10,10,11,.55) 55%,rgba(10,10,11,.25)),linear-gradient(0deg,var(--bg),transparent 25%,transparent 75%,var(--bg))}
+.ban .w{z-index:2}
+.ban h2{font-size:clamp(34px,5.4vw,76px);max-width:900px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:70px;counter-reset:s}
+.sp{padding-top:30px;position:relative}
+.sp:before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line)}
+.sp:after{content:"";position:absolute;top:0;left:0;height:1px;width:0;background:var(--gold);transition:width 1.6s var(--ease)}
+.sp.in:after{width:100%}
+.sp i{font-style:normal;display:block;font-size:56px;font-weight:200;line-height:1;margin-bottom:20px}
+.sp h3{font-size:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.sp p{font-size:14px;color:var(--mut)}
+@media(max-width:960px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+/* reviews */
+#rev[hidden]{display:none}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.rc{border:1px solid var(--line);background:var(--card);padding:34px 30px}
+.rc .stars{color:var(--g2);letter-spacing:.2em;font-size:14px}
+.rc p{margin:18px 0 22px;color:#cfccc5;font-size:15px}
+.rc b{font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:960px){.revs{grid-template-columns:1fr}}
+/* faq */
+.faq{margin-top:56px;border-top:1px solid var(--line)}
+.fq{border-bottom:1px solid var(--line)}
+.fq button{width:100%;background:none;border:0;color:var(--tx);text-align:left;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:30px 0;font-size:clamp(16px,1.6vw,20px);font-weight:500;letter-spacing:.02em;cursor:pointer}
+.fq button i{position:relative;flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;transition:.5s var(--ease)}
+.fq button i:before,.fq button i:after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1px;background:var(--g2);transform:translate(-50%,-50%);transition:.5s var(--ease)}
+.fq button i:after{transform:translate(-50%,-50%) rotate(90deg)}
+.fq.on button i{border-color:var(--g2);transform:rotate(180deg)}
+.fq.on button i:after{transform:translate(-50%,-50%) rotate(0)}
+.fq .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.fq.on .a{grid-template-rows:1fr}
+.fq .a>div{overflow:hidden}
+.fq .a p{padding:0 70px 30px 0;color:var(--mut);font-size:15px;max-width:820px}
+/* contact */
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:56px}
+.cf{border:1px solid var(--line);background:var(--card);padding:40px 36px;position:relative}
+.badge2{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--g1);border:1px solid rgba(212,173,95,.35);padding:9px 14px;margin-bottom:26px}
+.badge2:before{content:"";width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:live 2s infinite}
+@keyframes live{70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.fld{position:relative;margin-bottom:14px}
+.fld input,.fld select{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.14);color:var(--tx);font:400 16px "M",sans-serif;padding:22px 0 12px;outline:0;border-radius:0;transition:border-color .4s;-webkit-appearance:none;appearance:none}
+.fld select{cursor:pointer}
+.fld select option{background:#141416}
+.fld label{position:absolute;left:0;top:20px;font-size:13px;color:var(--mut);pointer-events:none;transition:.35s var(--ease)}
+.fld input:focus,.fld select:focus{border-color:var(--g2)}
+.fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld select+label{top:0;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--g2)}
+.cf .btn{width:100%;margin-top:22px}
+.cons{font-size:11px;color:var(--mut);margin-top:14px;text-align:center;line-height:1.5}
+.ci{display:flex;flex-direction:column;gap:0;border:1px solid var(--line)}
+.cl{display:flex;gap:18px;align-items:center;padding:24px 26px;border-bottom:1px solid var(--line);transition:background .4s}
+.cl:last-child{border-bottom:0}
+a.cl:hover{background:rgba(212,173,95,.05)}
+.cl .ic{width:46px;height:46px;border:1px solid rgba(212,173,95,.35);display:grid;place-items:center;flex:none}
+.cl .ic svg{width:20px;height:20px;stroke:var(--g2);fill:none;stroke-width:1.5}
+.cl small{display:block;color:var(--mut);font-size:10px;letter-spacing:.26em;text-transform:uppercase}
+.cl b{font-size:16px;font-weight:500}
+.soc{display:flex;gap:10px;padding:22px 26px}
+.soc a{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);padding:15px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:.4s}
+.soc a:hover{border-color:var(--g2);color:var(--g1)}
+.soc svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:960px){.ct{grid-template-columns:1fr}}
+/* works */
+.wk{columns:4 260px;column-gap:14px;margin-top:50px}
+.wk a{display:block;break-inside:avoid;margin-bottom:14px;position:relative;overflow:hidden;cursor:zoom-in;background:var(--card)}
+.wk a.more{display:none}
+.wk.open a.more{display:block}
+.wk img{width:100%;height:auto;transition:transform 1.2s var(--ease),filter .8s;filter:saturate(.85)}
+.wk a:hover img{transform:scale(1.05);filter:saturate(1)}
+.wk a:after{content:"";position:absolute;inset:0;border:1px solid rgba(212,173,95,0);transition:border-color .5s}
+.wk a:hover:after{border-color:rgba(212,173,95,.6)}
+.wk-b{display:flex;justify-content:center;margin-top:30px}
+.vw{position:fixed;inset:0;z-index:160;background:rgba(5,5,6,.95);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.vw.on{opacity:1;pointer-events:auto}
+.vw img{max-width:92vw;max-height:84vh;object-fit:contain}
+.vw button{position:absolute;width:52px;height:52px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font-size:22px;cursor:pointer}
+.vw .x{top:20px;right:20px}.vw .pv{left:20px;top:50%;transform:translateY(-50%)}.vw .nx{right:20px;top:50%;transform:translateY(-50%)}
+.vw span{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:var(--mut)}
+@media(max-width:600px){.wk{columns:2 140px;column-gap:8px}.wk a{margin-bottom:8px}.vw .pv,.vw .nx{top:auto;bottom:14px;transform:none}}
+/* map */
+.map{display:grid;grid-template-columns:1fr 1.4fr;margin-top:56px;border:1px solid var(--line)}
+.map-i{padding:40px 36px;display:flex;flex-direction:column;gap:22px;background:var(--card)}
+.map-i h3{font-size:22px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.map-i p{color:var(--mut);font-size:14px}
+.map-b{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.map-f{position:relative;min-height:440px;background:#16161a}
+.map-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.9) brightness(.95)}
+.map-f:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 80px rgba(10,10,11,.8)}
+@media(max-width:960px){.map{grid-template-columns:1fr}.map-f{min-height:340px}}
+/* footer */
+footer{border-top:1px solid var(--line);padding:70px 0 110px}
+.ft{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:30px}
+.ft img{width:200px}
+.ft p{font-size:12px;color:var(--mut);letter-spacing:.06em}
+/* wa float */
+.wa{position:fixed;right:22px;bottom:22px;z-index:90;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 34px -8px rgba(37,211,102,.55);transition:transform .5s var(--ease)}
+.wa:hover{transform:scale(1.08)}
+.wa:before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #25d366;animation:wap 2.4s infinite}
+@keyframes wap{to{transform:scale(1.6);opacity:0}}
+.cur{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(212,173,95,.07),transparent 65%);transition:opacity .5s}
+@media(hover:none){.cur{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.fade{opacity:1;transform:none}.rm{clip-path:none}.hero h1 .l>span{transform:none}}
+</style>
+</head>
+<body class="lock">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3b4"/><stop offset=".5" stop-color="#d4ad5f"/><stop offset="1" stop-color="#8c6a2d"/></linearGradient></defs></svg>
+
+<div id="ld"><div class="ld-in"><img src="img/logo.png" alt="Еврозабор Элит Шымкент"><div class="ld-bar"><i></i></div></div></div>
+<div class="cur" id="cur"></div>
+
+<header id="hd">
+  <div class="w hd">
+    <a href="#top" class="logo" aria-label="Еврозабор Элит Шымкент"><img src="img/logo-mark.png" alt=""><span>ЕВРОЗАБОР<small>ЭЛИТ ШЫМКЕНТ</small></span></a>
+    <nav>
+      <a href="#cfg" data-i="n0">3D</a>
+      <a href="#cat" data-i="n1">Үлгілер</a>
+      <a href="#works" data-i="n5">Фото</a>
+      <a href="#price" data-i="n2">Бағалар</a>
+      <a href="#faq" data-i="n3">Сұрақтар</a>
+      <a href="#contact" data-i="n4">Байланыс</a>
+    </nav>
+    <div class="hr">
+      <a class="hphone" href="tel:+77005007977">+7 700 500 79 77</a>
+      <div class="lang"><button data-l="kk" class="on">ҚАЗ</button><button data-l="ru">РУС</button></div>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hd-sh"></div><div class="hero-bg" id="hbg"><img src="img/hero.jpg" alt="" fetchpriority="high"></div>
+  <div class="w">
+    <div class="hero-k" id="hk">
+      <div class="eyebrow fade d1" data-i="h_tag">Шымкент · Кілтке дейін</div>
+      <h1>
+        <span class="l"><span class="h1a st">ЕВРОЗАБОР</span></span>
+        <span class="l"><span class="h1b" data-i="h1b">кілтке дейін орнату</span></span>
+        <span class="l"><span class="h1c gt">ЭЛИТ · ШЫМКЕНТ</span></span>
+      </h1>
+      <p class="lead fade d2" data-i="h_lead">Берік бетон қоршау — 13 өрнек, 3 биіктік. Әкелеміз, орнатамыз, тапсырамыз. Ұзындығын жазыңыз — 2 минутта нақты баға.</p>
+      <div class="hero-b fade d3">
+        <a class="btn btn-g" href="#cfg"><span data-i="h_b1">3D-да құрастыру</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-o wa-link" data-msg="hi" href="#"><span data-i="h_b2">WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-card fade d4" id="hc">
+    <small data-i="hc_t">1 аралық · 2 м</small>
+    <b class="gt">18 000 ₸</b>
+    <p data-i="hc_p">орнатумен, бастап</p>
+    <hr>
+    <div class="r"><span data-i="hc_1">Жеткізу</span><span class="gt" data-i="hc_1v">Тегін</span></div>
+    <div class="r"><span data-i="hc_2">Биіктігі</span><span>1,5 · 2 · 2,5 м</span></div>
+    <div class="r"><span data-i="hc_3">Өрнек</span><span>13</span></div>
+  </div>
+  <div class="scroll"></div>
+</section>
+
+<div class="mq"><div class="mq-t" id="mq"></div></div>
+
+<section id="about">
+  <div class="w">
+    <div class="eyebrow rv" data-i="a_tag">Неге біз</div>
+    <h2 class="rv" data-i="a_h">Қоршау — <em>бір рет</em>,<br>ондаған жылға</h2>
+    <div class="nums">
+      <div class="rv"><b class="gt"><span class="cnt" data-to="13">0</span></b><span data-i="nm1">өрнек түрі</span></div>
+      <div class="rv"><b><span class="cnt" data-to="2">0</span> м</b><span data-i="nm2">1 аралықтың ұзындығы</span></div>
+      <div class="rv"><b>2,5 м</b><span data-i="nm3">ең биік қоршау</span></div>
+      <div class="rv"><b class="gt">0 ₸</b><span data-i="nm4">Шымкент бойынша жеткізу</span></div>
+    </div>
+    <div class="adv">
+      <div class="ad rv"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.2"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg><i>01</i><h3 data-i="a1h">Кілтке дейін</h3><p data-i="a1p">Әкелеміз, орнатамыз, тапсырамыз. Сізге тек дайын қоршауды қабылдау қалады.</p></div>
+      <div class="ad rv"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.2"><rect x="1" y="7" width="13" height="10"/><path d="M14 10h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><i>02</i><h3 data-i="a2h">Жеткізу тегін</h3><p data-i="a2p">Шымкент қаласы бойынша жеткізу — ақысыз.</p></div>
+      <div class="ad rv"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg><i>03</i><h3 data-i="a3h">Берік бетон</h3><p data-i="a3p">Желге, күнге, аязға төзімді. Боялмайды — табиғи бетон түсі.</p></div>
+      <div class="ad rv"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><i>04</i><h3 data-i="a4h">Баға 2 минутта</h3><p data-i="a4p">Ұзындығын жазыңыз — бірден нақты соманы айтамыз.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cfg">
+  <div class="w">
+    <div class="eyebrow rv" data-i="c_tag">3D конфигуратор</div>
+    <h2 class="rv" data-i="c_h">Қоршауыңызды <em>құрастырыңыз</em></h2>
+    <p class="lead rv" data-i="c_lead">Өрнекті, биіктікті, ұзындықты таңдаңыз — қоршау көз алдыңызда жиналып, бағасы бірден есептеледі.</p>
+    <div class="cfg">
+      <div class="scene rv" id="scene">
+        <div class="rig" id="rig"><div class="floor"></div></div>
+        <div class="scene-hint" data-i="c_hint">Айналдыру үшін тартыңыз</div>
+        <div class="scene-dim"><small data-i="c_dim">Биіктігі</small><b id="dimH">2,0 м</b></div>
+        <div class="scene-name gt" id="sname">Толқын</div>
+      </div>
+      <div class="panel-c rv">
+        <div class="lbl"><span data-i="c_mod">Өрнек</span></div>
+        <div class="chips" id="chips"></div>
+        <div class="lbl"><span data-i="c_hgt">Биіктігі</span></div>
+        <div class="seg" id="hseg"><button data-h="15">1,5 м</button><button class="on" data-h="20">2,0 м</button><button data-h="25">2,5 м</button></div>
+        <div class="lbl"><span data-i="c_len">Қоршау ұзындығы</span><b><span id="lenv">40</span> м</b></div>
+        <input type="range" id="len" min="2" max="300" step="2" value="40" aria-label="length">
+        <div class="seg two" id="iseg"><button class="on" data-x="1" data-i="c_y">Орнатумен</button><button data-x="0" data-i="c_n">Орнатусыз</button></div>
+        <div class="tot">
+          <small data-i="c_tot">Шамамен құны</small>
+          <div class="sum gt" id="sum">460 000 ₸</div>
+          <div class="det" id="det"></div>
+          <a class="btn btn-g" href="#" id="calcwa" target="_blank" rel="noopener noreferrer"><span data-i="c_btn">Есепті WhatsApp-қа жіберу</span></a>
+          <p data-i="c_note">Алдын ала есеп. Нақты соманы менеджер растайды.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cat">
+  <div class="w">
+    <div class="eyebrow rv" data-i="g_tag">Каталог</div>
+    <h2 class="rv" data-i="g_h">13 өрнек — <em>үйіңізге лайық</em></h2>
+    <div class="tabs rv" id="tabs">
+      <button class="on" data-f="all" data-i="t0">Барлығы</button>
+      <button data-f="brick" data-i="t1">Кірпіш</button>
+      <button data-f="stone" data-i="t2">Тас · Сланец</button>
+      <button data-f="weave" data-i="t3">Өрме</button>
+      <button data-f="mod" data-i="t4">Толқын · Сайдинг</button>
+    </div>
+    <div class="gal" id="gal"></div>
+    <div class="note rv"><b>ℹ</b><span data-i="g_note">Барлық қоршау табиғи бетон түсінде жеткізіледі, боялмайды. Суреттер өрнекті көрсетеді.</span></div>
+  </div>
+</section>
+
+<div class="lb" id="lb"><button class="lb-x" aria-label="close">×</button><div class="lb-in"><img id="lbi" alt=""><div class="lb-c"><div class="eyebrow" data-i="lb_t">Модель</div><h3 id="lbn"></h3><ul><li><span data-i="lb_1">1,5 м · орнатумен</span><b>18 000 ₸</b></li><li><span data-i="lb_2">2,0 м · орнатумен</span><b>23 000 ₸</b></li><li><span data-i="lb_3">2,5 м · орнатумен</span><b>32 000 ₸</b></li></ul><a class="btn btn-g" id="lbwa" href="#" target="_blank" rel="noopener noreferrer"><span data-i="lb_b">Осы модельге тапсырыс</span></a></div></div></div>
+
+<section id="works" style="background:var(--bg2)">
+  <div class="w">
+    <div class="eyebrow rv" data-i="w_tag">Фотогалерея</div>
+    <h2 class="rv" data-i="w_h">Біздің <em>жұмыстар</em></h2>
+    <p class="lead rv" data-i="w_lead">Орнатылған қоршаулар мен өрнектер — 25 фото.</p>
+    <div class="wk" id="wk"></div>
+    <div class="wk-b"><button class="btn btn-o" id="wkm" type="button"><span data-i="w_more">Барлық фотоны көрсету</span></button></div>
+  </div>
+</section>
+<div class="vw" id="vw"><button class="x" type="button" aria-label="close">×</button><button class="pv" type="button" aria-label="prev">←</button><img alt=""><button class="nx" type="button" aria-label="next">→</button><span id="vwc"></span></div>
+
+<section id="price">
+  <div class="w">
+    <div class="eyebrow rv" data-i="p_tag">Прайс 2026</div>
+    <h2 class="rv" data-i="p_h">Бағалар — <em>1 аралық үшін</em></h2>
+    <p class="lead rv" data-i="p_lead">1 жинақ (аралық) — ұзындығы 2 метр. Орнатумен немесе орнатусыз — өзіңіз таңдайсыз.</p>
+    <div class="pr">
+      <div class="pc rv"><h3 data-i="p_hgt">Биіктігі</h3><div class="h">1,5<small> м</small></div><div class="sub" data-i="p_s1">3 плита</div>
+        <div class="row"><span data-i="p_w">Орнатумен</span><b>18 000 ₸</b></div>
+        <div class="row"><span data-i="p_wo">Орнатусыз</span><b>13 000 ₸</b></div>
+        <a class="btn btn-o wa-link" href="#" data-msg="h15"><span data-i="p_btn">Тапсырыс беру</span></a></div>
+      <div class="pc top rv"><div class="bd" data-i="p_pop">Ең көп таңдалады</div><h3 data-i="p_hgt">Биіктігі</h3><div class="h gt">2,0<small> м</small></div><div class="sub" data-i="p_s2">4 плита</div>
+        <div class="row"><span data-i="p_w">Орнатумен</span><b>23 000 ₸</b></div>
+        <div class="row"><span data-i="p_wo">Орнатусыз</span><b>16 000 ₸</b></div>
+        <a class="btn btn-g wa-link" href="#" data-msg="h20"><span data-i="p_btn">Тапсырыс беру</span></a></div>
+      <div class="pc rv"><div class="bd" data-i="p_max">Максималды қорғаныс</div><h3 data-i="p_hgt">Биіктігі</h3><div class="h">2,5<small> м</small></div><div class="sub" data-i="p_s3">5 плита</div>
+        <div class="row"><span data-i="p_w">Орнатумен</span><b>32 000 ₸</b></div>
+        <div class="row"><span data-i="p_wo">Орнатусыз</span><b>22 000 ₸</b></div>
+        <a class="btn btn-o wa-link" href="#" data-msg="h25"><span data-i="p_btn">Тапсырыс беру</span></a></div>
+    </div>
+    <div class="kit rv">
+      <div data-i="k0">1 жинақ (2 м биіктік)<b>= 1 аралық</b></div>
+      <div data-i="k1">Ұзындығы<b>2 м</b></div>
+      <div data-i="k2">Бағана<b>1 дана</b></div>
+      <div data-i="k3">Плита<b>4 дана</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="ban">
+  <div class="ban-bg" id="bbg"><img src="img/work.jpg" alt="" loading="lazy"></div>
+  <div class="w">
+    <div class="eyebrow rv" data-i="b_tag">Шымкент</div>
+    <h2 class="rv" data-i="b_h">Әкелеміз. Орнатамыз.<br><em>Жеткізу — тегін.</em></h2>
+    <a class="btn btn-g rv wa-link" href="#" data-msg="hi"><span data-i="b_btn">Есептеу алу</span></a>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <div class="eyebrow rv" data-i="s_tag">Қалай жұмыс істейміз</div>
+    <h2 class="rv" data-i="s_h">4 қадам — <em>қоршау дайын</em></h2>
+    <div class="steps">
+      <div class="sp rv"><i class="st">01</i><h3 data-i="s1h">Өтінім</h3><p data-i="s1p">WhatsApp-қа ұзындық пен биіктікті жазасыз.</p></div>
+      <div class="sp rv"><i class="st">02</i><h3 data-i="s2h">Есеп</h3><p data-i="s2p">2 минутта нақты бағаны айтамыз.</p></div>
+      <div class="sp rv"><i class="st">03</i><h3 data-i="s3h">Жеткізу</h3><p data-i="s3p">Шымкент бойынша тегін әкелеміз.</p></div>
+      <div class="sp rv"><i class="gt">04</i><h3 data-i="s4h">Орнату</h3><p data-i="s4p">Шеберлер қоршауды кілтке дейін орнатады.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="rev" hidden style="background:var(--bg2)">
+  <div class="w">
+    <div class="eyebrow rv" data-i="r_tag">Пікірлер</div>
+    <h2 class="rv" data-i="r_h">Клиенттер <em>не дейді</em></h2>
+    <div class="revs" id="revs"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="w">
+    <div class="eyebrow rv" data-i="q_tag">Сұрақтар</div>
+    <h2 class="rv" data-i="q_h">Жиі қойылатын <em>5 сұрақ</em></h2>
+    <div class="faq" id="fq"></div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--bg2)">
+  <div class="w">
+    <div class="eyebrow rv" data-i="f_tag">Байланыс</div>
+    <h2 class="rv" data-i="f_h">Есептеуге <em>өтінім қалдырыңыз</em></h2>
+    <div class="ct">
+      <form class="cf rv" id="form" novalidate autocomplete="on">
+        <div class="badge2" data-i="f_fast">2 сағат ішінде жауап береміз</div>
+        <div class="fld"><input id="fn" maxlength="60" autocomplete="name" placeholder=" "><label for="fn" data-i="f_name">Атыңыз</label></div>
+        <div class="fld"><input id="fp" maxlength="20" inputmode="tel" autocomplete="tel" placeholder=" "><label for="fp" data-i="f_phone">Телефон</label></div>
+        <div class="fld"><input id="fl" maxlength="5" inputmode="numeric" placeholder=" "><label for="fl" data-i="f_len">Қоршау ұзындығы, м</label></div>
+        <div class="fld"><select id="fh"><option value="2,0">2,0 м</option><option value="1,5">1,5 м</option><option value="2,5">2,5 м</option></select><label for="fh" data-i="f_hgt">Биіктігі</label></div>
+        <button class="btn btn-g" type="submit"><span data-i="f_btn">Өтінім жіберу</span></button>
+        <p class="cons" data-i="f_cons">Батырманы басу арқылы сіз дербес деректерді өңдеуге келісім бересіз</p>
+      </form>
+      <div class="ci rv">
+        <a class="cl" href="tel:+77005007977"><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><small data-i="f_ph">Телефон</small><b>+7 700 500 79 77</b></div></a>
+        <a class="cl wa-link" href="#" data-msg="hi"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg></div><div><small>WhatsApp</small><b>+7 700 500 79 77</b></div></a>
+        <a class="cl" href="#map"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><small data-i="f_ad">Мекенжай</small><b data-i="f_adv">Шымкент, ПМК-49 көшесі, 49/1</b></div></a>
+        <div class="cl"><div class="ic"><svg viewBox="0 0 24 24"><rect x="1" y="7" width="13" height="10"/><path d="M14 10h4l4 4v3h-8z"/></svg></div><div><small data-i="f_dl">Жеткізу</small><b data-i="f_dlv">Шымкент бойынша — тегін</b></div></div>
+        <div class="soc">
+          <a href="https://www.instagram.com/evrozaborelite17" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>Instagram</a>
+          <a href="https://www.tiktok.com/@evrozaborelite.17" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.3 6.3 0 1 0 5.4 6.3V8.7a8.2 8.2 0 0 0 4.8 1.5V6.8z"/></svg>TikTok</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="map rv" id="map">
+      <div class="map-i">
+        <div class="eyebrow" data-i="m_tag">Қалай жетуге болады</div>
+        <h3 data-i="m_h">Шымкент, ПМК-49 көшесі, 49/1</h3>
+        <p data-i="m_p">Қатын көпір ауданы. Келер алдында WhatsApp-қа жазыңыз — күтіп аламыз.</p>
+        <div class="map-b">
+          <a class="btn btn-g" href="https://2gis.kz/shymkent/search/%D0%9F%D0%9C%D0%9A-49%2049%2F1" target="_blank" rel="noopener noreferrer"><span data-i="m_b1">2ГИС-те маршрут</span></a>
+          <a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A8%D1%8B%D0%BC%D0%BA%D0%B5%D0%BD%D1%82%2C%20%D0%9F%D0%9C%D0%9A-49%2C%2049%2F1" target="_blank" rel="noopener noreferrer"><span data-i="m_b2">Google Maps</span></a>
+        </div>
+      </div>
+      <div class="map-f"><iframe title="map" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=%D0%A8%D1%8B%D0%BC%D0%BA%D0%B5%D0%BD%D1%82%2C%20%D0%9F%D0%9C%D0%9A-49%2C%2049%2F1&amp;z=15&amp;output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="w ft"><img src="img/logo.png" alt="Еврозабор Элит Шымкент"><p>© 2026 Еврозабор Элит Шымкент · <span data-i="ft">Еврозабор орнату кілтке дейін</span></p></div></footer>
+
+<a class="wa wa-link" href="#" data-msg="hi" aria-label="WhatsApp"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+(function(){
+"use strict";
+var PH="77005007977";
+/* ---------- data ---------- */
+// Reviews: fill ONLY with real client reviews. Empty = section hidden.
+var REVIEWS=[];
+var MODELS=[
+ {k:"brick",img:"m-brick",kk:"Кәдімгі кірпіш",ru:"Кирпич обычный"},
+ {k:"brick",img:"m-brick-arch",kk:"Әдемі аркалы кірпіш",ru:"Кирпич с красивой аркой"},
+ {k:"brick",img:"m-brick-roman",kk:"Рим аркалы жақтаулы кірпіш",ru:"Кирпич в рамке с римской аркой"},
+ {k:"brick",img:"m-brick-versace",kk:"Версачи аркалы кірпіш",ru:"Кирпич с версачи аркой"},
+ {k:"stone",img:"m-slate",kk:"Сланец",ru:"Сланец"},
+ {k:"stone",img:"m-slate-roman",kk:"Рим аркалы сланец",ru:"Сланец с римской аркой"},
+ {k:"stone",img:"m-wild",kk:"Жабайы тас",ru:"Дикий камень"},
+ {k:"stone",img:"m-stone-frame",kk:"Жақтаулы тас",ru:"Камень в рамке"},
+ {k:"weave",img:"m-weave",kk:"Кәдімгі өрме",ru:"Плетёнка обычная"},
+ {k:"weave",img:"m-weave-big",kk:"Үлкен өрме, тұтас",ru:"Большая плетёнка глухая"},
+ {k:"weave",img:"m-weave-versace",kk:"Версачи аркалы үлкен өрме",ru:"Большая плетёнка с версачи аркой"},
+ {k:"mod",img:"m-wave",kk:"Толқын",ru:"Волна"},
+ {k:"mod",img:"m-siding",kk:"Сайдинг",ru:"Сайдинг"}];
+var TEX=[{t:"wave",kk:"Толқын",ru:"Волна"},{t:"slate",kk:"Сланец",ru:"Сланец"},{t:"brick",kk:"Кірпіш",ru:"Кирпич"},{t:"weave",kk:"Өрме",ru:"Плетёнка"},{t:"stone",kk:"Жақтаулы тас",ru:"Камень в рамке"},{t:"siding",kk:"Сайдинг",ru:"Сайдинг"}];
+var FAQ={
+kk:[["Бағасы қалай есептеледі?","Баға 1 аралыққа (2 метр) беріледі. Қоршау ұзындығын 2-ге бөліңіз де, таңдаған биіктіктің бағасына көбейтіңіз. Мысалы, 40 м, биіктігі 2 м, орнатумен: 20 × 23 000 = 460 000 ₸. Ең оңайы — ұзындығын WhatsApp-қа жазыңыз, 2 минутта нақты есептеп береміз."],
+["Жеткізу ақылы ма?","Жоқ. Шымкент қаласы бойынша жеткізу — тегін."],
+["Орнатусыз сатып алуға бола ма?","Иә. Әр биіктіктің орнатусыз бағасы бар: 1,5 м — 13 000 ₸, 2 м — 16 000 ₸, 2,5 м — 22 000 ₸ (1 аралық)."],
+["Қоршау боялған ба?","Жоқ, барлық қоршау табиғи бетон түсінде жеткізіледі, боялмайды. Каталогтағы суреттер өрнек түрін көрсетеді."],
+["1 аралыққа не кіреді?","Биіктігі 2 м болса: ұзындығы 2 метр, 1 бағана және 4 плита. 1,5 м — 3 плита, 2,5 м — 5 плита."]],
+ru:[["Как рассчитывается цена?","Цена указана за 1 пролёт (2 метра). Разделите длину забора на 2 и умножьте на цену выбранной высоты. Например, 40 м высотой 2 м с установкой: 20 × 23 000 = 460 000 ₸. Проще всего — напишите длину в WhatsApp, посчитаем точно за 2 минуты."],
+["Доставка платная?","Нет. Доставка по Шымкенту — бесплатно."],
+["Можно купить без установки?","Да. У каждой высоты есть цена без установки: 1,5 м — 13 000 ₸, 2 м — 16 000 ₸, 2,5 м — 22 000 ₸ (за 1 пролёт)."],
+["Забор окрашен?","Нет, все заборы поставляются в натуральном бетонном цвете, без покраски. Фото в каталоге показывают узор."],
+["Что входит в 1 пролёт?","При высоте 2 м: длина 2 метра, 1 столб и 4 плиты. При 1,5 м — 3 плиты, при 2,5 м — 5 плит."]]};
+var T={
+kk:{n0:"3D",n1:"Үлгілер",n2:"Бағалар",n3:"Сұрақтар",n4:"Байланыс",n5:"Фото",h_tag:"Шымкент · Кілтке дейін",h1b:"кілтке дейін орнату",h_lead:"Берік бетон қоршау — 13 өрнек, 3 биіктік. Әкелеміз, орнатамыз, тапсырамыз. Ұзындығын жазыңыз — 2 минутта нақты баға.",h_b1:"3D-да құрастыру",h_b2:"WhatsApp",hc_t:"1 аралық · 2 м",hc_p:"орнатумен, бастап",hc_1:"Жеткізу",hc_1v:"Тегін",hc_2:"Биіктігі",hc_3:"Өрнек",
+mq:["Кілтке дейін","Жеткізу тегін","13 өрнек","Биіктігі 2,5 м дейін","Орнатумен 18 000 ₸ бастап","Шымкент"],
+a_tag:"Неге біз",a_h:"Қоршау — <em>бір рет</em>,<br>ондаған жылға",nm1:"өрнек түрі",nm2:"1 аралықтың ұзындығы",nm3:"ең биік қоршау",nm4:"Шымкент бойынша жеткізу",a1h:"Кілтке дейін",a1p:"Әкелеміз, орнатамыз, тапсырамыз. Сізге тек дайын қоршауды қабылдау қалады.",a2h:"Жеткізу тегін",a2p:"Шымкент қаласы бойынша жеткізу — ақысыз.",a3h:"Берік бетон",a3p:"Желге, күнге, аязға төзімді. Боялмайды — табиғи бетон түсі.",a4h:"Баға 2 минутта",a4p:"Ұзындығын жазыңыз — бірден нақты соманы айтамыз.",
+c_tag:"3D конфигуратор",c_h:"Қоршауыңызды <em>құрастырыңыз</em>",c_lead:"Өрнекті, биіктікті, ұзындықты таңдаңыз — қоршау көз алдыңызда жиналып, бағасы бірден есептеледі.",c_hint:"Айналдыру үшін тартыңыз",c_dim:"Биіктігі",c_mod:"Өрнек",c_hgt:"Биіктігі",c_len:"Қоршау ұзындығы",c_y:"Орнатумен",c_n:"Орнатусыз",c_tot:"Шамамен құны",c_btn:"Есепті WhatsApp-қа жіберу",c_note:"Алдын ала есеп. Нақты соманы менеджер растайды.",c_det:"{s} аралық × {p} · плита: {pl} дана · жеткізу тегін",
+g_tag:"Каталог",g_h:"13 өрнек — <em>үйіңізге лайық</em>",t0:"Барлығы",t1:"Кірпіш",t2:"Тас · Сланец",t3:"Өрме",t4:"Толқын · Сайдинг",g_more:"Толығырақ",g_note:"Барлық қоршау табиғи бетон түсінде жеткізіледі, боялмайды. Суреттер өрнекті көрсетеді.",
+lb_t:"Модель",lb_1:"1,5 м · орнатумен",lb_2:"2,0 м · орнатумен",lb_3:"2,5 м · орнатумен",lb_b:"Осы модельге тапсырыс",
+p_tag:"Прайс 2026",p_h:"Бағалар — <em>1 аралық үшін</em>",p_lead:"1 жинақ (аралық) — ұзындығы 2 метр. Орнатумен немесе орнатусыз — өзіңіз таңдайсыз.",p_hgt:"Биіктігі",p_s1:"3 плита",p_s2:"4 плита",p_s3:"5 плита",p_w:"Орнатумен",p_wo:"Орнатусыз",p_btn:"Тапсырыс беру",p_pop:"Ең көп таңдалады",p_max:"Максималды қорғаныс",k0:"1 жинақ (2 м биіктік)<b>= 1 аралық</b>",k1:"Ұзындығы<b>2 м</b>",k2:"Бағана<b>1 дана</b>",k3:"Плита<b>4 дана</b>",
+b_tag:"Шымкент",b_h:"Әкелеміз. Орнатамыз.<br><em>Жеткізу — тегін.</em>",b_btn:"Есептеу алу",
+s_tag:"Қалай жұмыс істейміз",s_h:"4 қадам — <em>қоршау дайын</em>",s1h:"Өтінім",s1p:"WhatsApp-қа ұзындық пен биіктікті жазасыз.",s2h:"Есеп",s2p:"2 минутта нақты бағаны айтамыз.",s3h:"Жеткізу",s3p:"Шымкент бойынша тегін әкелеміз.",s4h:"Орнату",s4p:"Шеберлер қоршауды кілтке дейін орнатады.",
+w_tag:"Фотогалерея",w_h:"Біздің <em>жұмыстар</em>",w_lead:"Орнатылған қоршаулар мен өрнектер — 25 фото.",w_more:"Барлық фотоны көрсету",r_tag:"Пікірлер",r_h:"Клиенттер <em>не дейді</em>",q_tag:"Сұрақтар",q_h:"Жиі қойылатын <em>5 сұрақ</em>",
+f_tag:"Байланыс",f_h:"Есептеуге <em>өтінім қалдырыңыз</em>",f_fast:"2 сағат ішінде жауап береміз",f_name:"Атыңыз",f_phone:"Телефон",f_len:"Қоршау ұзындығы, м",f_hgt:"Биіктігі",f_btn:"Өтінім жіберу",f_cons:"Батырманы басу арқылы сіз дербес деректерді өңдеуге келісім бересіз",f_ph:"Телефон",f_ad:"Мекенжай",f_adv:"Шымкент, ПМК-49 көшесі, 49/1",f_dl:"Жеткізу",f_dlv:"Шымкент бойынша — тегін",
+m_tag:"Қалай жетуге болады",m_h:"Шымкент, ПМК-49 көшесі, 49/1",m_p:"Қатын көпір ауданы. Келер алдында WhatsApp-қа жазыңыз — күтіп аламыз.",m_b1:"2ГИС-те маршрут",m_b2:"Google Maps",ft:"Еврозабор орнату кілтке дейін",
+m_hi:"Сәлеметсіз бе! Еврозабор бойынша жазып тұрмын.",m_h20:"Сәлеметсіз бе! Биіктігі {h} м еврозаборға тапсырыс бергім келеді. Қоршау ұзындығы: ",m_mod:"Сәлеметсіз бе! «{m}» моделі қызықтырады. Қоршау ұзындығы: ",m_c:"Сәлеметсіз бе! Сайттағы 3D калькулятор бойынша:\nӨрнек: {m}\nҰзындығы: {l} м\nБиіктігі: {h} м\n{i}\nШамамен: {s}\nНақты бағасын айтып жібересіз бе?",m_y:"Орнатумен",m_n:"Орнатусыз",m_f:"Сәлеметсіз бе! Сайттан өтінім:\nАты: {n}\nТелефон: {p}\nҰзындығы: {l} м\nБиіктігі: {h} м",e:"Атыңызды және телефоныңызды толық жазыңыз"},
+ru:{n0:"3D",n1:"Модели",n2:"Цены",n3:"Вопросы",n4:"Контакты",n5:"Фото",h_tag:"Шымкент · Под ключ",h1b:"установка под ключ",h_lead:"Прочный бетонный забор — 13 узоров, 3 высоты. Привезём, установим, сдадим. Напишите длину — точная цена за 2 минуты.",h_b1:"Собрать в 3D",h_b2:"WhatsApp",hc_t:"1 пролёт · 2 м",hc_p:"с установкой, от",hc_1:"Доставка",hc_1v:"Бесплатно",hc_2:"Высота",hc_3:"Узоров",
+mq:["Под ключ","Бесплатная доставка","13 узоров","Высота до 2,5 м","С установкой от 18 000 ₸","Шымкент"],
+a_tag:"Почему мы",a_h:"Забор — <em>один раз</em>,<br>на десятилетия",nm1:"видов узора",nm2:"длина 1 пролёта",nm3:"самый высокий забор",nm4:"доставка по Шымкенту",a1h:"Под ключ",a1p:"Привезём, установим, сдадим. Вам останется только принять готовый забор.",a2h:"Бесплатная доставка",a2p:"Доставка по Шымкенту — бесплатно.",a3h:"Прочный бетон",a3p:"Не боится ветра, солнца и мороза. Без покраски — натуральный цвет бетона.",a4h:"Цена за 2 минуты",a4p:"Напишите длину — сразу назовём точную сумму.",
+c_tag:"3D конфигуратор",c_h:"Соберите <em>свой забор</em>",c_lead:"Выберите узор, высоту и длину — забор соберётся у вас на глазах, а цена посчитается сразу.",c_hint:"Потяните, чтобы повернуть",c_dim:"Высота",c_mod:"Узор",c_hgt:"Высота",c_len:"Длина забора",c_y:"С установкой",c_n:"Без установки",c_tot:"Примерная стоимость",c_btn:"Отправить расчёт в WhatsApp",c_note:"Предварительный расчёт. Точную сумму подтвердит менеджер.",c_det:"{s} пролётов × {p} · плит: {pl} шт · доставка бесплатно",
+g_tag:"Каталог",g_h:"13 узоров — <em>достойных вашего дома</em>",t0:"Все",t1:"Кирпич",t2:"Камень · Сланец",t3:"Плетёнка",t4:"Волна · Сайдинг",g_more:"Подробнее",g_note:"Все заборы поставляются в натуральном бетонном цвете, без покраски. Фото показывают узор.",
+lb_t:"Модель",lb_1:"1,5 м · с установкой",lb_2:"2,0 м · с установкой",lb_3:"2,5 м · с установкой",lb_b:"Заказать эту модель",
+p_tag:"Прайс 2026",p_h:"Цены — <em>за 1 пролёт</em>",p_lead:"1 комплект (пролёт) — длина 2 метра. С установкой или без — выбираете сами.",p_hgt:"Высота",p_s1:"3 плиты",p_s2:"4 плиты",p_s3:"5 плит",p_w:"С установкой",p_wo:"Без установки",p_btn:"Заказать",p_pop:"Выбирают чаще всего",p_max:"Максимальная защита",k0:"1 комплект (высота 2 м)<b>= 1 пролёт</b>",k1:"Длина<b>2 м</b>",k2:"Столб<b>1 шт</b>",k3:"Плиты<b>4 шт</b>",
+b_tag:"Шымкент",b_h:"Привезём. Установим.<br><em>Доставка — бесплатно.</em>",b_btn:"Получить расчёт",
+s_tag:"Как мы работаем",s_h:"4 шага — <em>и забор готов</em>",s1h:"Заявка",s1p:"Пишете в WhatsApp длину и высоту.",s2h:"Расчёт",s2p:"За 2 минуты называем точную цену.",s3h:"Доставка",s3p:"Бесплатно привозим по Шымкенту.",s4h:"Установка",s4p:"Мастера устанавливают забор под ключ.",
+w_tag:"Фотогалерея",w_h:"Наши <em>работы</em>",w_lead:"Установленные заборы и узоры — 25 фото.",w_more:"Показать все фото",r_tag:"Отзывы",r_h:"Что говорят <em>клиенты</em>",q_tag:"Вопросы",q_h:"5 частых <em>вопросов</em>",
+f_tag:"Контакты",f_h:"Оставьте <em>заявку на расчёт</em>",f_fast:"Ответим в течение 2 часов",f_name:"Ваше имя",f_phone:"Телефон",f_len:"Длина забора, м",f_hgt:"Высота",f_btn:"Отправить заявку",f_cons:"Нажимая кнопку, вы соглашаетесь на обработку персональных данных",f_ph:"Телефон",f_ad:"Адрес",f_adv:"Шымкент, ул. ПМК-49, 49/1",f_dl:"Доставка",f_dlv:"По Шымкенту — бесплатно",
+m_tag:"Как добраться",m_h:"Шымкент, ул. ПМК-49, 49/1",m_p:"Район Катын копир. Перед приездом напишите в WhatsApp — встретим.",m_b1:"Маршрут в 2ГИС",m_b2:"Google Maps",ft:"Установка еврозабора под ключ",
+m_hi:"Здравствуйте! Пишу по поводу еврозабора.",m_h20:"Здравствуйте! Хочу заказать еврозабор высотой {h} м. Длина забора: ",m_mod:"Здравствуйте! Интересует модель «{m}». Длина забора: ",m_c:"Здравствуйте! Расчёт в 3D-калькуляторе на сайте:\nУзор: {m}\nДлина: {l} м\nВысота: {h} м\n{i}\nПримерно: {s}\nПодскажете точную цену?",m_y:"С установкой",m_n:"Без установки",m_f:"Здравствуйте! Заявка с сайта:\nИмя: {n}\nТелефон: {p}\nДлина: {l} м\nВысота: {h} м",e:"Укажите имя и телефон полностью"}};
+/* ---------- helpers ---------- */
+var L="kk";try{var sv=localStorage.getItem("ez_l");if(sv==="ru"||sv==="kk")L=sv}catch(e){}
+function $(s,c){return(c||document).querySelector(s)}function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
+function wa(t){return"https://wa.me/"+PH+"?text="+encodeURIComponent(t)}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" ₸"}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ---------- gallery ---------- */
+var gal=$("#gal");
+gal.innerHTML=MODELS.map(function(m,i){return'<div class="gi rv" data-c="'+m.k+'" data-ix="'+i+'"><div class="gi-in"><img loading="lazy" src="img/'+m.img+'.jpg" alt=""><div class="gi-num">'+(i<9?"0":"")+(i+1)+'</div><div class="gi-t"><small>Еврозабор</small><h3 class="mn"></h3><span class="gm"></span></div></div></div>'}).join("");
+/* ---------- faq ---------- */
+function buildFaq(){$("#fq").innerHTML=FAQ[L].map(function(q,i){return'<div class="fq'+(i===0?" on":"")+'"><button type="button" aria-expanded="'+(i===0)+'"><span>'+esc(q[0])+'</span><i></i></button><div class="a"><div><p>'+esc(q[1])+'</p></div></div></div>'}).join("");
+ $$(".fq button").forEach(function(b){b.onclick=function(){var p=b.parentNode,o=p.classList.toggle("on");b.setAttribute("aria-expanded",o)}})}
+/* ---------- reviews ---------- */
+if(REVIEWS.length){$("#rev").hidden=false;$("#revs").innerHTML=REVIEWS.map(function(r){return'<div class="rc rv"><div class="stars">★★★★★</div><p>'+esc(r.text)+'</p><b>'+esc(r.name)+'</b></div>'}).join("")}
+/* ---------- i18n ---------- */
+function apply(){
+ var d=T[L];document.documentElement.lang=L;
+ $$("[data-i]").forEach(function(el){var k=el.getAttribute("data-i");if(d[k]!=null){if(/<(em|b|br)/.test(d[k]))el.innerHTML=d[k];else el.textContent=d[k]}});
+ $$(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===L)});
+ var m=d.mq.map(function(x){return"<span>"+esc(x)+"</span><span class=\"g\">◆</span>"}).join("");$("#mq").innerHTML=m+m+m+m;
+ $$(".gi").forEach(function(g){var md=MODELS[+g.dataset.ix];$(".mn",g).textContent=md[L];$(".gm",g).textContent=d.g_more});
+ $$(".wa-link").forEach(function(a){var k=a.dataset.msg,t=d.m_hi;if(k&&k!=="hi"){t=d.m_h20.replace("{h}",k[1]+","+k[2])}a.href=wa(t);a.target="_blank";a.rel="noopener noreferrer"});
+ buildFaq();buildChips();calc();
+}
+$$(".lang button").forEach(function(b){b.onclick=function(){L=b.dataset.l;try{localStorage.setItem("ez_l",L)}catch(e){}apply()}});
+/* ---------- 3D fence ---------- */
+var rig=$("#rig"),scene=$("#scene"),U=110,TX="wave",H=20,X=1,P={15:[18000,13000],20:[23000,16000],25:[32000,22000]};
+var SP=2,PW=.16,PD=.16,PLD=.06,plates=[],posts=[];
+function face(w,h,tr,sh,cls){var f=document.createElement("div");f.className="f"+(cls?" "+cls:"");f.style.width=w+"px";f.style.height=h+"px";f.style.left=(-w/2)+"px";f.style.top=(-h/2)+"px";f.style.transform=tr;f.style.setProperty("--sh",sh);return f}
+function box(w,h,d,cls){var b=document.createElement("div");b.className="box "+cls;
+ b.appendChild(face(w,h,"translateZ("+d/2+"px)",0,"fr"));
+ b.appendChild(face(w,h,"rotateY(180deg) translateZ("+d/2+"px)",.45,"bk"));
+ b.appendChild(face(d,h,"rotateY(90deg) translateZ("+w/2+"px)",.3,"sd"));
+ b.appendChild(face(d,h,"rotateY(-90deg) translateZ("+w/2+"px)",.3,"sd"));
+ b.appendChild(face(w,d,"rotateX(90deg) translateZ("+h/2+"px)",-.1,"tp"));
+ return b}
+function place(b,x,y,z){b.style.transform="translate3d("+x+"px,"+y+"px,"+z+"px)";b.dataset.x=x;b.dataset.y=y;b.dataset.z=z}
+function total(){return SP*2+(SP+1)*PW}
+function nPl(){return H/5}
+function plateSkin(p,k,n){
+ var w=(2-PW)*U,ht=.5*U-2;
+ $$(".f",p).forEach(function(f){
+  var sh=+f.style.getPropertyValue("--sh")||0;
+  if(f.classList.contains("fr")||f.classList.contains("bk")){
+   var top=(n-1-k)*.5*U;
+   f.style.backgroundImage="linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.12)),linear-gradient(rgba(0,0,0,"+sh+"),rgba(0,0,0,"+sh+")),url(img/tx-"+TX+".jpg)";
+   f.style.backgroundSize="100% 100%,100% 100%,"+w+"px "+(n*.5*U)+"px";
+   f.style.backgroundPosition="0 0,0 0,"+(f.classList.contains("bk")?"100% ":"0 ")+(-top)+"px";
+  }else{f.style.background="linear-gradient(rgba(0,0,0,"+Math.max(sh,0)+"),rgba(0,0,0,"+Math.max(sh,0)+")),#8f8c85"}
+ })}
+function buildPosts(){
+ posts.forEach(function(p){p.remove()});posts=[];
+ var ph=(H/10+.18)*U,tw=total()*U;
+ for(var i=0;i<=SP;i++){var b=box(PW*U,ph,PD*U,"post");var x=-tw/2+(PW/2+i*(2))*U;place(b,x,-ph/2,0);rig.appendChild(b);posts.push(b)}
+}
+function setHeight(animate){
+ var n=nPl(),tw=total()*U,w=(2-PW)*U,ht=.5*U-2;
+ buildPosts();
+ // remove extras
+ while(plates.length>n*SP){var p=plates.pop();(function(p){var y=+p.dataset.y;p.style.transform="translate3d("+p.dataset.x+"px,"+(y-6*U)+"px,"+p.dataset.z+"px)";setTimeout(function(){p.remove()},700)})(p)}
+ var idx=0;
+ for(var s=0;s<SP;s++){for(var k=0;k<n;k++){
+  var x=-tw/2+(PW+s*2+(2-PW)/2)*U,y=-(.04+.25+k*.5)*U;
+  var p=plates[idx];
+  if(!p){p=box(w,ht,PLD*U,"plate");plates[idx]=p;rig.appendChild(p);
+   if(animate&&!RM){place(p,x,y-7*U,0);p.style.transitionDelay=(s*.08+k*.14)+"s";(function(p,x,y){requestAnimationFrame(function(){requestAnimationFrame(function(){place(p,x,y,0)})})})(p,x,y)}else place(p,x,y,0)}
+  else{p.style.transitionDelay="0s";place(p,x,y,0)}
+  idx++}}
+ // reskin all
+ idx=0;for(s=0;s<SP;s++)for(k=0;k<n;k++){plateSkin(plates[idx],k,n);idx++}
+ $("#dimH").textContent=(H/10).toFixed(1).replace(".",",")+" м";
+}
+function sizeU(){var r=scene.getBoundingClientRect();U=Math.max(44,Math.min(118,(r.width*(r.width<600?.86:.7))/total(),(r.height*.6)/2.9));}
+function rebuild(){$$(".box",rig).forEach(function(b){b.remove()});plates=[];posts=[];sizeU();setHeight(false)}
+var ry=-28,rx=-10,tgt=-28,drag=false,sx=0,auto=true,t0=performance.now(),vis=false;
+function loop(t){
+ if(vis){if(auto&&!drag&&!RM)tgt=-24+Math.sin((t-t0)/2600)*22;ry+=(tgt-ry)*.06;rig.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)"}
+ requestAnimationFrame(loop)}
+scene.addEventListener("pointerdown",function(e){drag=true;auto=false;sx=e.clientX;scene.setPointerCapture(e.pointerId)});
+scene.addEventListener("pointermove",function(e){if(!drag)return;tgt=Math.max(-75,Math.min(75,tgt+(e.clientX-sx)*.35));sx=e.clientX});
+function up(){if(drag){drag=false;setTimeout(function(){auto=true;t0=performance.now()-Math.asin(Math.max(-1,Math.min(1,(tgt+24)/22)))*2600},3500)}}
+scene.addEventListener("pointerup",up);scene.addEventListener("pointercancel",up);
+new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!scene.dataset.b){scene.dataset.b=1;sizeU();setHeight(true)}},{threshold:.2}).observe(scene);
+addEventListener("resize",function(){clearTimeout(window._rt);window._rt=setTimeout(function(){if(scene.dataset.b)rebuild()},200)});
+function buildChips(){$("#chips").innerHTML=TEX.map(function(t){return'<button type="button" class="chip'+(t.t===TX?" on":"")+'" data-t="'+t.t+'" data-n="'+esc(t[L])+'" style="background-image:url(img/tx-'+t.t+'.jpg)" aria-label="'+esc(t[L])+'"></button>'}).join("");
+ $$(".chip").forEach(function(c){c.onclick=function(){TX=c.dataset.t;$$(".chip").forEach(function(x){x.classList.toggle("on",x===c)});
+  var n=nPl(),i=0;plates.forEach(function(p,ix){var k=ix%n;setTimeout(function(){plateSkin(p,k,n)},k*90+Math.floor(ix/n)*60)});calc()}});
+}
+$$("#hseg button").forEach(function(b){b.onclick=function(){$$("#hseg button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");H=+b.dataset.h;if(scene.dataset.b)setHeight(true);calc()}});
+$$("#iseg button").forEach(function(b){b.onclick=function(){$$("#iseg button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");X=+b.dataset.x;calc()}});
+var len=$("#len");len.oninput=calc;
+var shown=0;
+function calc(){var d=T[L],l=+len.value,sp=Math.ceil(l/2),pp=P[H][X?0:1],s=sp*pp,hs=(H/10).toFixed(1).replace(".",",");
+ $("#lenv").textContent=l;len.style.setProperty("--p",((l-2)/298*100)+"%");
+ $("#det").textContent=d.c_det.replace("{s}",sp).replace("{p}",fmt(pp)).replace("{pl}",sp*nPl());
+ var tn=TEX.filter(function(t){return t.t===TX})[0][L];$("#sname").textContent=tn;
+ var from=shown,st=performance.now();(function an(t){var k=Math.min(1,(t-st)/600),e=1-Math.pow(1-k,3);var v=Math.round((from+(s-from)*e)/1000)*1000;$("#sum").textContent=fmt(k<1?v:s);if(k<1)requestAnimationFrame(an)})(st);shown=s;
+ $("#calcwa").href=wa(d.m_c.replace("{m}",tn).replace("{l}",l).replace("{h}",hs).replace("{i}",X?d.m_y:d.m_n).replace("{s}",fmt(s)));
+}
+/* ---------- works gallery ---------- */
+var WK=["work","m-brick","m-brick-arch","m-wave","w-05","m-slate-roman","w-01","m-weave-versace","m-stone-frame","w-10","m-brick-roman","w-02","m-wild","m-weave-big","w-11","m-brick-versace","w-03","m-slate","w-04","m-weave","w-07","m-siding","w-09","w-06","w-08"];
+$("#wk").innerHTML=WK.map(function(n,i){return'<a href="img/'+n+'.jpg" data-v="'+i+'"'+(i>=12?' class="more"':'')+'><img loading="lazy" src="img/'+n+'.jpg" alt=""></a>'}).join("");
+var vw=$("#vw"),vi=0;function vshow(i){vi=(i+WK.length)%WK.length;$("img",vw).src="img/"+WK[vi]+".jpg";$("#vwc").textContent=(vi+1)+" / "+WK.length;vw.classList.add("on")}
+$$("#wk a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();vshow(+a.dataset.v)})});
+$(".x",vw).onclick=function(){vw.classList.remove("on")};$(".pv",vw).onclick=function(){vshow(vi-1)};$(".nx",vw).onclick=function(){vshow(vi+1)};
+vw.addEventListener("click",function(e){if(e.target===vw)vw.classList.remove("on")});
+addEventListener("keydown",function(e){if(!vw.classList.contains("on"))return;if(e.key==="Escape")vw.classList.remove("on");if(e.key==="ArrowLeft")vshow(vi-1);if(e.key==="ArrowRight")vshow(vi+1)});
+var tsx=0;vw.addEventListener("touchstart",function(e){tsx=e.touches[0].clientX},{passive:true});vw.addEventListener("touchend",function(e){var d=e.changedTouches[0].clientX-tsx;if(Math.abs(d)>50)vshow(vi+(d<0?1:-1))});
+$("#wkm").onclick=function(){$("#wk").classList.add("open");this.parentNode.remove()};
+/* ---------- catalog filter, tilt, lightbox ---------- */
+$$("#tabs button").forEach(function(b){b.onclick=function(){$$("#tabs button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");var f=b.dataset.f;$$(".gi").forEach(function(g){g.classList.toggle("hide",f!=="all"&&g.dataset.c!==f)})}});
+$$(".gi").forEach(function(g){var inn=$(".gi-in",g);
+ g.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var r=g.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;inn.style.transform="rotateY("+((x-.5)*10)+"deg) rotateX("+((.5-y)*10)+"deg)";inn.style.setProperty("--mx",x*100+"%");inn.style.setProperty("--my",y*100+"%")});
+ g.addEventListener("pointerleave",function(){inn.style.transform=""});
+ g.addEventListener("click",function(){var m=MODELS[+g.dataset.ix];$("#lbi").src="img/"+m.img+".jpg";$("#lbn").textContent=m[L];$("#lbwa").href=wa(T[L].m_mod.replace("{m}",m[L]));$("#lb").classList.add("on")})});
+$("#lb").addEventListener("click",function(e){if(e.target.id==="lb"||e.target.classList.contains("lb-x"))$("#lb").classList.remove("on")});
+addEventListener("keydown",function(e){if(e.key==="Escape")$("#lb").classList.remove("on")});
+$$(".ad").forEach(function(a){a.addEventListener("pointermove",function(e){var r=a.getBoundingClientRect();a.style.setProperty("--mx",(e.clientX-r.left)+"px");a.style.setProperty("--my",(e.clientY-r.top)+"px")})});
+/* ---------- form ---------- */
+$("#form").addEventListener("submit",function(e){e.preventDefault();var d=T[L];
+ var n=$("#fn").value.replace(/[<>]/g,"").trim().slice(0,60),p=$("#fp").value.replace(/[^\d+]/g,"").slice(0,16),l=$("#fl").value.replace(/\D/g,"").slice(0,5)||"—",h=$("#fh").value;
+ if(n.length<2||p.replace(/\D/g,"").length<10){alert(d.e);return}
+ window.open(wa(d.m_f.replace("{n}",n).replace("{p}",p).replace("{l}",l).replace("{h}",h)),"_blank","noopener");
+ location.href="thanks.html?l="+L});
+/* ---------- scroll fx ---------- */
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);if(x.target.querySelector(".cnt"))count(x.target.querySelector(".cnt"))}})},{threshold:.14,rootMargin:"0px 0px -6% 0px"});
+function obs(){$$(".rv,.rm,.sp").forEach(function(el,i){if(!el.dataset.o){el.dataset.o=1;el.style.transitionDelay=((i%4)*90)+"ms";io.observe(el)}})}
+function count(el){var to=+el.dataset.to,st=performance.now();(function f(t){var k=Math.min(1,(t-st)/1400);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(st)}
+var hd=$("#hd"),hbg=$("#hbg"),hk=$("#hk"),hc=$("#hc"),bbg=$("#bbg"),ly=0,mx=0,my=0,cx=0,cy=0;
+addEventListener("scroll",function(){var y=scrollY;hd.classList.toggle("s",y>40);hd.classList.toggle("h",y>ly&&y>500);ly=y},{passive:true});
+addEventListener("pointermove",function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;var c=$("#cur");c.style.transform="translate("+e.clientX+"px,"+e.clientY+"px)"},{passive:true});
+(function fx(){cx+=(mx-cx)*.06;cy+=(my-cy)*.06;var y=scrollY;
+ if(y<innerHeight*1.2&&!RM){hbg.style.transform="translate3d("+(-cx*26)+"px,"+(y*.32-cy*18)+"px,0)";hk.style.transform="translate3d("+(cx*14)+"px,"+(-y*.12+cy*10)+"px,0)";if(hc)hc.style.transform="translate3d("+(cx*30)+"px,"+(cy*24-y*.2)+"px,0) rotateY("+(cx*8)+"deg)"}
+ if(bbg&&!RM){var r=bbg.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)bbg.style.transform="translate3d(0,"+((r.top+r.height/2-innerHeight/2)*-.18)+"px,0)"}
+ requestAnimationFrame(fx)})();
+/* ---------- init ---------- */
+apply();obs();requestAnimationFrame(loop);
+function start(){var ld=$("#ld");ld.classList.add("out");document.body.classList.remove("lock");document.body.classList.add("on-load");setTimeout(function(){ld.remove()},1200)}
+var minT=RM?0:1700,t1=performance.now();
+function ready(){setTimeout(start,Math.max(0,minT-(performance.now()-t1)))}
+if(document.readyState==="complete")ready();else addEventListener("load",ready);
+setTimeout(function(){if($("#ld"))start()},4500);
+})();
+</script>
+</body>
+</html>
