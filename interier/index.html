@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARQA — лестницы и камень</title>
+<meta name="description" content="Лестницы на заказ и столешницы из натурального и кварцевого камня в Алматы. Замер, 3D-проект, изготовление и монтаж.">
+<style>
+/*
+VOICE: уверенно и дорого, как шоурум интерьерной студии.
+IDEA: дом на закате — солнце из окна ложится на парящую лестницу и мраморный остров.
+PICTURE: живая 3D-сцена: ступени собираются в воздухе, плита опускается на остров, камера идёт от лестницы к камню.
+COLOUR and TYPE: тёплая ночь, латунь, камень; антиква + системный гротеск.
+LAYOUT: сцена закреплена, текст колонкой слева, на телефоне снизу.
+*/
+:root{--bg:#0d0b09;--ink:#efe9df;--mute:#a39b8e;--brass:#cfa76a;--line:rgba(239,233,223,.14);--serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;background:radial-gradient(ellipse at 65% 35%,#3a2a1c 0,#0d0b09 65%)}
+.shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(13,11,9,.9) 0,rgba(13,11,9,.6) 34%,rgba(13,11,9,0) 60%)}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:18px max(5vw,18px);transition:background .4s}
+header.solid{background:rgba(13,11,9,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.logo{font:600 20px/1 var(--serif);letter-spacing:.16em;color:var(--ink);text-decoration:none}
+.logo small{display:block;font:12px/1.4 var(--sans);letter-spacing:.02em;color:var(--mute);margin-top:4px}
+nav{display:flex;gap:26px}
+nav a{color:var(--mute);text-decoration:none;font-size:14px;transition:color .2s}
+nav a:hover{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--brass);color:#1a130a;font:600 15px/1 var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.cta:hover{transform:translateY(-1px);background:#dcb87f}
+.cta.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.cta:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+main{position:relative;z-index:2}
+section{min-height:100vh;display:flex;align-items:center;padding:110px max(5vw,18px) 80px}
+.col{max-width:520px}
+.eyebrow{color:var(--brass);font-size:14px;margin-bottom:18px}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.06;margin:0 0 22px;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,76px)}
+h2{font-size:clamp(32px,4.2vw,50px)}
+h3{font:400 20px/1.2 var(--serif);margin:0 0 4px}
+p{color:#d4cdc1;margin:0 0 18px;max-width:62ch}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.facts{display:flex;gap:34px;margin-top:46px;flex-wrap:wrap}
+.facts b{display:block;font:400 32px/1 var(--serif)}
+.facts span{font-size:13px;color:var(--mute)}
+.mats{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px}
+.mat{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink);font:600 14px/1 var(--sans);cursor:pointer;transition:border-color .25s,background .25s}
+.mat:hover{background:rgba(255,255,255,.08)}
+.mat.on{border-color:var(--brass);background:rgba(207,167,106,.1)}
+.sw{flex:none;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.item{background:rgba(18,15,12,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:16px;transition:border-color .3s,transform .3s}
+.item:hover{border-color:rgba(207,167,106,.55);transform:translateY(-3px)}
+.item svg{width:100%;height:58px;display:block;margin-bottom:10px}
+.item span{display:block;font-size:13px;color:var(--mute);margin-bottom:10px}
+.item b{font:400 17px/1 var(--serif);white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+.steps{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:4px}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps em{font:italic 400 26px/1 var(--serif);color:var(--brass)}
+.steps b{display:block;font-weight:600;margin-bottom:2px}
+.steps span{color:var(--mute);font-size:15px}
+form{display:grid;gap:12px;margin-top:26px}
+label{font-size:13px;color:var(--mute)}
+input,textarea,select{width:100%;margin-top:6px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:16px/1.4 var(--sans)}
+select option{color:#111}
+textarea{min-height:90px;resize:vertical}
+.consent{font-size:12px;color:var(--mute);margin:2px 0 0}
+.err{color:#e8a08a;font-size:13px;min-height:18px}
+footer{position:relative;z-index:2;padding:30px max(5vw,18px);border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--bg)}
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:6;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.6)}
+.wa-fab svg{width:28px;height:28px;fill:#fff}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+.loader{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;transition:opacity 1.2s ease}
+.loader.out{opacity:0;pointer-events:none}
+.loader span{font:400 15px/1 var(--serif);letter-spacing:.34em;color:var(--mute)}
+@media(max-width:860px){nav{display:none}}
+@media(max-width:700px){
+ .shade{background:linear-gradient(0deg,rgba(13,11,9,.95) 0,rgba(13,11,9,.72) 48%,rgba(13,11,9,.08) 78%)}
+ section{align-items:flex-end;padding:90px 18px 60px}
+ section.top{min-height:100svh}
+ header .cta{display:none}
+ .facts{gap:22px}.facts b{font-size:26px}
+}
+@media(max-width:400px){.list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="loader" id="loader"><span>ARQA</span></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="shade"></div>
+
+<header id="hdr">
+ <a class="logo" href="#top">ARQA<small>лестницы и камень · Алматы</small></a>
+ <nav><a href="#stairs">Лестницы</a><a href="#stone">Столешницы</a><a href="#process">Как работаем</a><a href="#contact">Контакты</a></nav>
+ <a class="cta" href="#contact">Вызвать замерщика</a>
+</header>
+
+<main>
+ <section class="top" id="top" data-k="0">
+  <div class="col reveal">
+   <div class="eyebrow">Лестницы на заказ · Столешницы из камня</div>
+   <h1>Детали, ради которых гости говорят «вау»</h1>
+   <p>Проектируем и делаем лестницы из массива и металла, столешницы и подоконники из натурального и кварцевого камня. Своё производство в Алматы, монтаж под ключ.</p>
+   <div class="row"><a class="cta" href="#contact">Бесплатный замер</a><a class="cta ghost" href="#stairs">Смотреть работы</a></div>
+   <div class="facts">
+    <div><b>9 лет</b><span>своё производство</span></div>
+    <div><b>700+</b><span>объектов в Алматы</span></div>
+    <div><b>3D-проект</b><span>до начала работ</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="stairs" data-k="1">
+  <div class="col reveal">
+   <div class="eyebrow">Лестницы</div>
+   <h2>Лестница — главный предмет в доме</h2>
+   <p>Выберите дерево: ступени на сцене поменяются. Сушим массив до 8–10% влажности, поэтому ступени не скрипят и не ведут.</p>
+   <div class="mats" id="woods"></div>
+   <div class="list" id="stairTypes"></div>
+  </div>
+ </section>
+
+ <section id="stone" data-k="2">
+  <div class="col reveal">
+   <div class="eyebrow">Столешницы и камень</div>
+   <h2>Камень, который выдержит кухню</h2>
+   <p>Выберите камень и посмотрите на острове. Кварц не впитывает вино и масло, мрамор живёт десятилетиями и с годами становится только красивее.</p>
+   <div class="mats" id="stones"></div>
+   <div class="list" id="stoneTypes"></div>
+   <div class="note">Цены на демо примерные: на вашем сайте будут ваши работы, фото и цены.</div>
+  </div>
+ </section>
+
+ <section id="process" data-k="3">
+  <div class="col reveal">
+   <div class="eyebrow">Как работаем</div>
+   <h2>От замера до монтажа без сюрпризов</h2>
+   <ol class="steps">
+    <li><em>01</em><div><b>Бесплатный замер</b><span>Приезжаем в удобное время, привозим образцы дерева и камня.</span></div></li>
+    <li><em>02</em><div><b>3D-проект и смета</b><span>Видите лестницу или кухню до того, как платите. Цена фиксируется в договоре.</span></div></li>
+    <li><em>03</em><div><b>Производство</b><span>Лестницы от 3 недель, столешницы от 7 дней. Присылаем фото с цеха.</span></div></li>
+    <li><em>04</em><div><b>Монтаж и гарантия</b><span>Ставим аккуратно, убираем за собой. Гарантия до 5 лет.</span></div></li>
+   </ol>
+  </div>
+ </section>
+
+ <section id="contact" data-k="4">
+  <div class="col reveal">
+   <div class="eyebrow">Контакты</div>
+   <h2>Рассчитаем стоимость за 1 день</h2>
+   <p>Оставьте номер, пришлём ориентир по цене в WhatsApp. Можно приложить фото проёма или кухни.</p>
+   <form id="f" novalidate>
+    <label>Что нужно<select id="ft"><option>Лестница</option><option>Столешница</option><option>Подоконники или ступени из камня</option><option>Пока не решил(а)</option></select></label>
+    <label>Ваше имя<input id="fn" autocomplete="name" maxlength="60"></label>
+    <label>Телефон<input id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" maxlength="20"></label>
+    <label>Комментарий<textarea id="fm" maxlength="500" placeholder="Например: лестница на второй этаж, частный дом, высота 3 м"></textarea></label>
+    <div class="err" id="ferr" role="alert"></div>
+    <button class="cta" type="submit">Отправить в WhatsApp</button>
+    <p class="consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+   </form>
+  </div>
+ </section>
+</main>
+
+<footer><span>ARQA · лестницы и камень · Алматы</span><span>Ежедневно 9:00–20:00 · +7 700 000 00 00</span></footer>
+<a class="wa-fab" id="fab" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+{
+const WA="77000000000";
+const WOODS=[
+ {id:"oak",name:"Дуб",base:"#a97b4c",dark:"#6e4a2a",light:"#c99a66",sw:"linear-gradient(135deg,#c99a66,#7d552f)"},
+ {id:"walnut",name:"Орех",base:"#5e3f2a",dark:"#3a2417",light:"#80583c",sw:"linear-gradient(135deg,#86603f,#33200f)"},
+ {id:"ash",name:"Ясень",base:"#d2b892",dark:"#a88b63",light:"#e8d6b6",sw:"linear-gradient(135deg,#ecdcbf,#b09370)"}
+];
+const STONES=[
+ {id:"calacatta",name:"Мрамор Калакатта",kind:"marble",base:"#ece8e1",vein:["#8f8a84","#b9a27a","#6f6a65"],sw:"linear-gradient(135deg,#f3f0ea 40%,#b9a27a 46%,#efebe4 52%)"},
+ {id:"blackq",name:"Чёрный кварц",kind:"marble",base:"#121315",vein:["#d9d6cf","#8e8a83","#f2efe8"],sw:"linear-gradient(135deg,#17181a 45%,#e9e6df 49%,#141517 53%)"},
+ {id:"trav",name:"Травертин",kind:"trav",base:"#d6c3a3",vein:["#b49d78","#e6d7bd","#9c8562"],sw:"repeating-linear-gradient(0deg,#d9c7a8 0 5px,#c3ad88 5px 7px)"}
+];
+const STAIRS=[
+ {n:"Консольная",d:"Ступени «парят» на стене",p:"от 650 000 ₸",s:"M6 52h12v-8h12v-8h12v-8h12v-8h12v-8h12"},
+ {n:"На косоурах",d:"Классика для частного дома",p:"от 480 000 ₸",s:"M6 54L84 10M10 52h10v-6h10v-6h10v-6h10v-6h10v-6h10v-6h10"},
+ {n:"Винтовая",d:"Если мало места",p:"от 420 000 ₸",s:"M45 6v50M45 14a16 6 0 1 1-.1 0M45 28a16 6 0 1 0 .1 0M45 42a16 6 0 1 1-.1 0"},
+ {n:"Облицовка бетона",d:"Ступени из массива на бетон",p:"от 25 000 ₸/ступень",s:"M6 54h78M14 54v-10h14v-10h14v-10h14v-10h14v-10h12"}
+];
+const STONE_ITEMS=[
+ {n:"Столешница",d:"Кухня, остров, барная стойка",p:"от 85 000 ₸/м",s:"M6 30h78v6H6zM10 36v18M80 36v18"},
+ {n:"Подоконники",d:"Кварц и натуральный камень",p:"от 30 000 ₸/м",s:"M10 12h70v32H10zM4 44h82v6H4z"},
+ {n:"Ступени из камня",d:"Крыльцо и интерьер",p:"от 35 000 ₸/шт",s:"M6 54h78M14 54v-12h20v-12h20v-12h20"},
+ {n:"Раковины и ванные",d:"Литые и из цельного камня",p:"от 120 000 ₸",s:"M8 24h74v8H8zM20 32q25 24 50 0M45 12v12"}
+];
+const $=s=>document.querySelector(s);
+const svg=d=>`<svg viewBox="0 0 90 60" aria-hidden="true"><path d="${d}" fill="none" stroke="#cfa76a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+const items=(arr)=>arr.map(x=>`<div class="item">${svg(x.s)}<h3>${x.n}</h3><span>${x.d}</span><b>${x.p}</b></div>`).join("");
+$("#stairTypes").innerHTML=items(STAIRS);
+$("#stoneTypes").innerHTML=items(STONE_ITEMS);
+function chips(el,arr,ev){
+ el.innerHTML=arr.map((m,i)=>`<button type="button" class="mat${i?"":" on"}" data-i="${i}"><i class="sw" style="background:${m.sw}"></i>${m.name}</button>`).join("");
+ el.addEventListener("click",e=>{const b=e.target.closest(".mat");if(!b)return;el.querySelectorAll(".mat").forEach(x=>x.classList.toggle("on",x===b));window.dispatchEvent(new CustomEvent(ev,{detail:+b.dataset.i}))});
+}
+chips($("#woods"),WOODS,"wood");chips($("#stones"),STONES,"stone");
+window.WOODS=WOODS;window.STONES=STONES;
+$("#fab").href=`https://wa.me/${WA}?text=${encodeURIComponent("Здравствуйте! Хочу узнать цену.")}`;
+$("#f").addEventListener("submit",e=>{
+ e.preventDefault();
+ const t=$("#ft").value,n=$("#fn").value.trim(),p=$("#fp").value.replace(/[^\d+]/g,""),m=$("#fm").value.trim(),er=$("#ferr");
+ if(p.replace(/\D/g,"").length<10){er.textContent="Укажите номер телефона, чтобы мы могли ответить.";return}
+ er.textContent="";
+ const msg=`Здравствуйте! Заявка с сайта.\nНужно: ${t}\nИмя: ${n||"—"}\nТелефон: ${p}${m?"\nКомментарий: "+m:""}`;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
+});
+const hdr=$("#hdr");addEventListener("scroll",()=>hdr.classList.toggle("solid",scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+window.hideLoader=()=>$("#loader").classList.add("out");
+setTimeout(window.hideLoader,3500);
+}
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+
+const canvas=document.getElementById("gl");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"})}catch(e){window.hideLoader();throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.0;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const maxAniso=renderer.capabilities.getMaxAnisotropy();
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x0d0b09);
+scene.fog=new THREE.Fog(0x0d0b09,9,22);
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(34,1,.1,60);
+
+const R=Math.random;
+function tex(c,rep){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=maxAniso;if(rep)t.repeat.set(...rep);return t}
+
+/* ---------- wood ---------- */
+const woodCache={};
+function woodTex(w){
+ if(woodCache[w.id])return woodCache[w.id];
+ const W=512,H=1024,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ x.fillStyle=w.base;x.fillRect(0,0,W,H);
+ for(let i=0;i<14;i++){x.fillStyle=(i%2?w.light:w.dark)+"22";x.fillRect(R()*W,0,20+R()*70,H)}
+ for(let i=0;i<220;i++){
+  x.strokeStyle=(R()<.6?w.dark:w.light)+(R()<.5?"55":"30");x.lineWidth=.6+R()*2.2;
+  let px=R()*W;const amp=2+R()*7,fr=.004+R()*.01,ph=R()*6;
+  x.beginPath();for(let y=0;y<=H;y+=8){const xx=px+Math.sin(y*fr+ph)*amp+Math.sin(y*fr*3.1)*amp*.3;y?x.lineTo(xx,y):x.moveTo(xx,y)}x.stroke();
+ }
+ for(let i=0;i<6;i++){const cx=R()*W,cy=R()*H;for(let k=0;k<6;k++){x.strokeStyle=w.dark+"44";x.lineWidth=1.2;x.beginPath();x.ellipse(cx,cy,6+k*5,18+k*14,0,0,7);x.stroke()}}
+ return woodCache[w.id]=tex(c);
+}
+/* ---------- stone ---------- */
+const stoneCache={};
+function stoneTex(s){
+ if(stoneCache[s.id])return stoneCache[s.id];
+ const W=2048,H=1024,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ x.fillStyle=s.base;x.fillRect(0,0,W,H);
+ if(s.kind==="marble"){
+  for(let i=0;i<40;i++){const g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,s.vein[1]+"18");g.addColorStop(1,s.vein[1]+"00");x.save();x.translate(R()*W,R()*H);x.scale(150+R()*300,80+R()*200);x.fillStyle=g;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore()}
+  const vein=(main)=>{let px=R()*W*.3-200,py=R()*H,ang=-.35+R()*.5;x.strokeStyle=s.vein[R()*3|0];x.lineWidth=main?2+R()*3:.6+R()*1.2;x.globalAlpha=main?.75:.45;x.shadowColor=x.strokeStyle;x.shadowBlur=main?10:3;x.beginPath();x.moveTo(px,py);
+   const L=main?90:40+R()*40;for(let k=0;k<L;k++){ang+=(R()-.5)*.45;px+=Math.cos(ang)*26;py+=Math.sin(ang)*26;x.lineTo(px,py)}x.stroke();x.globalAlpha=1;x.shadowBlur=0};
+  for(let i=0;i<5;i++)vein(true);for(let i=0;i<26;i++)vein(false);
+  if(s.id==="blackq")for(let i=0;i<9000;i++){x.fillStyle="#ffffff";x.globalAlpha=R()*.35;x.fillRect(R()*W,R()*H,1,1)}
+  x.globalAlpha=1;
+ }else{
+  for(let y=0;y<H;y+=2+R()*9){x.fillStyle=s.vein[R()*3|0];x.globalAlpha=.12+R()*.3;x.fillRect(0,y,W,1+R()*5)}
+  x.globalAlpha=1;
+  for(let i=0;i<2600;i++){x.fillStyle=s.vein[2];x.globalAlpha=.5;x.beginPath();x.ellipse(R()*W,R()*H,1+R()*5,.6+R()*1.6,0,0,7);x.fill()}
+  x.globalAlpha=1;
+ }
+ return stoneCache[s.id]=tex(c);
+}
+/* ---------- simple procedural surfaces ---------- */
+function plasterTex(){const N=512,c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d");x.fillStyle="#9c8f7f";x.fillRect(0,0,N,N);for(let i=0;i<9000;i++){x.fillStyle=R()<.5?"#a99c8b":"#8f8272";x.globalAlpha=.25;x.fillRect(R()*N,R()*N,2+R()*3,2+R()*3)}return tex(c,[6,3])}
+function floorTex(){const N=1024,c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d");x.fillStyle="#6f6a63";x.fillRect(0,0,N,N);for(let i=0;i<60;i++){const g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,"#80796f44");g.addColorStop(1,"#80796f00");x.save();x.translate(R()*N,R()*N);x.scale(60+R()*160,60+R()*160);x.fillStyle=g;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore()}x.strokeStyle="#4b46404d";x.lineWidth=2;for(let k=0;k<=N;k+=N/2){x.beginPath();x.moveTo(k,0);x.lineTo(k,N);x.stroke();x.beginPath();x.moveTo(0,k);x.lineTo(N,k);x.stroke()}return tex(c,[5,5])}
+
+/* ---------- materials ---------- */
+const woodMat=new THREE.MeshPhysicalMaterial({roughness:.42,clearcoat:.35,clearcoatRoughness:.3,envMapIntensity:.45});
+const stoneMat=new THREE.MeshPhysicalMaterial({roughness:.12,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:.55});
+function setWood(i){woodMat.map=woodTex(window.WOODS[i]);woodMat.needsUpdate=true}
+function setStone(i){stoneMat.map=stoneTex(window.STONES[i]);stoneMat.needsUpdate=true}
+setWood(0);setStone(0);
+const wallMat=new THREE.MeshStandardMaterial({map:plasterTex(),roughness:.95,envMapIntensity:.25});
+const floorMat=new THREE.MeshStandardMaterial({map:floorTex(),roughness:.38,metalness:.05,envMapIntensity:.35});
+const darkMat=new THREE.MeshStandardMaterial({color:0x1c1d20,roughness:.55,metalness:.1,envMapIntensity:.4});
+const brassMat=new THREE.MeshStandardMaterial({color:0xc9a063,roughness:.28,metalness:1,envMapIntensity:1});
+const glassMat=new THREE.MeshPhysicalMaterial({color:0xdfe8e6,roughness:.02,metalness:0,transparent:true,opacity:.16,envMapIntensity:1.4,depthWrite:false,side:THREE.DoubleSide});
+
+/* ---------- room ---------- */
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(24,24),floorMat);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(24,7),wallMat);wall.position.set(0,3.5,-2);wall.receiveShadow=true;scene.add(wall);
+// window on back wall (glowing)
+const winMat=new THREE.MeshBasicMaterial({color:0xffd7a0});
+const win=new THREE.Mesh(new THREE.PlaneGeometry(1.6,3.2),winMat);win.position.set(3.9,2.2,-1.99);scene.add(win);
+const frameMat=darkMat;
+[[3.9,3.82,1.7,.06],[3.9,.58,1.7,.06],[3.08,2.2,.06,3.3],[4.72,2.2,.06,3.3],[3.9,2.2,.04,3.2],[3.9,2.2,1.6,.04]].forEach(([x,y,w,h])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.06),frameMat);m.position.set(x,y,-1.96);scene.add(m)});
+
+/* ---------- floating staircase ---------- */
+const stairs=new THREE.Group();scene.add(stairs);
+const NT=13,treads=[];
+for(let i=0;i<NT;i++){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(.3,.065,1.0),woodMat);
+ m.castShadow=m.receiveShadow=true;
+ const home=new THREE.Vector3(-4.1+i*.29,.19*(i+1),-1.5);
+ m.position.copy(home);m.userData.home=home;stairs.add(m);treads.push(m);
+}
+// landing
+const landing=new THREE.Mesh(new THREE.BoxGeometry(1.4,.065,1.0),woodMat);landing.position.set(-4.1+NT*.29+.55,.19*(NT+1),-1.5);landing.castShadow=landing.receiveShadow=true;landing.userData.home=landing.position.clone();stairs.add(landing);treads.push(landing);
+// glass rail + brass handrail
+{const a=treads[0].userData.home,b=treads[NT-1].userData.home;const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy),ang=Math.atan2(dy,dx);
+ const g=new THREE.Mesh(new THREE.BoxGeometry(L+.3,.95,.012),glassMat);g.position.set((a.x+b.x)/2,(a.y+b.y)/2+.5,-1.0);g.rotation.z=ang;stairs.add(g);
+ const h=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,L+.3,24),brassMat);h.rotation.z=ang-Math.PI/2;h.position.set((a.x+b.x)/2,(a.y+b.y)/2+.99,-1.0);h.castShadow=true;stairs.add(h);
+ window.__rail=[g,h];}
+
+/* ---------- kitchen island ---------- */
+const island=new THREE.Group();island.position.set(1.65,0,.55);scene.add(island);
+const base=new THREE.Mesh(new THREE.BoxGeometry(2.3,.86,.92),darkMat);base.position.set(-.05,.43,0);base.castShadow=base.receiveShadow=true;island.add(base);
+const kick=new THREE.Mesh(new THREE.BoxGeometry(2.24,.08,.86),new THREE.MeshStandardMaterial({color:0x0c0c0d,roughness:.8}));kick.position.set(-.05,.04,.03);island.add(kick);
+const slab=new THREE.Group();island.add(slab);
+const top=new THREE.Mesh(new THREE.BoxGeometry(2.5,.04,1.02),stoneMat);top.position.set(0,.88,0);top.castShadow=top.receiveShadow=true;slab.add(top);
+const fall=new THREE.Mesh(new THREE.BoxGeometry(.04,.86,1.02),stoneMat);fall.position.set(1.23,.43,0);fall.castShadow=fall.receiveShadow=true;slab.add(fall);
+// stools
+for(let i=0;i<3;i++){const s=new THREE.Group();s.position.set(-.8+i*.72,0,.95);
+ const seat=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.05,32),woodMat);seat.position.y=.66;seat.castShadow=true;s.add(seat);
+ const leg=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.64,12),brassMat);leg.position.y=.33;leg.castShadow=true;s.add(leg);
+ const ft=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.015,32),brassMat);ft.position.y=.008;s.add(ft);island.add(s)}
+// bowl on counter
+const bowl=new THREE.Mesh(new THREE.SphereGeometry(.16,32,16,0,Math.PI*2,Math.PI/2,Math.PI/2),new THREE.MeshStandardMaterial({color:0xe9e4da,roughness:.35}));bowl.rotation.x=Math.PI;bowl.position.set(-.55,1.06,-.1);bowl.castShadow=true;island.add(bowl);
+// pendants
+const pend=[];
+for(let i=0;i<3;i++){const p=new THREE.Group();p.position.set(-.75+i*.75,2.05,0);
+ const wire=new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,3,6),darkMat);wire.position.y=1.5;p.add(wire);
+ const shade=new THREE.Mesh(new THREE.CylinderGeometry(.05,.16,.22,32,1,true),brassMat);shade.material=brassMat.clone();shade.material.side=THREE.DoubleSide;p.add(shade);
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.045,16,12),new THREE.MeshBasicMaterial({color:0xffe1b0}));bulb.position.y=-.08;p.add(bulb);
+ island.add(p);pend.push(bulb)}
+
+/* ---------- lights ---------- */
+scene.add(new THREE.HemisphereLight(0xc8b9a6,0x1a1410,.25));
+const sunPos=new THREE.Vector3(6.2,6.4,-7),sunTarget=new THREE.Vector3(.6,0,1.2);
+const sun=new THREE.DirectionalLight(0xffc98a,0);sun.position.copy(sunPos);sun.target.position.copy(sunTarget);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:1,far:25});sun.shadow.bias=-.0005;sun.shadow.normalBias=.02;sun.shadow.radius=5;
+scene.add(sun,sun.target);
+const lamp=new THREE.PointLight(0xffd29a,0,5,2);lamp.position.set(1.65,1.75,.55);lamp.castShadow=false;scene.add(lamp);
+const bounce=new THREE.PointLight(0xffb878,0,8,2);bounce.position.set(-2,2.4,1.5);scene.add(bounce);
+// window light spilling into room
+const spill=new THREE.SpotLight(0xffcf95,0,14,.55,.8,1.2);spill.position.set(3.9,3.2,-1.6);spill.target.position.set(1.2,0,2.2);scene.add(spill,spill.target);
+
+/* sun shaft through the window */
+const SH=8.5;
+const shGeo=new THREE.CylinderGeometry(.55,1.5,SH,48,1,true);shGeo.translate(0,-SH/2,0);
+const shMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+ uniforms:{uOp:{value:0},uTime:{value:0}},
+ vertexShader:`varying vec3 vN;varying vec3 vV;varying float vY;varying vec3 vP;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=position;vY=position.y;vN=normalize(mat3(modelMatrix)*normal);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`uniform float uOp;uniform float uTime;varying vec3 vN;varying vec3 vV;varying float vY;varying vec3 vP;
+ float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+ void main(){float edge=pow(abs(dot(normalize(vN),vV)),2.);float t=clamp(-vY/${SH.toFixed(1)},0.,1.);float fall=(1.-.6*t)*smoothstep(0.,.05,t)*smoothstep(1.,.86,t);
+ float a=atan(vP.x,vP.z);float fl=.7+.3*n(vec2(a*2.5,vY*.5-uTime*.12));gl_FragColor=vec4(vec3(1.,.82,.58),edge*fall*fl*uOp);}`});
+const shaft=new THREE.Mesh(shGeo,shMat);
+const shStart=new THREE.Vector3(3.9,2.4,-1.95),shEnd=new THREE.Vector3(1.4,0,2.8);
+shaft.position.copy(shStart);shaft.lookAt(shEnd);shaft.rotateX(-Math.PI/2);scene.add(shaft);
+
+/* dust in the shaft */
+const DN=reduce?400:1700,dp=new Float32Array(DN*3),ds=new Float32Array(DN);
+for(let i=0;i<DN;i++){const k=R();const p=shStart.clone().lerp(shEnd,k);dp[i*3]=p.x+(R()-.5)*(.8+k*2.4);dp[i*3+1]=p.y+(R()-.5)*(.8+k*2);dp[i*3+2]=p.z+(R()-.5)*(.8+k*2.4);ds[i]=R()}
+const dGeo=new THREE.BufferGeometry();dGeo.setAttribute("position",new THREE.BufferAttribute(dp,3));dGeo.setAttribute("seed",new THREE.BufferAttribute(ds,1));
+const dMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+ uniforms:{uTime:{value:0},uOp:{value:0},uPx:{value:renderer.getPixelRatio()}},
+ vertexShader:`attribute float seed;uniform float uTime;uniform float uPx;varying float vA;
+ void main(){vec3 p=position;p.x+=sin(uTime*.18+seed*40.)*.15;p.y+=sin(uTime*.11+seed*20.)*.18;p.z+=cos(uTime*.15+seed*30.)*.12;
+ vA=.3+.7*seed;vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=(1.2+seed*2.4)*uPx*(3.2/-mv.z);gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`uniform float uOp;varying float vA;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(1.,.88,.7,smoothstep(.5,0.,d)*vA*uOp*.8);}`});
+scene.add(new THREE.Points(dGeo,dMat));
+
+/* ---------- camera path ---------- */
+const K=[
+ {p:[4.4,2.5,6.6],t:[-.6,1.25,-.6]},
+ {p:[.2,1.05,2.4],t:[-2.4,1.55,-1.5]},
+ {p:[3.9,2.05,2.6],t:[1.5,.85,.4]},
+ {p:[-1.2,4.2,5.6],t:[.3,.8,-.6]},
+ {p:[2.2,1.6,7.4],t:[-.2,1.25,-.6]}
+];
+const secs=[...document.querySelectorAll("[data-k]")];
+const isMob=()=>innerWidth<700;
+const cp=new THREE.Vector3(),ct=new THREE.Vector3(),tp=new THREE.Vector3(),tt=new THREE.Vector3(),tmp=new THREE.Vector3();
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function target(){
+ const mid=scrollY+innerHeight*.5;let i=0;
+ for(let k=0;k<secs.length;k++)if(secs[k].offsetTop<=mid)i=k;
+ const s=secs[i],n=secs[Math.min(i+1,secs.length-1)],span=Math.max(1,n.offsetTop-s.offsetTop);
+ let f=i==secs.length-1?0:Math.min(1,Math.max(0,(mid-s.offsetTop-s.offsetHeight*.5)/span*1.6));f=ease(f);
+ const a=K[i],b=K[Math.min(i+1,K.length-1)];
+ tp.set(...a.p).lerp(tmp.set(...b.p),f);tt.set(...a.t).lerp(tmp.set(...b.t),f);
+ if(isMob()){tp.sub(tt).multiplyScalar(1.25).add(tt);tp.y+=.25}
+}
+target();cp.copy(tp);ct.copy(tt);
+let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<700?46:34;
+ if(w<700)camera.setViewOffset(w,h,0,h*.2,w,h);else camera.setViewOffset(w,h,-w*.17,0,w,h);camera.updateProjectionMatrix()}
+addEventListener("resize",resize);resize();
+
+/* material swaps with a light pulse */
+let pulse=0;
+addEventListener("wood",e=>{setWood(e.detail);pulse=1});
+addEventListener("stone",e=>{setStone(e.detail);pulse=1});
+
+/* intro: treads assemble, slab settles */
+const INTRO=reduce?0:3200,t0=performance.now();
+const outQ=x=>1-Math.pow(1-x,3);
+const clock=new THREE.Clock();let first=true;
+function frame(){
+ const dt=Math.min(clock.getDelta(),.05),time=clock.elapsedTime;
+ const el=performance.now()-t0,k=INTRO?Math.min(1,el/INTRO):1,e=outQ(k);
+ treads.forEach((m,i)=>{const d=INTRO?Math.min(1,Math.max(0,(el-i*110)/900)):1,q=outQ(d);const h=m.userData.home;m.position.set(h.x,h.y+(1-q)*1.6,h.z+(1-q)*.9);m.rotation.y=(1-q)*.9;m.rotation.z=(1-q)*.25});
+ const rq=INTRO?outQ(Math.min(1,Math.max(0,(el-1500)/1100))):1;window.__rail[0].material.opacity=.16*rq;window.__rail[1].scale.setScalar(Math.max(.001,rq));
+ const sq=INTRO?outQ(Math.min(1,Math.max(0,(el-1700)/1200))):1;slab.position.y=(1-sq)*.9;
+ pulse=Math.max(0,pulse-dt*1.1);
+ sun.intensity=3.2*e;spill.intensity=(40+pulse*25)*e;lamp.intensity=(1.6+pulse*1.2)*e;bounce.intensity=2.2*e;
+ pend.forEach(b=>b.material.color.setScalar(.35+.65*e).multiply(new THREE.Color(0xffe1b0)));
+ winMat.color.setRGB(1*e+.05,.84*e+.04,.63*e+.03);
+ shMat.uniforms.uOp.value=(.13+pulse*.05)*e;shMat.uniforms.uTime.value=time;
+ dMat.uniforms.uOp.value=e;dMat.uniforms.uTime.value=reduce?0:time;
+ target();
+ const lf=reduce?1:1-Math.pow(.0015,dt);cp.lerp(tp,lf);ct.lerp(tt,lf);
+ camera.position.set(cp.x+mx*.4,cp.y-my*.22,cp.z);camera.lookAt(ct);
+ renderer.render(scene,camera);
+ if(first){first=false;window.hideLoader()}
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
