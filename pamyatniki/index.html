@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAS MURA — памятники из гранита</title>
+<meta name="description" content="Памятники из гранита в Алматы: эскиз, изготовление и установка под ключ.">
+<style>
+/*
+VOICE: тихо, достойно, дорого. Без эмодзи, без шума.
+IDEA: мастерская ночью — один луч света падает на полированную стелу.
+PICTURE: живая 3D-стела в луче, пыль в свете, камера обходит камень при скролле.
+COLOUR and TYPE: чёрный гранит, тёплое приглушённое золото, книжная антиква + системный гротеск.
+LAYOUT: сцена закреплена на весь экран, текст идёт колонкой слева, на телефоне — снизу.
+*/
+:root{--bg:#07080a;--ink:#ece7dc;--mute:#9d978b;--gold:#c8ad74;--line:rgba(236,231,220,.14);--serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;background:radial-gradient(ellipse at 60% 30%,#1a1814 0,#07080a 60%)}
+.shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(7,8,10,.88) 0,rgba(7,8,10,.55) 34%,rgba(7,8,10,0) 58%)}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:18px max(5vw,18px);transition:background .4s}
+header.solid{background:rgba(7,8,10,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.logo{font:600 19px/1 var(--serif);letter-spacing:.12em;color:var(--ink);text-decoration:none}
+.logo small{display:block;font:12px/1.4 var(--sans);letter-spacing:.02em;color:var(--mute);margin-top:4px}
+nav{display:flex;gap:26px}
+nav a{color:var(--mute);text-decoration:none;font-size:14px;transition:color .2s}
+nav a:hover{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--gold);color:#16130c;font:600 15px/1 var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.cta:hover{transform:translateY(-1px);background:#d6bd86}
+.cta.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.cta:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+main{position:relative;z-index:2}
+section{min-height:100vh;display:flex;align-items:center;padding:110px max(5vw,18px) 80px}
+.col{max-width:500px}
+.eyebrow{color:var(--gold);font-size:14px;margin-bottom:18px}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.06;margin:0 0 22px;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,74px)}
+h2{font-size:clamp(32px,4.2vw,50px)}
+p{color:#cfc9bd;margin:0 0 18px;max-width:62ch}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.facts{display:flex;gap:34px;margin-top:46px;flex-wrap:wrap}
+.facts b{display:block;font:400 32px/1 var(--serif);color:var(--ink)}
+.facts span{font-size:13px;color:var(--mute)}
+.stones{display:grid;gap:10px;margin-top:26px}
+.stone{display:flex;align-items:center;gap:16px;width:100%;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .25s,background .25s}
+.stone:hover{background:rgba(255,255,255,.06)}
+.stone.on{border-color:var(--gold);background:rgba(200,173,116,.08)}
+.sw{flex:none;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.stone b{display:block;font-weight:600;font-size:16px}
+.stone span{font-size:13px;color:var(--mute)}
+.wide{width:100%;max-width:1180px;margin-inline:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:34px}
+.card{background:rgba(12,13,16,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:22px 20px 20px;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-4px);border-color:rgba(200,173,116,.5)}
+.sil{height:170px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:18px;background:radial-gradient(ellipse at 50% 100%,rgba(200,173,116,.13),transparent 70%)}
+.sil i{display:block;background:var(--g,#15171a);box-shadow:0 18px 30px -12px #000,inset 1px 1px 0 rgba(255,255,255,.12)}
+.card h3{font:400 22px/1.2 var(--serif);margin:0 0 6px}
+.card p{font-size:14px;color:var(--mute);margin:0 0 14px}
+.price{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
+.price b{font:400 21px/1 var(--serif);color:var(--ink);white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.steps{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:4px}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps em{font:italic 400 26px/1 var(--serif);color:var(--gold)}
+.steps b{display:block;font-weight:600;margin-bottom:2px}
+.steps span{color:var(--mute);font-size:15px}
+.winter{margin-top:26px;padding:18px 20px;border-radius:16px;background:rgba(200,173,116,.08);border:1px solid rgba(200,173,116,.35);font-size:15px;color:#e4d8bd}
+form{display:grid;gap:12px;margin-top:26px}
+label{font-size:13px;color:var(--mute)}
+input,textarea{width:100%;margin-top:6px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:16px/1.4 var(--sans)}
+textarea{min-height:96px;resize:vertical}
+.consent{font-size:12px;color:var(--mute);margin:2px 0 0}
+.err{color:#e8a08a;font-size:13px;min-height:18px}
+footer{position:relative;z-index:2;padding:30px max(5vw,18px);border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--bg)}
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:6;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.6)}
+.wa-fab svg{width:28px;height:28px;fill:#fff}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+.loader{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;transition:opacity 1.2s ease}
+.loader.out{opacity:0;pointer-events:none}
+.loader span{font:400 15px/1 var(--serif);letter-spacing:.3em;color:var(--mute)}
+@media(max-width:860px){nav{display:none}}
+@media(max-width:700px){
+ .shade{background:linear-gradient(0deg,rgba(7,8,10,.94) 0,rgba(7,8,10,.7) 45%,rgba(7,8,10,.1) 75%)}
+ section{align-items:flex-end;padding:90px 18px 60px}
+ section.top{min-height:100svh}
+ header .cta{display:none}
+ .facts{gap:22px}.facts b{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="loader" id="loader"><span>TAS MURA</span></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="shade"></div>
+
+<header id="hdr">
+ <a class="logo" href="#top">TAS MURA<small>гранитная мастерская · Алматы</small></a>
+ <nav><a href="#stone">Камень</a><a href="#catalog">Каталог</a><a href="#process">Как работаем</a><a href="#contact">Контакты</a></nav>
+ <a class="cta" href="#contact">Получить эскиз</a>
+</header>
+
+<main>
+ <section class="top" id="top" data-k="0">
+  <div class="col reveal">
+   <div class="eyebrow">Памятники из гранита · Алматы и область</div>
+   <h1>Память, которая останется в камне</h1>
+   <p>Изготавливаем памятники из натурального гранита по вашему эскизу. Бережно ведём от первой встречи до установки, без спешки и лишних хлопот для семьи.</p>
+   <div class="row"><a class="cta" href="#contact">Бесплатный эскиз</a><a class="cta ghost" href="#catalog">Смотреть работы</a></div>
+   <div class="facts">
+    <div><b>12 лет</b><span>работаем в Алматы</span></div>
+    <div><b>1 400+</b><span>установленных памятников</span></div>
+    <div><b>10 лет</b><span>гарантии на работу</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="stone" data-k="1">
+  <div class="col reveal">
+   <div class="eyebrow">Камень</div>
+   <h2>Выберите гранит и посмотрите, как он лежит на свету</h2>
+   <p>Камень меняется на сцене справа. Полируем до зеркала: такой гранит не темнеет и не трескается от алматинских морозов десятилетиями.</p>
+   <div class="stones" id="stones"></div>
+  </div>
+ </section>
+
+ <section id="catalog" data-k="2">
+  <div class="wide reveal">
+   <div class="col">
+    <div class="eyebrow">Каталог</div>
+    <h2>Формы, которые выбирают чаще всего</h2>
+    <p>Любую форму изготовим в нужном размере. Цена зависит от камня и гравировки, точную назовём после эскиза.</p>
+   </div>
+   <div class="cards" id="cards"></div>
+   <div class="note">Цены и работы на демо примерные: на вашем сайте будут ваши модели, фото и цены.</div>
+  </div>
+ </section>
+
+ <section id="process" data-k="3">
+  <div class="col reveal">
+   <div class="eyebrow">Как работаем</div>
+   <h2>Спокойно, по шагам, с договором</h2>
+   <ol class="steps">
+    <li><em>01</em><div><b>Консультация и эскиз</b><span>Встречаемся или созваниваемся, готовим эскиз бесплатно.</span></div></li>
+    <li><em>02</em><div><b>Камень и гравировка</b><span>Показываем образцы гранита, согласуем портрет и надпись.</span></div></li>
+    <li><em>03</em><div><b>Изготовление</b><span>От 14 до 30 дней в собственном цеху, присылаем фото готовой работы.</span></div></li>
+    <li><em>04</em><div><b>Установка</b><span>Устанавливаем на фундамент, делаем цветник и уборку участка.</span></div></li>
+   </ol>
+   <div class="winter">Зимой принимаем заказы на весеннюю установку: цена фиксируется в договоре и не меняется.</div>
+  </div>
+ </section>
+
+ <section id="contact" data-k="4">
+  <div class="col reveal">
+   <div class="eyebrow">Контакты</div>
+   <h2>Подготовим эскиз бесплатно</h2>
+   <p>Оставьте номер, мастер напишет в WhatsApp и ответит на все вопросы. Без навязчивых звонков.</p>
+   <form id="f" novalidate>
+    <label>Ваше имя<input id="fn" autocomplete="name" maxlength="60"></label>
+    <label>Телефон<input id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" maxlength="20"></label>
+    <label>Что вас интересует<textarea id="fm" maxlength="500" placeholder="Например: одиночный памятник из чёрного гранита с портретом"></textarea></label>
+    <div class="err" id="ferr" role="alert"></div>
+    <button class="cta" type="submit">Отправить в WhatsApp</button>
+    <p class="consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+   </form>
+  </div>
+ </section>
+</main>
+
+<footer><span>TAS MURA · гранитная мастерская · Алматы</span><span>Ежедневно 9:00–19:00 · +7 700 000 00 00</span></footer>
+<a class="wa-fab" id="fab" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+{
+const WA="77000000000";
+const STONES=[
+ {id:"gabbro",name:"Габбро-диабаз",note:"глубокий чёрный, классика",base:"#0a0b0d",sp:["#16181b","#22252a","#33373d"],sw:"radial-gradient(circle at 35% 30%,#3a3d42,#0b0c0e 60%)"},
+ {id:"grey",name:"Покостовский серый",note:"светлый, спокойный",base:"#7d7f82",sp:["#2a2b2d","#b9b8b3","#545659"],sw:"radial-gradient(circle at 35% 30%,#c9c8c3,#5c5e61 70%)"},
+ {id:"red",name:"Капустинский красный",note:"тёплый, благородный",base:"#6e3427",sp:["#2b1c18","#a8644f","#cf9c85"],sw:"radial-gradient(circle at 35% 30%,#b8705a,#4a231b 70%)"}
+];
+const MODELS=[
+ {n:"Классическая арка",d:"Одиночный, стела 100×50 см",p:"от 180 000 ₸",w:62,h:128,r:"50% 50% 4px 4px / 28% 28% 4px 4px"},
+ {n:"Строгая стела",d:"Прямые линии и фаска",p:"от 160 000 ₸",w:60,h:132,c:"polygon(12% 0,88% 0,100% 9%,100% 100%,0 100%,0 9%)"},
+ {n:"Волна",d:"Мягкая линия верха",p:"от 195 000 ₸",w:66,h:124,c:"polygon(0 14%,20% 4%,45% 0,70% 6%,100% 16%,100% 100%,0 100%)"},
+ {n:"Семейный",d:"Двойной, стела 120×100 см",p:"от 320 000 ₸",w:132,h:112,r:"14px 14px 4px 4px"},
+ {n:"Мемориальный комплекс",d:"Стела, цветник и плита",p:"от 480 000 ₸",w:98,h:138,c:"polygon(20% 0,80% 0,100% 12%,100% 100%,0 100%,0 12%)"},
+ {n:"Плита-надгробие",d:"Горизонтальная плита",p:"от 120 000 ₸",w:140,h:30,r:"4px"}
+];
+const $=s=>document.querySelector(s);
+const stEl=$("#stones");
+stEl.innerHTML=STONES.map((s,i)=>`<button class="stone${i?"":" on"}" data-i="${i}" type="button"><i class="sw" style="background:${s.sw}"></i><div><b>${s.name}</b><span>${s.note}</span></div></button>`).join("");
+function cards(si){
+ const g=STONES[si].sw.replace("circle at 35% 30%","ellipse at 30% 20%");
+ $("#cards").innerHTML=MODELS.map(m=>`<article class="card"><div class="sil"><i style="width:${m.w}px;height:${m.h}px;${m.r?`border-radius:${m.r};`:""}${m.c?`clip-path:${m.c};`:""}--g:${g}"></i></div><h3>${m.n}</h3><p>${m.d}</p><div class="price"><span>под ключ</span><b>${m.p}</b></div></article>`).join("");
+}
+cards(0);
+stEl.addEventListener("click",e=>{const b=e.target.closest(".stone");if(!b)return;const i=+b.dataset.i;stEl.querySelectorAll(".stone").forEach(x=>x.classList.toggle("on",x===b));cards(i);window.dispatchEvent(new CustomEvent("stone",{detail:i}))});
+window.STONES=STONES;
+
+const fab=$("#fab");fab.href=`https://wa.me/${WA}?text=${encodeURIComponent("Здравствуйте! Хочу узнать про памятник.")}`;
+$("#f").addEventListener("submit",e=>{
+ e.preventDefault();
+ const n=$("#fn").value.trim(),p=$("#fp").value.replace(/[^\d+]/g,""),m=$("#fm").value.trim(),er=$("#ferr");
+ if(p.replace(/\D/g,"").length<10){er.textContent="Укажите номер телефона, чтобы мастер мог ответить.";return}
+ er.textContent="";
+ const t=`Здравствуйте! Заявка с сайта.\nИмя: ${n||"—"}\nТелефон: ${p}\n${m?"Вопрос: "+m:""}`;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,"_blank","noopener");
+});
+const hdr=$("#hdr");addEventListener("scroll",()=>hdr.classList.toggle("solid",scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+window.hideLoader=()=>$("#loader").classList.add("out");
+setTimeout(window.hideLoader,3500);
+}
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+
+const canvas=document.getElementById("gl");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"})}catch(e){window.hideLoader();throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x07080a);
+scene.fog=new THREE.FogExp2(0x07080a,.09);
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+
+const camera=new THREE.PerspectiveCamera(34,1,.1,60);
+
+/* ---------- granite textures (procedural) ---------- */
+const texCache={};
+function graniteTex(s){
+ if(texCache[s.id])return texCache[s.id];
+ const N=1024,c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d");
+ x.fillStyle=s.base;x.fillRect(0,0,N,N);
+ for(let i=0;i<70;i++){const g=x.createRadialGradient(0,0,0,0,0,1);const col=s.sp[i%3];g.addColorStop(0,col+"55");g.addColorStop(1,col+"00");x.save();x.translate(Math.random()*N,Math.random()*N);x.scale(60+Math.random()*160,40+Math.random()*120);x.fillStyle=g;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore()}
+ for(let i=0;i<26000;i++){x.fillStyle=s.sp[Math.random()*3|0];const r=Math.random()**3*2.6+.4;x.globalAlpha=.5+Math.random()*.5;x.beginPath();x.arc(Math.random()*N,Math.random()*N,r,0,7);x.fill()}
+ for(let i=0;i<500;i++){x.fillStyle="#ffffff";x.globalAlpha=.15+Math.random()*.25;x.fillRect(Math.random()*N,Math.random()*N,1,1)}
+ x.globalAlpha=1;
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=renderer.capabilities.getMaxAnisotropy();
+ return texCache[s.id]=t;
+}
+const stoneMat=new THREE.MeshPhysicalMaterial({roughness:.16,metalness:0,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:.38});
+const stoneMatRough=new THREE.MeshStandardMaterial({roughness:.75,metalness:0,envMapIntensity:.3});
+function applyStone(i){const t=graniteTex(window.STONES[i]);stoneMat.map=t;stoneMat.needsUpdate=true;const t2=t.clone();t2.repeat.set(2,2);t2.needsUpdate=true;stoneMatRough.map=t2;stoneMatRough.needsUpdate=true}
+applyStone(0);
+
+/* ---------- monument ---------- */
+const mon=new THREE.Group();scene.add(mon);
+const W=1.0,H=1.55,R=.5,D=.12;
+const sh=new THREE.Shape();sh.moveTo(-W/2,0);sh.lineTo(W/2,0);sh.lineTo(W/2,H);sh.absarc(0,H,R,0,Math.PI,false);sh.lineTo(-W/2,0);
+const stGeo=new THREE.ExtrudeGeometry(sh,{depth:D,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:4,curveSegments:64});
+stGeo.translate(0,0,-D/2);
+{const uv=stGeo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*.55+.5,uv.getY(i)*.55)}
+const stele=new THREE.Mesh(stGeo,stoneMat);stele.position.y=.27;stele.castShadow=stele.receiveShadow=true;mon.add(stele);
+const ped=new THREE.Mesh(new THREE.BoxGeometry(1.34,.27,.42),stoneMat);ped.position.y=.135;ped.castShadow=ped.receiveShadow=true;mon.add(ped);
+
+/* flower bed */
+const bed=new THREE.Group();mon.add(bed);
+const bw=1.6,bl=2.1,bh=.1,bt=.08;
+[[0,.21+bl-bt/2,bw,bt],[0,.21+bt/2,bw,bt]].forEach(([x,z,w,d])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,bh,d),stoneMat);m.position.set(x,bh/2,z);m.castShadow=m.receiveShadow=true;bed.add(m)});
+[-1,1].forEach(s=>{const m=new THREE.Mesh(new THREE.BoxGeometry(bt,bh,bl),stoneMat);m.position.set(s*(bw/2-bt/2),bh/2,bl/2+.21);m.castShadow=m.receiveShadow=true;bed.add(m)});
+const gravel=new THREE.Mesh(new THREE.PlaneGeometry(bw-bt*2,bl-bt),stoneMatRough);gravel.rotation.x=-Math.PI/2;gravel.position.set(0,.06,bl/2+.21);gravel.receiveShadow=true;bed.add(gravel);
+
+/* engraving */
+function engraveTex(){
+ const w=1024,h=2048,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+ x.strokeStyle=x.fillStyle="#e9d6a6";x.lineCap="round";
+ // ornament: koshkar muyiz curls
+ const cx=w/2,cy=360;x.lineWidth=9;
+ for(const s of[-1,1]){x.beginPath();x.moveTo(cx,cy+60);x.bezierCurveTo(cx+s*40,cy-10,cx+s*150,cy-40,cx+s*190,cy+30);x.bezierCurveTo(cx+s*220,cy+90,cx+s*150,cy+120,cx+s*120,cy+80);x.bezierCurveTo(cx+s*100,cy+55,cx+s*130,cy+35,cx+s*150,cy+55);x.stroke();
+  x.beginPath();x.moveTo(cx,cy+60);x.bezierCurveTo(cx+s*60,cy+140,cx+s*200,cy+150,cx+s*250,cy+100);x.stroke()}
+ x.beginPath();x.arc(cx,cy+60,12,0,7);x.fill();
+ // portrait oval frame
+ x.lineWidth=5;x.beginPath();x.ellipse(cx,cy+470,190,240,0,0,7);x.stroke();
+ x.globalAlpha=.18;x.beginPath();x.ellipse(cx,cy+470,180,230,0,0,7);x.fill();x.globalAlpha=1;
+ // text lines
+ const ys=[1210,1290,1400],ws=[520,440,330];x.lineWidth=14;
+ ys.forEach((y,i)=>{x.globalAlpha=i==2?.7:1;x.beginPath();x.moveTo(cx-ws[i]/2,y);x.lineTo(cx+ws[i]/2,y);x.stroke()});
+ x.globalAlpha=.55;x.lineWidth=6;[1520,1570,1620].forEach((y,i)=>{x.beginPath();x.moveTo(cx-260+i*30,y);x.lineTo(cx+260-i*30,y);x.stroke()});
+ x.globalAlpha=1;
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;
+}
+const engr=new THREE.Mesh(new THREE.PlaneGeometry(.92,1.84),new THREE.MeshStandardMaterial({map:engraveTex(),transparent:true,metalness:.85,roughness:.32,envMapIntensity:1.2,polygonOffset:true,polygonOffsetFactor:-2}));
+engr.position.set(0,.27+.92,D/2+.0135);mon.add(engr);
+
+/* floor */
+const floor=new THREE.Mesh(new THREE.CircleGeometry(14,64),new THREE.MeshStandardMaterial({color:0x0c0d0f,roughness:.42,metalness:.2,envMapIntensity:.2}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+
+/* lights */
+scene.add(new THREE.HemisphereLight(0x8a8f9a,0x050505,.12));
+const key=new THREE.SpotLight(0xffe2b0,0,16,Math.PI/9,.55,1.4);
+key.position.set(-1.6,6.5,2.4);key.target.position.set(0,.9,.3);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.radius=6;
+scene.add(key,key.target);
+const rim=new THREE.DirectionalLight(0x9fb4d8,0);rim.position.set(2.5,3,-4);scene.add(rim);
+const fill=new THREE.PointLight(0xffd9a0,0,6,2);fill.position.set(1.2,.6,2.2);scene.add(fill);
+
+/* volumetric beam */
+const beamH=7.4;
+const beamGeo=new THREE.ConeGeometry(2.0,beamH,64,1,true);beamGeo.translate(0,-beamH/2,0);
+const beamMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+ uniforms:{uColor:{value:new THREE.Color(0xffdcaa)},uOp:{value:0},uTime:{value:0}},
+ vertexShader:`varying vec3 vN;varying vec3 vV;varying float vY;varying vec3 vP;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=position;vY=position.y;vN=normalize(mat3(modelMatrix)*normal);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`uniform vec3 uColor;uniform float uOp;uniform float uTime;varying vec3 vN;varying vec3 vV;varying float vY;varying vec3 vP;
+ float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+ void main(){float edge=pow(abs(dot(normalize(vN),vV)),2.2);float t=clamp(-vY/${beamH.toFixed(1)},0.,1.);float fall=(1.-.7*t)*smoothstep(0.,.08,t)*smoothstep(1.,.88,t);
+ float a=atan(vP.x,vP.z);float flick=.75+.25*n(vec2(a*3.,vY*.6-uTime*.15));gl_FragColor=vec4(uColor,edge*fall*flick*uOp);}`});
+const beam=new THREE.Mesh(beamGeo,beamMat);beam.position.copy(key.position);beam.lookAt(key.target.position);beam.rotateX(-Math.PI/2);scene.add(beam);
+
+/* dust */
+const DN=reduce?400:1600,dp=new Float32Array(DN*3),ds=new Float32Array(DN);
+for(let i=0;i<DN;i++){dp[i*3]=(Math.random()-.5)*4.4;dp[i*3+1]=Math.random()*4.2;dp[i*3+2]=(Math.random()-.5)*3.6+.6;ds[i]=Math.random()}
+const dGeo=new THREE.BufferGeometry();dGeo.setAttribute("position",new THREE.BufferAttribute(dp,3));dGeo.setAttribute("seed",new THREE.BufferAttribute(ds,1));
+const dMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+ uniforms:{uTime:{value:0},uOp:{value:0},uPx:{value:renderer.getPixelRatio()},uL:{value:key.position},uT:{value:key.target.position}},
+ vertexShader:`attribute float seed;uniform float uTime;uniform float uPx;uniform vec3 uL;uniform vec3 uT;varying float vA;
+ void main(){vec3 p=position;float t=uTime*(.04+seed*.05);p.y=mod(p.y+t,4.2);p.x+=sin(uTime*.2+seed*40.)*.12;p.z+=cos(uTime*.17+seed*30.)*.1;
+ vec3 ax=normalize(uT-uL);vec3 d=p-uL;float along=dot(d,ax);float r=length(d-ax*along);float cone=tan(.27)*along;
+ vA=smoothstep(cone,cone*.35,r)*smoothstep(0.,1.5,along)*(.35+.65*seed);
+ vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=(1.2+seed*2.6)*uPx*(3./-mv.z);gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`uniform float uOp;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);gl_FragColor=vec4(1.,.9,.75,a*vA*uOp);}`});
+scene.add(new THREE.Points(dGeo,dMat));
+
+/* camera path driven by scroll */
+const K=[
+ {p:[2.1,1.6,4.6],t:[0,1.1,0]},
+ {p:[-2.2,1.25,3.4],t:[0,1.1,0]},
+ {p:[.35,1.4,2.3],t:[0,1.32,0]},
+ {p:[3.2,3.2,3.4],t:[0,.55,.8]},
+ {p:[-.9,1.5,5.6],t:[0,1.05,.3]}
+];
+const secs=[...document.querySelectorAll("[data-k]")];
+const mobile=()=>innerWidth<700;
+const cp=new THREE.Vector3(),ct=new THREE.Vector3(),tp=new THREE.Vector3(),tt=new THREE.Vector3();
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function target(){
+ const mid=scrollY+innerHeight*.5;let i=0;
+ for(let k=0;k<secs.length;k++){if(secs[k].offsetTop<=mid)i=k}
+ const s=secs[i],n=secs[Math.min(i+1,secs.length-1)];
+ const span=Math.max(1,n.offsetTop-s.offsetTop);let f=i==secs.length-1?0:Math.min(1,Math.max(0,(mid-s.offsetTop-s.offsetHeight*.5)/span*1.6));
+ f=ease(f);const a=K[i],b=K[Math.min(i+1,K.length-1)];
+ tp.set(...a.p).lerp(new THREE.Vector3(...b.p),f);tt.set(...a.t).lerp(new THREE.Vector3(...b.t),f);
+ if(mobile()){tp.multiplyScalar(1.2);tp.y+=.2;tt.y+=.2}
+}
+target();cp.copy(tp);ct.copy(tt);
+
+let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<700?44:34;if(w<700)camera.setViewOffset(w,h,0,h*.2,w,h);else camera.setViewOffset(w,h,-w*.17,0,w,h);camera.updateProjectionMatrix()}
+addEventListener("resize",resize);resize();
+
+/* stone switching with a soft light swell */
+let swell=0;
+addEventListener("stone",e=>{applyStone(e.detail);swell=1});
+
+/* intro */
+const t0=performance.now(),INTRO=reduce?0:2600;
+mon.position.y=reduce?0:-.25;
+let first=true;
+const clock=new THREE.Clock();
+function frame(){
+ const dt=Math.min(clock.getDelta(),.05),time=clock.elapsedTime;
+ const k=INTRO?Math.min(1,(performance.now()-t0)/INTRO):1,e=1-Math.pow(1-k,3);
+ mon.position.y=-.25*(1-e);
+ swell=Math.max(0,swell-dt*1.2);
+ key.intensity=(90+swell*35)*e;rim.intensity=1.4*e;fill.intensity=.9*e;
+ beamMat.uniforms.uOp.value=(.16+swell*.06)*e;beamMat.uniforms.uTime.value=time;
+ dMat.uniforms.uOp.value=e;dMat.uniforms.uTime.value=reduce?0:time;
+ target();
+ const lf=reduce?1:1-Math.pow(.0015,dt);
+ cp.lerp(tp,lf);ct.lerp(tt,lf);
+ camera.position.set(cp.x+mx*.35,cp.y-my*.2,cp.z);
+ camera.lookAt(ct);
+ renderer.render(scene,camera);
+ if(first){first=false;window.hideLoader()}
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
