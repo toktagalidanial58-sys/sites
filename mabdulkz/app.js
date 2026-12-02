@@ -198,7 +198,7 @@ $("#form").addEventListener("submit",function(e){
   if(ph.replace(/\D/g,"").length<10){$("#fpw").classList.add("err");fm.phone.focus();return}
   $("#fpw").classList.remove("err");
   var clean=function(s){return String(s||"").replace(/[<>]/g,"").trim().slice(0,600)};
-  var t="Здравствуйте! Заявка с сайта mabdulkz.com\n\n"+
+  var t="Здравствуйте! Заявка с сайта mabbulkz.com\n\n"+
     (clean(fm.name.value)?"Имя: "+clean(fm.name.value)+"\n":"")+
     "Телефон: "+ph+"\nУслуга: "+clean(fm.service.value)+
     (clean(fm.msg.value)?"\nЗадача: "+clean(fm.msg.value):"")+
