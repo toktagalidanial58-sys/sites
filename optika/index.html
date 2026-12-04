@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>KÖZ optics — салон оптики в Алматы</title>
+<meta name="description" content="Салон оптики в Алматы: проверка зрения за 15 минут, оправы, линзы с антибликом и фотохромные, очки по рецепту за 1 день. Запись в WhatsApp.">
+<meta name="theme-color" content="#f3f2ee">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/three.module.min.js">
+<style>
+@font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Lora;src:url(fonts/lora-italic.woff) format("woff");font-weight:400 700;font-style:italic;font-display:swap}
+:root{
+  --bg:#f3f2ee;--paper:#fbfaf7;--ink:#101214;--mute:#6d7176;--dim:#9a9ea2;--line:rgba(16,18,20,.1);
+  --acc:#2f4a6b;--tint:#c9d6e3;--warm:#b8875a;
+  --f:Manrope,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--s:Lora,Georgia,serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none;transition:opacity .8s var(--ease)}
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 70% 42%,#ffffff 0,rgba(255,255,255,0) 70%),radial-gradient(ellipse 80% 60% at 20% 100%,rgba(201,214,227,.35),transparent 70%)}
+main,header,footer{position:relative;z-index:2}
+
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity 1s var(--ease),visibility 0s 1s}
+#intro.off{opacity:0;visibility:hidden}
+#intro .bar{width:min(200px,50vw);height:1px;background:var(--line);overflow:hidden}
+#intro .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s var(--ease)}
+#intro p{margin:14px 0 0;font-size:12px;letter-spacing:.4em;color:var(--mute);text-align:center}
+
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:28px;padding:18px max(4vw,18px);padding-top:max(18px,env(safe-area-inset-top));transition:background .5s,backdrop-filter .5s,box-shadow .5s}
+header.solid{background:rgba(243,242,238,.8);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 0 var(--line)}
+.logo{font-weight:800;letter-spacing:.3em;font-size:16px;display:flex;align-items:baseline;gap:8px}
+.logo em{font:italic 400 16px var(--s);letter-spacing:0;color:var(--mute)}
+nav{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--mute)}
+nav a{transition:color .3s}nav a:hover{color:var(--ink)}
+.hbtn{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:700;transition:transform .4s var(--ease)}
+.hbtn:hover{transform:translateY(-1px)}
+@media(max-width:900px){nav{display:none}.hbtn{margin-left:auto}}
+
+.scene{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px max(5vw,20px) 80px}
+.copy{max-width:560px}
+.right .copy{margin-left:auto}
+h1,h2{font-weight:300;letter-spacing:-.04em;line-height:.98;margin:0;text-wrap:balance}
+h1{font-size:clamp(56px,8.4vw,136px)}
+h2{font-size:clamp(40px,5.6vw,88px)}
+h1 em,h2 em{font:italic 400 1em var(--s);letter-spacing:-.02em}
+.lead{font-size:clamp(17px,1.45vw,20px);color:#3c4045;margin:24px 0 0;max-width:31em}
+.kicker{font-size:13px;color:var(--mute);letter-spacing:.06em;margin:0 0 22px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:1px;background:var(--mute)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{position:relative;min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 26px;border-radius:99px;font-weight:700;font-size:15px;border:0;cursor:pointer;overflow:hidden;transition:transform .45s var(--ease),background .35s,border-color .35s}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease)}
+.btn.pri:hover::after{transform:translateX(120%)}
+.btn.sec{background:rgba(255,255,255,.55);color:var(--ink);border:1px solid rgba(16,18,20,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn.sec:hover{border-color:rgba(16,18,20,.45)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}
+.ln>span{display:block;transform:translateY(108%);transition:transform 1.2s var(--ease)}
+h1 .ln>span{white-space:nowrap}
+.in .ln>span,.ln.in>span{transform:none}
+.ln:nth-child(2)>span{transition-delay:.12s}
+
+.hero{position:relative}
+.facts{display:flex;flex-wrap:wrap;gap:34px;margin-top:52px;padding-top:22px;border-top:1px solid var(--line);max-width:560px}
+.facts div{font-size:13px;color:var(--mute);line-height:1.4}
+.facts b{display:block;color:var(--ink);font-size:26px;font-weight:300;letter-spacing:-.02em;margin-bottom:2px;white-space:nowrap}
+.swatch{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:13px;color:var(--mute)}
+.swatch button{width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px rgba(16,18,20,.18);cursor:pointer;transition:box-shadow .3s,transform .3s var(--ease)}
+.swatch button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);transform:scale(1.08)}
+.swatch button:nth-of-type(1){background:#111}
+.swatch button:nth-of-type(2){background:radial-gradient(circle at 30% 30%,#c98a4a,#5a2e14 60%,#2a150a)}
+.swatch button:nth-of-type(3){background:linear-gradient(135deg,#e9eef2,#b9c4cc)}
+.swatch button:nth-of-type(4){background:linear-gradient(135deg,#f3d58f,#b88a3c)}
+.swatch span{min-width:120px}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="intro" aria-hidden="true"><div><div class="bar"><i id="ibar"></i></div><p>KÖZ OPTICS</p></div></div>
+
+<header id="hdr">
+  <a class="logo" href="#top" aria-label="KÖZ optics — на главную">KÖZ <em>optics</em></a>
+  <nav aria-label="Разделы"><a href="#test">Проверка зрения</a><a href="#frames">Оправы</a><a href="#lenses">Линзы</a><a href="#reviews">Отзывы</a><a href="#book">Запись</a></nav>
+  <a class="hbtn" href="#book">Записаться</a>
+</header>
+
+<main id="top">
+  <section class="scene hero" data-stage="hero">
+    <div class="copy">
+      <p class="kicker rv">Салон оптики · Алматы</p>
+      <h1 class="rv"><span class="ln"><span>Видеть</span></span><span class="ln"><span><em>чётко</em></span></span></h1>
+      <p class="lead rv">Проверка зрения за 15 минут, очки по рецепту за один день и оправы, которые хочется носить, а не прятать.</p>
+      <div class="ctas rv">
+        <a class="btn pri" href="#book">Проверить зрение</a>
+        <a class="btn sec wa" data-msg="Здравствуйте! Хочу подобрать очки." href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Написать в WhatsApp</a>
+      </div>
+      <div class="swatch rv" role="group" aria-label="Цвет оправы"><button aria-pressed="true" data-mat="black" aria-label="Чёрный ацетат"></button><button aria-pressed="false" data-mat="tortoise" aria-label="Черепаховый"></button><button aria-pressed="false" data-mat="crystal" aria-label="Прозрачный"></button><button aria-pressed="false" data-mat="gold" aria-label="Золото"></button><span id="matname">Чёрный ацетат</span></div>
+      <div class="facts rv">
+        <div><b>15 мин</b>проверка зрения</div>
+        <div><b>1 день</b>очки по рецепту</div>
+        <div><b>600+</b>оправ в салоне</div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+  .test{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);width:100%;max-width:1200px;margin:0 auto;align-items:center}
+  .chart{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(26px,4vw,48px) 20px;text-align:center;box-shadow:0 30px 80px -40px rgba(16,18,20,.35);overflow:hidden}
+  .rows{font-weight:700;letter-spacing:.32em;line-height:1.25;transition:filter .25s linear;user-select:none}
+  .rows div:nth-child(1){font-size:clamp(54px,7vw,80px)}
+  .rows div:nth-child(2){font-size:clamp(38px,5vw,56px)}
+  .rows div:nth-child(3){font-size:clamp(28px,3.6vw,40px)}
+  .rows div:nth-child(4){font-size:clamp(21px,2.6vw,29px)}
+  .rows div:nth-child(5){font-size:clamp(16px,2vw,21px)}
+  .rows div:nth-child(6){font-size:clamp(13px,1.5vw,15px)}
+  .lensmark{position:absolute;top:14px;right:16px;font-size:12px;color:var(--mute);letter-spacing:.08em}
+  .dial{margin-top:28px}
+  .dial label{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:10px}
+  .dial output{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:44px;background:transparent;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ink) var(--p,0%),rgba(16,18,20,.12) var(--p,0%))}
+  input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(16,18,20,.12)}
+  input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--ink)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ink);border:4px solid var(--paper);box-shadow:0 2px 10px rgba(0,0,0,.25);margin-top:-11px}
+  input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--paper)}
+  .verdict{margin-top:14px;font-size:15px;color:#3c4045;min-height:3em}
+  @media(max-width:860px){.test{grid-template-columns:1fr}}
+  </style>
+  <section class="scene" id="test" data-stage="test" data-fade="1">
+    <div class="test">
+      <div>
+        <p class="kicker rv">Проверка зрения</p>
+        <h2 class="rv"><span class="ln"><span>Так видит мир</span></span><span class="ln"><span><em>без очков</em></span></span></h2>
+        <p class="lead rv">Многие годами живут с размытой картинкой и думают, что это нормально. Подвигайте ползунок: так работает правильно подобранная линза.</p>
+        <div class="dial rv">
+          <label for="dio"><span>Сила линзы</span><output id="dout">0.00</output></label>
+          <input id="dio" type="range" min="0" max="100" value="0" aria-describedby="verdict">
+          <p class="verdict" id="verdict"></p>
+        </div>
+        <div class="ctas rv"><a class="btn pri" href="#book">Записаться на проверку</a></div>
+      </div>
+      <div class="chart rv" aria-hidden="true">
+        <span class="lensmark" id="lmark">БЕЗ ОЧКОВ</span>
+        <div class="rows" id="rows"><div>Ш Б</div><div>М Н К</div><div>Ы М Б Ш</div><div>Б Ы Н К М</div><div>И Н Ш М К</div><div>Н К И Б М Ш</div></div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+  .wrap{width:100%;max-width:1200px;margin:0 auto}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+  .filters button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.6);cursor:pointer;font-size:14px;font-weight:600;color:#3c4045;transition:all .35s var(--ease)}
+  .filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .fr{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+  .fr:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(16,18,20,.4)}
+  .fr svg{width:100%;height:92px;margin:6px 0 14px}
+  .fr b{font-size:17px}
+  .fr span{font-size:13.5px;color:var(--mute)}
+  .fr .p{margin-top:8px;font-size:15px;font-weight:700}
+  .fr .p small{font-weight:400;color:var(--mute)}
+  .fr[hidden]{display:none}
+  @media(max-width:1020px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.grid{grid-template-columns:1fr}}
+  </style>
+  <section class="scene" id="frames" data-stage="frames" data-fade="1">
+    <div class="wrap">
+      <p class="kicker rv">Оправы</p>
+      <h2 class="rv"><span class="ln"><span>Найдите свою</span></span><span class="ln"><span><em>форму</em></span></span></h2>
+      <div class="filters rv" role="group" aria-label="Фильтр оправ">
+        <button aria-pressed="true" data-f="all">Все</button><button aria-pressed="false" data-f="w">Женские</button><button aria-pressed="false" data-f="m">Мужские</button><button aria-pressed="false" data-f="k">Детские</button><button aria-pressed="false" data-f="s">Солнцезащитные</button>
+      </div>
+      <div class="grid rv" id="grid"></div>
+    </div>
+  </section>
+
+  <style>
+  .lens{list-style:none;padding:0;margin:36px 0 0;max-width:560px}
+  .lens li{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:18px 0;border-top:1px solid var(--line);cursor:pointer;transition:padding .4s var(--ease)}
+  .lens li:last-child{border-bottom:1px solid var(--line)}
+  .lens li b{font-size:17px}
+  .lens li i{font-style:normal;font-weight:700;white-space:nowrap}
+  .lens li span{grid-column:1/-1;font-size:15px;color:var(--mute);line-height:1.5}
+  .lens li.on{padding-left:14px;border-left:2px solid var(--ink)}
+  </style>
+  <section class="scene right" id="lenses" data-stage="lenses">
+    <div class="copy">
+      <p class="kicker rv">Линзы</p>
+      <h2 class="rv"><span class="ln"><span>Линзы, которые</span></span><span class="ln"><span><em>думают за вас</em></span></span></h2>
+      <ul class="lens rv" id="lens">
+        <li data-t="0" class="on"><b>Однофокальные</b><i>от 9 000 ₸</i><span>Для зрения вдаль или вблизи. Тонкие, лёгкие, с защитой от царапин.</span></li>
+        <li data-t="1"><b>Антиблик и защита от экранов</b><i>от 15 000 ₸</i><span>Меньше устают глаза за компьютером и телефоном, нет бликов в фото.</span></li>
+        <li data-t="2"><b>Фотохромные «хамелеон»</b><i>от 28 000 ₸</i><span>Темнеют на солнце и светлеют в помещении. Одни очки вместо двух.</span></li>
+        <li data-t="3"><b>Прогрессивные</b><i>от 45 000 ₸</i><span>Вдаль, на средней дистанции и вблизи в одной линзе, без смены очков.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <style>
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
+  .st{background:rgba(251,250,247,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:26px 22px}
+  .st em{font:italic 400 30px var(--s);color:var(--acc);display:block;margin-bottom:18px}
+  .st b{display:block;font-size:17px;margin-bottom:6px}
+  .st span{font-size:14.5px;color:var(--mute);line-height:1.55}
+  @media(max-width:1020px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+  </style>
+  <section class="scene" data-stage="steps" data-fade=".6">
+    <div class="wrap">
+      <p class="kicker rv">Как это работает</p>
+      <h2 class="rv"><span class="ln"><span>От проверки</span></span><span class="ln"><span><em>до готовых очков</em></span></span></h2>
+      <div class="steps rv">
+        <div class="st"><em>1</em><b>Проверка зрения</b><span>15 минут на современном оборудовании. Бесплатно при заказе очков.</span></div>
+        <div class="st"><em>2</em><b>Подбор оправы</b><span>Подскажем форму под лицо и стиль, можно примерить всё, что понравится.</span></div>
+        <div class="st"><em>3</em><b>Изготовление</b><span>Линзы в оправу ставим в своей мастерской, обычно за один день.</span></div>
+        <div class="st"><em>4</em><b>Подгонка</b><span>Настроим посадку, чтобы очки не давили и не сползали. Подтяжка бесплатно.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+  .revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+  .rev{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 26px;display:flex;flex-direction:column;gap:18px}
+  .rev q{font:italic 400 19px/1.5 var(--s);quotes:none;flex:1;color:#24272b}
+  .rev div{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+  .stars{letter-spacing:.15em;color:var(--ink)}
+  @media(max-width:900px){.revs{grid-template-columns:1fr}}
+  </style>
+  <section class="scene" id="reviews" data-stage="reviews" data-fade="1">
+    <div class="wrap">
+      <p class="kicker rv">Отзывы</p>
+      <h2 class="rv"><span class="ln"><span>Им уже</span></span><span class="ln"><span><em>стало чётче</em></span></span></h2>
+      <div class="revs rv">
+        <div class="rev"><q>Проверили зрение за 15 минут, помогли выбрать оправу под лицо. Очки забрала на следующий день, голова больше не болит после работы.</q><div><span>Айгерим</span><span class="stars">★★★★★</span></div></div>
+        <div class="rev"><q>Взял фотохромные линзы. На улице темнеют, в офисе прозрачные, вторые очки больше не нужны. Цены назвали сразу, без сюрпризов.</q><div><span>Руслан</span><span class="stars">★★★★★</span></div></div>
+        <div class="rev"><q>Подобрали сыну детскую оправу, которая не ломается. Он сам выбирал цвет и теперь носит очки без капризов.</q><div><span>Алия</span><span class="stars">★★★★★</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+  .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);width:100%;max-width:1200px;margin:0 auto;align-items:start}
+  form{display:grid;gap:14px;padding:clamp(22px,3vw,36px);border:1px solid var(--line);border-radius:24px;background:var(--paper);box-shadow:0 30px 80px -50px rgba(16,18,20,.4)}
+  .grp p{margin:0 0 8px;font-size:13px;color:var(--mute)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px;font-weight:600;color:#3c4045;transition:all .35s var(--ease)}
+  .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+  input:not([type=range]),select{min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:16px;color:var(--ink);width:100%}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236d7176' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+  input:focus,select:focus{outline:0;border-color:var(--ink)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  form .btn{width:100%;margin-top:6px}
+  .consent{font-size:12.5px;color:var(--dim);margin:2px 0 0;line-height:1.5}
+  .cinfo{display:grid;gap:20px;margin-top:38px}
+  .cinfo div{border-top:1px solid var(--line);padding-top:14px}
+  .cinfo span{font-size:13px;color:var(--mute);display:block}
+  .cinfo b{font-size:20px;font-weight:400}
+  @media(max-width:860px){.contact{grid-template-columns:1fr}}
+  @media(max-width:420px){.two{grid-template-columns:1fr}}
+  footer{padding:40px max(5vw,20px) calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;font-size:13px;color:var(--mute);background:var(--bg)}
+  .fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);box-shadow:0 12px 40px rgba(0,0,0,.25);transform:scale(0);transition:transform .6s var(--ease)}
+  .fab.on{transform:scale(1)}
+  .fab svg{width:26px;height:26px}
+  @media(max-width:820px){
+    .scene{padding:96px 20px 64px}
+    .hero{min-height:0;align-items:flex-start;padding-top:44svh}
+    h1{font-size:clamp(56px,17vw,92px)}
+    .facts{gap:22px;margin-top:32px}.facts b{font-size:22px}
+    .right .copy,.copy{margin:0;max-width:none}
+    #lenses{padding-top:44svh;align-items:flex-start}
+  }
+  </style>
+  <section class="scene" id="book" data-stage="book" data-fade="1">
+    <div class="contact">
+      <div>
+        <p class="kicker rv">Запись</p>
+        <h2 class="rv"><span class="ln"><span>Запишитесь</span></span><span class="ln"><span><em>за минуту</em></span></span></h2>
+        <p class="lead rv">Оставьте заявку, и она придёт в WhatsApp салона. Подтвердим время и напомним за день.</p>
+        <div class="cinfo rv">
+          <div><span>Адрес</span><b>Алматы, адрес вашего салона</b></div>
+          <div><span>Режим работы</span><b>Ежедневно, 10:00–20:00</b></div>
+          <div><span>Телефон</span><b><a href="tel:+77000000000">+7 700 000 00 00</a></b></div>
+        </div>
+      </div>
+      <form id="form" class="rv" novalidate>
+        <div class="grp"><p>Что нужно</p><div class="chips" data-name="svc"><button type="button" aria-pressed="true">Проверка зрения</button><button type="button" aria-pressed="false">Подбор оправы</button><button type="button" aria-pressed="false">Контактные линзы</button><button type="button" aria-pressed="false">Ремонт очков</button></div></div>
+        <div class="two">
+          <label>Ваше имя<input name="name" autocomplete="given-name" required maxlength="40" placeholder="Как к вам обращаться"></label>
+          <label>Когда удобно<select name="when"><option>Сегодня</option><option>Завтра</option><option>На этой неделе</option></select></label>
+        </div>
+        <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="+7 ___ ___ __ __"></label>
+        <button class="btn pri" type="submit">Отправить в WhatsApp</button>
+        <p class="consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><span>© KÖZ optics, Алматы</span><span>Демо-версия сайта: название, цены и отзывы указаны для примера</span></footer>
+<a class="fab wa" id="fab" href="#" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a>
+
+<script>
+{
+const WA='77000000000';
+const waUrl=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+document.querySelectorAll('a.wa').forEach(a=>{a.href=waUrl(a.dataset.msg||'Здравствуйте! Хочу записаться в оптику.')});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const hdr=document.getElementById('hdr'),fab=document.getElementById('fab');
+const onScroll=()=>{hdr.classList.toggle('solid',scrollY>40);fab.classList.toggle('on',scrollY>innerHeight*.8)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* цвет оправы */
+const MN={black:'Чёрный ацетат',tortoise:'Черепаховый',crystal:'Прозрачный',gold:'Золото'};
+const sw=[...document.querySelectorAll('.swatch button')];
+sw.forEach(b=>b.addEventListener('click',()=>{sw.forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('matname').textContent=MN[b.dataset.mat];window.__mat=b.dataset.mat;dispatchEvent(new Event('framemat'))}));
+
+/* проверка зрения */
+const dio=document.getElementById('dio'),rows=document.getElementById('rows'),dout=document.getElementById('dout'),ver=document.getElementById('verdict'),lm=document.getElementById('lmark');
+const NEED=-2.5;
+function vis(){const p=+dio.value,d=NEED*p/100,blur=Math.abs(d-NEED)*2.4;
+  rows.style.filter='blur('+blur.toFixed(2)+'px)';dout.textContent=(d===0?'0.00':d.toFixed(2));dio.style.setProperty('--p',p+'%');
+  lm.textContent=p<3?'БЕЗ ОЧКОВ':p>97?'ЛИНЗА −2.50':'ПОДБОР ЛИНЗЫ';
+  ver.textContent=p<3?'Так видит человек с близорукостью −2.5: нижние строки сливаются.':p>97?'Линза подобрана: видны даже нижние строки. Так выглядит хорошее зрение.':'Чем точнее линза, тем чётче строки. У нас подбирают с точностью до 0.25.'}
+dio.addEventListener('input',vis);vis();
+
+/* оправы */
+const svgs={
+ round:'<svg viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-width="5"><circle cx="58" cy="44" r="30"/><circle cx="142" cy="44" r="30"/><path d="M88 40q12-9 24 0M28 38L8 32M172 38l20-6"/></svg>',
+ cat:'<svg viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-width="5"><path d="M22 30q8-12 40-12t32 18q-4 30-34 30T22 30zM178 30q-8-12-40-12t-32 18q4 30 34 30t38-36z"/><path d="M94 36q6-5 12 0"/></svg>',
+ square:'<svg viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-width="5"><rect x="24" y="18" width="64" height="48" rx="10"/><rect x="112" y="18" width="64" height="48" rx="10"/><path d="M88 36q12-8 24 0M24 30L6 26M176 30l18-4"/></svg>',
+ avi:'<svg viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-width="4"><path d="M26 22h58q6 0 6 8 0 26-28 36-30 2-38-24-2-20 2-20zM174 22h-58q-6 0-6 8 0 26 28 36 30 2 38-24 2-20-2-20z"/><path d="M90 26h20M90 20h20"/></svg>',
+ kid:'<svg viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><rect x="30" y="20" width="56" height="46" rx="22"/><rect x="114" y="20" width="56" height="46" rx="22"/><path d="M86 38q14-8 28 0"/></svg>'
+};
+const FR=[
+ ['Classic Round','Ацетат, Италия','w m','round','от 24 000 ₸'],
+ ['Cat Eye Noir','Ацетат, ручная полировка','w','cat','от 32 000 ₸'],
+ ['Urban Square','Лёгкий TR-90','m','square','от 18 000 ₸'],
+ ['Titan Aviator','Титан, 12 грамм','m s','avi','от 45 000 ₸'],
+ ['Kids Flex','Гнётся и не ломается','k','kid','от 12 000 ₸'],
+ ['Sun Cat','Поляризация UV400','w s','cat','от 28 000 ₸'],
+ ['Office Square','Для работы за экраном','w m','square','от 21 000 ₸'],
+ ['Kids Round','Мягкие заушники','k','round','от 11 000 ₸']
+];
+const grid=document.getElementById('grid');
+grid.innerHTML=FR.map(f=>`<div class="fr" data-t="${f[2]}">${svgs[f[3]]}<b>${f[0]}</b><span>${f[1]}</span><div class="p"><small>оправа </small>${f[4]}</div></div>`).join('');
+const fb=[...document.querySelectorAll('.filters button')];
+fb.forEach(b=>b.addEventListener('click',()=>{fb.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;grid.querySelectorAll('.fr').forEach(c=>c.hidden=!(f==='all'||c.dataset.t.split(' ').includes(f)))}));
+
+/* линзы: выбор типа меняет тонировку 3D-очков */
+const lis=[...document.querySelectorAll('#lens li')];
+lis.forEach(li=>li.addEventListener('click',()=>{lis.forEach(x=>x.classList.toggle('on',x===li));window.__lens=+li.dataset.t;dispatchEvent(new Event('lensmode'))}));
+
+/* форма → WhatsApp */
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+const form=document.getElementById('form'),ph=form.phone;
+ph.addEventListener('input',()=>{let d=ph.value.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(d&&!d.startsWith('7'))d='7'+d;d=d.slice(0,11);let s='+7';if(d.length>1)s+=' '+d.slice(1,4);if(d.length>4)s+=' '+d.slice(4,7);if(d.length>7)s+=' '+d.slice(7,9);if(d.length>9)s+=' '+d.slice(9,11);ph.value=d?s:''});
+const clean=v=>v.replace(/[<>]/g,'').trim().slice(0,60);
+form.addEventListener('submit',e=>{e.preventDefault();
+  const name=clean(form.name.value),phone=ph.value.replace(/\D/g,'');
+  if(!name){form.name.focus();return}
+  if(phone.length!==11){ph.focus();return}
+  const svc=form.querySelector('[data-name=svc] [aria-pressed=true]').textContent;
+  window.open(waUrl('Здравствуйте! Хочу записаться.\nУслуга: '+svc+'\nКогда: '+form.when.value+'\nИмя: '+name+'\nТелефон: +'+phone),'_blank','noopener');
+});
+
+const ib=document.getElementById('ibar');ib.style.width='35%';
+window.__introDone=()=>{ib.style.width='100%';setTimeout(()=>document.getElementById('intro').classList.add('off'),350)};
+setTimeout(()=>window.__introDone&&window.__introDone(),4500);
+}
+</script>
+<script type="module" src="js/scene.js"></script>
+</body>
+</html>
