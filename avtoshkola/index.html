@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VECTOR — автошкола в Алматы. Уверенность за рулём</title>
+<meta name="description" content="Автошкола VECTOR в Алматы: категории A, B, BE, C, обучение на АКПП и МКПП, восстановление навыков вождения, подготовка к экзамену в спецЦОН. Спокойные инструкторы и фиксированная цена.">
+<meta name="theme-color" content="#050506">
+<meta property="og:title" content="VECTOR — автошкола в Алматы">
+<meta property="og:description" content="Учим водить, а не просто сдавать. Спокойные инструкторы, фиксированная цена, пробный урок.">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="models/car.glb" as="fetch" crossorigin>
+<style>
+@font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --bg:#050506;--ink:#eceef0;--mute:#8b9096;--dim:#5b6066;--line:rgba(236,238,240,.1);--line2:rgba(236,238,240,.18);
+  --glass:rgba(12,13,15,.58);--amber:#f2b24c;--ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(20px,4.2vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{overflow-x:hidden;font-size:16px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;background:none;border:0}
+::selection{background:var(--amber);color:#000}
+img{display:block;max-width:100%}
+
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+html.no-gl #gl{display:none}
+html.no-gl body{background:radial-gradient(80% 60% at 70% 30%,#1a1d22 0%,#050506 70%) fixed}
+
+main{position:relative;z-index:3}
+
+/* прелоадер */
+.pre{position:fixed;inset:0;z-index:100;background:#030304;display:grid;place-items:center}
+.pre-in{width:min(360px,72vw)}
+.pre-logo{display:flex;justify-content:space-between;font-weight:300;letter-spacing:.5em;font-size:13px;color:var(--mute)}
+.pre-bar{height:1px;background:var(--line);margin:18px 0 12px;overflow:hidden}
+.pre-bar i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.pre-meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.pre-pct{font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* курсор */
+.c-dot,.c-ring{position:fixed;left:0;top:0;z-index:200;pointer-events:none;display:none}
+.has-cursor .c-dot,.has-cursor .c-ring{display:block}
+.has-cursor,.has-cursor a,.has-cursor button,.has-cursor [data-drag]{cursor:none}
+.c-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--ink)}
+.c-ring{width:38px;height:38px;margin:-19px 0 0 -19px}
+.c-ring::before{content:"";position:absolute;inset:0;border:1px solid rgba(236,238,240,.45);border-radius:50%;transition:transform .5s var(--ease),border-color .3s,background .3s}
+.c-ring.hover::before{transform:scale(1.7);border-color:var(--amber);background:rgba(242,178,76,.06)}
+.c-ring.down::before{transform:scale(.8)}
+.c-ring::after{content:"⟷";position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--ink);opacity:0;transition:opacity .3s}
+.c-ring.drag::before{transform:scale(2.1);border-color:var(--ink)}
+.c-ring.drag::after{opacity:1}
+
+/* навигация */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);transition:background .5s,padding .5s var(--ease),border-color .5s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(5,5,6,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-top:14px;padding-bottom:14px;border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.42em;font-size:14px}
+.logo svg{width:26px;height:26px}
+.logo small{font-weight:400;letter-spacing:.2em;font-size:10px;color:var(--mute);display:block;margin-top:2px}
+.nav-links{display:flex;gap:30px;font-size:13px;color:var(--mute)}
+.nav-links a{position:relative;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
+.nav-links a:hover,.nav-links a.on{color:var(--ink)}
+.nav-links a:hover::after,.nav-links a.on::after{transform:scaleX(1);transform-origin:left}
+.nav-r{display:flex;align-items:center;gap:18px}
+.nav-tel{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger i{position:absolute;left:11px;right:11px;height:1px;background:var(--ink);transition:transform .5s var(--ease),top .5s var(--ease)}
+.burger i:first-child{top:18px}.burger i:last-child{top:25px}
+.menu-open .burger i:first-child{top:22px;transform:rotate(45deg)}
+.menu-open .burger i:last-child{top:22px;transform:rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:45;background:rgba(5,5,6,.96);display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);gap:6px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.mmenu a{font-size:32px;font-weight:300;letter-spacing:-.02em;padding:6px 0;transform:translateY(20px);transition:transform .7s var(--ease)}
+.menu-open .mmenu{opacity:1;visibility:visible}
+.menu-open .mmenu a{transform:none}
+
+/* кнопки */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 30px;border-radius:99px;font-size:14px;font-weight:600;letter-spacing:.02em;overflow:hidden;isolation:isolate;transition:color .5s var(--ease);cursor:pointer;white-space:nowrap}
+.btn span{position:relative;z-index:1;display:inline-flex;align-items:center;gap:12px}
+.btn-p{background:var(--ink);color:#050506}
+.btn-p::before{content:"";position:absolute;inset:0;background:var(--amber);border-radius:inherit;transform:translateY(101%);transition:transform .6s var(--ease);z-index:0}
+.btn-p:hover::before{transform:none}
+.btn-g{border:1px solid var(--line2);color:var(--ink)}
+.btn-g::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease);z-index:0}
+.btn-g:hover{color:#050506}.btn-g:hover::before{transform:none}
+.btn-s{min-height:42px;padding:0 20px;font-size:13px}
+.arr{width:14px;height:14px;transition:transform .5s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* общая сетка секций */
+section{position:relative;min-height:100vh;padding:clamp(110px,14vh,160px) var(--pad);display:flex;align-items:center}
+.wrap{width:100%;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.l{grid-column:1/span 5}.r{grid-column:8/span 5}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--mute);margin-bottom:28px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--amber)}
+.eyebrow b{color:var(--ink);font-weight:600}
+h1,h2{font-weight:300;letter-spacing:-.035em;line-height:1.02}
+h1{font-size:clamp(46px,7.4vw,128px)}
+h2{font-size:clamp(36px,4.6vw,76px)}
+h1 em,h2 em{font-style:normal;font-weight:700}
+.line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.line>span{display:block}
+.lead{font-size:clamp(16px,1.25vw,19px);color:#b7bcc1;max-width:520px;margin-top:28px;line-height:1.65}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid var(--line);border-radius:20px}
+
+/* hero */
+.hero{min-height:100vh;align-items:flex-end;padding-bottom:clamp(48px,9vh,96px)}
+.hero .wrap{align-items:end}
+.hero-l{grid-column:1/span 8}
+.hero-r{grid-column:9/span 4;justify-self:end;text-align:right}
+.hero-cta{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
+.hero-meta{display:grid;gap:18px;font-size:13px;color:var(--mute)}
+.hero-meta b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+.scroll-hint i{width:1px;height:46px;background:linear-gradient(var(--ink),transparent);animation:hint 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes hint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* about */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:44px}
+.stat{background:rgba(8,9,10,.72);padding:24px 24px 22px;backdrop-filter:blur(10px)}
+.stat b{display:block;font-size:clamp(32px,3vw,46px);font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+.pillars{margin-top:34px;display:grid;gap:0}
+.pillar{display:grid;grid-template-columns:42px 1fr;gap:6px 14px;padding:18px 0;border-top:1px solid var(--line)}
+.pillar i{font-style:normal;font-size:12px;color:var(--amber);letter-spacing:.1em;padding-top:3px}
+.pillar b{font-weight:600}
+.pillar p{grid-column:2;color:var(--mute);font-size:14px}
+
+/* курсы */
+.courses .r{grid-column:7/span 6}
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px}
+.card{position:relative;padding:26px 24px 24px;overflow:hidden;transform-style:preserve-3d;transition:border-color .5s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(236,238,240,.08),transparent 45%);opacity:0;transition:opacity .5s;pointer-events:none}
+.card:hover{border-color:var(--line2)}
+.card:hover::before{opacity:1}
+.cat{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.cat b{font-size:40px;font-weight:200;letter-spacing:-.04em;line-height:1}
+.cat span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.card h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.card p{font-size:14px;color:var(--mute);line-height:1.55}
+.card .meta{display:flex;gap:14px;margin-top:16px;font-size:12px;color:#aeb3b8}
+.card .meta i{font-style:normal;padding:5px 10px;border:1px solid var(--line);border-radius:99px}
+.card.wide{grid-column:span 2;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}
+.tag{display:inline-block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#050506;background:var(--amber);padding:4px 9px;border-radius:99px;margin-bottom:12px;font-weight:700}
+
+/* инструкторы */
+.instructors .r{grid-column:7/span 6}
+.igrid{display:grid;gap:14px;margin-top:40px}
+.inst{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:20px;padding:20px 22px}
+.ava{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-weight:300;font-size:24px;letter-spacing:.04em;background:conic-gradient(from 210deg,#2a2d32,#0d0e10,#3a3e44,#0d0e10,#2a2d32);border:1px solid var(--line2);position:relative}
+.ava::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid transparent;border-top-color:var(--amber);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.inst h3{font-size:17px;font-weight:600}
+.inst p{font-size:13px;color:var(--mute)}
+.inst .xp{text-align:right}
+.inst .xp b{display:block;font-size:30px;font-weight:200;line-height:1}
+.inst .xp span{font-size:11px;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
+.promise{margin-top:22px;padding:22px 24px;border-left:1px solid var(--amber);background:linear-gradient(90deg,rgba(242,178,76,.06),transparent);font-size:15px;color:#c8ccd0}
+
+/* автопарк */
+.fleet .wrap{align-items:center}
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.spec{padding:18px 0;border-bottom:1px solid var(--line)}
+.spec:nth-child(odd){padding-right:16px;border-right:1px solid var(--line)}
+.spec:nth-child(even){padding-left:20px}
+.spec span{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.spec b{font-weight:500;font-size:15px}
+.configurator{margin-top:30px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.swatches{display:flex;gap:10px}
+.swatch{width:38px;height:38px;border-radius:50%;cursor:pointer;position:relative;border:1px solid var(--line2);transition:transform .5s var(--ease)}
+.swatch::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--ink);opacity:0;transform:scale(.8);transition:all .5s var(--ease)}
+.swatch[aria-pressed=true]::after{opacity:1;transform:none}
+.swatch:hover{transform:scale(1.08)}
+.swatch-name{font-size:13px;color:var(--mute)}
+.swatch-name::before{content:"Цвет — ";color:var(--dim)}
+.dragzone{grid-column:7/span 6;align-self:stretch;min-height:60vh;display:flex;align-items:flex-end;justify-content:center;touch-action:pan-y;user-select:none}
+.dragzone span{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:12px}
+.dragzone span::before,.dragzone span::after{content:"";width:40px;height:1px;background:var(--line2)}
+
+/* процесс */
+.process{flex-direction:column;justify-content:flex-end;align-items:stretch;min-height:150vh}
+.process-head{max-width:640px;margin-bottom:56px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line2)}
+.steps-fill{position:absolute;left:0;top:0;height:1px;width:100%;background:var(--amber);transform-origin:left;transform:scaleX(0)}
+.step{padding:26px 18px 22px 0;position:relative}
+.step::before{content:"";position:absolute;left:0;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--ink)}
+.step i{font-style:normal;display:block;font-size:12px;color:var(--amber);letter-spacing:.14em;margin-bottom:12px}
+.step h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.step p{font-size:14px;color:var(--mute)}
+.process .glass{padding:30px 28px 10px}
+
+/* отзывы */
+.reviews .r{grid-column:7/span 6;overflow:hidden}
+.rev-view{overflow:hidden;margin-top:40px}
+.rev-track{display:flex;gap:16px}
+.rev{flex:0 0 100%;padding:34px 32px 30px}
+.rev q{display:block;font-size:clamp(19px,1.7vw,24px);font-weight:300;line-height:1.5;letter-spacing:-.01em;quotes:"«" "»"}
+.rev-by{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.rev-by b{color:var(--ink);font-weight:600;display:block;font-size:15px}
+.stars{color:var(--amber);letter-spacing:.2em}
+.rev-ctrl{display:flex;align-items:center;gap:14px;margin-top:22px}
+.rbtn{width:52px;height:52px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;cursor:pointer;transition:background .4s,color .4s}
+.rbtn:hover{background:var(--ink);color:#050506}
+.rev-count{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:8px}
+.note{font-size:11px;color:var(--dim);margin-top:14px;letter-spacing:.04em}
+
+/* тарифы */
+.pricing{flex-direction:column;align-items:stretch;justify-content:center}
+.pricing-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.gearbox{display:inline-flex;padding:5px;border:1px solid var(--line2);border-radius:99px;position:relative;background:rgba(8,9,10,.6);backdrop-filter:blur(10px)}
+.gearbox button{position:relative;z-index:1;min-height:42px;padding:0 22px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;color:var(--mute);transition:color .4s}
+.gearbox button[aria-pressed=true]{color:#050506}
+.gearbox::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:99px;background:var(--ink);transition:transform .6s var(--ease)}
+.gearbox[data-box=mt]::before{transform:translateX(100%)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plan{padding:32px 30px 30px;display:flex;flex-direction:column}
+.plan.hot{border-color:rgba(242,178,76,.45);background:linear-gradient(180deg,rgba(242,178,76,.07),rgba(12,13,15,.62) 40%)}
+.plan h3{font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--mute)}
+.plan .price{margin:22px 0 4px;font-size:clamp(38px,3.4vw,52px);font-weight:200;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.plan .price small{font-size:18px;margin-left:6px;color:var(--mute)}
+.plan .per{font-size:13px;color:var(--dim)}
+.plan ul{list-style:none;margin:26px 0 30px;display:grid;gap:12px;font-size:14px;color:#c2c6ca;flex:1}
+.plan li{display:grid;grid-template-columns:18px 1fr;gap:10px}
+.plan li::before{content:"";width:10px;height:6px;border-left:1px solid var(--amber);border-bottom:1px solid var(--amber);transform:rotate(-45deg);margin-top:7px}
+.plan .btn{width:100%}
+.price-note{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:var(--mute)}
+.price-note span::before{content:"— ";color:var(--amber)}
+
+/* контакты */
+.contact .l{grid-column:1/span 5}
+.form{padding:34px 32px 30px;margin-top:40px;position:relative}
+.field{position:relative;margin-bottom:16px}
+.field input,.field select{width:100%;height:58px;padding:22px 18px 6px;border:1px solid var(--line2);border-radius:14px;background:rgba(5,5,6,.4);outline:none;transition:border-color .4s;appearance:none;-webkit-appearance:none}
+.field select{padding-top:20px}
+.field select option{background:#0c0d0f}
+.field label{position:absolute;left:19px;top:19px;font-size:15px;color:var(--mute);pointer-events:none;transition:all .4s var(--ease);transform-origin:left}
+.field input:focus,.field select:focus{border-color:var(--ink)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,.field select+label{top:8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.field.sel::after{content:"";position:absolute;right:20px;top:25px;width:7px;height:7px;border-right:1px solid var(--mute);border-bottom:1px solid var(--mute);transform:rotate(45deg);pointer-events:none}
+.field.err input{border-color:#e5484d}
+.field.err::before{content:"Проверьте поле";position:absolute;right:16px;top:8px;font-size:11px;color:#e5484d}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .btn{width:100%;margin-top:6px}
+.consent{font-size:12px;color:var(--dim);margin-top:14px;line-height:1.5}
+.form .done{display:none;text-align:center;padding:30px 0}
+.form.sent .fields{display:none}.form.sent .done{display:block}
+.done b{display:block;font-size:24px;font-weight:300;margin-bottom:8px}
+.contacts{grid-column:8/span 5;align-self:end;display:grid;gap:0}
+.ci{display:grid;grid-template-columns:120px 1fr;padding:18px 0;border-top:1px solid var(--line);font-size:15px}
+.ci span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+.ci a{transition:color .3s}.ci a:hover{color:var(--amber)}
+
+footer{position:relative;z-index:3;padding:40px var(--pad) 34px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--dim);background:rgba(5,5,6,.8);backdrop-filter:blur(10px)}
+
+/* рельс прогресса и приборы */
+.rail{position:fixed;right:calc(var(--pad) * .45);top:50%;transform:translateY(-50%);z-index:40;display:flex;align-items:center;gap:14px;pointer-events:none}
+.rail-label{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);writing-mode:vertical-rl;transform:rotate(180deg)}
+.rail-line{width:1px;height:180px;background:var(--line2);position:relative}
+.rail-fill{position:absolute;inset:0;background:var(--ink);transform-origin:top;transform:scaleY(0)}
+.rail-dots{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between}
+.rail-dots i{width:5px;height:5px;margin-left:-2px;border-radius:50%;background:#050506;border:1px solid var(--line2);transition:all .4s}
+.rail-dots i.on{background:var(--ink);border-color:var(--ink)}
+.hud{position:fixed;left:var(--pad);bottom:26px;z-index:40;display:flex;align-items:flex-end;gap:16px;pointer-events:none;opacity:.55;transition:opacity .6s}
+.hud.drive{opacity:1}
+.hud-speed b{font-size:34px;font-weight:200;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1;display:inline-block;min-width:2ch}
+.hud-speed span{font-size:10px;letter-spacing:.2em;color:var(--mute);margin-left:6px;text-transform:uppercase}
+.hud-gear{font-size:12px;font-weight:700;width:26px;height:26px;border:1px solid var(--line2);border-radius:6px;display:grid;place-items:center;margin-bottom:3px}
+.hud.drive .hud-gear{border-color:var(--amber);color:var(--amber)}
+
+@media (max-width:1100px){
+  .nav-links{display:none}
+  .l,.r,.courses .r,.instructors .r,.reviews .r,.contact .l,.contacts,.hero-l,.hero-r,.dragzone{grid-column:1/-1}
+  .hero-r{justify-self:start;text-align:left}
+  .hero .wrap{gap:36px}
+}
+@media (max-width:860px){
+  .nav-tel,.nav-r .btn{display:none}
+  .burger{display:block}
+  section{padding:46vh var(--pad) 70px;align-items:flex-end;min-height:auto}
+  .hero{min-height:100svh;padding-top:0;padding-bottom:64px}
+  .hero-r{display:none}
+  .l,.r,.courses .r,.instructors .r,.reviews .r,.contact .l{background:linear-gradient(180deg,rgba(5,5,6,0),rgba(5,5,6,.75) 12%,rgba(5,5,6,.9));padding:30px 0 0;margin:0 calc(var(--pad) * -1);padding-left:var(--pad);padding-right:var(--pad)}
+  .hero .hero-l{background:none;margin:0;padding:0}
+  .cgrid{grid-template-columns:1fr}.card.wide{grid-column:auto;grid-template-columns:1fr}
+  .inst{grid-template-columns:56px 1fr;padding:18px}.ava{width:56px;height:56px;font-size:18px}.inst .xp{grid-column:2;text-align:left;display:flex;gap:8px;align-items:baseline}.inst .xp b{font-size:22px}
+  .dragzone{min-height:120px}
+  .steps{grid-template-columns:1fr;gap:0}.steps::before{left:4px;right:auto;width:1px;height:100%}.steps-fill{display:none}
+  .step{padding:0 0 26px 28px}.step::before{top:4px}
+  .process{min-height:auto;padding-top:56vh}
+  .plans{grid-template-columns:1fr}
+  .pricing{padding-top:56vh}
+  .row2{grid-template-columns:1fr}
+  .rail{display:none}
+  .hud{display:none}
+  .scroll-hint{display:none}
+  .contacts{padding-top:20px}
+}
+@media (prefers-reduced-motion:reduce){.grain,.scroll-hint i,.ava::after{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vignette"></div><div class="grain"></div>
+<div class="c-dot"></div><div class="c-ring"></div>
+
+<div class="pre" role="status" aria-label="Загрузка">
+  <div class="pre-in">
+    <div class="pre-logo"><span>V</span><span>E</span><span>C</span><span>T</span><span>O</span><span>R</span></div>
+    <div class="pre-bar"><i></i></div>
+    <div class="pre-meta"><span>Прогрев двигателя</span><span class="pre-pct">00</span></div>
+  </div>
+</div>
+
+<header class="nav">
+  <a href="#hero" class="logo" aria-label="VECTOR — на главную">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 7l12 19L28 7"/><path d="M10 7l6 10 6-10" opacity=".45"/></svg>
+    <span>VECTOR<small>АВТОШКОЛА · АЛМАТЫ</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Разделы">
+    <a href="#about">О школе</a><a href="#courses">Курсы</a><a href="#instructors">Инструкторы</a><a href="#fleet">Автопарк</a><a href="#pricing">Цены</a><a href="#contact">Контакты</a>
+  </nav>
+  <div class="nav-r">
+    <a class="nav-tel" href="tel:+77000000000">+7 700 000 00 00</a>
+    <a href="#contact" class="btn btn-p btn-s" data-magnetic><span>Записаться</span></a>
+    <button class="burger" aria-label="Меню"><i></i><i></i></button>
+  </div>
+</header>
+<nav class="mmenu" aria-label="Меню">
+  <a href="#about">О школе</a><a href="#courses">Курсы</a><a href="#instructors">Инструкторы</a><a href="#fleet">Автопарк</a><a href="#process">Как учимся</a><a href="#pricing">Цены</a><a href="#contact">Записаться</a>
+</nav>
+
+<aside class="rail" aria-hidden="true"><span class="rail-label">01 — Старт</span><div class="rail-line"><div class="rail-fill"></div><div class="rail-dots"></div></div></aside>
+<div class="hud" aria-hidden="true"><div class="hud-gear">P</div><div class="hud-speed"><b>0</b><span>км/ч</span></div></div>
+
+<main>
+  <!-- 01 HERO -->
+  <section class="hero" id="hero" data-scene data-title="Старт">
+    <div class="wrap">
+      <div class="hero-l">
+        <div class="eyebrow" data-in>Автошкола в Алматы · категории A, B, BE, C</div>
+        <h1><span class="line"><span>Уверенность —</span></span><span class="line"><span>это <em>навык.</em></span></span></h1>
+        <p class="lead" data-in>Учим водить, а не просто сдавать. Спокойные инструкторы без крика, фиксированная цена без доплат за бензин и часы.</p>
+        <div class="hero-cta" data-in>
+          <a href="#contact" class="btn btn-p" data-magnetic><span>Пробный урок <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></span></a>
+          <a href="#courses" class="btn btn-g" data-magnetic><span>Курсы и цены</span></a>
+        </div>
+      </div>
+      <div class="hero-r">
+        <div class="hero-meta" data-in>
+          <div><b>АКПП и МКПП</b>на выбор</div>
+          <div><b>3 филиала</b>по городу</div>
+          <div><b>Ежедневно</b>08:00 — 21:00</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint"><span>Поехали</span><i></i></div>
+  </section>
+
+  <!-- 02 ABOUT -->
+  <section class="about" id="about" data-scene data-title="О школе">
+    <div class="wrap">
+      <div class="l">
+        <div class="eyebrow">01 · <b>О школе</b></div>
+        <h2><span class="line"><span>Права — это бумага.</span></span><span class="line"><span><em>Спокойствие</em> за рулём —</span></span><span class="line"><span>то, чему мы учим.</span></span></h2>
+        <p class="lead" data-reveal>Большинство людей боятся не экзамена, а первого самостоятельного выезда в город. Поэтому мы строим обучение так, чтобы после выпуска вы ехали в час пик по Абая так же спокойно, как по пустому автодрому.</p>
+        <div class="stats" data-stagger>
+          <div class="stat"><b data-count="3">0</b><span>филиала в Алматы</span></div>
+          <div class="stat"><b data-count="24">0</b><span>учебных автомобиля</span></div>
+          <div class="stat"><b data-count="18">0</b><span>инструкторов</span></div>
+          <div class="stat"><b data-count="7">0</b><span>дней в неделю</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 COURSES -->
+  <section class="courses" id="courses" data-scene data-title="Курсы">
+    <div class="wrap">
+      <div class="r">
+        <div class="eyebrow">02 · <b>Курсы и категории</b></div>
+        <h2><span class="line"><span>Выберите свой</span></span><span class="line"><span><em>маршрут.</em></span></span></h2>
+        <div class="cgrid" data-stagger>
+          <article class="card glass" data-tilt>
+            <div class="cat"><b>B</b><span>2,5 месяца</span></div>
+            <h3>Легковой автомобиль</h3>
+            <p>Теория, автодром и город. Обучение на автомате или механике.</p>
+            <div class="meta"><i>АКПП</i><i>МКПП</i></div>
+          </article>
+          <article class="card glass" data-tilt>
+            <div class="cat"><b>A</b><span>1,5 месяца</span></div>
+            <h3>Мотоцикл</h3>
+            <p>Площадка, техника торможения, безопасный выезд в поток.</p>
+            <div class="meta"><i>Экипировка включена</i></div>
+          </article>
+          <article class="card glass" data-tilt>
+            <div class="cat"><b>BE</b><span>3 недели</span></div>
+            <h3>Легковой с прицепом</h3>
+            <p>Для дачи, лодки и прицепа-кемпера. Маневры задним ходом.</p>
+          </article>
+          <article class="card glass" data-tilt>
+            <div class="cat"><b>C</b><span>3 месяца</span></div>
+            <h3>Грузовой</h3>
+            <p>Для работы и карьеры водителя. Габариты, загрузка, город.</p>
+          </article>
+          <article class="card glass wide" data-tilt>
+            <div>
+              <span class="tag">Для тех, у кого права уже есть</span>
+              <h3>Восстановление навыков</h3>
+              <p>Права есть, а ездить страшно? Отдельные занятия с нуля на вашей или нашей машине: парковка, развязки, час пик.</p>
+            </div>
+            <a href="#contact" class="btn btn-g btn-s" data-magnetic><span>от 9 000 ₸ / час</span></a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 INSTRUCTORS -->
+  <section class="instructors" id="instructors" data-scene data-title="Инструкторы">
+    <div class="wrap">
+      <div class="r">
+        <div class="eyebrow">03 · <b>Инструкторы</b></div>
+        <h2><span class="line"><span>Рядом — тот, кто</span></span><span class="line"><span><em>не кричит.</em></span></span></h2>
+        <div class="igrid" data-stagger>
+          <article class="inst glass" data-tilt>
+            <div class="ava">ЕС</div>
+            <div><h3>Ерлан С.</h3><p>Категории B, C · город и экзаменационные маршруты</p></div>
+            <div class="xp"><b>14</b><span>лет опыта</span></div>
+          </article>
+          <article class="inst glass" data-tilt>
+            <div class="ava">АК</div>
+            <div><h3>Айгерим К.</h3><p>Категория B · новички и восстановление навыков</p></div>
+            <div class="xp"><b>9</b><span>лет опыта</span></div>
+          </article>
+          <article class="inst glass" data-tilt>
+            <div class="ava">ДМ</div>
+            <div><h3>Дмитрий М.</h3><p>Категории A, BE · мото и прицеп</p></div>
+            <div class="xp"><b>11</b><span>лет опыта</span></div>
+          </article>
+        </div>
+        <p class="promise" data-reveal>Не подошёл инструктор — меняем после первого же занятия. Без объяснений и доплат.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 FLEET -->
+  <section class="fleet" id="fleet" data-scene data-title="Автопарк">
+    <div class="wrap">
+      <div class="l">
+        <div class="eyebrow">04 · <b>Учебные автомобили</b></div>
+        <h2><span class="line"><span>Машина, на которой</span></span><span class="line"><span><em>не страшно</em> ошибиться.</span></span></h2>
+        <div class="specs" data-stagger>
+          <div class="spec"><span>Год</span><b>2024 — 2025</b></div>
+          <div class="spec"><span>Коробка</span><b>АКПП и МКПП</b></div>
+          <div class="spec"><span>Безопасность</span><b>Дублирующие педали</b></div>
+          <div class="spec"><span>Обзор</span><b>Камеры и датчики</b></div>
+          <div class="spec"><span>Салон</span><b>Климат, чистота</b></div>
+          <div class="spec"><span>Экзамен</span><b>На той же машине</b></div>
+        </div>
+        <div class="configurator" data-reveal>
+          <div class="swatches" role="group" aria-label="Цвет кузова">
+            <button class="swatch" style="background:#2b2e33" data-color="34383e" data-name="Графит" aria-pressed="true" aria-label="Графит"></button>
+            <button class="swatch" style="background:#8f949a" data-color="8a8f96" data-name="Серебро" aria-pressed="false" aria-label="Серебро"></button>
+            <button class="swatch" style="background:#e4e5e6" data-color="d4d6d8" data-name="Жемчуг" aria-pressed="false" aria-label="Жемчуг"></button>
+            <button class="swatch" style="background:#1c2536" data-color="18212f" data-name="Полночь" aria-pressed="false" aria-label="Полночь"></button>
+          </div>
+          <span class="swatch-name">Графит</span>
+        </div>
+      </div>
+      <div class="dragzone" data-drag><span>Потяните, чтобы повернуть</span></div>
+    </div>
+  </section>
+
+  <!-- 06 PROCESS -->
+  <section class="process" id="process" data-scene data-title="Как учимся">
+    <div class="process-head">
+      <div class="eyebrow">05 · <b>Как проходит обучение</b></div>
+      <h2><span class="line"><span>Пять этапов</span></span><span class="line"><span>до <em>своих прав.</em></span></span></h2>
+    </div>
+    <div class="glass" data-reveal>
+      <div class="steps">
+        <div class="steps-fill"></div>
+        <div class="step"><i>01</i><h3>Заявка</h3><p>Перезвоним за 15 минут, подберём филиал и удобное время.</p></div>
+        <div class="step"><i>02</i><h3>Пробный урок</h3><p>Знакомство с инструктором и машиной. Решаете после — не до.</p></div>
+        <div class="step"><i>03</i><h3>Теория</h3><p>Онлайн или в классе. Тесты ПДД как на экзамене.</p></div>
+        <div class="step"><i>04</i><h3>Автодром и город</h3><p>От площадки до часа пик и экзаменационных маршрутов.</p></div>
+        <div class="step"><i>05</i><h3>Экзамен в спецЦОН</h3><p>Едем на той же машине, на которой учились.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 REVIEWS -->
+  <section class="reviews" id="reviews" data-scene data-title="Отзывы">
+    <div class="wrap">
+      <div class="r">
+        <div class="eyebrow">06 · <b>Ученики</b></div>
+        <h2><span class="line"><span>Говорят те,</span></span><span class="line"><span>кто <em>уже за рулём.</em></span></span></h2>
+        <div class="rev-view" data-reveal>
+          <div class="rev-track">
+            <article class="rev glass"><q>Два года боялась сесть за руль после получения прав. За восемь занятий начала спокойно ездить на работу через центр.</q><div class="rev-by"><div><b>Алия</b>Восстановление навыков</div><span class="stars">★★★★★</span></div></article>
+            <article class="rev glass"><q>Инструктор ни разу не повысил голос, даже когда я заглох на подъёме. Экзамен сдал с первого раза.</q><div class="rev-by"><div><b>Тимур</b>Категория B, МКПП</div><span class="stars">★★★★★</span></div></article>
+            <article class="rev glass"><q>Понравилось, что цена была одна с самого начала. Никаких «скинься на бензин» и лишних часов.</q><div class="rev-by"><div><b>Мадина</b>Категория B, АКПП</div><span class="stars">★★★★★</span></div></article>
+          </div>
+        </div>
+        <div class="rev-ctrl">
+          <button class="rbtn rev-prev" aria-label="Предыдущий отзыв"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 8H2M7 3L2 8l5 5"/></svg></button>
+          <button class="rbtn rev-next" aria-label="Следующий отзыв"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+          <span class="rev-count">01 / 03</span>
+        </div>
+        <p class="note">Демо-блок: здесь будут реальные отзывы ваших учеников.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 PRICING -->
+  <section class="pricing" id="pricing" data-scene data-title="Цены">
+    <div class="pricing-head">
+      <div>
+        <div class="eyebrow">07 · <b>Стоимость категории B</b></div>
+        <h2><span class="line"><span>Одна цена.</span></span><span class="line"><span><em>Без сюрпризов.</em></span></span></h2>
+      </div>
+      <div class="gearbox" data-box="at" role="group" aria-label="Коробка передач">
+        <button data-box="at" aria-pressed="true">Автомат</button>
+        <button data-box="mt" aria-pressed="false">Механика</button>
+      </div>
+    </div>
+    <div class="plans" data-stagger>
+      <article class="plan glass" data-tilt>
+        <h3>Старт</h3>
+        <div class="price"><span data-price data-at="175000" data-mt="160000">175 000</span><small>₸</small></div>
+        <div class="per">за весь курс</div>
+        <ul><li>Теория онлайн или в классе</li><li>20 часов вождения</li><li>Автодром и город</li><li>Учебный автомобиль на экзамен</li></ul>
+        <button class="btn btn-g" data-plan="Категория B — Старт" data-magnetic><span>Выбрать</span></button>
+      </article>
+      <article class="plan glass hot" data-tilt>
+        <span class="tag" style="align-self:flex-start">Выбирают чаще всего</span>
+        <h3>Уверенный</h3>
+        <div class="price"><span data-price data-at="230000" data-mt="210000">230 000</span><small>₸</small></div>
+        <div class="per">за весь курс</div>
+        <ul><li>Всё из «Старт»</li><li>30 часов вождения</li><li>Ночная езда и час пик</li><li>Все экзаменационные маршруты</li><li>Повторный экзамен — бесплатно</li></ul>
+        <button class="btn btn-p" data-plan="Категория B — Уверенный" data-magnetic><span>Выбрать</span></button>
+      </article>
+      <article class="plan glass" data-tilt>
+        <h3>Персональный</h3>
+        <div class="price"><span data-price data-at="310000" data-mt="290000">310 000</span><small>₸</small></div>
+        <div class="per">за весь курс</div>
+        <ul><li>Всё из «Уверенный»</li><li>40 часов вождения</li><li>Забираем от дома или работы</li><li>Свободный график, выходные</li><li>Старший инструктор</li></ul>
+        <button class="btn btn-g" data-plan="Категория B — Персональный" data-magnetic><span>Выбрать</span></button>
+      </article>
+    </div>
+    <div class="price-note" data-reveal><span>Бензин включён</span><span>Рассрочка 0-0-12</span><span>Пробный урок до оплаты</span></div>
+  </section>
+
+  <!-- 09 CONTACT -->
+  <section class="contact" id="contact" data-scene data-title="Запись">
+    <div class="wrap">
+      <div class="l">
+        <div class="eyebrow">08 · <b>Запись</b></div>
+        <h2><span class="line"><span>Первый урок —</span></span><span class="line"><span><em>на этой неделе.</em></span></span></h2>
+        <form class="form glass" id="form" novalidate data-reveal>
+          <div class="fields">
+            <div class="field"><input id="f-name" name="name" autocomplete="name" placeholder=" " maxlength="60" required><label for="f-name">Ваше имя</label></div>
+            <div class="field"><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required><label for="f-phone">Телефон</label></div>
+            <div class="row2">
+              <div class="field sel"><select id="f-course" name="course">
+                <option>Категория B — АКПП</option><option>Категория B — МКПП</option><option>Категория B — Старт</option><option>Категория B — Уверенный</option><option>Категория B — Персональный</option><option>Категория A</option><option>Категория BE</option><option>Категория C</option><option>Восстановление навыков</option>
+              </select><label for="f-course">Курс</label></div>
+              <div class="field sel"><select id="f-time" name="time"><option>Утро</option><option>День</option><option>Вечер</option><option>Выходные</option></select><label for="f-time">Удобное время</label></div>
+            </div>
+            <button type="submit" class="btn btn-p" data-magnetic><span>Записаться на пробный урок <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></span></button>
+            <p class="consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+          </div>
+          <div class="done"><b>Заявка готова</b><p class="consent">Отправьте сообщение в открывшемся WhatsApp — мы ответим в течение 15 минут.</p></div>
+        </form>
+      </div>
+      <div class="contacts" data-stagger>
+        <div class="ci"><span>Телефон</span><a href="tel:+77000000000">+7 700 000 00 00</a></div>
+        <div class="ci"><span>WhatsApp</span><a data-wa="Здравствуйте! Хочу узнать про обучение в автошколе VECTOR." target="_blank" rel="noopener" href="#">Написать</a></div>
+        <div class="ci"><span>Филиалы</span><div>Алмалинский, Бостандыкский и Медеуский районы</div></div>
+        <div class="ci"><span>Часы</span><div>Ежедневно, 08:00 — 21:00</div></div>
+        <div class="ci"><span>Instagram</span><a href="#" target="_blank" rel="noopener">@vector.drive</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 VECTOR. Автошкола, Алматы</span>
+  <span>Обучение вождению категорий A, B, BE, C</span>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
