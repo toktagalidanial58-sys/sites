@@ -49,9 +49,9 @@ img{display:block;max-width:100%;height:auto}
 /* загрузка */
 #intro{position:fixed;inset:0;z-index:100;pointer-events:none;background:var(--bg);display:grid;place-items:center;transition:transform 1s cubic-bezier(.8,0,.2,1)}
 #intro.out{transform:translateY(-100%)}
-#intro .wm{font:500 clamp(40px,9vw,96px)/1 Lora,serif;letter-spacing:.06em;display:flex}
+#intro .wm{font:500 clamp(40px,9vw,96px)/1.1 Lora,serif;letter-spacing:.06em;display:flex;flex-wrap:wrap;justify-content:center}#intro .wm .br{flex-basis:100%;height:0}
 #intro .wm span{display:inline-block;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(40%);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
-#intro .ln{height:1px;background:var(--gg);margin:18px auto 0;width:0;animation:ln 1s .5s cubic-bezier(.6,0,.2,1) forwards}
+#intro .ln{height:1px;background:var(--gg);margin:18px auto 0;width:0;animation:ln 1s .5s cubic-bezier(.6,0,.2,1) forwards}#intro>div{max-width:min(92vw,640px)}#intro .ln{max-width:280px}
 #intro small{display:block;text-align:center;margin-top:14px;font-size:12px;letter-spacing:.4em;color:var(--mute);opacity:0;animation:fade .6s .9s forwards}
 @keyframes up{to{opacity:1;transform:none}}
 @keyframes ln{to{width:100%}}
@@ -420,11 +420,11 @@ footer{padding:60px 0 40px;color:var(--mute);font-size:13px}
 </head>
 <body>
 
-<div id="intro" aria-hidden="true"><div><div class="wm" id="wm">QALQAMJAN</div><div class="ln"></div><small>BRUSCHATKA &amp; FASAD</small></div></div>
+<div id="intro" aria-hidden="true"><div><div class="wm" id="wm">QALQAMJAN STROY</div><div class="ln"></div><small>БРУСЧАТКА &amp; ФАСАД</small></div></div>
 
 <header id="hd">
   <div class="wrap hd">
-    <a class="logo" href="#top" aria-label="Qalqamjan stroy"><b>QALQAMJAN</b><small data-t="logoSub">брусчатка &amp; қасбет</small></a>
+    <a class="logo" href="#top" aria-label="Qalqamjan stroy"><b>QALQAMJAN STROY</b><small data-t="logoSub">брусчатка &amp; қасбет</small></a>
     <nav aria-label="Menu">
       <a href="#services" data-t="n1">Қызметтер</a><a href="#catalog" data-t="n6">Каталог</a><a href="#panels" data-t="n7">Термопанель</a><a href="#prices" data-t="n2">Бағалар</a><a href="#works" data-t="n3">Жұмыстар</a><a href="#reviews" data-t="n4">Пікірлер</a><a href="#faq" data-t="n8">Сұрақтар</a><a href="#contacts" data-t="n5">Байланыс</a>
     </nav>
@@ -1305,14 +1305,14 @@ const TILES = [
   { n: 'Бриллиант', c: 'milk', p: 3800 }, { n: '@m', c: 'marble', s: '30×30', p: 5000 }, { n: 'Анталия', c: 'milk', p: 3800 },
   { n: 'Марсель', c: 'marble', p: 5000 }, { n: 'Астана', c: 'milk', p: 3800 }, { n: 'Троя', c: 'milk', p: 3800 }, { n: 'Астана', c: 'marble', p: 5000 },
   { n: 'Вавилон', c: 'marble', p: 5000 }, { n: '18×36', c: 'white', s: '18×36', p: 0 }, { n: '3D', c: 'mix', p: 4000 },
-  { n: '25×25', c: 'white', s: '25×25', p: 4000 }, { n: 'Ташкентский', c: 'marble', p: 5000 }, { n: 'Троя', c: 'white', p: 4000 },
+  { n: '25×25', c: 'white', s: '25×25', p: 4000 }, { n: 'Марсель', c: 'marble', p: 5000 }, { n: 'Троя', c: 'white', p: 4000 },
   { n: 'Астана', c: 'white', p: 4000 }, { n: 'Вавилон', c: 'white', p: 4000 }, { n: 'Астана', c: 'milk', p: 3800 },
   { n: 'Прокурорский', c: 'milk', p: 3800 }, { n: 'Бриллиант', c: 'white', p: 4000 }, { n: 'Ташкентский', c: 'mix', p: 4000 },
   { n: 'Хайтек', c: 'marble', p: 5000 }, { n: 'Астана', c: 'marble', p: 5000 }, { n: 'Вавилон кабанчик', c: 'marble', p: 5000 },
   { n: 'Хайтек 18×36', c: 'white', s: '18×36', p: 4000 }, { n: 'Сетка 18×36', c: 'mix', s: '18×36', p: 3800 }, { n: '3D', c: 'mix', p: 4000 },
   { n: '@mm', c: 'marble', p: 5000 }, { n: '30×30', c: 'mix', s: '30×30', p: 3300 },
   { n: 'Анталия 2', c: '', p: 3800 }, { n: '18×36', c: 'marble', s: '18×36', p: 5000 }, { n: 'Прокурорский', c: 'marble', p: 5000 },
-  { n: 'Прокурорский', c: 'white', p: 3800 }, { n: 'Ташкентский', c: 'marble', p: 5000 }, { n: 'Кремлёвский', c: 'white', p: 4000 },
+  { n: 'Прокурорский', c: 'white', p: 3800 }, { n: 'Марсель', c: 'marble', p: 5000 }, { n: 'Кремлёвский', c: 'white', p: 4000 },
   { n: 'Кремлёвский', c: 'marble', p: 5000 }, { n: 'Кремлёвский', c: 'marble', p: 5000 }, { n: 'Кремлёвский', c: 'marble', p: 5000 }
 ];
 const PANELS = [
@@ -1638,7 +1638,7 @@ const intro = $('#intro');
 let seen = false; try { seen = !!sessionStorage.getItem('qq_intro'); } catch (e) {}
 if (RM || seen) { intro.remove(); start(); }
 else {
-  $('#wm').innerHTML = 'QALQAMJAN'.split('').map((c, i) => `<span style="animation-delay:${i * .06}s">${c}</span>`).join('');
+  $('#wm').innerHTML = 'QALQAMJAN STROY'.split('').map((c, i) => c === ' ' ? '<i class="br"></i>' : `<span style="animation-delay:${i * .06}s">${c}</span>`).join('');
   try { sessionStorage.setItem('qq_intro', 1); } catch (e) {}
   setTimeout(() => { intro.classList.add('out'); start(); }, 1150);
   setTimeout(() => intro.remove(), 2200);
