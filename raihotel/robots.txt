@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://raihotel.pages.dev/sitemap.xml
+Sitemap: https://raihotelalmaty.com/sitemap.xml
