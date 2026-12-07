@@ -9,8 +9,9 @@
   if (hasG && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
   /* ---------- WhatsApp default links ---------- */
-  var waHello = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Здравствуйте! Хочу забронировать номер в Rai Hotel.');
-  $$('[data-wa]').forEach(function (a) { a.href = waHello; });
+  var I = window.RAI_I18N || { t: function (k) { return k; }, lang: function () { return 'ru'; }, reviews: [] };
+  function setWA() { var h = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(I.t('hello')); $$('[data-wa]').forEach(function (a) { a.href = h; }); }
+  setWA(); document.addEventListener('langchange', setWA);
   var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 
   /* ---------- preloader + hero intro ---------- */
@@ -160,16 +161,51 @@
   var tsx = 0; lb.addEventListener('touchstart', function (e) { tsx = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - tsx; if (Math.abs(d) > 50) $(d > 0 ? '.pv' : '.nx', lb).click(); });
 
+
+  /* ---------- reviews: rotating quote + marquee ---------- */
+  var R = I.reviews || [], rqt = $('#rqt'), rqa = $('#rqa'), rdots = $('#rdots'), qm = $('.qm'), ri = 0, rTimer = null, DUR = 7000;
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function nm(r, l) { return l === 'en' && r.ne ? r.ne : r.n; }
+  function card(r, l) { return '<div class="rc"><p>' + esc(r[l]) + '</p><div class="who"><span class="av">' + esc(r.i) + '</span><div>' + esc(nm(r, l)) + '<small>' + esc(I.t('review')) + '</small></div></div></div>'; }
+  function buildMarq() {
+    var l = I.lang(), a = R.slice(0, Math.ceil(R.length / 2)), b = R.slice(Math.ceil(R.length / 2));
+    var h1 = a.concat(a).map(function (r) { return card(r, l); }).join(''), h2 = b.concat(b).map(function (r) { return card(r, l); }).join('');
+    $('#mr1').innerHTML = h1 + h1; $('#mr2').innerHTML = h2 + h2;
+  }
+  function showQ(i, instant) {
+    if (!R.length) return;
+    ri = (i + R.length) % R.length;
+    var r = R[ri], l = I.lang();
+    var put = function () {
+      rqt.innerHTML = r[l].split(' ').map(function (w, k) { return '<span class="w" style="transition-delay:' + (k * 0.045).toFixed(3) + 's">' + esc(w) + '</span>'; }).join(' ');
+      rqa.innerHTML = '<span class="av">' + esc(r.i) + '</span><span class="src">' + esc(nm(r, l)) + '<small>' + esc(I.t('review')) + '</small></span>';
+      rqt.classList.remove('out'); rqa.classList.remove('in');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { rqt.classList.add('in'); rqa.classList.add('in'); }); });
+    };
+    if (instant || !rqt.innerHTML) put(); else { rqt.classList.remove('in'); rqt.classList.add('out'); rqa.classList.remove('in'); setTimeout(put, 480); }
+    $$('button', rdots).forEach(function (b, k) { b.classList.remove('on', 'done'); if (k < ri) b.classList.add('done'); });
+    var cb = $$('button', rdots)[ri]; void cb.offsetWidth; cb.classList.add('on');
+    if (qm) { qm.classList.remove('on'); void qm.getBoundingClientRect(); setTimeout(function () { qm.classList.add('on'); }, 60); }
+    clearTimeout(rTimer); if (!reduce) rTimer = setTimeout(function () { showQ(ri + 1); }, DUR);
+  }
+  if (rqt && R.length) {
+    rdots.style.setProperty('--dur', DUR + 'ms');
+    R.forEach(function (r, k) { var b = document.createElement('button'); b.setAttribute('aria-label', r.n); b.innerHTML = '<i></i>'; b.addEventListener('click', function () { showQ(k); }); rdots.appendChild(b); });
+    buildMarq();
+    var rStarted = false;
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting && !rStarted) { rStarted = true; showQ(0); } }).observe($('#stage'));
+    var sx = 0; $('#stage').addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    $('#stage').addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) showQ(ri + (d < 0 ? 1 : -1)); });
+    document.addEventListener('langchange', function () { buildMarq(); if (rStarted) showQ(ri, true); });
+  }
+
   /* ---------- FAQ ---------- */
   $$('.q button').forEach(function (b) {
     b.addEventListener('click', function () { var q = b.parentNode, on = !q.classList.contains('on'); q.classList.toggle('on', on); b.setAttribute('aria-expanded', on); });
   });
 
   /* ---------- booking ---------- */
-  var T = {
-    '1h': { n: '1 час', p: 5000 }, '2h': { n: '2 часа', p: 7000 }, '2hn': { n: '2 часа ночью', p: 8000 },
-    '12h': { n: '12 часов', p: 12000 }, '24h': { n: 'Сутки', p: 16000 }, 'days': { n: 'Несколько суток', p: 16000 }
-  };
+  var T = { '1h': { p: 5000 }, '2h': { p: 7000 }, '2hn': { p: 8000 }, '12h': { p: 12000 }, '24h': { p: 16000 }, 'days': { p: 16000 } };
   var form = $('#bform'), totalEl = $('#total'), nightsF = $('#nightsF'), nights = $('#nights'), dateI = $('#date'), timeI = $('#time'), warn = $('#warn');
   var fmt = function (n) { return n.toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₸'; };
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -199,13 +235,13 @@
     if (!dateI.value || !timeI.value) { (dateI.value ? timeI : dateI).focus(); return; }
     var d = dateI.value.split('-'); var dt = d[2] + '.' + d[1] + '.' + d[0];
     var name = ($('#name').value || '').replace(/[<>]/g, '').trim().slice(0, 40);
-    var tar = c.t === 'days' ? c.n + ' суток — ' + fmt(c.sum) : c.k.n + ' — ' + fmt(c.sum);
-    var msg = 'Здравствуйте! Хочу забронировать номер в Rai Hotel.\n' +
-      '• Номер: ' + val('room') + ', ' + val('bed') + '\n' +
-      '• Тариф: ' + tar + '\n' +
-      '• Заезд: ' + dt + ' в ' + timeI.value + '\n' +
-      (name ? '• Имя: ' + name + '\n' : '') +
-      'Готов(а) внести предоплату 2 000 ₸.';
+    var tar = c.t === 'days' ? c.n + ' ' + I.t('days') + ' — ' + fmt(c.sum) : I.t(c.t) + ' — ' + fmt(c.sum);
+    var msg = I.t('hello') + '\n' +
+      '• ' + I.t('room') + ': ' + I.t(val('room')) + ', ' + I.t(val('bed')) + '\n' +
+      '• ' + I.t('rate') + ': ' + tar + '\n' +
+      '• ' + I.t('arr') + ': ' + dt + ' ' + I.t('at') + ' ' + timeI.value + '\n' +
+      (name ? '• ' + I.t('name') + ': ' + name + '\n' : '') +
+      I.t('dep');
     window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   });
 })();
