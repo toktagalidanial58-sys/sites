@@ -30,18 +30,8 @@ button.cp{background:#232835;color:var(--tx);border:0;border-radius:8px;padding:
 <div class="bar"><div class="prog">Отправлено: <span id="n">0</span> / <span id="t">0</span></div><button class="cp" id="rs">Сбросить</button></div>
 <div id="list"></div>
 <h2>Шаг 2 — ответили «да»</h2>
-<pre id="s2">Отлично! 🙌 Вот сайты, которые я уже сделал и запустил:
-https://raihotelalmaty.com
-https://dverium.pages.dev
-https://evrozabore.pages.dev
-
-Для вас сделаю так:
-✅ Услуги с ценами: клопы, тараканы, грызуны, дезинфекция
-✅ Кнопка «Вызвать мастера» — заявка сразу вам в WhatsApp
-✅ Ваши отзывы из 2ГИС и гарантия на обработку
-✅ Сам добавлю сайт в Google
-
-Какие услуги у вас главные и даёте ли гарантию? Подстрою сайт под вас 🙂</pre><button class="cp" data-c="s2">Скопировать</button>
+<div class="mu">Жми оранжевую кнопку «Ответ на ДА» в карточке фирмы — скопируется этот текст со ссылкой на ИХ черновик (их название, рейтинг, отзывы и их WhatsApp).</div>
+<pre id="s2"></pre>
 <h2>Шаг 3 — ответили про услуги (или спросили цену)</h2>
 <pre id="s3">Понял 👍 Всё это будет на сайте.
 
@@ -91,17 +81,21 @@ d=>'Здравствуйте! Это '+nm(d)+'? 🐞\n\nНаберите в Goog
 d=>'Добрый день! '+(d[2]?'«'+d[2]+'» — дезинсекция, верно?':'Вы занимаетесь дезинсекцией, верно?')+'\n\nУ Orkin, KazDez и Ala-Dez есть свои сайты, у вас — нет. Поэтому клиент, который ищет в Google «вывести тараканов Алматы», попадает к ним, а не к вам.\n\nМогу сделать вам сайт с ценами и кнопкой WhatsApp за 1 день. Интересно? *Да* или *нет*? 🙂',
 d=>'Здравствуйте! '+(rv(d)?'Посмотрел вас: '+rv(d)+' 👍 Клиенты вами довольны.':'Посмотрел вас в 2ГИС 👍')+'\n\nНо своего сайта у вас нет. А люди с клопами и тараканами ищут именно там и звонят первым, кого увидели: Orkin, KazDez, Ala-Dez.\n\nХотите забрать эти заявки себе? Ответьте *да* или *нет* 🙂'
 ];
+const GH='https://toktagalidanial58-sys.github.io/sites/dez/';
+const demo=d=>GH+'?n='+encodeURIComponent(d[2]||'Служба дезинфекции')+'&wa='+d[3]+(d[4]?'&r='+d[4]:'')+(d[5]?'&c='+d[5]:'');
+const S2=d=>'Отлично! 🙌 Сделал черновик вашего сайта — откройте с телефона, полистайте, калькулятор цены работает:\n'+demo(d)+'\n\nЭто черновик, ваш будет ещё сильнее: ваши цены, фото с выездов и отзывы.\n\nКакие услуги у вас главные и даёте ли гарантию? Подстрою сайт под вас 🙂';
+document.getElementById('s2').textContent=S2([0,'','«Ваше название»','77000000000','',0]);
 const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}};
 const set=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){const s=get();let c=0;
  document.getElementById('list').innerHTML=D.map((d,i)=>{const on=!!s[d[3]];if(on)c++;
   return '<div class="c'+(on?' done':'')+'"><div class="nm">'+d[0]+'. '+esc(d[1])+'</div><div class="tag">+'+d[3]+' · '+(d[5]?d[4]+'★, '+d[5]+' '+pl(d[5]):'без отзывов')+(d[6]?' · IG: '+esc(d[6]):'')+' · текст '+(i%3+1)+'</div>'+(d[7]?'<div class="fl">'+esc(d[7])+'</div>':'')
-  +'<div class="btns"><a class="b wa" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(T1[i%3](d))+'" target="_blank" rel="noopener">WhatsApp</a>'+(d[6]?'<a class="b g" href="https://instagram.com/'+encodeURIComponent(d[6])+'" target="_blank" rel="noopener">Instagram</a>':'')+'</div>'
+  +'<div class="btns"><a class="b wa" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(T1[i%3](d))+'" target="_blank" rel="noopener">WhatsApp</a><button class="b o" data-y="'+i+'">Ответ на ДА</button>'+(d[6]?'<a class="b g" href="https://instagram.com/'+encodeURIComponent(d[6])+'" target="_blank" rel="noopener">Instagram</a>':'')+'</div>'
   +'<label class="ck"><input type="checkbox" data-k="'+d[3]+'" '+(on?'checked':'')+'>отправил</label></div>'}).join('');
  document.getElementById('n').textContent=c;document.getElementById('t').textContent=D.length}
 function copy(t,b){const old=b.textContent;try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Скопировано ✓';setTimeout(()=>b.textContent=old,1800)},()=>{b.textContent='Не вышло'})}catch(e){b.textContent='Не вышло'}}
-document.addEventListener('click',e=>{const cp=e.target.closest('[data-c]');if(cp)copy(document.getElementById(cp.dataset.c).textContent,cp)});
+document.addEventListener('click',e=>{const y=e.target.closest('[data-y]');if(y){copy(S2(D[+y.dataset.y]),y);return}const cp=e.target.closest('[data-c]');if(cp)copy(document.getElementById(cp.dataset.c).textContent,cp)});
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){const s=get();s[k]=!s[k];set(s);render()}});
 let rq=0;document.getElementById('rs').addEventListener('click',e=>{const b=e.target;if(!rq){rq=1;b.textContent='Точно? Ещё раз';setTimeout(()=>{rq=0;b.textContent='Сбросить'},3000);return}try{localStorage.removeItem(K)}catch(x){}rq=0;b.textContent='Сбросить';render()});
 render();
