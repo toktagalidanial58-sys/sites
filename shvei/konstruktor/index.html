@@ -73,12 +73,16 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 @keyframes float{50%{transform:translateY(-10px) rotateY(3deg)}}
 .turn{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
 .studio{touch-action:pan-y;cursor:grab}.studio.drag{cursor:grabbing}
+.seg{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:3;display:flex;padding:4px;border-radius:999px;background:rgba(18,20,24,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.sg{border:0;background:transparent;color:#cfd3db;padding:8px 16px;border-radius:999px;cursor:pointer;font-size:13.5px;transition:background .25s,color .25s}
+.sg[aria-pressed="true"]{background:#fff;color:#111}
+.float.spin{filter:blur(1.5px)}
 .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(18,20,24,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:opacity .5s;pointer-events:none;white-space:nowrap}
 .hint svg{width:18px;height:18px;animation:swipe 1.6s ease-in-out infinite}
 @keyframes swipe{50%{transform:translateX(8px)}}
 .hint.hide{opacity:0}
 .side{position:absolute;inset:0}
-.side.b{transform:scaleX(-1);visibility:hidden}
+.side.b{visibility:hidden}
 .side canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
 .side .sweep,.side .glint{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .side .sweep{background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%);background-size:300% 100%;background-position:120% 0;opacity:0}
@@ -86,10 +90,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 @keyframes sweep{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-30% 0}}
 .side .glint{background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%);background-size:400% 100%;animation:glint 3.6s ease-in-out infinite;mix-blend-mode:screen}
 @keyframes glint{0%{background-position:130% 0}60%,100%{background-position:-40% 0}}
-.f .sweep{-webkit-mask-image:url(img/front.webp);mask-image:url(img/front.webp)}
-.b .sweep{-webkit-mask-image:url(img/back.webp);mask-image:url(img/back.webp)}
-.f .glint{-webkit-mask-image:url(img/front-refl.png);mask-image:url(img/front-refl.png)}
-.b .glint{-webkit-mask-image:url(img/back-refl.png);mask-image:url(img/back-refl.png)}
+.f .sweep{-webkit-mask-image:url(img/front.webp?v=5);mask-image:url(img/front.webp?v=5)}
+.b .sweep{-webkit-mask-image:url(img/back.webp?v=5);mask-image:url(img/back.webp?v=5)}
+.f .glint{-webkit-mask-image:url(img/front-refl.png?v=5);mask-image:url(img/front-refl.png?v=5)}
+.b .glint{-webkit-mask-image:url(img/back-refl.png?v=5);mask-image:url(img/back-refl.png?v=5)}
 .intro .float{animation:intro 1.4s cubic-bezier(.2,.7,.2,1) both}
 @keyframes intro{from{opacity:0;filter:blur(14px);transform:translateY(30px) scale(.92) rotateY(-25deg)}}
 .note{color:var(--mu);font-size:12.5px;margin:10px 2px 0}
@@ -173,7 +177,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
     <div class="tabs" role="group" aria-label="Вид"><button class="tab" data-view="photo" aria-pressed="true">Фото</button><button class="tab" data-view="sketch" aria-pressed="false">Техэскиз</button></div>
     <div id="vPhoto">
       <div class="studio intro" id="studio">
-        <div class="floor" id="floor"></div><div class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h12M16 8l4 4-4 4M4 8v8"/></svg>Крутите куртку пальцем</div>
+        <div class="floor" id="floor"></div><div class="seg" role="group" aria-label="Сторона"><button class="sg" data-side="front" aria-pressed="true">Спереди</button><button class="sg" data-side="back" aria-pressed="false">Сзади</button></div><div class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h12M16 8l4 4-4 4M4 8v8"/></svg>Проведите пальцем — повернётся</div>
         <div class="rig" id="rig"><div class="float"><div class="turn" id="turn">
           <div class="side f"><canvas id="cvF" aria-label="Фото куртки спереди"></canvas><div class="sweep"></div><div class="glint"></div></div>
           <div class="side b"><canvas id="cvB" aria-label="Фото куртки сзади"></canvas><div class="sweep"></div><div class="glint"></div></div>
@@ -452,7 +456,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
   function flip(toBack) {
     const b = toBack === undefined ? !sheet.classList.contains('back') : toBack;
     sheet.classList.toggle('back', b);
-    if (typeof T !== 'undefined') { const isBack = Math.round(T.base / 180) % 2 !== 0; if (isBack !== b) T.base += 180; T.idle = 0; }
+    if (typeof T !== 'undefined') spinTo(b ? 'back' : 'front', b ? 1 : -1);
     flipBtn.querySelector('span').textContent = b ? 'Посмотреть перед' : 'Посмотреть спину';
   }
   flipBtn.onclick = () => flip();
@@ -486,7 +490,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
   const PH = {};
   const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   async function prep(name, cv) {
-    const [ph, zn] = await Promise.all([loadImg('img/' + name + '.webp'), loadImg('img/' + name + '-zones.png')]);
+    const [ph, zn] = await Promise.all([loadImg('img/' + name + '.webp?v=5'), loadImg('img/' + name + '-zones.png?v=5')]);
     const w = ph.naturalWidth, h = ph.naturalHeight;
     cv.width = w; cv.height = h;
     const c = cv.getContext('2d', { willReadFrequently: true });
@@ -533,39 +537,58 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
   const turn = document.getElementById('turn');
   Promise.all([prep('front', document.getElementById('cvF')), prep('back', document.getElementById('cvB'))]).then(() => { draw('front', cur); draw('back', cur); }).catch(() => {});
 
-  // 3D: поворотный стол — куртка покачивается сама, её можно крутить пальцем/мышью
+  // 3D: куртка мягко покачивается и наклоняется за пальцем; свайп — разворот на другую сторону
   const studio = document.getElementById('studio'), rig = document.getElementById('rig'), floor = document.getElementById('floor'), hint = document.getElementById('hint');
+  const flt = rig.querySelector('.float');
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const T = { rot: -28, base: 0, vel: 0, drag: false, x0: 0, r0: 0, tx: 0, ty: 0, mx: 0, my: 0, idle: 0 };
-  const side = () => Math.cos(T.rot * Math.PI / 180) >= 0 ? 'front' : 'back';
-  studio.addEventListener('pointerdown', e => { T.drag = true; T.x0 = e.clientX; T.r0 = T.rot; T.vel = 0; studio.classList.add('drag'); hint.classList.add('hide'); studio.setPointerCapture(e.pointerId); });
-  studio.addEventListener('pointermove', e => {
-    const r = studio.getBoundingClientRect(); T.tx = (e.clientY - r.top) / r.height - .5;
-    if (!T.drag) return;
-    const nr = T.r0 + (e.clientX - T.x0) * .55; T.vel = nr - T.rot; T.rot = nr;
-  });
-  const up = () => { if (!T.drag) return; T.drag = false; studio.classList.remove('drag'); T.base = Math.round((T.rot + T.vel * 6) / 180) * 180; T.idle = 0; flipLabel(); };
-  studio.addEventListener('pointerup', up); studio.addEventListener('pointercancel', up);
-  studio.addEventListener('pointerleave', () => { T.tx = 0; });
-  let last = performance.now(), shownSide = 'front';
+  const T = { side: 'front', rot: 0, drag: false, x0: 0, dx: 0, ty: 0, my: 0, spin: null, base: 0 };
+  const side = () => T.side;
   const sF = document.querySelector('.side.f'), sB = document.querySelector('.side.b');
+  const showSide = sd => {
+    T.side = sd; sF.style.visibility = sd === 'front' ? 'visible' : 'hidden'; sB.style.visibility = sd === 'back' ? 'visible' : 'hidden';
+    draw(sd, cur);
+    document.querySelectorAll('.sg').forEach(b => b.setAttribute('aria-pressed', b.dataset.side === sd));
+    T.base = sd === 'back' ? 180 : 0; flipLabel();
+  };
+  function spinTo(sd, dir) {
+    if (sd === T.side || T.spin) return;
+    if (RM) { showSide(sd); return; }
+    T.spin = { t0: performance.now(), dir: dir || 1, sd, swapped: false }; flt.classList.add('spin');
+  }
+  studio.addEventListener('pointerdown', e => { if (e.target.closest('.seg')) return; T.drag = true; T.x0 = e.clientX; T.dx = 0; studio.classList.add('drag'); hint.classList.add('hide'); });
+  addEventListener('pointermove', e => {
+    const r = studio.getBoundingClientRect(); T.ty = Math.max(-.5, Math.min(.5, (e.clientY - r.top) / r.height - .5));
+    if (T.drag) T.dx = e.clientX - T.x0;
+  });
+  const up = () => {
+    if (!T.drag) return; T.drag = false; studio.classList.remove('drag');
+    if (Math.abs(T.dx) > 60) spinTo(T.side === 'front' ? 'back' : 'front', T.dx > 0 ? 1 : -1);
+    T.dx = 0;
+  };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  document.querySelectorAll('.sg').forEach(b => b.addEventListener('click', () => spinTo(b.dataset.side, b.dataset.side === 'back' ? 1 : -1)));
+  let last = performance.now();
   (function loop(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
-    if (!T.drag) {
-      T.idle += dt;
-      const sway = RM ? 0 : Math.sin(T.idle * .9) * 16;   // само покачивается
-      T.rot += ((T.base + sway) - T.rot) * Math.min(1, dt * 3.2);
+    let target;
+    if (T.spin) {
+      const k = (now - T.spin.t0) / 520;
+      if (!T.spin.swapped && k >= .5) { T.spin.swapped = true; showSide(T.spin.sd); }
+      if (k >= 1) { T.spin = null; flt.classList.remove('spin'); T.rot = 0; }
+      else { const e = k < .5 ? Math.pow(k * 2, 2) : 1 - Math.pow((1 - k) * 2, 2); T.rot = (k < .5 ? e * 90 : -90 + e * 90) * (T.spin ? T.spin.dir : 1); }
+    } else {
+      const sway = RM ? 0 : Math.sin(now / 1400) * 7;
+      target = T.drag ? Math.max(-28, Math.min(28, T.dx * .3)) : sway;
+      T.rot += (target - T.rot) * Math.min(1, dt * 6);
     }
-    T.my += (T.tx - T.my) * Math.min(1, dt * 4);
+    T.my += (T.ty - T.my) * Math.min(1, dt * 4);
     const bob = RM ? 0 : Math.sin(now / 900) * 6;
-    rig.style.transform = `translateY(${bob}px) rotateX(${-T.my * 10}deg) rotateY(${T.rot}deg)`;
-    floor.style.transform = `translateX(-50%) scaleX(${.75 + .25 * Math.abs(Math.cos(T.rot * Math.PI / 180))})`;
-    const sd = side(); if (sd !== shownSide) { shownSide = sd; draw(sd, cur); }
-    sF.style.visibility = sd === 'front' ? 'visible' : 'hidden'; sB.style.visibility = sd === 'back' ? 'visible' : 'hidden';
+    rig.style.transform = `translateY(${bob}px) rotateX(${-T.my * 8}deg) rotateY(${T.rot}deg)`;
+    floor.style.transform = `translateX(-50%) scaleX(${.7 + .3 * Math.abs(Math.cos(T.rot * Math.PI / 180))})`;
     requestAnimationFrame(loop);
   })(last);
-  setTimeout(() => hint.classList.add('hide'), 6000);
-  function flipLabel() { flipBtn.querySelector('span').textContent = (Math.round(T.base / 180) % 2 !== 0) ? 'Посмотреть перед' : 'Посмотреть спину'; }
+  setTimeout(() => hint.classList.add('hide'), 7000);
+  function flipLabel() { flipBtn.querySelector('span').textContent = T.side === 'back' ? 'Посмотреть перед' : 'Посмотреть спину'; }
   // вкладки
   document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-pressed', x === t));
