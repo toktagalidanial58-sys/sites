@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Конструктор куртки — Sapaz</title>
+<meta name="description" content="Соберите рабочую куртку под вашу компанию: карманы, замки, ткань, цвет. Сразу видно примерную стоимость партии.">
+<meta name="theme-color" content="#121418">
+<link rel="preload" href="../fonts/onest.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:Onest;src:url(../fonts/onest.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{--bg:#121418;--bg2:#181b21;--card:#1f232a;--ink:#f4f1ea;--mu:#a3a8b3;--or:#ff6a1a;--or2:#ffb070;--line:#2c313b;--paper:#f6f4ef;--pen:#1b1e25;--fa:#c62a2a;--fb:#1f2126;--fc:#62666e;--r:18px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(4vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:12px}
+.brand b{font-size:20px;font-weight:700;letter-spacing:.02em}
+.brand span{color:var(--mu);font-size:13px}
+.demo{font-size:12px;color:var(--or2);border:1px solid rgba(255,176,112,.35);padding:6px 10px;border-radius:999px;white-space:nowrap}
+
+.app{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;max-width:1320px;margin:0 auto;padding:28px max(4vw,16px) 120px}
+.stage{position:sticky;top:20px;align-self:start}
+.stage h1{font-size:clamp(26px,2.6vw,36px);line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:0 0 6px}
+.stage p.sub{color:var(--mu);margin:0 0 18px;font-size:15px}
+
+/* лист с эскизом */
+.persp{perspective:1600px}
+.sheet{position:relative;aspect-ratio:4/4.3;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.sheet.back{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;background:var(--paper);color:var(--pen);overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 40px 80px -40px rgba(0,0,0,.9),0 12px 30px -18px rgba(0,0,0,.6);
+  background-image:linear-gradient(rgba(27,30,37,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(27,30,37,.06) 1px,transparent 1px);background-size:24px 24px}
+.face.b{transform:rotateY(180deg)}
+.face .tb{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:10px;padding:12px 16px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(27,30,37,.18);background:rgba(246,244,239,.85)}
+.face .tb b{font-weight:700}
+.face svg{position:absolute;left:4%;right:4%;top:10%;width:92%;height:86%}
+.tilt{transition:transform .25s ease-out;transform-style:preserve-3d}
+.stagebar{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;transition:border-color .2s,background .2s}
+.chip:hover{border-color:#4a5160}
+.chip svg{width:16px;height:16px}
+
+/* линии эскиза */
+.ln{fill:none;stroke:var(--pen);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.st{fill:none;stroke:var(--pen);stroke-width:.9;stroke-dasharray:3 2.6;opacity:.75}
+.fa{fill:var(--fa);transition:fill .45s}.fb{fill:var(--fb);transition:fill .45s}.fc{fill:var(--fc);transition:fill .45s}
+.svp{fill:#c9ced6}
+.opt{transition:opacity .35s ease}
+.off{opacity:0;pointer-events:none}
+.co text{font:600 10px Onest,Arial,sans-serif;fill:#fff}
+.co circle.dot{fill:var(--or)}
+.co path{fill:none;stroke:var(--or);stroke-width:1}
+
+/* панель опций */
+.panel{display:grid;gap:14px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.grp h3{margin:0 0 12px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+.grp h3 small{color:var(--mu);font-weight:400}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.o{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-size:14px;line-height:1.25;text-align:left;transition:border-color .2s,background .2s,transform .2s}
+.o small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.o:hover{border-color:#4a5160}
+.o[aria-pressed="true"]{border-color:var(--or);background:rgba(255,106,26,.1)}
+.o[aria-pressed="true"] small{color:var(--or2)}
+.sws{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;background:var(--c);box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--line);transition:box-shadow .2s,transform .2s}
+.sw:hover{transform:scale(1.07)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--or)}
+.swl{margin-top:10px;font-size:13px;color:var(--mu)}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-size:20px}
+.qty input{width:110px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 18px Onest,Arial;text-align:center}
+.qty span{color:var(--mu);font-size:13px}
+
+/* итог */
+.total{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(18,20,24,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.total .in{max-width:1320px;margin:0 auto;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sum small{display:block;color:var(--mu);font-size:12px}
+.sum b{font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.02em}
+.sum em{font-style:normal;color:var(--mu);font-size:13px;margin-left:8px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;cursor:pointer;font-weight:600;font-size:15px;text-decoration:none}
+.btn.main{background:var(--or);color:#fff;box-shadow:0 10px 30px -10px rgba(255,106,26,.7)}
+.btn.main:hover{background:#ff7d38}
+.btn.gh{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.consent{flex-basis:100%;margin:0;color:var(--mu);font-size:11.5px}
+
+/* лист техспецификации (печать в PDF) */
+#spec{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;color:#111}
+  header,.app,.total{display:none!important}
+  #spec{display:block;font:12px/1.45 Onest,Arial,sans-serif;color:#111}
+  #spec h2{font-size:20px;margin:0 0 2px}
+  #spec .meta{display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}
+  #spec .views{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  #spec .views div{border:1px solid #999;padding:6px;text-align:center;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+  #spec .views svg{width:100%;height:auto;max-height:95mm}
+  #spec table{width:100%;border-collapse:collapse}
+  #spec td{border:1px solid #bbb;padding:6px 8px;vertical-align:top}
+  #spec td:first-child{width:38%;color:#444}
+  #spec .tot td{font-weight:700;font-size:14px}
+  #spec .note{margin-top:10px;color:#555;font-size:10.5px}
+  .face .tb{display:none}
+}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;padding-top:18px;gap:18px}
+  .stage{position:relative;top:0}
+  .brand span{display:none}
+  .total .in{gap:10px}
+  .acts{width:100%}
+  .acts .btn{flex:1;justify-content:center;min-height:46px;padding:0 12px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b id="brand">Sapaz</b><span>Пошив спецодежды партиями · Алматы</span></div>
+  <span class="demo">Демо · цены условные</span>
+</header>
+
+<div class="app">
+  <div class="stage">
+    <h1>Соберите куртку под вашу компанию</h1>
+    <p class="sub">Выберите карманы, замки, ткань и цвет. Эскиз и стоимость партии обновляются сразу.</p>
+    <div class="persp"><div class="tilt" id="tilt"><div class="sheet" id="sheet">
+      <div class="face f" aria-label="Технический эскиз, вид спереди">
+        <div class="tb"><span><b>Техэскиз</b> · <span class="mName">Куртка рабочая</span></span><span>Вид спереди</span></div>
+        <svg viewBox="0 -14 400 454" id="svgF" role="img" aria-label="Эскиз куртки спереди"></svg>
+      </div>
+      <div class="face b" aria-label="Технический эскиз, вид сзади">
+        <div class="tb"><span><b>Техэскиз</b> · <span class="mName">Куртка рабочая</span></span><span>Вид сзади</span></div>
+        <svg viewBox="0 -14 400 454" id="svgB" role="img" aria-label="Эскиз куртки сзади"></svg>
+      </div>
+    </div></div></div>
+    <div class="stagebar">
+      <button class="chip" id="flip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span>Посмотреть спину</span></button>
+      <button class="chip" id="callouts" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Обозначения</button>
+    </div>
+  </div>
+
+  <div class="panel" id="panel"></div>
+</div>
+
+<div class="total"><div class="in">
+  <div class="sum"><small>Примерная стоимость партии</small><b id="total">0 ₸</b><em id="unit"></em></div>
+  <div class="acts">
+    <button class="btn gh" id="pdf" type="button">Техспецификация PDF</button>
+    <a class="btn main" id="send" href="#" target="_blank" rel="noopener noreferrer">Отправить заказ</a>
+  </div>
+  <p class="consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Итоговая цена подтверждается менеджером.</p>
+</div></div>
+
+<section id="spec" aria-hidden="true"></section>
+
+<script>
+(() => {
+  // ---- параметры: название и WhatsApp из ссылки (?n=...&wa=...) ----
+  const qs = new URLSearchParams(location.search);
+  const clean = s => String(s || '').replace(/[<>"'&]/g, '').trim();
+  const NAME = clean(qs.get('n')).slice(0, 40) || 'Sapaz';
+  const WA = (qs.get('wa') || '77022221070').replace(/\D/g, '').slice(0, 15);
+  document.getElementById('brand').textContent = NAME;
+  document.title = 'Конструктор куртки — ' + NAME;
+
+  // ---- опции и условные цены (заменить на прайс цеха) ----
+  const G = [
+    { id: 'model', t: 'Модель', o: [
+      { v: 'base', t: 'Куртка рабочая', s: 'база 9 500 ₸', p: 9500 },
+      { v: 'warm', t: 'Куртка утеплённая', s: '+ синтепон, 14 000 ₸', p: 14000 } ] },
+    { id: 'hood', t: 'Капюшон', o: [
+      { v: 'yes', t: 'Съёмный капюшон', s: '+1 200 ₸', p: 1200 },
+      { v: 'none', t: 'Без капюшона', s: '+0 ₸', p: 0 } ] },
+    { id: 'zip', t: 'Застёжка', o: [
+      { v: 'open', t: 'Молния открытая', s: '+0 ₸', p: 0 },
+      { v: 'flap', t: 'Молния под планкой', s: 'планка на кнопках, +600 ₸', p: 600 },
+      { v: 'hidden', t: 'Потайная молния', s: '+400 ₸', p: 400 } ] },
+    { id: 'chest', t: 'Нагрудные карманы', o: [
+      { v: 'none', t: 'Без карманов', s: '+0 ₸', p: 0 },
+      { v: 'one', t: 'Один', s: 'на правой груди, +450 ₸', p: 450 },
+      { v: 'two', t: 'Два', s: 'на обеих сторонах, +900 ₸', p: 900 } ] },
+    { id: 'chestType', t: 'Форма нагрудного кармана', o: [
+      { v: 'patch', t: 'Накладной с клапаном', s: 'на липучке', p: 0 },
+      { v: 'welt', t: 'Прорезной на молнии', s: '+200 ₸ за карман', p: 200 } ] },
+    { id: 'low', t: 'Нижние карманы', o: [
+      { v: 'patch', t: 'Накладные', s: '+700 ₸', p: 700 },
+      { v: 'flapP', t: 'Накладные с клапаном', s: '+900 ₸', p: 900 },
+      { v: 'welt', t: 'Прорезные', s: '+500 ₸', p: 500 } ] },
+    { id: 'sleeve', t: 'Карман на рукаве', o: [
+      { v: 'none', t: 'Нет', s: '+0 ₸', p: 0 },
+      { v: 'yes', t: 'На левом рукаве', s: 'для ручки, +350 ₸', p: 350 } ] },
+    { id: 'svp', t: 'Светоотражающие полосы', o: [
+      { v: 'none', t: 'Нет', s: '+0 ₸', p: 0 },
+      { v: 'chest', t: 'Грудь и спина', s: '+900 ₸', p: 900 },
+      { v: 'full', t: 'Грудь, спина, рукава', s: '+1 500 ₸', p: 1500 } ] },
+    { id: 'back', t: 'Логотип на спине', o: [
+      { v: 'plain', t: 'Без логотипа', s: '+0 ₸', p: 0 },
+      { v: 'logo', t: 'Логотип', s: 'вышивка/печать, +1 200 ₸', p: 1200 } ] },
+    { id: 'fabric', t: 'Ткань', o: [
+      { v: 'mix', t: 'Смесовая 65/35', s: '+0 ₸', p: 0 },
+      { v: 'cot', t: 'Хлопок 100%', s: '+1 100 ₸', p: 1100 },
+      { v: 'oxf', t: 'Оксфорд, водоотталк.', s: '+800 ₸', p: 800 },
+      { v: 'soft', t: 'Софтшелл', s: '+2 600 ₸', p: 2600 } ] },
+  ];
+  const COLORS = [
+    ['#24324f', 'Тёмно-синий'], ['#1f2126', 'Чёрный'], ['#5d6470', 'Серый'], ['#4b5a3a', 'Хаки'],
+    ['#e2622a', 'Сигнальный оранжевый'], ['#c62a2a', 'Красный'], ['#1f5fae', 'Василёк'], ['#e9e5dc', 'Белый']
+  ];
+  const S = { model: 'warm', hood: 'yes', zip: 'flap', chest: 'one', chestType: 'patch', low: 'welt', sleeve: 'none', svp: 'full', back: 'logo', fabric: 'oxf', c1: 5, c2: 1, c3: 2, qty: 50 };
+  const ZONES = [['c1', 'Верх', 'плечи, кокетка, верх рукавов'], ['c2', 'Середина', 'грудь, низ рукавов'], ['c3', 'Низ', 'низ полочек, планка, воротник']];
+
+  // ---- рисуем эскиз ----
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const torso = 'M150 60 Q200 92 250 60 L305 84 Q301 150 300 190 L298 400 L102 400 L100 190 Q99 150 95 84 Z';
+  const slL = 'M95 84 L60 110 Q40 220 44 334 L86 340 Q90 250 101 190 Q99 150 95 84 Z';
+  const slR = 'M305 84 L340 110 Q360 220 356 334 L314 340 Q310 250 299 190 Q301 150 305 84 Z';
+  const collar = 'M150 60 Q200 92 250 60 L247 38 Q200 64 153 38 Z';
+  const backNeck = 'M150 60 Q200 70 250 60 L247 38 Q200 46 153 38 Z';
+  const torsoB = 'M150 60 Q200 70 250 60 L305 84 Q301 150 300 190 L298 400 L102 400 L100 190 Q99 150 95 84 Z';
+
+  // зоны цвета: верх (A), середина (B), низ (C)
+  const defs = id => `
+    <defs>
+      <pattern id="tw${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,.07)" stroke-width="2"/></pattern>
+      <linearGradient id="sh${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".24"/><stop offset=".35" stop-color="#fff" stop-opacity=".07"/><stop offset=".65" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient>
+      <pattern id="rf${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><rect width="5" height="5" fill="#c3c8cf"/><line x1="0" y1="0" x2="0" y2="5" stroke="#eef1f4" stroke-width="1.6"/></pattern>
+      <clipPath id="ct${id}"><path d="${id === 'F' ? torso : torsoB}"/></clipPath>
+      <clipPath id="cs${id}"><path d="${slL}"/><path d="${slR}"/></clipPath>
+    </defs>`;
+  const shade = (d, id) => `<path d="${d}" fill="url(#tw${id})"/><path d="${d}" fill="url(#sh${id})"/>`;
+  // заливка по зонам: [[класс, y от, y до]]
+  const zoned = (d, id, zones) => zones.map(([c, y1, y2]) => `<g clip-path="url(#ct${id})"><rect class="${c}" x="0" y="${y1}" width="400" height="${y2 - y1}"/></g>`).join('');
+  const sleeves = id => `<g clip-path="url(#cs${id})"><rect class="fa" x="0" y="0" width="400" height="243"/><rect class="fb" x="0" y="243" width="400" height="200"/></g>
+    ${shade(slL, id)}${shade(slR, id)}<path class="ln" d="${slL}"/><path class="ln" d="${slR}"/>
+    <path class="ln" d="M41 243 L101 243M299 243 L359 243" opacity=".7"/>
+    <path class="ln" d="M45 316 L85 322M355 316 L315 322"/><path class="st" d="M47 320 L85 325M353 320 L315 325"/>`;
+  const piece = (d, id, cls) => `<path class="${cls}" d="${d}"/>${shade(d, id)}<path class="ln" d="${d}"/>`;
+  const hoodF = 'M150 60 Q128 30 146 10 Q172 -6 200 -4 Q228 -6 254 10 Q272 30 250 60 Q236 40 200 36 Q164 40 150 60 Z';
+  const hoodB = 'M146 62 Q122 28 144 6 Q172 -8 200 -6 Q228 -8 256 6 Q278 28 254 62 Q200 74 146 62 Z';
+
+  const front = `${defs('F')}
+    <g class="opt" data-k="hood:yes">${piece(hoodF, 'F', 'fa')}<path d="M158 52 Q200 28 242 52" fill="none" stroke="#1b1e25" stroke-width="10" opacity=".35"/><path class="st" d="M150 52 Q136 28 152 14 Q176 2 200 2 Q224 2 248 14 Q264 28 250 52"/></g>
+    ${sleeves('F')}
+    <path d="${torso}" fill="#000"/>
+    <g clip-path="url(#ctF)"><rect class="fa" x="0" y="0" width="400" height="171"/><rect class="fb" x="0" y="171" width="400" height="101"/><rect class="fc" x="0" y="272" width="400" height="140"/></g>
+    ${shade(torso, 'F')}
+    <path class="ln" d="M99 171 H301"/><path class="st" d="M100 175 H300"/>
+    <path class="ln" d="M100 272 H300"/><path class="st" d="M100 276 H300"/>
+    <path class="ln" d="${torso}"/>
+    <g clip-path="url(#ctF)" class="opt" data-k="svp:chest,full"><rect x="90" y="160" width="220" height="15" fill="url(#rfF)"/><path class="ln" d="M90 160H310M90 175H310"/></g>
+    <g clip-path="url(#csF)" class="opt" data-k="svp:full"><rect x="30" y="236" width="340" height="14" fill="url(#rfF)"/><path class="ln" d="M30 236H370M30 250H370"/></g>
+    <path class="st" d="M104 384 H296"/><path class="ln" d="M103 380 H297"/>
+    ${piece(collar, 'F', 'fc')}
+    <path class="st" d="M156 44 Q200 69 244 44"/>
+    <g class="opt" data-k="zip:open"><path class="ln" d="M200 76 V400"/><path d="M200 78 V398" stroke="#1b1e25" stroke-width="5" stroke-dasharray="1.2 2.2" opacity=".55"/><rect x="195" y="78" width="10" height="16" rx="2" fill="#c9ced6" stroke="#1b1e25"/></g>
+    <g class="opt" data-k="zip:flap"><path class="fc" d="M188 76 L214 76 L214 400 L188 400 Z"/><path d="M188 76 L214 76 L214 400 L188 400 Z" fill="url(#shF)" opacity=".5"/><path class="ln" d="M188 76 V400M214 76 V400"/><path class="st" d="M192 80 V396M210 80 V396"/>
+      <g fill="#c9ced6" stroke="#1b1e25">${[96, 200, 300, 390].map(y => `<circle cx="201" cy="${y}" r="3.6"/>`).join('')}</g></g>
+    <g class="opt" data-k="zip:hidden"><path class="ln" d="M200 76 V400"/><path class="st" d="M207 80 V396"/></g>
+    ${['L', 'R'].map(s => { const x = s === 'L' ? 126 : 226; return `
+      <g class="opt" data-k="chestP${s}">
+        <rect class="fb" x="${x}" y="186" width="48" height="56" rx="2"/><rect x="${x}" y="186" width="48" height="56" fill="url(#shF)" opacity=".6"/><rect class="ln" x="${x}" y="186" width="48" height="56" rx="2"/><rect class="st" x="${x + 3}" y="189" width="42" height="50"/>
+        <path class="fb" d="M${x - 2} 180 H${x + 50} V198 L${x + 24} 204 L${x - 2} 198 Z"/><path class="ln" d="M${x - 2} 180 H${x + 50} V198 L${x + 24} 204 L${x - 2} 198 Z"/><path class="st" d="M${x + 1} 183 H${x + 47} V196 L${x + 24} 201 L${x + 1} 196 Z"/>
+      </g>
+      <g class="opt" data-k="chestW${s}">
+        <path class="ln" d="M${x + 22} 184 V250"/><path d="M${x + 22} 186 V248" stroke="#1b1e25" stroke-width="4" stroke-dasharray="1 2" opacity=".55"/><rect class="st" x="${x + 18}" y="182" width="8" height="70"/><rect x="${x + 19}" y="186" width="6" height="12" rx="1.5" fill="#c9ced6" stroke="#1b1e25"/>
+      </g>`; }).join('')}
+    ${['L', 'R'].map(s => { const x = s === 'L' ? 116 : 222; return `
+      <g class="opt" data-k="low:patch,flapP">
+        <rect class="fc" x="${x}" y="296" width="62" height="64" rx="3"/><rect x="${x}" y="296" width="62" height="64" fill="url(#shF)" opacity=".6"/><rect class="ln" x="${x}" y="296" width="62" height="64" rx="3"/><rect class="st" x="${x + 3}" y="299" width="56" height="58"/>
+      </g>
+      <g class="opt" data-k="low:flapP"><path class="fc" d="M${x - 2} 290 H${x + 64} V310 H${x - 2} Z"/><path class="ln" d="M${x - 2} 290 H${x + 64} V310 H${x - 2} Z"/><path class="st" d="M${x + 1} 293 H${x + 61} V307 H${x + 1} Z"/><circle cx="${x + 31}" cy="304" r="3" fill="#c9ced6" stroke="#1b1e25"/></g>
+      <g class="opt" data-k="low:welt">${s === 'L' ? `<path class="ln" d="M124 292 L128 356"/><path class="st" d="M119 292 L123 356M129 292 L133 356"/>` : `<path class="ln" d="M276 292 L272 356"/><path class="st" d="M281 292 L277 356M271 292 L267 356"/>`}</g>`; }).join('')}
+    <g class="opt" data-k="sleeve:yes"><path class="fa" d="M322 150 L344 152 L342 192 L320 190 Z"/><path class="ln" d="M322 150 L344 152 L342 192 L320 190 Z"/><path class="st" d="M324 153 L341 155 L339 188 L322 187 Z"/><path class="ln" d="M330 152 L331 140 L336 140.5 L335 152.5"/></g>
+    <g class="co" id="coF"></g>`;
+
+  const back = `${defs('B')}
+    ${sleeves('B')}
+    <path d="${torsoB}" fill="#000"/>
+    <g clip-path="url(#ctB)"><rect class="fa" x="0" y="0" width="400" height="140"/><rect class="fc" x="0" y="140" width="400" height="122"/><rect class="fb" x="0" y="262" width="400" height="150"/></g>
+    ${shade(torsoB, 'B')}
+    <path class="ln" d="M99 140 H301"/><path class="st" d="M100 144 H300"/><path class="ln" d="M100 262 H300"/><path class="st" d="M100 266 H300"/>
+    <path class="ln" d="${torsoB}"/>
+    <g clip-path="url(#ctB)" class="opt" data-k="svp:chest,full"><rect x="90" y="128" width="220" height="15" fill="url(#rfB)"/><path class="ln" d="M90 128H310M90 143H310"/></g>
+    <g clip-path="url(#csB)" class="opt" data-k="svp:full"><rect x="30" y="236" width="340" height="14" fill="url(#rfB)"/><path class="ln" d="M30 236H370M30 250H370"/></g>
+    <g class="opt" data-k="back:logo"><rect x="150" y="168" width="100" height="30" rx="4" fill="rgba(255,255,255,.12)" stroke="#f6f4ef" stroke-dasharray="3 2"/><text id="logoTxt" x="200" y="188" text-anchor="middle" font-family="Onest,Arial" font-weight="700" font-size="14" fill="#f6f4ef" letter-spacing="1.5"></text></g>
+    <path class="st" d="M104 384 H296"/><path class="ln" d="M103 380 H297"/>
+    ${piece(backNeck, 'B', 'fc')}
+    <g class="opt" data-k="hood:yes">${piece(hoodB, 'B', 'fa')}<path class="st" d="M200 -4 V68"/></g>
+    <g class="co" id="coB"></g>`;
+
+  const svgF = document.getElementById('svgF'), svgB = document.getElementById('svgB');
+  svgF.innerHTML = front; svgB.innerHTML = back;
+  svgB.querySelector('#logoTxt').textContent = NAME.toUpperCase().slice(0, 12);
+
+  // ---- выноски с номерами ----
+  const CALL = {
+    F: [['hood', 220, 14, 290, 10], ['zip', 201, 330, 250, 420], ['chest', 250, 214, 330, 290], ['low', 274, 330, 340, 380], ['sleeve', 333, 172, 372, 132], ['svp', 120, 168, 40, 160], ['fabric', 70, 210, 24, 210]],
+    B: [['back', 250, 183, 300, 216], ['svp', 280, 136, 340, 110]]
+  };
+  const NUM = { hood: 1, zip: 2, chest: 3, low: 4, sleeve: 5, svp: 6, back: 7, fabric: 8 };
+  function drawCallouts() {
+    const on = document.getElementById('callouts').getAttribute('aria-pressed') === 'true';
+    for (const side of ['F', 'B']) {
+      const g = document.getElementById('co' + side);
+      g.innerHTML = on ? CALL[side].filter(([k]) => !(k === 'chest' && S.chest === 'none') && !(k === 'sleeve' && S.sleeve === 'none') && !(k === 'svp' && S.svp === 'none') && !(k === 'back' && S.back === 'plain') && !(k === 'hood' && S.hood === 'none'))
+        .map(([k, x, y, lx, ly]) => `<path d="M${x} ${y} L${lx} ${ly}"/><circle cx="${x}" cy="${y}" r="2.5" class="dot"/><circle class="dot" cx="${lx}" cy="${ly}" r="9"/><text x="${lx}" y="${ly + 3.5}" text-anchor="middle">${NUM[k]}</text>`).join('') : '';
+    }
+  }
+
+  // ---- панель ----
+  const panel = document.getElementById('panel');
+  const n = v => v.toLocaleString('ru-RU').replace(/,/g, ' ');
+  let html = '';
+  G.forEach((g, gi) => {
+    html += `<div class="grp" data-g="${g.id}"><h3>${g.id in NUM ? NUM[g.id] + '. ' : ''}${g.t}</h3><div class="opts">` +
+      g.o.map(o => `<button class="o" data-g="${g.id}" data-v="${o.v}" aria-pressed="false">${o.t}<small>${o.s}</small></button>`).join('') + '</div></div>';
+    if (g.id === 'fabric') {
+      html += `<div class="grp"><h3>Цвета по зонам<small>как на эскизе</small></h3>` + ZONES.map(([k, t, d]) => `<div style="margin:4px 0 14px"><div style="font-size:14px;margin-bottom:8px">${t} <span style="color:var(--mu);font-size:12px">— ${d}</span></div><div class="sws">` + COLORS.map((c, i) => `<button class="sw" style="--c:${c[0]}" data-z="${k}" data-i="${i}" aria-pressed="false" aria-label="${t}: ${c[1]}"></button>`).join('') + `</div><div class="swl" id="${k}l"></div></div>`).join('') + `</div>`;
+    }
+  });
+  html += `<div class="grp"><h3>Количество в партии<small>от 20 шт.</small></h3><div class="qty"><button type="button" id="minus" aria-label="Меньше">−</button><input id="qty" inputmode="numeric" value="50" aria-label="Количество"><button type="button" id="plus" aria-label="Больше">+</button><span>шт.</span></div></div>`;
+  panel.innerHTML = html;
+
+  const find = (gid, v) => G.find(g => g.id === gid).o.find(o => o.v === v);
+  function unitPrice() {
+    let p = 0;
+    for (const g of G) {
+      const o = find(g.id, S[g.id]);
+      if (g.id === 'chestType') p += S.chest === 'none' ? 0 : o.p * (S.chest === 'two' ? 2 : 1);
+      else p += o.p;
+    }
+    return p;
+  }
+  let shown = 0;
+  function animateTotal(to) {
+    const from = shown, t0 = performance.now(), el = document.getElementById('total');
+    const step = now => { const k = Math.min(1, (now - t0) / 500), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); el.textContent = n(v) + ' ₸'; if (k < 1) requestAnimationFrame(step); else shown = to; };
+    requestAnimationFrame(step);
+  }
+
+  function specRows() {
+    const rows = G.filter(g => !(g.id === 'chestType' && S.chest === 'none')).map(g => [g.t, find(g.id, S[g.id]).t]);
+    rows.splice(rows.findIndex(r => r[0] === 'Ткань') + 1, 0, ...ZONES.map(([k, t, d]) => ['Цвет: ' + t.toLowerCase() + ' (' + d + ')', COLORS[S[k]][1]]));
+    return rows;
+  }
+
+  function update() {
+    ['a', 'b', 'c'].forEach((z, i) => document.documentElement.style.setProperty('--f' + z, COLORS[S['c' + (i + 1)]][0]));
+    document.querySelectorAll('.mName').forEach(e => e.textContent = find('model', S.model).t);
+    // видимость деталей
+    document.querySelectorAll('[data-k]').forEach(el => {
+      const k = el.dataset.k; let on;
+      if (k.startsWith('chestP') || k.startsWith('chestW')) {
+        const side = k.slice(-1), type = k[5] === 'P' ? 'patch' : 'welt';
+        on = S.chestType === type && (S.chest === 'two' || (S.chest === 'one' && side === 'L'));
+      } else { const [g, vs] = k.split(':'); on = vs.split(',').includes(S[g]); }
+      el.classList.toggle('off', !on);
+    });
+    document.querySelectorAll('.o').forEach(b => b.setAttribute('aria-pressed', S[b.dataset.g] === b.dataset.v));
+    document.querySelector('[data-g="chestType"]').style.opacity = S.chest === 'none' ? .45 : 1;
+    document.querySelectorAll('[data-z]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === S[b.dataset.z]));
+    ZONES.forEach(([k]) => document.getElementById(k + 'l').textContent = COLORS[S[k]][1]);
+    drawCallouts();
+    const u = unitPrice();
+    document.getElementById('unit').textContent = n(u) + ' ₸ × ' + S.qty + ' шт.';
+    animateTotal(u * S.qty);
+    // текст заявки в WhatsApp
+    const txt = `Здравствуйте! Заявка из конструктора на сайте.\n\n` + specRows().map(([a, b]) => `${a}: ${b}`).join('\n') +
+      `\n\nКоличество: ${S.qty} шт.\nПримерно: ${n(u)} ₸ за шт., партия ${n(u * S.qty)} ₸`;
+    document.getElementById('send').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(txt);
+  }
+
+  panel.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.g) S[b.dataset.g] = b.dataset.v;
+    else if (b.dataset.z) S[b.dataset.z] = +b.dataset.i;
+    else return;
+    // показать нужную сторону
+    const wantBack = b.dataset.g === 'back';
+    if (wantBack !== sheet.classList.contains('back') && (b.dataset.g === 'back' || ['chest', 'chestType', 'low', 'zip', 'sleeve'].includes(b.dataset.g))) flip(wantBack);
+    update();
+  });
+  const qty = document.getElementById('qty');
+  const setQ = v => { S.qty = Math.max(20, Math.min(100000, Math.round(+v || 20))); qty.value = S.qty; update(); };
+  document.getElementById('minus').onclick = () => setQ(S.qty - 10);
+  document.getElementById('plus').onclick = () => setQ(S.qty + 10);
+  qty.addEventListener('change', () => setQ(qty.value.replace(/\D/g, '')));
+
+  // ---- поворот и наклон ----
+  const sheet = document.getElementById('sheet'), flipBtn = document.getElementById('flip');
+  function flip(toBack) {
+    const b = toBack === undefined ? !sheet.classList.contains('back') : toBack;
+    sheet.classList.toggle('back', b);
+    flipBtn.querySelector('span').textContent = b ? 'Посмотреть перед' : 'Посмотреть спину';
+  }
+  flipBtn.onclick = () => flip();
+  document.getElementById('callouts').onclick = e => { const b = e.currentTarget; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); drawCallouts(); };
+  const tilt = document.getElementById('tilt'), wrap = tilt.parentElement;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    wrap.addEventListener('pointermove', e => { const r = wrap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; tilt.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 7}deg)`; });
+    wrap.addEventListener('pointerleave', () => tilt.style.transform = '');
+  }
+
+  // ---- техспецификация в PDF ----
+  // копии эскизов для печати: свои id, чтобы заливки по зонам не ломались
+  const uniq = (h, x) => h.replace(/id="([^"]+)"/g, `id="$1${x}"`).replace(/url\(#([^)]+)\)/g, `url(#$1${x})`);
+  document.getElementById('pdf').onclick = () => {
+    const u = unitPrice(), d = new Date();
+    const no = 'TS-' + d.toISOString().slice(2, 10).replace(/-/g, '') + '-' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
+    const spec = document.getElementById('spec');
+    spec.innerHTML = `<div class="meta"><div><h2>Техническая спецификация</h2>${NAME} · пошив спецодежды</div><div style="text-align:right">№ ${no}<br>${d.toLocaleDateString('ru-RU')}</div></div>
+      <div class="views"><div>Вид спереди${uniq(svgF.outerHTML, 'p1')}</div><div>Вид сзади${uniq(svgB.outerHTML, 'p2')}</div></div>
+      <table>${specRows().map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}
+      <tr><td>Количество</td><td>${S.qty} шт.</td></tr><tr><td>Цена за единицу (примерно)</td><td>${n(u)} ₸</td></tr>
+      <tr class="tot"><td>Стоимость партии (примерно)</td><td>${n(u * S.qty)} ₸</td></tr></table>
+      <p class="note">Стоимость предварительная. Итоговая цена и сроки подтверждаются после согласования с производством.</p>`;
+    spec.querySelectorAll('svg').forEach(s => { s.removeAttribute('id'); s.style.position = 'static'; });
+    window.print();
+  };
+
+  update();
+})();
+</script>
+</body>
+</html>
