@@ -4,186 +4,300 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Швейный цех — пошив униформы и спецодежды в Алматы</title>
-<meta name="description" content="Пошив спецодежды, медицинской формы и униформы для ресторанов и отелей. Нанесение логотипа. Расчёт заказа онлайн, заявка в WhatsApp.">
+<meta name="description" content="Пошив спецодежды, медицинской формы и униформы для ресторанов и отелей. Вышивка и печать логотипа. Расчёт заказа онлайн, заявка в WhatsApp.">
 <style>
-/* VOICE: деловой, уверенный цех. IDEA: бирка и стежок — всё прошито. PICTURE: рабочая куртка со светоотражающими полосами, шов прошивается.
-   COLOUR: графит + сигнальный оранжевый + тёплый белый. TYPE: Onest. LAYOUT: герой, категории, расчёт заказа, этапы, контакты. */
+/* VOICE: уверенное производство, дорого и спокойно. IDEA: ткань и стежок — всё прошито.
+   PICTURE: 3D-полотно на штанге с вышитым названием цеха, колышется.
+   COLOUR: графит, сигнальный оранжевый, тёплый белый. TYPE: Onest. LAYOUT: герой, полоса, категории, расчёт, этапы, вопросы, контакты. */
 @font-face{font-family:Onest;src:url(fonts/onest.woff) format('woff');font-weight:100 900;font-display:swap}
-:root{--bg:#15171c;--bg2:#1d2027;--card:#22262e;--ink:#f3f1ec;--mu:#a4a9b4;--or:#ff6a1a;--or2:#ffb36b;--line:#30353f}
+:root{--bg:#121418;--bg2:#181b21;--card:#1f232a;--ink:#f4f1ea;--mu:#a3a8b3;--or:#ff6a1a;--or2:#ffb070;--line:#2c313b}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
-.in{max-width:1140px;margin:0 auto}
-h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,4vw,44px)}
+.band{padding:clamp(48px,7vw,100px) max(5vw,18px)}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.04;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,50px)}
 .mu{color:var(--mu)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700}
-.btn.o{background:var(--or);color:#1a0d04}.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;font:700 16px Onest,sans-serif;transition:transform .2s,box-shadow .2s}
+.btn.o{background:var(--or);color:#1c0c02;box-shadow:0 10px 30px -10px rgba(255,106,26,.7)}.btn.o:hover{transform:translateY(-2px)}
+.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
+.stitch{height:2px;background:repeating-linear-gradient(90deg,var(--or) 0 10px,transparent 10px 18px);transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.6,0,.2,1)}.on .stitch{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.stitch{transform:none}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px max(5vw,18px);background:rgba(21,23,28,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,18px);background:rgba(18,20,24,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800}
-.logo i{width:34px;height:34px;border-radius:10px;background:var(--or);display:grid;place-items:center;color:#1a0d04;font-style:normal;font-size:18px}
-.logo span{max-width:52vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nav a.wa{background:#25d366;color:#04200f;font-weight:700;text-decoration:none;border-radius:12px;padding:9px 14px;font-size:14px}
-.hero{position:relative;overflow:hidden;padding-top:28px}
-.hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
-.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--or2);background:rgba(255,106,26,.1);border:1px solid rgba(255,106,26,.3);border-radius:999px;padding:6px 12px}
-.kick b{width:7px;height:7px;border-radius:50%;background:var(--or);box-shadow:0 0 0 0 rgba(255,106,26,.7);animation:p 2s infinite}
-@keyframes p{70%{box-shadow:0 0 0 10px rgba(255,106,26,0)}}
-#nm{font-size:clamp(40px,7vw,76px);margin:14px 0 8px;color:var(--ink);overflow-wrap:anywhere}
-.hero h1 small{display:block;font-size:clamp(20px,2.6vw,28px);font-weight:600;color:var(--mu);margin-top:10px;letter-spacing:-.01em}
-.hero p{max-width:30em;margin:14px 0 22px}
-.hb{display:flex;gap:10px;flex-wrap:wrap}
-.facts{display:flex;gap:18px;margin-top:22px;flex-wrap:wrap}
-.facts div{font-size:13px;color:var(--mu)}.facts b{display:block;font-size:22px;color:var(--ink)}
-.pic{position:relative;aspect-ratio:1/1.05;max-height:520px;width:100%}
-.pic svg{width:100%;height:100%}
-.seam{stroke-dasharray:6 6;animation:st 6s linear infinite}
-@keyframes st{to{stroke-dashoffset:-120}}
-.refl{animation:sh 3.2s ease-in-out infinite}
-@keyframes sh{0%,100%{opacity:.55}50%{opacity:1}}
-.tag{transform-origin:330px 120px;animation:sw 4s ease-in-out infinite}
-@keyframes sw{50%{transform:rotate(5deg)}}
-@media(max-width:820px){.hero .in{grid-template-columns:1fr}.pic{max-height:360px;order:-1;margin-top:-6px}}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--or);display:grid;place-items:center;font-style:normal}
+.logo i svg{width:20px;height:20px}
+.logo span{max-width:50vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav nav{display:flex;gap:22px;font-size:15px;color:var(--mu)}.nav nav a{text-decoration:none}
+.nav .wa{background:#25d366;color:#04200f;font-weight:700;text-decoration:none;border-radius:12px;padding:10px 16px;font-size:14px;white-space:nowrap}
+@media(max-width:820px){.nav nav{display:none}}
 </style>
-<nav class="nav"><div class="logo"><i>✂</i><span class="nmc">Швейный цех</span></div><a class="wa" href="#order">Заявка</a></nav>
-<header class="band hero"><div class="in">
+<header class="nav"><div class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1c0c02" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M8.2 7.8 20 18M8.2 16.2 20 6"/></svg></i><span class="nmc">Швейный цех</span></div><nav><a href="#cat">Что шьём</a><a href="#order">Расчёт</a><a href="#how">Как работаем</a><a href="#faq">Вопросы</a></nav><a class="wa" href="#order">Заявка</a></header>
+
+<style>
+.hero{position:relative;overflow:hidden;padding-top:clamp(18px,3vw,40px);background:radial-gradient(900px 520px at 72% 38%,rgba(255,106,26,.16),transparent 60%),var(--bg)}
+.hero .in{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;align-items:center}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--or2);background:rgba(255,106,26,.1);border:1px solid rgba(255,106,26,.3);border-radius:999px;padding:6px 12px}
+.kick b{width:7px;height:7px;border-radius:50%;background:var(--or);animation:p 2s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(255,106,26,.7)}70%{box-shadow:0 0 0 10px rgba(255,106,26,0)}100%{box-shadow:0 0 0 0 rgba(255,106,26,0)}}
+#nm{font-size:clamp(42px,7vw,84px);margin:16px 0 6px;overflow-wrap:anywhere}
+.sub{font-size:clamp(20px,2.4vw,27px);font-weight:600;color:var(--mu);letter-spacing:-.01em;margin:0}
+.lead{max-width:31em;margin:16px 0 24px;color:#cfd2d8}
+.hb{display:flex;gap:10px;flex-wrap:wrap}
+.facts{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.facts div{font-size:13px;color:var(--mu)}.facts b{display:block;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums}
+.stage{position:relative;aspect-ratio:1/1;max-height:620px;width:100%}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fallback{position:absolute;inset:12% 10%;border-radius:18px;background:repeating-linear-gradient(45deg,#ff7426 0 6px,#f0600f 6px 12px);display:grid;place-items:center;font-weight:800;font-size:28px;color:#ffe7d4;text-align:center;padding:10px}
+.sw{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(18,20,24,.7);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;color:var(--mu);white-space:nowrap}
+.sw button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;outline-offset:2px}
+.sw button.on{border-color:#fff}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}.stage{order:-1;max-height:none;aspect-ratio:1/.92;margin:0 -18px;width:calc(100% + 36px)}}
+</style>
+<section class="band hero"><div class="in">
  <div>
   <span class="kick"><b></b>Принимаем заказы от 20 шт</span>
   <h1 id="nm">Швейный цех</h1>
-  <h1><small>Пошив униформы и спецодежды в Алматы</small></h1>
-  <p class="mu">Одеваем персонал заводов, клиник, ресторанов и охранных компаний. Своё производство, нанесение логотипа, сроки по договору.</p>
-  <div class="hb"><a class="btn o" href="#order">Рассчитать заказ</a><a class="btn g" href="#cat">Каталог</a></div>
-  <div class="facts"><div><b>от 20 шт</b>минимальный тираж</div><div><b>7–14 дн</b>срок пошива</div><div><b>Лого</b>вышивка и печать</div></div>
+  <p class="sub">Пошив униформы и спецодежды в Алматы</p>
+  <p class="lead">Одеваем персонал заводов, клиник, ресторанов и охранных компаний. Своё производство, вышивка и печать логотипа, сроки фиксируем в договоре.</p>
+  <div class="hb"><a class="btn o" href="#order">Рассчитать заказ</a><a class="btn g" href="#cat">Что шьём</a></div>
+  <div class="facts"><div><b>20</b>шт — мин. тираж</div><div><b>7–14</b>дней на пошив</div><div><b>1:1</b>образец до тиража</div></div>
  </div>
- <div class="pic" aria-hidden="true">
-  <svg viewBox="0 0 400 420">
-   <defs>
-    <linearGradient id="j" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a2e"/><stop offset="1" stop-color="#d94c06"/></linearGradient>
-    <linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4a"/><stop offset="1" stop-color="#262a32"/></linearGradient>
-    <radialGradient id="gl" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#ff6a1a" stop-opacity=".28"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient>
-   </defs>
-   <circle cx="200" cy="200" r="200" fill="url(#gl)"/>
-   <ellipse cx="200" cy="398" rx="130" ry="12" fill="#000" opacity=".35"/>
-   <path d="M200 30 q0 -18 16 -18 q16 0 16 16 q0 12 -14 18 L200 60" fill="none" stroke="#9aa0ab" stroke-width="5" stroke-linecap="round"/>
-   <path d="M90 92 L200 56 L310 92" fill="none" stroke="#9aa0ab" stroke-width="6" stroke-linecap="round"/>
-   <path d="M118 84 L170 62 Q200 92 230 62 L282 84 L346 132 L326 236 L292 218 L292 380 Q200 396 108 380 L108 218 L74 236 L54 132 Z" fill="url(#j)"/>
-   <path d="M170 62 Q200 92 230 62 L224 100 Q200 118 176 100 Z" fill="#1f232b"/>
-   <path d="M200 106 L200 382" stroke="#1f232b" stroke-width="5"/>
-   <path class="seam" d="M196 112 L196 378 M204 112 L204 378" stroke="#ffd9bd" stroke-width="1.6" fill="none"/>
-   <path d="M108 250 L292 250 M108 300 L292 300" stroke="#2a2e37" stroke-width="22"/>
-   <path class="refl" d="M108 250 L292 250 M108 300 L292 300" stroke="#e8eef5" stroke-width="10"/>
-   <path class="seam" d="M58 140 L112 214 M342 140 L288 214" stroke="#ffd9bd" stroke-width="1.6" fill="none"/>
-   <rect x="128" y="140" width="46" height="34" rx="6" fill="#1f232b"/>
-   <path class="seam" d="M132 144 h38 v26 h-38 z" stroke="#ffb36b" stroke-width="1.3" fill="none"/>
-   <rect x="226" y="140" width="46" height="34" rx="6" fill="#1f232b"/>
-   <text x="249" y="162" text-anchor="middle" font-family="Onest" font-weight="800" font-size="11" fill="#ff9a5a" class="nmc2" id="lgt">ЛОГО</text>
-   <g class="tag"><path d="M318 104 L352 98 L360 140 L326 146 Z" fill="#f3f1ec"/><circle cx="330" cy="110" r="3" fill="#15171c"/><path d="M330 110 L322 94" stroke="#f3f1ec" stroke-width="1.5"/><text x="341" y="128" text-anchor="middle" font-family="Onest" font-weight="800" font-size="9" fill="#15171c" transform="rotate(-9 341 128)">XL</text></g>
-  </svg>
- </div>
-</div></header>
-
-<style>
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
-.cat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;position:relative;overflow:hidden}
-.cat svg{width:56px;height:56px}
-.cat h3{margin:12px 0 4px;font-size:19px}
-.cat p{margin:0;color:var(--mu);font-size:14.5px}
-.cat::after{content:"";position:absolute;inset:auto 14px 10px 14px;border-top:1.5px dashed rgba(255,106,26,.35)}
-@media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.cats{grid-template-columns:1fr}}
-</style>
-<section class="band" id="cat" style="background:var(--bg2)"><div class="in">
- <h2>Что шьём</h2>
- <div class="cats">
-  <div class="cat"><svg viewBox="0 0 56 56"><rect width="56" height="56" rx="14" fill="#2c313b"/><path d="M14 20 L24 14 Q28 18 32 14 L42 20 L40 30 L37 29 V44 H19 V29 L16 30 Z" fill="#ff6a1a"/><path d="M19 34 H37" stroke="#e8eef5" stroke-width="3"/></svg><h3>Спецодежда</h3><p>Костюмы для стройки, склада и производства, сигнальная одежда со светоотражателями.</p></div>
-  <div class="cat"><svg viewBox="0 0 56 56"><rect width="56" height="56" rx="14" fill="#2c313b"/><path d="M15 20 L24 15 L28 22 L32 15 L41 20 L39 30 L36 29 V44 H20 V29 L17 30 Z" fill="#4fc3c8"/><path d="M24 33 h8 M28 29 v8" stroke="#fff" stroke-width="2.5"/></svg><h3>Медицинская форма</h3><p>Костюмы, халаты и шапочки для клиник, стоматологий и салонов.</p></div>
-  <div class="cat"><svg viewBox="0 0 56 56"><rect width="56" height="56" rx="14" fill="#2c313b"/><path d="M20 14 h16 v6 l4 4 v20 H16 V24 l4 -4 Z" fill="#f3f1ec"/><path d="M16 30 H40" stroke="#15171c" stroke-width="2"/><path d="M20 14 Q28 22 36 14" fill="none" stroke="#15171c" stroke-width="2"/></svg><h3>Униформа HoReCa</h3><p>Кителя поваров, фартуки, форма официантов и персонала отелей.</p></div>
-  <div class="cat"><svg viewBox="0 0 56 56"><rect width="56" height="56" rx="14" fill="#2c313b"/><path d="M14 20 L24 14 Q28 17 32 14 L42 20 L40 28 L37 27 V44 H19 V27 L16 28 Z" fill="#8f7cff"/><circle cx="28" cy="30" r="5" fill="#fff"/></svg><h3>Корпоративный мерч</h3><p>Футболки, худи и поло с вашим логотипом: вышивка или печать.</p></div>
+ <div class="stage" aria-label="Ткань с вышитым названием цеха">
+  <canvas id="cv"></canvas>
+  <div class="sw" id="sw">Ткань:<button data-c="#ff6a1a" data-t="#fff1e4" style="background:#ff6a1a" class="on" aria-label="Сигнальный оранжевый"></button><button data-c="#1f2c4a" data-t="#ffb070" style="background:#1f2c4a" aria-label="Тёмно-синий"></button><button data-c="#e9eef0" data-t="#1f6f78" style="background:#e9eef0" aria-label="Белый медицинский"></button><button data-c="#26282c" data-t="#e8c27a" style="background:#26282c" aria-label="Чёрный"></button></div>
  </div>
 </div></section>
 
 <style>
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px;align-items:start}
-.form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
-.form label{display:block;font-size:14px;color:var(--mu);margin:12px 0 6px}
-.form select,.form input{width:100%;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:#191c22;color:var(--ink);font:16px Onest,sans-serif;padding:0 12px}
-.form input[type=range]{padding:0;min-height:30px;accent-color:var(--or);border:0;background:none}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#191c22;color:var(--ink);font:15px Onest,sans-serif;cursor:pointer}
-.chips button.on{border-color:var(--or);background:rgba(255,106,26,.14)}
-.res{background:linear-gradient(160deg,#2a1608,#1b1d23 60%);border:1px solid rgba(255,106,26,.35);border-radius:22px;padding:22px;position:sticky;top:80px}
-.res .big{font-size:clamp(34px,5vw,52px);font-weight:800;color:var(--or2);line-height:1.05;margin:6px 0}
-.res ul{padding-left:18px;color:var(--mu);margin:12px 0 18px}
-.consent{font-size:13px;color:var(--mu);margin-top:10px}
-@media(max-width:820px){.calc{grid-template-columns:1fr}.res{position:static}}
+.mq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:16px 0}
+.mq div{display:flex;gap:48px;width:max-content;animation:mq 30s linear infinite;font-weight:700;color:#cfd2d8;font-size:17px}
+.mq span::before{content:"✂";color:var(--or);margin-right:14px}
+@keyframes mq{to{transform:translateX(-50%)}}
 </style>
-<section class="band" id="order"><div class="in">
- <h2>Рассчитайте заказ за минуту</h2>
- <p class="mu" style="max-width:36em">Выберите изделие, тираж и нанесение. Заявка с расчётом придёт нам в WhatsApp, менеджер уточнит детали и пришлёт точную цену.</p>
+<div class="mq" aria-hidden="true"><div><span>Строительные компании</span><span>Заводы и склады</span><span>Клиники и стоматологии</span><span>Рестораны и кафе</span><span>Отели</span><span>Охранные агентства</span><span>Салоны красоты</span><span>Строительные компании</span><span>Заводы и склады</span><span>Клиники и стоматологии</span><span>Рестораны и кафе</span><span>Отели</span><span>Охранные агентства</span><span>Салоны красоты</span></div></div>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.cat{background:linear-gradient(180deg,#232730,#1c1f26);border:1px solid var(--line);border-radius:22px;padding:22px;transition:transform .35s,border-color .35s}
+.cat:hover{transform:translateY(-4px);border-color:rgba(255,106,26,.5)}
+.cat .ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:#2b303a}
+.cat .ic svg{width:44px;height:44px}
+.cat h3{margin:16px 0 6px;font-size:20px}
+.cat p{margin:0;color:var(--mu);font-size:14.5px}
+.cat ul{margin:12px 0 0;padding:0;list-style:none;font-size:13.5px;color:#cfd2d8}
+.cat li{padding:6px 0;border-top:1px dashed #343a45}
+@media(max-width:980px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.cats{grid-template-columns:1fr}}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.hd .stitch{width:160px;margin-bottom:12px}
+</style>
+<section class="band" id="cat"><div class="in rv">
+ <div class="hd"><h2>Что шьём</h2><div class="stitch"></div></div>
+ <div class="cats">
+  <div class="cat"><div class="ic"><svg viewBox="0 0 44 44"><path d="M8 13 L17 8 Q22 12 27 8 L36 13 L34 22 L31 21 V37 H13 V21 L10 22 Z" fill="#ff6a1a"/><path d="M13 27 H31 M13 31 H31" stroke="#e8eef5" stroke-width="2.4"/></svg></div><h3>Спецодежда</h3><p>Для стройки, склада и производства.</p><ul><li>Рабочие костюмы и комбинезоны</li><li>Сигнальные жилеты</li><li>Утеплённые куртки</li></ul></div>
+  <div class="cat"><div class="ic"><svg viewBox="0 0 44 44"><path d="M9 13 L18 8 L22 15 L26 8 L35 13 L33 22 L30 21 V37 H14 V21 L11 22 Z" fill="#4fc3c8"/><path d="M19 26 h6 M22 23 v6" stroke="#fff" stroke-width="2.4"/></svg></div><h3>Медицинская форма</h3><p>Для клиник, стоматологий и салонов.</p><ul><li>Медицинские костюмы</li><li>Халаты и шапочки</li><li>Ткани с антибактериальной пропиткой</li></ul></div>
+  <div class="cat"><div class="ic"><svg viewBox="0 0 44 44"><path d="M14 7 h16 v6 l4 4 v20 H10 V17 l4 -4 Z" fill="#f4f1ea"/><path d="M14 7 Q22 15 30 7" fill="none" stroke="#121418" stroke-width="2"/><circle cx="19" cy="22" r="1.6" fill="#121418"/><circle cx="25" cy="22" r="1.6" fill="#121418"/><circle cx="19" cy="28" r="1.6" fill="#121418"/><circle cx="25" cy="28" r="1.6" fill="#121418"/></svg></div><h3>Униформа HoReCa</h3><p>Для ресторанов, кафе и отелей.</p><ul><li>Кителя поваров</li><li>Фартуки и форма официантов</li><li>Форма персонала отелей</li></ul></div>
+  <div class="cat"><div class="ic"><svg viewBox="0 0 44 44"><path d="M8 13 L17 8 Q22 11 27 8 L36 13 L34 21 L31 20 V37 H13 V20 L10 21 Z" fill="#8f7cff"/><circle cx="22" cy="24" r="5" fill="#fff"/><path d="M22 21 v6 M19 24 h6" stroke="#8f7cff" stroke-width="1.6"/></svg></div><h3>Мерч с логотипом</h3><p>Для команды, мероприятий и подарков.</p><ul><li>Футболки и поло</li><li>Худи и свитшоты</li><li>Вышивка и печать лого</li></ul></div>
+ </div>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:30px;align-items:start}
+.form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.form label{display:block;font-size:14px;color:var(--mu);margin:14px 0 8px}
+.form select,.form input[type=text]{width:100%;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:#16181d;color:var(--ink);font:16px Onest,sans-serif;padding:0 14px}
+.form select:focus,.form input:focus{outline:2px solid var(--or);outline-offset:1px}
+.form input[type=range]{width:100%;accent-color:var(--or);min-height:32px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#16181d;color:var(--ink);font:15px Onest,sans-serif;cursor:pointer}
+.chips button.on{border-color:var(--or);background:rgba(255,106,26,.14)}
+.res{background:linear-gradient(160deg,#2b1608 0%,#1b1d22 65%);border:1px solid rgba(255,106,26,.35);border-radius:24px;padding:24px;position:sticky;top:84px}
+.res .big{font-size:clamp(40px,5.4vw,60px);font-weight:800;color:var(--or2);line-height:1;margin:8px 0;font-variant-numeric:tabular-nums}
+.res ul{padding:0;list-style:none;margin:16px 0 20px}
+.res li{padding:8px 0 8px 26px;position:relative;color:#d7d9de;border-top:1px dashed #3a3229}
+.res li::before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:800}
+.consent{font-size:13px;color:var(--mu);margin-top:10px}
+@media(max-width:860px){.calc{grid-template-columns:1fr}.res{position:static}}
+</style>
+<section class="band" id="order" style="background:var(--bg2)"><div class="in rv">
+ <div class="hd"><div><h2>Рассчитайте заказ за минуту</h2><p class="mu" style="max-width:36em;margin:12px 0 0">Выберите изделие, тираж и нанесение. Заявка с расчётом придёт нам в WhatsApp, менеджер уточнит детали и пришлёт точную цену.</p></div><div class="stitch"></div></div>
  <div class="calc">
-  <form class="form" id="f" onsubmit="return false">
+  <form class="form" id="f">
    <label for="it">Изделие</label>
-   <select id="it"><option>Костюм рабочий</option><option>Сигнальный жилет</option><option>Медицинский костюм</option><option>Китель повара</option><option>Фартук</option><option>Футболка / поло с лого</option><option>Худи с лого</option></select>
+   <select id="it"><option>Рабочий костюм</option><option>Сигнальный жилет</option><option>Утеплённая куртка</option><option>Медицинский костюм</option><option>Китель повара</option><option>Фартук</option><option>Футболка / поло с лого</option><option>Худи с лого</option></select>
    <label for="q">Тираж: <b id="qv">50</b> шт</label>
    <input type="range" id="q" min="20" max="1000" step="10" value="50">
    <label>Нанесение логотипа</label>
    <div class="chips" id="lg"><button type="button" class="on" data-v="Вышивка">Вышивка</button><button type="button" data-v="Печать">Печать</button><button type="button" data-v="Без логотипа">Без логотипа</button></div>
-   <label for="nm2">Ваше имя и компания</label>
-   <input id="nm2" autocomplete="name" placeholder="Например: Айдос, ТОО «Строй»">
+   <label>Срок</label>
+   <div class="chips" id="tm"><button type="button" class="on" data-v="Стандарт (7–14 дней)">7–14 дней</button><button type="button" data-v="Срочно">Срочно</button></div>
+   <label for="nm2">Имя и компания</label>
+   <input type="text" id="nm2" autocomplete="organization" placeholder="Например: Айдос, ТОО «Строй»">
   </form>
   <div class="res">
    <div class="mu">Ваш заказ</div>
    <div class="big" id="rs">50 шт</div>
-   <div id="rd" class="mu">Костюм рабочий · Вышивка</div>
-   <ul><li>Бесплатно подберём ткань и размеры</li><li>Образец перед запуском тиража</li><li>Доставка по Алматы</li></ul>
-   <a class="btn o" id="send" style="width:100%" href="#" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+   <div id="rd" class="mu">Рабочий костюм · Вышивка</div>
+   <ul><li>Подберём ткань и размерную сетку</li><li>Образец с вашим логотипом до тиража</li><li>Работаем с юрлицами, договор и счёт</li><li>Доставка по Алматы</li></ul>
+   <a class="btn o" id="send" style="width:100%" href="#" target="_blank" rel="noopener">Отправить заявку в WhatsApp</a>
    <div class="consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</div>
   </div>
  </div>
 </div></section>
 
 <style>
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px;counter-reset:s}
-.step{border-top:2px dashed var(--or);padding-top:14px}
-.step b{display:block;font-size:18px;margin-bottom:4px}
-.step b::before{counter-increment:s;content:counter(s) ". ";color:var(--or)}
-@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.steps{grid-template-columns:1fr}}
-.ft{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px;counter-reset:s}
+.step{padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font-weight:800;font-size:15px;color:var(--or);margin-bottom:14px}
+.step b{display:block;font-size:19px;margin-bottom:6px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.steps{grid-template-columns:1fr}}
 </style>
-<section class="band" style="background:var(--bg2)"><div class="in">
- <h2>Как работаем</h2>
+<section class="band" id="how"><div class="in rv">
+ <div class="hd"><h2>Как работаем</h2><div class="stitch"></div></div>
  <div class="steps">
-  <div class="step"><b>Заявка</b><span class="mu">Расчёт с сайта или звонок. Отвечаем в течение часа.</span></div>
+  <div class="step"><b>Заявка</b><span class="mu">Расчёт с сайта или звонок. Отвечаем в рабочее время в течение часа.</span></div>
   <div class="step"><b>Образец</b><span class="mu">Подбираем ткань, шьём образец с вашим логотипом.</span></div>
-  <div class="step"><b>Тираж</b><span class="mu">Запускаем пошив, сроки фиксируем в договоре.</span></div>
-  <div class="step"><b>Доставка</b><span class="mu">Привозим по Алматы, работаем с юрлицами.</span></div>
+  <div class="step"><b>Тираж</b><span class="mu">После согласования запускаем пошив, срок фиксируем в договоре.</span></div>
+  <div class="step"><b>Доставка</b><span class="mu">Упаковываем по размерам и привозим по Алматы.</span></div>
  </div>
 </div></section>
-<footer class="band ft"><div><b class="nmc">Швейный цех</b><div class="mu">Алматы · Пн–Сб 09:00–18:00</div></div><div class="mu">Сайт-пример. Тексты и фото заменяются на ваши.</div></footer>
 
+<style>
+.faq{max-width:820px;margin-top:26px}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;padding:14px 32px 14px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:26px;color:var(--or);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 16px;color:var(--mu)}
+</style>
+<section class="band" id="faq" style="background:var(--bg2)"><div class="in rv">
+ <div class="hd"><h2>Частые вопросы</h2><div class="stitch"></div></div>
+ <div class="faq">
+  <details><summary>Какой минимальный тираж?</summary><p>От 20 изделий. Для повторных заказов можем дошить меньше.</p></details>
+  <details><summary>Можно сначала посмотреть образец?</summary><p>Да, шьём образец с вашим логотипом, тираж запускаем после согласования.</p></details>
+  <details><summary>Работаете с юрлицами?</summary><p>Да, заключаем договор и выставляем счёт.</p></details>
+  <details><summary>Сколько стоит пошив?</summary><p>Зависит от изделия, ткани, тиража и нанесения. Оставьте расчёт, и менеджер пришлёт точную цену.</p></details>
+ </div>
+</div></section>
+
+<style>
+.ft{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+.ft .cta{background:linear-gradient(135deg,#ff6a1a,#d94c06);color:#1c0c02;border-radius:26px;padding:28px}
+.ft .cta h3{font-size:clamp(24px,3vw,34px)}
+.ft .cta .btn{background:#121418;color:#fff;margin-top:16px}
+.ft .ct div{padding:12px 0;border-bottom:1px dashed var(--line)}
+.ft .ct b{display:block}
+.note{text-align:center;font-size:13px;color:#6f7582;padding:22px 18px 30px}
+@media(max-width:820px){.ft{grid-template-columns:1fr}}
+</style>
+<footer class="band"><div class="in ft rv">
+ <div class="cta"><h3>Оденем вашу команду</h3><p style="margin:10px 0 0">Пришлите количество и пример — рассчитаем в тот же день.</p><a class="btn" href="#order">Рассчитать заказ</a></div>
+ <div class="ct"><div><span class="mu">Компания</span><b class="nmc">Швейный цех</b></div><div><span class="mu">Город</span><b>Алматы</b></div><div><span class="mu">Режим работы</span><b>Пн–Сб, 09:00–18:00</b></div></div>
+</div></footer>
+<div class="note">Сайт-пример. Тексты, фото и контакты заменяются на ваши.</div>
+
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
 <script>
 {
-const P=new URLSearchParams(location.search);const N=(P.get('n')||'Швейный цех').slice(0,40);const WA=(P.get('wa')||'77000000000').replace(/\D/g,'');
-document.title=N+' — пошив униформы и спецодежды в Алматы';
-const h=document.getElementById('nm');h.textContent=N;document.querySelectorAll('.nmc').forEach(e=>e.textContent=N);{const w=N.replace(/[«»"']/g,'').split(/[\s._-]+/)[0].toUpperCase();const t=document.getElementById('lgt');if(t&&w&&!/^ШВЕЙН/.test(w)){t.textContent=w.slice(0,7);t.setAttribute('font-size',w.length>5?'8':'10')}}
-const fit=()=>{let s=parseFloat(getComputedStyle(h).fontSize);let g=0;h.style.fontSize='';s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&s>26&&g++<40){s-=2;h.style.fontSize=s+'px'}};
+const P=new URLSearchParams(location.search);
+window.SHV={name:(P.get('n')||'Швейный цех').slice(0,40),wa:(P.get('wa')||'77000000000').replace(/\D/g,'').slice(0,15)};
+const N=SHV.name;document.title=N+' — пошив униформы и спецодежды в Алматы';
+const h=document.getElementById('nm');h.textContent=N;document.querySelectorAll('.nmc').forEach(e=>e.textContent=N);
+const fit=()=>{h.style.fontSize='';let s=parseFloat(getComputedStyle(h).fontSize),g=0;while(h.scrollWidth>h.clientWidth+1&&s>28&&g++<40){s-=2;h.style.fontSize=s+'px'}};
 fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
-let lg='Вышивка';const q=document.getElementById('q'),it=document.getElementById('it'),nm2=document.getElementById('nm2');
-document.querySelectorAll('#lg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#lg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');lg=b.dataset.v;upd()}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const q=document.getElementById('q'),it=document.getElementById('it'),nm2=document.getElementById('nm2');let lg='Вышивка',tm='Стандарт (7–14 дней)';
+const chips=(id,cb)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.v);upd()}));
+chips('lg',v=>lg=v);chips('tm',v=>tm=v);
 function upd(){document.getElementById('qv').textContent=q.value;document.getElementById('rs').textContent=q.value+' шт';document.getElementById('rd').textContent=it.value+' · '+lg;
- const t='Здравствуйте! Хочу рассчитать заказ.\nИзделие: '+it.value+'\nТираж: '+q.value+' шт\nНанесение: '+lg+(nm2.value.trim()?'\nКонтакт: '+nm2.value.trim():'');
- document.getElementById('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
-[q,it,nm2].forEach(e=>e.addEventListener('input',upd));upd();
+ const t='Здравствуйте! Хочу рассчитать заказ.\nИзделие: '+it.value+'\nТираж: '+q.value+' шт\nНанесение: '+lg+'\nСрок: '+tm+(nm2.value.trim()?'\nКонтакт: '+nm2.value.trim().slice(0,80):'');
+ document.getElementById('send').href='https://wa.me/'+SHV.wa+'?text='+encodeURIComponent(t)}
+[q,it,nm2].forEach(e=>e.addEventListener('input',upd));document.getElementById('f').addEventListener('submit',e=>e.preventDefault());upd();
 }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from './js/RoomEnvironment.js';
+const cv=document.getElementById('cv'),stage=cv.parentElement;
+let R;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true})}catch(e){const d=document.createElement('div');d.className='fallback';d.textContent=window.SHV.name;stage.prepend(d)}
+if(R){
+R.setPixelRatio(Math.min(2,devicePixelRatio));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.92;R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const C=new THREE.PerspectiveCamera(32,1,.1,50);C.position.set(.35,.05,5.2);C.lookAt(0,-.05,0);
+const key=new THREE.DirectionalLight(0xfff1e2,2.1);key.position.set(-3,3,4);S.add(key);
+const rim=new THREE.DirectionalLight(0xff8a40,1.6);rim.position.set(3,1,-2.5);S.add(rim);
+S.add(new THREE.HemisphereLight(0xcfd8ff,0x1a1208,.45));
+await document.fonts.ready;
+const W=2.6,H=1.75,TW=2048,TH=Math.round(TW*H/W);
+const mk=()=>{const c=document.createElement('canvas');c.width=TW;c.height=TH;return c};
+const tc=mk(),bc=mk(),rc=mk(),off=mk();const g=tc.getContext('2d'),bg=bc.getContext('2d'),rg=rc.getContext('2d'),og=off.getContext('2d');
+const map=new THREE.CanvasTexture(tc);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=8;
+const bump=new THREE.CanvasTexture(bc),rough=new THREE.CanvasTexture(rc);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function paint(base,thread){
+ seed=7;const name=window.SHV.name.toUpperCase();
+ let sz=300;g.font='800 '+sz+'px Onest';while(g.measureText(name).width>TW*.8&&sz>60){sz-=6;g.font='800 '+sz+'px Onest'}
+ const cy=TH*.36;
+ g.fillStyle=base;g.fillRect(0,0,TW,TH);
+ bg.fillStyle='#808080';bg.fillRect(0,0,TW,TH);rg.fillStyle='#d8d8d8';rg.fillRect(0,0,TW,TH);
+ g.lineWidth=2;bg.lineWidth=3;
+ for(let i=-TH;i<TW;i+=7){g.strokeStyle='rgba(255,255,255,.045)';g.beginPath();g.moveTo(i,0);g.lineTo(i+TH,TH);g.stroke();g.strokeStyle='rgba(0,0,0,.06)';g.beginPath();g.moveTo(i+3,0);g.lineTo(i+3+TH,TH);g.stroke();bg.strokeStyle='#9a9a9a';bg.beginPath();bg.moveTo(i,0);bg.lineTo(i+TH,TH);bg.stroke()}
+ const hem=(c,col,w)=>{c.save();c.setLineDash([22,14]);c.strokeStyle=col;c.lineWidth=w;c.strokeRect(46,46,TW-92,TH-92);c.restore()};
+ hem(g,'rgba(255,255,255,.55)',5);hem(bg,'#c8c8c8',8);
+ [TH*.73,TH*.84].forEach(y=>{const hh=TH*.055;const gr=g.createLinearGradient(0,y,0,y+hh);gr.addColorStop(0,'#c9d0d8');gr.addColorStop(.5,'#f4f7fa');gr.addColorStop(1,'#b7bec7');g.fillStyle='#2a2d33';g.fillRect(0,y-10,TW,hh+20);g.fillStyle=gr;g.fillRect(0,y,TW,hh);
+  for(let x=0;x<TW;x+=6){g.fillStyle='rgba(255,255,255,'+(rnd()*.25)+')';g.fillRect(x,y,3,hh)}
+  rg.fillStyle='#3a3a3a';rg.fillRect(0,y,TW,hh);bg.fillStyle='#a8a8a8';bg.fillRect(0,y-10,TW,hh+20)});
+ const txt=(c,fill)=>{c.save();c.font='800 '+sz+'px Onest';c.textAlign='center';c.textBaseline='middle';c.fillStyle=fill;c.fillText(name,TW/2,cy);c.restore()};
+ g.save();g.globalAlpha=.3;txt(g,'#000');g.restore();
+ og.clearRect(0,0,TW,TH);og.save();og.translate(-5,-7);txt(og,thread);og.globalCompositeOperation='source-atop';og.lineWidth=2.5;
+ for(let i=-400;i<TW+400;i+=5){og.strokeStyle=i%10?'rgba(0,0,0,.16)':'rgba(255,255,255,.24)';og.beginPath();og.moveTo(i,cy-sz);og.lineTo(i+sz*.45,cy+sz);og.stroke()}og.restore();
+ g.drawImage(off,0,0);
+ g.save();g.translate(-5,-7);g.font='800 '+sz+'px Onest';g.textAlign='center';g.textBaseline='middle';g.setLineDash([10,7]);g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.3)';g.strokeText(name,TW/2,cy);g.restore();
+ txt(bg,'#f0f0f0');txt(rg,'#7a7a7a');
+ const sm='ПОШИВ УНИФОРМЫ  ·  АЛМАТЫ';[[g,thread],[bg,'#d8d8d8']].forEach(([c,f])=>{c.save();c.font='700 70px Onest';c.textAlign='center';c.fillStyle=f;c.fillText(sm,TW/2,cy+sz*.62+40);c.restore()});
+ map.needsUpdate=bump.needsUpdate=rough.needsUpdate=true;
+}
+const mat=new THREE.MeshPhysicalMaterial({map,bumpMap:bump,bumpScale:2.2,roughnessMap:rough,roughness:1,metalness:0,sheen:.45,sheenRoughness:.6,sheenColor:new THREE.Color('#ff9a5a'),envMapIntensity:.45,side:THREE.DoubleSide});
+paint('#ff6a1a','#fff1e4');
+const geo=new THREE.PlaneGeometry(W,H,110,74);const base=geo.attributes.position.array.slice();
+const cloth=new THREE.Mesh(geo,mat);cloth.position.y=-.12;S.add(cloth);
+const metal=new THREE.MeshPhysicalMaterial({color:0xb9bec6,metalness:1,roughness:.22});
+const rod=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,W+.3,32),metal);rod.rotation.z=Math.PI/2;rod.position.set(0,H/2-.1,.02);S.add(rod);
+[-1.05,-.35,.35,1.05].forEach(x=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.06,.012,10,30),metal);r.position.set(x,H/2-.08,.02);S.add(r)});
+const knob=new THREE.MeshPhysicalMaterial({color:0x1d1f24,metalness:.6,roughness:.3});
+[-1,1].forEach(s=>{const k=new THREE.Mesh(new THREE.SphereGeometry(.055,20,14),knob);k.position.set(s*(W/2+.16),H/2-.1,.02);S.add(k)});
+const size=()=>{const w=stage.clientWidth,hh=stage.clientHeight;if(!w||!hh)return;R.setSize(w,hh,false);C.aspect=w/hh;const nar=w/hh<1.05;C.fov=32;C.position.set(nar?.2:.35,.05,nar?6.6:5.2);C.lookAt(0,-.1,0);C.updateProjectionMatrix()};
+size();new ResizeObserver(size).observe(stage);
+let mx=0,my=0;stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
+const pos=geo.attributes.position;const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(stage);
+const T0=performance.now();
+const frame=now=>{
+ const t=red?1.3:(now-T0)/1000;
+ for(let i=0;i<pos.count;i++){const x=base[i*3],y=base[i*3+1];const a=Math.pow((H/2-y)/H,1.35);
+  pos.array[i*3+2]=a*(.14*Math.sin(x*1.9+t*1.25)+.07*Math.sin(x*4.3-y*2.1+t*1.9)+.04*Math.sin(y*6+t*2.6))+mx*.25*a;
+  pos.array[i*3]=x+a*.03*Math.sin(t*.9+y*2)}
+ pos.needsUpdate=true;geo.computeVertexNormals();
+ cloth.rotation.y=-.22+mx*.18;cloth.rotation.x=my*.06;
+ R.render(S,C)};
+window.__frame=frame;
+const loop=now=>{if(vis)frame(now);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+document.querySelectorAll('#sw button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#sw button').forEach(x=>x.classList.remove('on'));b.classList.add('on');paint(b.dataset.c,b.dataset.t);mat.sheenColor.set(b.dataset.c==='#e9eef0'?'#ffffff':b.dataset.c)}));
+}
+window.__ready=true;
 </script>
 </body>
 </html>
