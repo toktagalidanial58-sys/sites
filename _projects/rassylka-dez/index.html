@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Рассылка: дезинсекция, Алматы</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262b36;--tx:#e9ecf2;--mu:#8a93a6;--ac:#25d366;--ye:#ffd23f;--or:#ff6a1a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:22px 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.box b{color:var(--ye)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.95);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog{font-weight:700}.prog span{color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.c.done{opacity:.45}
+.nm{font-weight:700;font-size:16px}.tag{font-size:12px;color:var(--mu);margin-top:2px}
+.fl{display:inline-block;font-size:12px;background:#3a2f0b;color:var(--ye);border-radius:6px;padding:1px 6px;margin-top:4px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+a.b,button.b{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:13px;cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:center}
+.wa{background:var(--ac);color:#06210f}.o{background:var(--or);color:#1a0d04}.g{background:#232835;color:var(--tx)}
+label.ck{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);margin-top:8px}label.ck input{width:20px;height:20px}
+pre{white-space:pre-wrap;background:#11161a;border-radius:10px;padding:10px;font:14px/1.45 -apple-system,system-ui,sans-serif;margin:6px 0}
+button.cp{background:#232835;color:var(--tx);border:0;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer;min-height:40px}
+</style></head><body><div class="w">
+<h1>Рассылка: дезинсекция, Алматы</h1>
+<div class="mu">2ГИС, 08.12.2026. Проверено ~65 карточек: у большинства сайт уже есть. Здесь только те, у кого сайта нет, фирма работает и есть номер — 23 штуки.</div>
+<div class="box"><b>Угол:</b> конкуренты (Orkin, KazDez, Ala-Dez) с сайтами забирают клиентов из Google. Человек с клопами звонит первому, кого нашёл.<br><br>
+<b>Как слать:</b> нажми «WhatsApp» → текст уже в поле → отправь → галочка. Тексты чередуются сами (3 варианта), подставляют их название, рейтинг и отзывы.<br><br>
+<b>Анти-бан:</b> по 8 фирм, пауза 20–30 минут. Всю нишу — за день.<br>
+<b>Жёлтая метка</b> — перед отправкой глянь шапку Instagram: если там сайт, пропусти.</div>
+<div class="bar"><div class="prog">Отправлено: <span id="n">0</span> / <span id="t">0</span></div><button class="cp" id="rs">Сбросить</button></div>
+<div id="list"></div>
+<h2>Шаг 2 — ответили «да»</h2>
+<pre id="s2">Отлично! 🙌 Вот сайты, которые я уже сделал и запустил:
+https://raihotelalmaty.com
+https://dverium.pages.dev
+https://evrozabore.pages.dev
+
+Для вас сделаю так:
+✅ Услуги с ценами: клопы, тараканы, грызуны, дезинфекция
+✅ Кнопка «Вызвать мастера» — заявка сразу вам в WhatsApp
+✅ Ваши отзывы из 2ГИС и гарантия на обработку
+✅ Сам добавлю сайт в Google
+
+Какие услуги у вас главные и даёте ли гарантию? Подстрою сайт под вас 🙂</pre><button class="cp" data-c="s2">Скопировать</button>
+<h2>Шаг 3 — ответили про услуги (или спросили цену)</h2>
+<pre id="s3">Понял 👍 Всё это будет на сайте.
+
+Готово за *1 день*.
+Цена: ~200 000 ₸~ → *50 000 ₸*
+Защита сайта, добавлю в Google, поставлю ссылку в 2ГИС, Instagram и WhatsApp. Никаких ежемесячных платежей.
+Оплата частями: 50% на старте, 50% после запуска, когда всё понравится.
+
+Начинаем? Скиньте логотип, цены и 5–10 фото с выездов 📸</pre><button class="cp" data-c="s3">Скопировать</button>
+<h2>Ответили «нет»</h2>
+<pre id="s4">Понял, спасибо, что ответили! Если понадобится сайт — пишите, сделаю за день 🤝</pre><button class="cp" data-c="s4">Скопировать</button>
+</div>
+<script>
+{
+const K='dez0812';
+// [№, название, имя для текста ('' = общее), WhatsApp, рейтинг, отзывы, Instagram, метка]
+const D=[
+[1,"Adal Service Almaty","Adal Service","77026060017","5",137,"",""],
+[2,"Выездная служба дезинфекции (Жас Канат)","","77770957701","5",98,"killer02almaty",""],
+[3,"Dezfox","Dezfox","77071032121","4.9",56,"",""],
+[4,"Dezora","Dezora","77007502080","5",56,"dezora.kz","Instagram похож на сайт — проверь шапку"],
+[5,"Akan","Akan","77714013344","4.9",47,"tarakananet",""],
+[6,"Dezclub","Dezclub","77005250108","4.8",22,"",""],
+[7,"Bioskard","Bioskard","77771249381","5",14,"bioscard.pro","Instagram похож на сайт — проверь шапку"],
+[8,"Д-Сервис (9 мкр)","Д-Сервис","77066496800","5",10,"",""],
+[9,"Дез-лайн Сервис","Дез-лайн Сервис","77771232137","5",9,"dezline.kz","Instagram похож на сайт — проверь шапку"],
+[10,"Taza Aua Almaty","Taza Aua","77075259296","5",7,"taza_aua_almaty",""],
+[11,"Барк-Dez","Барк-Dez","77017239089","5",5,"",""],
+[12,"Дезинфектор 24/7","Дезинфектор 24/7","77778567422","4.3",5,"",""],
+[13,"EcoDis","EcoDis","77081568885","5",4,"ecodis_almaty",""],
+[14,"Fortis Ddd Group","Fortis","77772770304","5",4,"",""],
+[15,"Ренессанс Казахстан","Ренессанс","77077914829","5",3,"",""],
+[16,"3Dez","3Dez","77476281008","5",2,"",""],
+[17,"Дарал Дез","Дарал Дез","77071648725","5",2,"",""],
+[18,"Д-сервис (Кожамкулова)","Д-сервис","77072417177","5",1,"",""],
+[19,"Выездная служба дезинфекции","","77770553777","5",1,"disinfectionalmaty2022",""],
+[20,"Dez-Clean","Dez-Clean","77471904974","",0,"",""],
+[21,"Dezmaster (Нуркент)","Dezmaster","77077474009","",0,"",""],
+[22,"Дез Сан","Дез Сан","77475457577","",0,"",""],
+[23,"Модель-М","Модель-М","77019071742","",0,"","Работают 24/7"]
+];
+const nm=d=>d[2]?'«'+d[2]+'»':'служба дезинфекции';
+const pl=n=>{const a=n%10,b=n%100;return (a==1&&b!=11)?'отзыв':(a>=2&&a<=4&&(b<12||b>14))?'отзыва':'отзывов'};
+const rv=d=>d[5]>=5?d[4]+'★ и '+d[5]+' '+pl(d[5])+' в 2ГИС':'';
+const T1=[
+d=>'Здравствуйте! Это '+nm(d)+'? 🐞\n\nНаберите в Google «уничтожение клопов Алматы». Там Orkin, KazDez, Ala-Dez — у всех свой сайт. А у вас своего сайта нет'+(rv(d)?', хотя у вас '+rv(d):'')+'.\n\nЧеловек с клопами звонит тому, кого нашёл первым. Эти заявки каждый день уходят конкурентам.\n\nСделать вам сайт, чтобы находили вас? Ответьте *да* или *нет* 🙂',
+d=>'Добрый день! '+(d[2]?'«'+d[2]+'» — дезинсекция, верно?':'Вы занимаетесь дезинсекцией, верно?')+'\n\nУ Orkin, KazDez и Ala-Dez есть свои сайты, у вас — нет. Поэтому клиент, который ищет в Google «вывести тараканов Алматы», попадает к ним, а не к вам.\n\nМогу сделать вам сайт с ценами и кнопкой WhatsApp за 1 день. Интересно? *Да* или *нет*? 🙂',
+d=>'Здравствуйте! '+(rv(d)?'Посмотрел вас: '+rv(d)+' 👍 Клиенты вами довольны.':'Посмотрел вас в 2ГИС 👍')+'\n\nНо своего сайта у вас нет. А люди с клопами и тараканами ищут именно там и звонят первым, кого увидели: Orkin, KazDez, Ala-Dez.\n\nХотите забрать эти заявки себе? Ответьте *да* или *нет* 🙂'
+];
+const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}};
+const set=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){const s=get();let c=0;
+ document.getElementById('list').innerHTML=D.map((d,i)=>{const on=!!s[d[3]];if(on)c++;
+  return '<div class="c'+(on?' done':'')+'"><div class="nm">'+d[0]+'. '+esc(d[1])+'</div><div class="tag">+'+d[3]+' · '+(d[5]?d[4]+'★, '+d[5]+' '+pl(d[5]):'без отзывов')+(d[6]?' · IG: '+esc(d[6]):'')+' · текст '+(i%3+1)+'</div>'+(d[7]?'<div class="fl">'+esc(d[7])+'</div>':'')
+  +'<div class="btns"><a class="b wa" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(T1[i%3](d))+'" target="_blank" rel="noopener">WhatsApp</a>'+(d[6]?'<a class="b g" href="https://instagram.com/'+encodeURIComponent(d[6])+'" target="_blank" rel="noopener">Instagram</a>':'')+'</div>'
+  +'<label class="ck"><input type="checkbox" data-k="'+d[3]+'" '+(on?'checked':'')+'>отправил</label></div>'}).join('');
+ document.getElementById('n').textContent=c;document.getElementById('t').textContent=D.length}
+function copy(t,b){const old=b.textContent;try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Скопировано ✓';setTimeout(()=>b.textContent=old,1800)},()=>{b.textContent='Не вышло'})}catch(e){b.textContent='Не вышло'}}
+document.addEventListener('click',e=>{const cp=e.target.closest('[data-c]');if(cp)copy(document.getElementById(cp.dataset.c).textContent,cp)});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){const s=get();s[k]=!s[k];set(s);render()}});
+let rq=0;document.getElementById('rs').addEventListener('click',e=>{const b=e.target;if(!rq){rq=1;b.textContent='Точно? Ещё раз';setTimeout(()=>{rq=0;b.textContent='Сбросить'},3000);return}try{localStorage.removeItem(K)}catch(x){}rq=0;b.textContent='Сбросить';render()});
+render();
+}
+</script></body></html>
