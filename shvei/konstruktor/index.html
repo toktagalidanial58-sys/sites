@@ -90,10 +90,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 @keyframes sweep{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-30% 0}}
 .side .glint{background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%);background-size:400% 100%;animation:glint 3.6s ease-in-out infinite;mix-blend-mode:screen}
 @keyframes glint{0%{background-position:130% 0}60%,100%{background-position:-40% 0}}
-.f .sweep{-webkit-mask-image:url(img/front.webp?v=5);mask-image:url(img/front.webp?v=5)}
-.b .sweep{-webkit-mask-image:url(img/back.webp?v=5);mask-image:url(img/back.webp?v=5)}
-.f .glint{-webkit-mask-image:url(img/front-refl.png?v=5);mask-image:url(img/front-refl.png?v=5)}
-.b .glint{-webkit-mask-image:url(img/back-refl.png?v=5);mask-image:url(img/back-refl.png?v=5)}
+.f .sweep{-webkit-mask-image:url(img/front.webp?v=6);mask-image:url(img/front.webp?v=6)}
+.b .sweep{-webkit-mask-image:url(img/back.webp?v=6);mask-image:url(img/back.webp?v=6)}
+.f .glint{-webkit-mask-image:url(img/front-refl.png?v=6);mask-image:url(img/front-refl.png?v=6)}
+.b .glint{-webkit-mask-image:url(img/back-refl.png?v=6);mask-image:url(img/back-refl.png?v=6)}
 .intro .float{animation:intro 1.4s cubic-bezier(.2,.7,.2,1) both}
 @keyframes intro{from{opacity:0;filter:blur(14px);transform:translateY(30px) scale(.92) rotateY(-25deg)}}
 .note{color:var(--mu);font-size:12.5px;margin:10px 2px 0}
@@ -486,11 +486,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 
 
   // ---- реалистичное фото: перекраска зон с сохранением фактуры ткани ----
-  const MED = { front: { 1: 97.7, 2: 44, 3: 113.3 }, back: { 1: 97.7, 2: 41, 3: 118.3 } };
+  const MED = { front: { 1: 98.7, 2: 44, 3: 113.3 }, back: { 1: 97.3, 2: 41, 3: 118.3 } };
   const PH = {};
   const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   async function prep(name, cv) {
-    const [ph, zn] = await Promise.all([loadImg('img/' + name + '.webp?v=5'), loadImg('img/' + name + '-zones.png?v=5')]);
+    const [ph, zn] = await Promise.all([loadImg('img/' + name + '.webp?v=6'), loadImg('img/' + name + '-zones.png?v=6')]);
     const w = ph.naturalWidth, h = ph.naturalHeight;
     cv.width = w; cv.height = h;
     const c = cv.getContext('2d', { willReadFrequently: true });
