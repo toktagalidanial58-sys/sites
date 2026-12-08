@@ -550,7 +550,7 @@ const RAW=[
 ['gucci-osmanthus-nectar','Gucci','Osmanthus Nectar','Gucci_Osmanthus_Nectar',null,null,null],
 ['hfc-devils-intrigue','Haute Fragrance Company',"Devil's Intrigue",'HFC_Devils_Intrigue',null,null,null],
 ];
-const P=RAW.map(([id,brand,name,img,fam,gen,desc])=>({id,brand,name,img:'p/'+img+'.webp?v=3',fam,gen,desc}));
+const P=RAW.map(([id,brand,name,img,fam,gen,desc])=>({id,brand,name,img:'p/'+img+'.webp?v=4',fam,gen,desc}));
 const BY=Object.fromEntries(P.map(p=>[p.id,p]));
 const FORMATS=[['5','5 мл','разлив'],['10','10 мл','разлив'],['full','Флакон','целый']];
 const fmtLabel=f=>f==='full'?'целый флакон':'разлив '+f+' мл';
