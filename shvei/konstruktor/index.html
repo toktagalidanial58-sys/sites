@@ -56,6 +56,40 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 .co circle.dot{fill:var(--or)}
 .co path{fill:none;stroke:var(--or);stroke-width:1}
 
+
+/* вкладки */
+.tabs{display:inline-flex;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin-bottom:14px}
+.tab{border:0;background:transparent;padding:9px 18px;border-radius:999px;cursor:pointer;font-size:14px;color:var(--mu);transition:background .25s,color .25s}
+.tab[aria-pressed="true"]{background:var(--or);color:#fff}
+/* фото-студия с 3D */
+.studio{position:relative;height:min(68vh,620px);border-radius:22px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse 60% 55% at 50% 38%,#3a3f4a 0,#22262e 45%,#14161b 100%);perspective:1400px;box-shadow:inset 0 0 0 1px var(--line)}
+.studio::before{content:"";position:absolute;inset:-20%;background:conic-gradient(from 200deg at 50% 0%,transparent 0 40%,rgba(255,255,255,.07) 47%,transparent 54%);animation:beam 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes beam{to{transform:rotate(8deg)}}
+.floor{position:absolute;left:50%;bottom:6%;width:58%;height:7%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent);filter:blur(4px);animation:shadow 5s ease-in-out infinite}
+@keyframes shadow{50%{transform:translateX(-50%) scaleX(.9);opacity:.75}}
+.rig{position:absolute;inset:6% 0 9%;display:grid;place-items:center;transform-style:preserve-3d;transition:transform .35s ease-out}
+.float{height:100%;aspect-ratio:554/750;transform-style:preserve-3d;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotateY(3deg)}}
+.turn{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.turn.back{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.side.b{transform:rotateY(180deg)}
+.side canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.side .sweep,.side .glint{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.side .sweep{background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%);background-size:300% 100%;background-position:120% 0;opacity:0}
+.side .sweep.go{animation:sweep .9s ease-out}
+@keyframes sweep{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-30% 0}}
+.side .glint{background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%);background-size:400% 100%;animation:glint 3.6s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes glint{0%{background-position:130% 0}60%,100%{background-position:-40% 0}}
+.f .sweep{-webkit-mask-image:url(img/front.webp);mask-image:url(img/front.webp)}
+.b .sweep{-webkit-mask-image:url(img/back.webp);mask-image:url(img/back.webp)}
+.f .glint{-webkit-mask-image:url(img/front-refl.png);mask-image:url(img/front-refl.png)}
+.b .glint{-webkit-mask-image:url(img/back-refl.png);mask-image:url(img/back-refl.png)}
+.intro .float{animation:intro 1.4s cubic-bezier(.2,.7,.2,1) both,float 5s ease-in-out 1.4s infinite}
+@keyframes intro{from{opacity:0;filter:blur(14px);transform:translateY(30px) scale(.92) rotateY(-25deg)}}
+.note{color:var(--mu);font-size:12.5px;margin:10px 2px 0}
+
 /* панель опций */
 .panel{display:grid;gap:14px}
 .grp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
@@ -99,9 +133,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
   #spec{display:block;font:12px/1.45 Onest,Arial,sans-serif;color:#111}
   #spec h2{font-size:20px;margin:0 0 2px}
   #spec .meta{display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}
-  #spec .views{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  #spec .views{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
   #spec .views div{border:1px solid #999;padding:6px;text-align:center;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
-  #spec .views svg{width:100%;height:auto;max-height:95mm}
+  #spec .views svg,#spec .views img{width:100%;height:auto;max-height:70mm;object-fit:contain;display:block;margin-top:4px}
   #spec table{width:100%;border-collapse:collapse}
   #spec td{border:1px solid #bbb;padding:6px 8px;vertical-align:top}
   #spec td:first-child{width:38%;color:#444}
@@ -131,6 +165,18 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
   <div class="stage">
     <h1>Соберите куртку под вашу компанию</h1>
     <p class="sub">Выберите карманы, замки, ткань и цвет. Эскиз и стоимость партии обновляются сразу.</p>
+    <div class="tabs" role="group" aria-label="Вид"><button class="tab" data-view="photo" aria-pressed="true">Фото</button><button class="tab" data-view="sketch" aria-pressed="false">Техэскиз</button></div>
+    <div id="vPhoto">
+      <div class="studio intro" id="studio">
+        <div class="floor"></div>
+        <div class="rig" id="rig"><div class="float"><div class="turn" id="turn">
+          <div class="side f"><canvas id="cvF" aria-label="Фото куртки спереди"></canvas><div class="sweep"></div><div class="glint"></div></div>
+          <div class="side b"><canvas id="cvB" aria-label="Фото куртки сзади"></canvas><div class="sweep"></div><div class="glint"></div></div>
+        </div></div></div>
+      </div>
+      <p class="note">На фото меняются цвета зон. Карманы, замки и капюшон смотрите на вкладке «Техэскиз».</p>
+    </div>
+    <div id="vSketch" hidden>
     <div class="persp"><div class="tilt" id="tilt"><div class="sheet" id="sheet">
       <div class="face f" aria-label="Технический эскиз, вид спереди">
         <div class="tb"><span><b>Техэскиз</b> · <span class="mName">Куртка рабочая</span></span><span>Вид спереди</span></div>
@@ -141,6 +187,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
         <svg viewBox="0 -14 400 454" id="svgB" role="img" aria-label="Эскиз куртки сзади"></svg>
       </div>
     </div></div></div>
+    </div>
     <div class="stagebar">
       <button class="chip" id="flip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span>Посмотреть спину</span></button>
       <button class="chip" id="callouts" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Обозначения</button>
@@ -215,7 +262,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
     ['#e2622a', 'Сигнальный оранжевый'], ['#c62a2a', 'Красный'], ['#1f5fae', 'Василёк'], ['#e9e5dc', 'Белый']
   ];
   const S = { model: 'warm', hood: 'yes', zip: 'flap', chest: 'one', chestType: 'patch', low: 'welt', sleeve: 'none', svp: 'full', back: 'logo', fabric: 'oxf', c1: 5, c2: 1, c3: 2, qty: 50 };
-  const ZONES = [['c1', 'Верх', 'плечи, кокетка, верх рукавов'], ['c2', 'Середина', 'грудь, низ рукавов'], ['c3', 'Низ', 'низ полочек, планка, воротник']];
+  const ZONES = [['c1', 'Верх', 'плечи, капюшон, верх рукавов'], ['c2', 'Тёмные вставки', 'грудь, низ рукавов, низ спины'], ['c3', 'Основной', 'низ полочек, планка, середина спины']];
 
   // ---- рисуем эскиз ----
   const SVGNS = 'http://www.w3.org/2000/svg';
@@ -369,6 +416,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
     document.querySelectorAll('[data-z]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === S[b.dataset.z]));
     ZONES.forEach(([k]) => document.getElementById(k + 'l').textContent = COLORS[S[k]][1]);
     drawCallouts();
+    if (typeof paint === 'function') paint(true);
     const u = unitPrice();
     document.getElementById('unit').textContent = n(u) + ' ₸ × ' + S.qty + ' шт.';
     animateTotal(u * S.qty);
@@ -398,7 +446,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
   const sheet = document.getElementById('sheet'), flipBtn = document.getElementById('flip');
   function flip(toBack) {
     const b = toBack === undefined ? !sheet.classList.contains('back') : toBack;
-    sheet.classList.toggle('back', b);
+    sheet.classList.toggle('back', b); turn.classList.toggle('back', b);
     flipBtn.querySelector('span').textContent = b ? 'Посмотреть перед' : 'Посмотреть спину';
   }
   flipBtn.onclick = () => flip();
@@ -417,7 +465,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
     const no = 'TS-' + d.toISOString().slice(2, 10).replace(/-/g, '') + '-' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
     const spec = document.getElementById('spec');
     spec.innerHTML = `<div class="meta"><div><h2>Техническая спецификация</h2>${NAME} · пошив спецодежды</div><div style="text-align:right">№ ${no}<br>${d.toLocaleDateString('ru-RU')}</div></div>
-      <div class="views"><div>Вид спереди${uniq(svgF.outerHTML, 'p1')}</div><div>Вид сзади${uniq(svgB.outerHTML, 'p2')}</div></div>
+      <div class="views"><div>Спереди<img src="${document.getElementById('cvF').toDataURL('image/jpeg', .9)}" alt=""></div><div>Сзади<img src="${document.getElementById('cvB').toDataURL('image/jpeg', .9)}" alt=""></div><div>Техэскиз спереди${uniq(svgF.outerHTML, 'p1')}</div><div>Техэскиз сзади${uniq(svgB.outerHTML, 'p2')}</div></div>
       <table>${specRows().map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}
       <tr><td>Количество</td><td>${S.qty} шт.</td></tr><tr><td>Цена за единицу (примерно)</td><td>${n(u)} ₸</td></tr>
       <tr class="tot"><td>Стоимость партии (примерно)</td><td>${n(u * S.qty)} ₸</td></tr></table>
@@ -425,6 +473,72 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
     spec.querySelectorAll('svg').forEach(s => { s.removeAttribute('id'); s.style.position = 'static'; });
     window.print();
   };
+
+
+  // ---- реалистичное фото: перекраска зон с сохранением фактуры ткани ----
+  const MED = { front: { 1: 98.3, 2: 43, 3: 112.3 }, back: { 1: 97.3, 2: 40.3, 3: 119 } };
+  const PH = {};
+  const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  async function prep(name, cv) {
+    const [ph, zn] = await Promise.all([loadImg('img/' + name + '.webp'), loadImg('img/' + name + '-zones.png')]);
+    const w = ph.naturalWidth, h = ph.naturalHeight;
+    cv.width = w; cv.height = h;
+    const c = cv.getContext('2d', { willReadFrequently: true });
+    c.drawImage(zn, 0, 0, w, h); const z = c.getImageData(0, 0, w, h).data;
+    c.clearRect(0, 0, w, h); c.drawImage(ph, 0, 0); const src = c.getImageData(0, 0, w, h);
+    const N = w * h, zone = new Uint8Array(N), shade = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      const k = z[i * 4]; zone[i] = k;
+      if (k >= 1 && k <= 3) { const L = (src.data[i * 4] + src.data[i * 4 + 1] + src.data[i * 4 + 2]) / 3; shade[i] = Math.pow(Math.min(1.7, Math.max(.35, L / MED[name][k])), .85); }
+    }
+    PH[name] = { c, src, zone, shade, out: c.createImageData(w, h) };
+  }
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const cur = { 1: hex(COLORS[S.c1][0]), 2: hex(COLORS[S.c2][0]), 3: hex(COLORS[S.c3][0]) };
+  function draw(name, col) {
+    const P = PH[name]; if (!P) return;
+    const s = P.src.data, o = P.out.data, zone = P.zone, sh = P.shade;
+    for (let i = 0, j = 0; i < zone.length; i++, j += 4) {
+      const k = zone[i];
+      if (k >= 1 && k <= 3) { const t = col[k], f = sh[i]; o[j] = t[0] * f; o[j + 1] = t[1] * f; o[j + 2] = t[2] * f; }
+      else { o[j] = s[j]; o[j + 1] = s[j + 1]; o[j + 2] = s[j + 2]; }
+      o[j + 3] = s[j + 3];
+    }
+    P.c.putImageData(P.out, 0, 0);
+  }
+  let anim = 0;
+  function paint(sweep) {
+    const to = { 1: hex(COLORS[S.c1][0]), 2: hex(COLORS[S.c2][0]), 3: hex(COLORS[S.c3][0]) };
+    const from = { 1: cur[1].slice(), 2: cur[2].slice(), 3: cur[3].slice() };
+    const same = [1, 2, 3].every(k => from[k].join() === to[k].join());
+    if (same) { draw('front', to); draw('back', to); return; }
+    const id = ++anim, t0 = performance.now(), D = 550;
+    const visible = () => turn.classList.contains('back') ? 'back' : 'front';
+    if (sweep) document.querySelectorAll('.side .sweep').forEach(e => { e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); });
+    const step = now => {
+      if (id !== anim) return;
+      const k = Math.min(1, (now - t0) / D), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      for (const z of [1, 2, 3]) cur[z] = from[z].map((v, i) => v + (to[z][i] - v) * e);
+      draw(visible(), cur);
+      if (k < 1) requestAnimationFrame(step); else draw(visible() === 'front' ? 'back' : 'front', cur);
+    };
+    requestAnimationFrame(step);
+  }
+  const turn = document.getElementById('turn');
+  Promise.all([prep('front', document.getElementById('cvF')), prep('back', document.getElementById('cvB'))]).then(() => { draw('front', cur); draw('back', cur); }).catch(() => {});
+
+  // 3D-наклон за курсором / пальцем
+  const studio = document.getElementById('studio'), rig = document.getElementById('rig');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    studio.addEventListener('pointermove', e => { const r = studio.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; rig.style.transform = `rotateY(${x * 22}deg) rotateX(${-y * 10}deg)`; });
+    studio.addEventListener('pointerleave', () => rig.style.transform = '');
+  }
+  // вкладки
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-pressed', x === t));
+    document.getElementById('vPhoto').hidden = t.dataset.view !== 'photo';
+    document.getElementById('vSketch').hidden = t.dataset.view !== 'sketch';
+  }));
 
   update();
 })();
