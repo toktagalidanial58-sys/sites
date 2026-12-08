@@ -43,43 +43,56 @@ h2{font-size:clamp(30px,4.4vw,50px)}
 <header class="nav"><div class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1c0c02" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M8.2 7.8 20 18M8.2 16.2 20 6"/></svg></i><span class="nmc">Швейный цех</span></div><nav><a href="#cat">Что шьём</a><a href="#order">Расчёт</a><a href="#how">Как работаем</a><a href="#faq">Вопросы</a></nav><a class="wa" href="#order">Заявка</a></header>
 
 <style>
-.hero{position:relative;overflow:hidden;padding-top:clamp(18px,3vw,40px);background:radial-gradient(900px 520px at 72% 38%,rgba(255,106,26,.16),transparent 60%),var(--bg)}
-.hero .in{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;align-items:center}
-.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--or2);background:rgba(255,106,26,.1);border:1px solid rgba(255,106,26,.3);border-radius:999px;padding:6px 12px}
+.hero{position:relative;height:100svh;min-height:620px;max-height:1100px;overflow:hidden;background:radial-gradient(1100px 700px at 60% 40%,#2a1608 0%,#121418 62%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .ov{position:absolute;inset:auto 0 0 0;padding:0 max(5vw,18px) clamp(26px,5vh,60px);background:linear-gradient(0deg,rgba(18,20,24,.96) 0%,rgba(18,20,24,.7) 55%,rgba(18,20,24,0) 100%);pointer-events:none}
+.hero .ov .in{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hero .ov a,.hero .ov button{pointer-events:auto}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--or2);background:rgba(255,106,26,.1);border:1px solid rgba(255,106,26,.3);border-radius:999px;padding:6px 12px;backdrop-filter:blur(6px)}
 .kick b{width:7px;height:7px;border-radius:50%;background:var(--or);animation:p 2s infinite}
 @keyframes p{0%{box-shadow:0 0 0 0 rgba(255,106,26,.7)}70%{box-shadow:0 0 0 10px rgba(255,106,26,0)}100%{box-shadow:0 0 0 0 rgba(255,106,26,0)}}
-#nm{font-size:clamp(42px,7vw,84px);margin:16px 0 6px;overflow-wrap:anywhere}
-.sub{font-size:clamp(20px,2.4vw,27px);font-weight:600;color:var(--mu);letter-spacing:-.01em;margin:0}
-.lead{max-width:31em;margin:16px 0 24px;color:#cfd2d8}
+#nm{font-size:clamp(46px,9vw,128px);margin:14px 0 6px;line-height:.95;overflow-wrap:anywhere;letter-spacing:-.04em}
+#nm .wd{display:inline-block;white-space:nowrap}#nm .wd span{display:inline-block;opacity:0;transform:translateY(.5em) rotate(4deg);filter:blur(8px);animation:L .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes L{to{opacity:1;transform:none;filter:none}}
+.sub{font-size:clamp(19px,2.3vw,28px);font-weight:600;color:#d5d7dc;margin:0;opacity:0;animation:F 1s 1.1s forwards}
+@keyframes F{to{opacity:1}}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:14px;opacity:0;animation:F 1s 1.4s forwards}
 .hb{display:flex;gap:10px;flex-wrap:wrap}
-.facts{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
-.facts div{font-size:13px;color:var(--mu)}.facts b{display:block;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums}
-.stage{position:relative;aspect-ratio:1/1;max-height:620px;width:100%}
-#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.fallback{position:absolute;inset:12% 10%;border-radius:18px;background:repeating-linear-gradient(45deg,#ff7426 0 6px,#f0600f 6px 12px);display:grid;place-items:center;font-weight:800;font-size:28px;color:#ffe7d4;text-align:center;padding:10px}
-.sw{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(18,20,24,.7);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;color:var(--mu);white-space:nowrap}
+.sw{display:flex;gap:10px;align-items:center;background:rgba(18,20,24,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;color:var(--mu);white-space:nowrap}
 .sw button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;outline-offset:2px}
 .sw button.on{border-color:#fff}
-@media(max-width:860px){.hero .in{grid-template-columns:1fr}.stage{order:-1;max-height:none;aspect-ratio:1/.92;margin:0 -18px;width:calc(100% + 36px)}}
+.scr{position:absolute;left:50%;top:84px;transform:translateX(-50%);font-size:12px;color:var(--mu);letter-spacing:.02em;display:flex;align-items:center;gap:8px;opacity:.8}
+.scr i{width:1px;height:28px;background:linear-gradient(var(--or),transparent);animation:sc 1.8s infinite}
+@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.fallback{position:absolute;inset:14% 8% 38%;border-radius:18px;background:repeating-linear-gradient(45deg,#ff7426 0 6px,#f0600f 6px 12px);display:grid;place-items:center;font-weight:800;font-size:34px;color:#fff1e4;text-align:center;padding:10px}
+@media(max-width:760px){.hero .ov .in{flex-direction:column;align-items:stretch}.hr{align-items:stretch}.hb .btn{flex:1}.sw{align-self:center}.scr{display:none}}
 </style>
-<section class="band hero"><div class="in">
- <div>
-  <span class="kick"><b></b>Принимаем заказы от 20 шт</span>
-  <h1 id="nm">Швейный цех</h1>
-  <p class="sub">Пошив униформы и спецодежды в Алматы</p>
-  <p class="lead">Одеваем персонал заводов, клиник, ресторанов и охранных компаний. Своё производство, вышивка и печать логотипа, сроки фиксируем в договоре.</p>
-  <div class="hb"><a class="btn o" href="#order">Рассчитать заказ</a><a class="btn g" href="#cat">Что шьём</a></div>
-  <div class="facts"><div><b>20</b>шт — мин. тираж</div><div><b>7–14</b>дней на пошив</div><div><b>1:1</b>образец до тиража</div></div>
- </div>
- <div class="stage" aria-label="Ткань с вышитым названием цеха">
-  <canvas id="cv"></canvas>
-  <div class="sw" id="sw">Ткань:<button data-c="#ff6a1a" data-t="#fff1e4" style="background:#ff6a1a" class="on" aria-label="Сигнальный оранжевый"></button><button data-c="#1f2c4a" data-t="#ffb070" style="background:#1f2c4a" aria-label="Тёмно-синий"></button><button data-c="#e9eef0" data-t="#1f6f78" style="background:#e9eef0" aria-label="Белый медицинский"></button><button data-c="#26282c" data-t="#e8c27a" style="background:#26282c" aria-label="Чёрный"></button></div>
- </div>
-</div></section>
+<section class="hero" aria-label="Первый экран">
+ <canvas id="cv" aria-hidden="true"></canvas>
+ <div class="ov"><div class="in">
+  <div><span class="kick"><b></b>Своё производство · заказы от 20 шт</span>
+   <h1 id="nm">Швейный цех</h1>
+   <p class="sub">Пошив униформы и спецодежды в Алматы</p></div>
+  <div class="hr">
+   <div class="sw" id="sw">Ткань:<button data-c="#ff6a1a" data-t="#fff1e4" style="background:#ff6a1a" class="on" aria-label="Сигнальный оранжевый"></button><button data-c="#1f2c4a" data-t="#ffb070" style="background:#1f2c4a" aria-label="Тёмно-синий"></button><button data-c="#e9eef0" data-t="#1f6f78" style="background:#e9eef0" aria-label="Белый медицинский"></button><button data-c="#26282c" data-t="#e8c27a" style="background:#26282c" aria-label="Чёрный"></button></div>
+   <div class="hb"><a class="btn o" href="#order">Рассчитать заказ</a><a class="btn g" href="#cat">Что шьём</a></div>
+  </div>
+ </div></div>
+</section>
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line)}
+.stats div{padding:clamp(22px,3vw,34px) max(3vw,16px);border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:clamp(34px,4.6vw,58px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.stats b em{font-style:normal;color:var(--or)}
+.stats span{color:var(--mu);font-size:14px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+<div class="stats rv"><div><b><em data-to="20">0</em></b><span>шт — минимальный тираж</span></div><div><b><em data-to="14">0</em> дн</b><span>максимальный срок пошива</span></div><div><b>1:1</b><span>образец до запуска тиража</span></div><div><b><em data-to="4">0</em> цвета</b><span>ткани в наличии на выбор</span></div></div>
 
 <style>
 .mq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:16px 0}
-.mq div{display:flex;gap:48px;width:max-content;animation:mq 30s linear infinite;font-weight:700;color:#cfd2d8;font-size:17px}
+.mq div{display:flex;gap:60px;width:max-content;animation:mq 34s linear infinite;font-weight:800;color:#e7e3dc;font-size:clamp(22px,3vw,38px);letter-spacing:-.02em}
 .mq span::before{content:"✂";color:var(--or);margin-right:14px}
 @keyframes mq{to{transform:translateX(-50%)}}
 </style>
@@ -88,7 +101,7 @@ h2{font-size:clamp(30px,4.4vw,50px)}
 <style>
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
 .cat{background:linear-gradient(180deg,#232730,#1c1f26);border:1px solid var(--line);border-radius:22px;padding:22px;transition:transform .35s,border-color .35s}
-.cat:hover{transform:translateY(-4px);border-color:rgba(255,106,26,.5)}
+.cat:hover{border-color:rgba(255,106,26,.5)}.cat{transform-style:preserve-3d;will-change:transform}.cat .ic{transform:translateZ(30px)}
 .cat .ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:#2b303a}
 .cat .ic svg{width:44px;height:44px}
 .cat h3{margin:16px 0 6px;font-size:20px}
@@ -213,11 +226,14 @@ h2{font-size:clamp(30px,4.4vw,50px)}
 const P=new URLSearchParams(location.search);
 window.SHV={name:(P.get('n')||'Швейный цех').slice(0,40),wa:(P.get('wa')||'77000000000').replace(/\D/g,'').slice(0,15)};
 const N=SHV.name;document.title=N+' — пошив униформы и спецодежды в Алматы';
-const h=document.getElementById('nm');h.textContent=N;document.querySelectorAll('.nmc').forEach(e=>e.textContent=N);
+const h=document.getElementById('nm');const SHOT=P.get('shot')==='1';window.SHV.shot=SHOT;h.innerHTML='';let li=0;N.split(' ').forEach((wd,wi,arr)=>{const w=document.createElement('span');w.className='wd';[...wd].forEach(c=>{const sp=document.createElement('span');sp.textContent=c;sp.style.animationDelay=(SHOT?0:.35+(li++)*.045)+'s';if(SHOT){sp.style.animation='none';sp.style.opacity=1;sp.style.transform='none';sp.style.filter='none'}w.appendChild(sp)});h.appendChild(w);if(wi<arr.length-1)h.appendChild(document.createTextNode(' '))});if(SHOT)document.querySelectorAll('.sub,.hr').forEach(e=>{e.style.animation='none';e.style.opacity=1});document.querySelectorAll('.nmc').forEach(e=>e.textContent=N);
 const fit=()=>{h.style.fontSize='';let s=parseFloat(getComputedStyle(h).fontSize),g=0;while(h.scrollWidth>h.clientWidth+1&&s>28&&g++<40){s-=2;h.style.fontSize=s+'px'}};
 fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const to=+e.target.dataset.to,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/1400);e.target.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.5});
+document.querySelectorAll('[data-to]').forEach(e=>{if(SHOT){e.textContent=e.dataset.to}else cio.observe(e)});
+if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.cat').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateY('+x*10+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)'});c.addEventListener('pointerleave',()=>c.style.transform='')});
 const q=document.getElementById('q'),it=document.getElementById('it'),nm2=document.getElementById('nm2');let lg='Вышивка',tm='Стандарт (7–14 дней)';
 const chips=(id,cb)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.v);upd()}));
 chips('lg',v=>lg=v);chips('tm',v=>tm=v);
@@ -230,71 +246,106 @@ function upd(){document.getElementById('qv').textContent=q.value;document.getEle
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from './js/RoomEnvironment.js';
-const cv=document.getElementById('cv'),stage=cv.parentElement;
+const cv=document.getElementById('cv'),stage=cv.parentElement,SHOT=window.SHV.shot;
 let R;
 try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true})}catch(e){const d=document.createElement('div');d.className='fallback';d.textContent=window.SHV.name;stage.prepend(d)}
 if(R){
-R.setPixelRatio(Math.min(2,devicePixelRatio));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.92;R.outputColorSpace=THREE.SRGBColorSpace;
+R.setPixelRatio(Math.min(2,devicePixelRatio));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;R.outputColorSpace=THREE.SRGBColorSpace;
 const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
-const C=new THREE.PerspectiveCamera(32,1,.1,50);C.position.set(.35,.05,5.2);C.lookAt(0,-.05,0);
-const key=new THREE.DirectionalLight(0xfff1e2,2.1);key.position.set(-3,3,4);S.add(key);
-const rim=new THREE.DirectionalLight(0xff8a40,1.6);rim.position.set(3,1,-2.5);S.add(rim);
-S.add(new THREE.HemisphereLight(0xcfd8ff,0x1a1208,.45));
+S.fog=new THREE.Fog(0x121418,7,14);
+const C=new THREE.PerspectiveCamera(34,1,.1,60);
+S.add(new THREE.HemisphereLight(0xcfd8ff,0x1a1208,.35));
+const key=new THREE.DirectionalLight(0xfff1e2,1.6);key.position.set(-3,3,4);S.add(key);
+const rim=new THREE.DirectionalLight(0xff8a40,1.8);rim.position.set(3.5,1,-2.5);S.add(rim);
+const spot=new THREE.SpotLight(0xffffff,40,14,.32,.6,1.4);spot.position.set(0,2.5,5);S.add(spot);S.add(spot.target);
 await document.fonts.ready;
-const W=2.6,H=1.75,TW=2048,TH=Math.round(TW*H/W);
+const W=4.2,H=2.7,TW=2048,TH=Math.round(TW*H/W);
 const mk=()=>{const c=document.createElement('canvas');c.width=TW;c.height=TH;return c};
-const tc=mk(),bc=mk(),rc=mk(),off=mk();const g=tc.getContext('2d'),bg=bc.getContext('2d'),rg=rc.getContext('2d'),og=off.getContext('2d');
-const map=new THREE.CanvasTexture(tc);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=8;
+const ec=mk(),pc=mk(),bc=mk(),rc=mk(),off=mk();
+const eg=ec.getContext('2d'),pg=pc.getContext('2d'),bg=bc.getContext('2d'),rg=rc.getContext('2d'),og=off.getContext('2d');
+const embT=new THREE.CanvasTexture(ec),plnT=new THREE.CanvasTexture(pc);[embT,plnT].forEach(t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8});
 const bump=new THREE.CanvasTexture(bc),rough=new THREE.CanvasTexture(rc);
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let U0=.1,U1=.9,cyU=.38;
+function fabric(g,base){seed=7;g.fillStyle=base;g.fillRect(0,0,TW,TH);g.lineWidth=2;
+ for(let i=-TH;i<TW;i+=7){g.strokeStyle='rgba(255,255,255,.05)';g.beginPath();g.moveTo(i,0);g.lineTo(i+TH,TH);g.stroke();g.strokeStyle='rgba(0,0,0,.07)';g.beginPath();g.moveTo(i+3,0);g.lineTo(i+3+TH,TH);g.stroke()}
+ g.save();g.setLineDash([22,14]);g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=5;g.strokeRect(46,46,TW-92,TH-92);g.restore();
+ [TH*.74,TH*.85].forEach(y=>{const hh=TH*.05;const gr=g.createLinearGradient(0,y,0,y+hh);gr.addColorStop(0,'#c9d0d8');gr.addColorStop(.5,'#f6f8fb');gr.addColorStop(1,'#b7bec7');g.fillStyle='#2a2d33';g.fillRect(0,y-9,TW,hh+18);g.fillStyle=gr;g.fillRect(0,y,TW,hh);for(let x=0;x<TW;x+=6){g.fillStyle='rgba(255,255,255,'+(rnd()*.25)+')';g.fillRect(x,y,3,hh)}})}
 function paint(base,thread){
- seed=7;const name=window.SHV.name.toUpperCase();
- let sz=300;g.font='800 '+sz+'px Onest';while(g.measureText(name).width>TW*.8&&sz>60){sz-=6;g.font='800 '+sz+'px Onest'}
- const cy=TH*.36;
- g.fillStyle=base;g.fillRect(0,0,TW,TH);
- bg.fillStyle='#808080';bg.fillRect(0,0,TW,TH);rg.fillStyle='#d8d8d8';rg.fillRect(0,0,TW,TH);
- g.lineWidth=2;bg.lineWidth=3;
- for(let i=-TH;i<TW;i+=7){g.strokeStyle='rgba(255,255,255,.045)';g.beginPath();g.moveTo(i,0);g.lineTo(i+TH,TH);g.stroke();g.strokeStyle='rgba(0,0,0,.06)';g.beginPath();g.moveTo(i+3,0);g.lineTo(i+3+TH,TH);g.stroke();bg.strokeStyle='#9a9a9a';bg.beginPath();bg.moveTo(i,0);bg.lineTo(i+TH,TH);bg.stroke()}
- const hem=(c,col,w)=>{c.save();c.setLineDash([22,14]);c.strokeStyle=col;c.lineWidth=w;c.strokeRect(46,46,TW-92,TH-92);c.restore()};
- hem(g,'rgba(255,255,255,.55)',5);hem(bg,'#c8c8c8',8);
- [TH*.73,TH*.84].forEach(y=>{const hh=TH*.055;const gr=g.createLinearGradient(0,y,0,y+hh);gr.addColorStop(0,'#c9d0d8');gr.addColorStop(.5,'#f4f7fa');gr.addColorStop(1,'#b7bec7');g.fillStyle='#2a2d33';g.fillRect(0,y-10,TW,hh+20);g.fillStyle=gr;g.fillRect(0,y,TW,hh);
-  for(let x=0;x<TW;x+=6){g.fillStyle='rgba(255,255,255,'+(rnd()*.25)+')';g.fillRect(x,y,3,hh)}
-  rg.fillStyle='#3a3a3a';rg.fillRect(0,y,TW,hh);bg.fillStyle='#a8a8a8';bg.fillRect(0,y-10,TW,hh+20)});
- const txt=(c,fill)=>{c.save();c.font='800 '+sz+'px Onest';c.textAlign='center';c.textBaseline='middle';c.fillStyle=fill;c.fillText(name,TW/2,cy);c.restore()};
- g.save();g.globalAlpha=.3;txt(g,'#000');g.restore();
- og.clearRect(0,0,TW,TH);og.save();og.translate(-5,-7);txt(og,thread);og.globalCompositeOperation='source-atop';og.lineWidth=2.5;
- for(let i=-400;i<TW+400;i+=5){og.strokeStyle=i%10?'rgba(0,0,0,.16)':'rgba(255,255,255,.24)';og.beginPath();og.moveTo(i,cy-sz);og.lineTo(i+sz*.45,cy+sz);og.stroke()}og.restore();
- g.drawImage(off,0,0);
- g.save();g.translate(-5,-7);g.font='800 '+sz+'px Onest';g.textAlign='center';g.textBaseline='middle';g.setLineDash([10,7]);g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.3)';g.strokeText(name,TW/2,cy);g.restore();
- txt(bg,'#f0f0f0');txt(rg,'#7a7a7a');
- const sm='ПОШИВ УНИФОРМЫ  ·  АЛМАТЫ';[[g,thread],[bg,'#d8d8d8']].forEach(([c,f])=>{c.save();c.font='700 70px Onest';c.textAlign='center';c.fillStyle=f;c.fillText(sm,TW/2,cy+sz*.62+40);c.restore()});
- map.needsUpdate=bump.needsUpdate=rough.needsUpdate=true;
+ const name=window.SHV.name.toUpperCase();
+ let sz=330;eg.font='800 '+sz+'px Onest';while(eg.measureText(name).width>TW*.82&&sz>60){sz-=6;eg.font='800 '+sz+'px Onest'}
+ const tw=eg.measureText(name).width;U0=.5-tw/2/TW-.01;U1=.5+tw/2/TW+.01;const cy=TH*cyU;
+ fabric(pg,base);fabric(eg,base);
+ bg.fillStyle='#808080';bg.fillRect(0,0,TW,TH);bg.lineWidth=3;for(let i=-TH;i<TW;i+=7){bg.strokeStyle='#9a9a9a';bg.beginPath();bg.moveTo(i,0);bg.lineTo(i+TH,TH);bg.stroke()}
+ rg.fillStyle='#d8d8d8';rg.fillRect(0,0,TW,TH);[TH*.74,TH*.85].forEach(y=>{rg.fillStyle='#3a3a3a';rg.fillRect(0,y,TW,TH*.05)});
+ const txt=(c,fill,dx=0,dy=0)=>{c.save();c.font='800 '+sz+'px Onest';c.textAlign='center';c.textBaseline='middle';c.fillStyle=fill;c.fillText(name,TW/2+dx,cy+dy);c.restore()};
+ eg.save();eg.globalAlpha=.32;txt(eg,'#000',6,9);eg.restore();
+ og.clearRect(0,0,TW,TH);og.save();txt(og,thread);og.globalCompositeOperation='source-atop';og.lineWidth=2.5;
+ for(let i=-500;i<TW+500;i+=5){og.strokeStyle=i%10?'rgba(0,0,0,.17)':'rgba(255,255,255,.26)';og.beginPath();og.moveTo(i,cy-sz);og.lineTo(i+sz*.45,cy+sz);og.stroke()}og.restore();
+ eg.drawImage(off,0,0);
+ eg.save();eg.font='800 '+sz+'px Onest';eg.textAlign='center';eg.textBaseline='middle';eg.setLineDash([10,7]);eg.lineWidth=3;eg.strokeStyle='rgba(0,0,0,.3)';eg.strokeText(name,TW/2,cy);eg.restore();
+ txt(bg,'#f0f0f0');txt(rg,'#787878');
+ const sm='ПОШИВ УНИФОРМЫ  ·  АЛМАТЫ';[[eg,thread],[bg,'#d8d8d8']].forEach(([c,f])=>{c.save();c.font='700 74px Onest';c.textAlign='center';c.fillStyle=f;c.fillText(sm,TW/2,cy+sz*.62+44);c.restore()});
+ embT.needsUpdate=plnT.needsUpdate=bump.needsUpdate=rough.needsUpdate=true;
 }
-const mat=new THREE.MeshPhysicalMaterial({map,bumpMap:bump,bumpScale:2.2,roughnessMap:rough,roughness:1,metalness:0,sheen:.45,sheenRoughness:.6,sheenColor:new THREE.Color('#ff9a5a'),envMapIntensity:.45,side:THREE.DoubleSide});
+const uni={uReveal:{value:SHOT?2:-1},plainMap:{value:plnT}};
+const mat=new THREE.MeshPhysicalMaterial({map:embT,bumpMap:bump,bumpScale:0,roughnessMap:rough,roughness:1,sheen:.45,sheenRoughness:.6,sheenColor:new THREE.Color('#ff6a1a'),envMapIntensity:.45,side:THREE.DoubleSide});
+mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,uni);sh.fragmentShader='uniform float uReveal;uniform sampler2D plainMap;\n'+sh.fragmentShader.replace('#include <map_fragment>','#ifdef USE_MAP\nvec4 eC=texture2D(map,vMapUv);vec4 pC=texture2D(plainMap,vMapUv);float m=smoothstep(uReveal-.004,uReveal,vMapUv.x);diffuseColor*=mix(eC,pC,m);\n#endif')};
 paint('#ff6a1a','#fff1e4');
-const geo=new THREE.PlaneGeometry(W,H,110,74);const base=geo.attributes.position.array.slice();
-const cloth=new THREE.Mesh(geo,mat);cloth.position.y=-.12;S.add(cloth);
-const metal=new THREE.MeshPhysicalMaterial({color:0xb9bec6,metalness:1,roughness:.22});
-const rod=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,W+.3,32),metal);rod.rotation.z=Math.PI/2;rod.position.set(0,H/2-.1,.02);S.add(rod);
-[-1.05,-.35,.35,1.05].forEach(x=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.06,.012,10,30),metal);r.position.set(x,H/2-.08,.02);S.add(r)});
+const geo=new THREE.PlaneGeometry(W,H,140,92);const base=geo.attributes.position.array.slice();
+const cloth=new THREE.Mesh(geo,mat);S.add(cloth);
+const metal=new THREE.MeshPhysicalMaterial({color:0xc4c9d1,metalness:1,roughness:.18});
+const rod=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,W+.5,32),metal);rod.rotation.z=Math.PI/2;rod.position.set(0,H/2+.02,.02);S.add(rod);
+[-1.6,-.55,.55,1.6].forEach(x=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.085,.016,12,32),metal);r.position.set(x,H/2+.04,.02);S.add(r)});
 const knob=new THREE.MeshPhysicalMaterial({color:0x1d1f24,metalness:.6,roughness:.3});
-[-1,1].forEach(s=>{const k=new THREE.Mesh(new THREE.SphereGeometry(.055,20,14),knob);k.position.set(s*(W/2+.16),H/2-.1,.02);S.add(k)});
-const size=()=>{const w=stage.clientWidth,hh=stage.clientHeight;if(!w||!hh)return;R.setSize(w,hh,false);C.aspect=w/hh;const nar=w/hh<1.05;C.fov=32;C.position.set(nar?.2:.35,.05,nar?6.6:5.2);C.lookAt(0,-.1,0);C.updateProjectionMatrix()};
+[-1,1].forEach(s=>{const k=new THREE.Mesh(new THREE.SphereGeometry(.08,24,16),knob);k.position.set(s*(W/2+.25),H/2+.02,.02);S.add(k)});
+// needle + thread
+const needle=new THREE.Group();
+const nb=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.5,16),metal);nb.position.y=.25;needle.add(nb);
+const nt=new THREE.Mesh(new THREE.ConeGeometry(.012,.07,16),metal);nt.rotation.z=Math.PI;nt.position.y=-.035;needle.add(nt);
+const eye=new THREE.Mesh(new THREE.TorusGeometry(.016,.005,8,16),metal);eye.position.y=.47;needle.add(eye);
+needle.rotation.z=-.5;S.add(needle);
+const thrMat=new THREE.LineBasicMaterial({color:0xfff1e4});const thrG=new THREE.BufferGeometry();const TP=new Float32Array(40*3);thrG.setAttribute('position',new THREE.BufferAttribute(TP,3));
+const thread=new THREE.Line(thrG,thrMat);S.add(thread);
+// fibers
+const FN=260,fp=new Float32Array(FN*3),fs=[];for(let i=0;i<FN;i++){fp[i*3]=(Math.random()-.5)*9;fp[i*3+1]=(Math.random()-.5)*6;fp[i*3+2]=(Math.random()-.2)*4;fs.push(.1+Math.random()*.3)}
+const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(fp,3));
+const fib=new THREE.Points(fg,new THREE.PointsMaterial({color:0xffc79a,size:.025,transparent:true,opacity:.55,depthWrite:false}));S.add(fib);
+let nar=false;
+const size=()=>{const w=stage.clientWidth,hh=stage.clientHeight;if(!w||!hh)return;R.setSize(w,hh,false);C.aspect=w/hh;nar=w/hh<1;C.fov=nar?46:34;S.fog.near=nar?11:7;S.fog.far=nar?22:15;C.updateProjectionMatrix()};
 size();new ResizeObserver(size).observe(stage);
-let mx=0,my=0;stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
+let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
 const pos=geo.attributes.position;const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(stage);
-const T0=performance.now();
+const zAt=(x,y,t)=>{const a=Math.pow(Math.max(0,(H/2-y)/H),1.3);return a*(.2*Math.sin(x*1.3+t*1.15)+.09*Math.sin(x*3.1-y*1.6+t*1.8)+.05*Math.sin(y*4.4+t*2.5))};
+const T0=performance.now();window.__T0=T0;const DUR=3.2,START=.9;
 const frame=now=>{
- const t=red?1.3:(now-T0)/1000;
- for(let i=0;i<pos.count;i++){const x=base[i*3],y=base[i*3+1];const a=Math.pow((H/2-y)/H,1.35);
-  pos.array[i*3+2]=a*(.14*Math.sin(x*1.9+t*1.25)+.07*Math.sin(x*4.3-y*2.1+t*1.9)+.04*Math.sin(y*6+t*2.6))+mx*.25*a;
-  pos.array[i*3]=x+a*.03*Math.sin(t*.9+y*2)}
+ const t=SHOT?1.6:(red?1.6:(now-T0)/1000);
+ mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+ const sc=Math.min(1,scrollY/Math.max(1,stage.clientHeight));
+ for(let i=0;i<pos.count;i++){const x=base[i*3],y=base[i*3+1];const a=Math.pow(Math.max(0,(H/2-y)/H),1.3);pos.array[i*3+2]=zAt(x,y,t)+mx*.3*a;pos.array[i*3]=x+a*.04*Math.sin(t*.9+y*2)}
  pos.needsUpdate=true;geo.computeVertexNormals();
- cloth.rotation.y=-.22+mx*.18;cloth.rotation.x=my*.06;
+ // stitch reveal
+ const k=SHOT||red?2:Math.min(1,Math.max(0,(t-START)/DUR));
+ const ru=SHOT||red?2:U0+(U1-U0)*(1-Math.pow(1-k,1.6));uni.uReveal.value=k<=0?-1:ru;
+ mat.bumpScale=2.4*Math.min(1,Math.max(0,(t-START-DUR)/.8))+(SHOT||red?2.4:0);if(mat.bumpScale>2.4)mat.bumpScale=2.4;
+ const sewing=!SHOT&&!red&&k>0&&k<1;needle.visible=thread.visible=sewing||(!SHOT&&!red&&t<START+DUR+.6);
+ const cx=(ru-.5)*W,cyw=H/2-cyU*H;const bob=Math.sin(t*28);
+ const lp=new THREE.Vector3(cx,cyw+.02,zAt(cx,cyw,t)+.02+Math.max(0,bob)*.16);
+ if(t>=START+DUR){const o=Math.min(1,(t-START-DUR)/.6);lp.x+=o*1.5;lp.y+=o*1.2;lp.z+=o*1.4}
+ if(t<START){const o=1-t/START;lp.x+=-2.5*o;lp.y+=1.5*o;lp.z+=1.5*o}
+ cloth.updateMatrixWorld();const wp=lp.clone().applyMatrix4(cloth.matrixWorld);needle.position.copy(wp);
+ const eyeP=new THREE.Vector3(0,.47,0).applyMatrix4(needle.matrixWorld);const end=new THREE.Vector3(W/2+1.2,H/2+1.6,1.2);
+ for(let i=0;i<40;i++){const u=i/39;const p=eyeP.clone().lerp(end,u);p.y-=Math.sin(u*Math.PI)*.35;TP[i*3]=p.x;TP[i*3+1]=p.y;TP[i*3+2]=p.z}thrG.attributes.position.needsUpdate=true;
+ // fibers drift
+ for(let i=0;i<FN;i++){fp[i*3+1]+=fs[i]*.004;fp[i*3]+=Math.sin(t+i)*.0008;if(fp[i*3+1]>3)fp[i*3+1]=-3}fg.attributes.position.needsUpdate=true;
+ // light sweep
+ spot.position.x=Math.sin(t*.45)*3.2;spot.target.position.set(Math.sin(t*.45)*1.2,0,0);
+ cloth.rotation.y=-.18+mx*.22;cloth.rotation.x=my*.08;
+ const zc=nar?11.3:7,lx=nar?0:-1.05,ly=nar?-1.9:-.62;C.position.set(lx+(nar?0:.4)+mx*.3,ly+.25-sc*.6,zc+sc*2.2);C.lookAt(lx,ly-sc*.4,0);
  R.render(S,C)};
 window.__frame=frame;
-const loop=now=>{if(vis)frame(now);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+const loop=now=>{if(vis&&!window.__pause)frame(now);requestAnimationFrame(loop)};requestAnimationFrame(loop);
 document.querySelectorAll('#sw button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#sw button').forEach(x=>x.classList.remove('on'));b.classList.add('on');paint(b.dataset.c,b.dataset.t);mat.sheenColor.set(b.dataset.c==='#e9eef0'?'#ffffff':b.dataset.c)}));
 }
 window.__ready=true;
