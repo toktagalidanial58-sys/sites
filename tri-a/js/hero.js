@@ -36,7 +36,8 @@ const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 80
 camera.position.set(0, 0.9, 9);
 
 /* ---------- фирменные цвета ---------- */
-const BRAND = ['#63bfe3', '#8f7cc8', '#ad2aa6'];
+const BRAND = ['#66bbdf', '#8a75c5', '#ad2fab']; // сняты пипеткой с логотипа клиента
+const CONN = '#324da6';
 const brandAt = t => { // 0 = низ (пурпурный), 1 = верх (голубой)
   const c = new THREE.Color();
   const a = new THREE.Color(BRAND[2]), m = new THREE.Color(BRAND[1]), b = new THREE.Color(BRAND[0]);
@@ -116,7 +117,7 @@ function faceTex(poly, fillStyle) {
   mg.fillStyle = '#fff'; path(mg); mg.fill();
   const img = g.getImageData(0, 0, W, H), d = img.data, md = mg.getImageData(0, 0, W, H).data;
   for (let i = 0; i < d.length; i += 4) {
-    const k = .72 + .34 * (md[i] / 255); // борт ~0.8, центр ~1.06
+    const k = .93 + .07 * (md[i] / 255); // цвет как в логотипе, лишь чуть мягче у самого борта
     d[i] = Math.min(255, d[i] * k); d[i + 1] = Math.min(255, d[i + 1] * k); d[i + 2] = Math.min(255, d[i + 2] * k);
   }
   g.putImageData(img, 0, 0);
@@ -125,7 +126,7 @@ function faceTex(poly, fillStyle) {
 }
 const glossMat = new THREE.MeshPhysicalMaterial({
   color: 0x000000, roughness: .16, metalness: 0, clearcoat: 1, clearcoatRoughness: .08,
-  transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: .45
+  transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: .12
 });
 glossMat.envMap = scene.environment;
 
@@ -214,20 +215,21 @@ function makePart(poly, kind, i) {
   uv.needsUpdate = true;
 
   const isPill = kind === 'pill';
-  const texBrand = faceTex(poly, isPill ? 'grad' : '#3350a8'), texMono = faceTex(poly, '#ffffff');
+  const texBrand = faceTex(poly, isPill ? 'grad' : CONN), texMono = faceTex(poly, '#ffffff');
   const faceMat = new THREE.MeshStandardMaterial({
     // лицевая панель светится строго фирменными цветами логотипа: без бликов от цветных ламп и без тонмаппинга
     color: 0x000000, emissive: new THREE.Color(0xffffff),
     emissiveMap: texBrand, emissiveIntensity: 0, roughness: 1, metalness: 0, envMapIntensity: 0,
     transparent: true, opacity: .97, side: THREE.DoubleSide
   });
-  faceMat.toneMapped = false;
+  faceMat.toneMapped = false; faceMat.fog = false; // туман сцены не должен «гасить» фирменные цвета
   const face = new THREE.Mesh(faceGeo, faceMat);
   face.position.z = depth + .014;
   inner.add(face);
   // глянец акрила: только отражения и блики поверх свечения
   const gloss = new THREE.Mesh(faceGeo, glossMat);
   gloss.position.z = depth + .02;
+  gloss.visible = false; // без бликов — цвет лица ровно как в логотипе
   inner.add(gloss);
 
   // светодиоды внутри короба
@@ -244,7 +246,7 @@ function makePart(poly, kind, i) {
   const m4 = new THREE.Matrix4();
   ledPts.forEach((p, k) => {
     const v = toV(p); m4.makeTranslation(v.x, v.y, .05); leds.setMatrixAt(k, m4);
-    leds.setColorAt(k, isPill ? brandAt(1 - (p[1] - y0) / (y1 - y0)) : new THREE.Color(0x4a66d0));
+    leds.setColorAt(k, isPill ? brandAt(1 - (p[1] - y0) / (y1 - y0)) : new THREE.Color(CONN));
   });
   leds.count = ledPts.length;
   if (leds.instanceColor) leds.instanceColor.needsUpdate = true;
@@ -269,24 +271,13 @@ function makePart(poly, kind, i) {
 LOGO.pills.forEach((p, i) => parts.push(makePart(p, 'pill', i)));
 LOGO.conn.forEach((p, i) => parts.push(makePart(p, 'conn', i)));
 
-/* ---------- надпись TRI A GROUP (лицевая подсветка) ---------- */
-const textCanvas = document.createElement('canvas'); textCanvas.width = 2048; textCanvas.height = 256;
-const textTex = new THREE.CanvasTexture(textCanvas); textTex.colorSpace = THREE.SRGBColorSpace;
-function drawText() {
-  const g = textCanvas.getContext('2d');
-  g.clearRect(0, 0, 2048, 256);
-  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = '600 168px Montserrat, Arial, sans-serif';
-  if ('letterSpacing' in g) g.letterSpacing = '18px';
-  g.fillText('TRI A GROUP', 1024, 132);
-  textTex.needsUpdate = true;
-}
-drawText();
-if (document.fonts) document.fonts.load('600 168px Montserrat').then(drawText).catch(() => {});
-const TEXT_W = 2.9, TEXT_Y = -1.38;
-const textMat = new THREE.MeshStandardMaterial({ color: 0x1c2232, emissive: new THREE.Color(0xc9d4ff), emissiveMap: textTex, alphaMap: textTex, transparent: true, emissiveIntensity: 0, roughness: .3 });
-const textMesh = new THREE.Mesh(new THREE.PlaneGeometry(TEXT_W, TEXT_W / 8), textMat);
-textMesh.position.set(0, TEXT_Y, .12);
+/* ---------- надпись TRI A GROUP — шрифт и цвет точно с логотипа ---------- */
+const textTex = new THREE.TextureLoader().load('img/logo-text.png');
+textTex.colorSpace = THREE.SRGBColorSpace; textTex.anisotropy = 8;
+const TEXT_W = 3.46, TEXT_H = TEXT_W * 236 / 1618, TEXT_X = -.04, TEXT_Y = -1.47; // пропорции как на логотипе
+const textMat = new THREE.MeshBasicMaterial({ map: textTex, color: new THREE.Color(0x000000), transparent: true, toneMapped: false, depthWrite: false, fog: false });
+const textMesh = new THREE.Mesh(new THREE.PlaneGeometry(TEXT_W, TEXT_H), textMat);
+textMesh.position.set(TEXT_X, TEXT_Y, .12);
 sign.add(textMesh);
 const textIgnite = reduce ? 0 : 3.4;
 let textPower = reduce ? 1 : 0;
@@ -297,7 +288,7 @@ function haloTexture(colored) {
   const src = document.createElement('canvas'); src.width = W; src.height = Hh;
   const s = src.getContext('2d');
   const fill = (poly, style) => { s.fillStyle = style; s.beginPath(); poly.forEach(([x, y], k) => k ? s.lineTo(x - ox, y - oy) : s.moveTo(x - ox, y - oy)); s.closePath(); s.fill(); };
-  LOGO.conn.forEach(p => fill(p, colored ? '#3350a8' : '#fff'));
+  LOGO.conn.forEach(p => fill(p, colored ? CONN : '#fff'));
   LOGO.pills.forEach(p => {
     const ys = p.map(q => q[1]); const gr = s.createLinearGradient(0, Math.min(...ys) - oy, 0, Math.max(...ys) - oy);
     BRAND.forEach((c, k) => gr.addColorStop(k / 2, colored ? c : '#fff'));
@@ -321,7 +312,7 @@ sign.add(halo);
 
 const bloomMat = new THREE.SpriteMaterial({ map: DOT, color: new THREE.Color(BRAND[1]), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
 const bloom = new THREE.Sprite(bloomMat);
-bloom.scale.set(5.2, 4.2, 1); bloom.position.set(0, .1, .6);
+bloom.scale.set(5.2, 4.2, 1); bloom.position.set(0, .1, .01); // за вывеской, чтобы не красить лицо
 sign.add(bloom);
 
 /* свечение поверх граней — как свет диодов «размывается» в камере/глазу */
@@ -330,7 +321,7 @@ function glowTexture(colored) {
   const src = document.createElement('canvas'); src.width = W; src.height = Hh;
   const s = src.getContext('2d');
   const fill = (poly, style) => { s.fillStyle = style; s.beginPath(); poly.forEach(([x, y], k) => k ? s.lineTo(x - ox, y - oy) : s.moveTo(x - ox, y - oy)); s.closePath(); s.fill(); };
-  LOGO.conn.forEach(p => fill(p, colored ? '#3350a8' : '#fff'));
+  LOGO.conn.forEach(p => fill(p, colored ? CONN : '#fff'));
   LOGO.pills.forEach(p => {
     const ys = p.map(q => q[1]); const gr = s.createLinearGradient(0, Math.min(...ys) - oy, 0, Math.max(...ys) - oy);
     BRAND.forEach((c, k) => gr.addColorStop(k / 2, colored ? c : '#fff'));
@@ -406,7 +397,7 @@ const COLORS_CHANGED = () => {
   parts.forEach(P => {
     P.faceMat.emissiveMap = brandMode ? P.texBrand : P.texMono; P.faceMat.needsUpdate = true;
     P.ledPts.forEach((p, k) => P.leds.setColorAt(k, brandMode
-      ? (P.kind === 'pill' ? brandAt(1 - (p[1] - P.y0) / (P.y1 - P.y0)) : new THREE.Color(0x4a66d0))
+      ? (P.kind === 'pill' ? brandAt(1 - (p[1] - P.y0) / (P.y1 - P.y0)) : new THREE.Color(CONN))
       : signColor.clone()));
     if (P.leds.instanceColor) P.leds.instanceColor.needsUpdate = true;
   });
@@ -438,7 +429,7 @@ const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
 addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - .5; mouse.ty = e.clientY / innerHeight - .5; }, { passive: true });
 
 const ss = t => t * t * (3 - 2 * t);
-const deskX = () => Math.max(4.3, Math.min(5.4, 4.3 + (innerWidth / innerHeight - 1.3) * 2.2)); // вывеска правее текста на любом экране
+const deskX = () => Math.max(4.85, Math.min(5.9, 4.85 + (innerWidth / innerHeight - 1.3) * 2.2)); // вывеска правее текста на любом экране
 const tmpB = new THREE.Vector3();
 function scrollTarget() {
   const mid = scrollY + innerHeight * .5;
@@ -484,7 +475,7 @@ function frame() {
 
   const mob = isMobile();
   sign.position.x = mob ? 0 : deskX();
-  sign.scale.setScalar(mob ? .8 : 1);
+  sign.scale.setScalar(mob ? .8 : .84);
   sign.position.y = reduce ? 0 : Math.sin(time * .6) * .03;
 
   const ex = scrollTarget();
@@ -524,7 +515,7 @@ function frame() {
       P.faceMat.emissive.copy(signColor);
       P.faceMat.emissiveIntensity = P.power * (brandMode ? 1 : .75) * (1 - e * .45);
     }
-    P.faceMat.opacity = .97 - e * .55;
+    P.faceMat.opacity = 1 - e * .55;
     P.ledMat.color.setScalar(P.power * (1.1 + e * 2.4));
   });
   lit /= parts.length;
@@ -532,8 +523,7 @@ function frame() {
   // надпись
   const tp = reduce ? 1 : flick(time - textIgnite);
   textPower += (tp * state.power - textPower) * Math.min(1, dt * 18);
-  textMat.emissive.copy(brandMode ? new THREE.Color(0xc9d4ff) : signColor);
-  textMat.emissiveIntensity = textPower * 1.9;
+  textMat.color.copy(brandMode ? new THREE.Color(CONN) : signColor).multiplyScalar(textPower);
   textMesh.position.z = .12 + explode * .3;
 
   // лазер
