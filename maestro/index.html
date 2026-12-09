@@ -210,6 +210,13 @@ h1 em{font-style:italic}
 @keyframes pulse{70%{box-shadow:0 0 0 22px rgba(226,180,94,0)}100%{box-shadow:0 0 0 0 rgba(226,180,94,0)}}
 .play b{font:500 24px/1.1 var(--serif);font-style:italic}
 .play small{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--g1)}
+.spec{flex:none;width:min(400px,80vw);padding:34px 30px;border-radius:26px;border:1px solid rgba(226,180,94,.35);background:linear-gradient(160deg,#1a120a,#0a0705);align-self:center}
+.spec h3{font:500 32px/1.1 var(--serif);display:inline-block}
+.spec ul{list-style:none;margin-top:20px;display:grid;gap:14px}
+.spec li{color:var(--mute);font-size:14.5px;padding-left:22px;position:relative}
+.spec li::before{content:"✦";position:absolute;left:0;top:0;color:var(--g2);font-size:11px}
+.spec li b{color:var(--ink);font-weight:600}
+.spec p{color:var(--mute);font-size:15px;margin-top:16px}
 .outro-card{flex:none;width:min(520px,86vw);padding:0 max(20px,calc((100vw - 1240px)/2)) 0 30px}
 .outro-card p{font:500 clamp(28px,3vw,42px)/1.15 var(--serif)}
 .progress{position:absolute;left:max(20px,calc((100vw - 1240px)/2));right:max(20px,calc((100vw - 1240px)/2));bottom:34px;height:1px;background:var(--line)}
@@ -437,23 +444,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <div class="stage">
       <div class="track" id="track">
         <div class="intro-card">
-          <span class="eyebrow">Руки мастера</span>
-          <div class="big8"><span class="gold">8</span><small>лет</small></div>
-          <h2 style="font-size:clamp(34px,3.6vw,52px)">Столько мастер собирал свой <em class="gold">шахматный замок</em></h2>
-          <p class="lead">Каждый кирпичик, арка и решётка сделаны вручную. Ступенчатая доска из камня, фигуры с позолотой и жемчугом, тайные ящики с ключом.</p>
+          <span class="eyebrow">Шедевр мастера</span>
+          <div class="big8"><span class="gold">8+</span><small>лет</small></div>
+          <h2 style="font-size:clamp(34px,3.6vw,52px)">Ювелирные шахматы <em class="gold">«Сказочный Замок»</em></h2>
+          <p class="lead">Ручная работа мастера из Алматы. Больше восьми лет от задумки до последней фигуры.</p>
         </div>
-        <figure class="ph t"><img src="img/zamok-3-4.webp" alt="Шахматный замок ручной работы" loading="lazy"><figcaption>Шахматный замок</figcaption></figure>
+        <figure class="ph t"><img src="img/zamok-3-4.webp" alt="Шахматы «Сказочный Замок» ручной работы" loading="lazy"><figcaption>Замок из благородного ореха</figcaption></figure>
+        <div class="spec">
+          <h3 class="gold">Из чего сделано</h3>
+          <ul>
+            <li><b>Фигуры</b> — серебро 925 пробы с родиевым покрытием, касты и скань в позолоте</li>
+            <li><b>Камни</b> — агат и яшма, инкрустация цирконом, в пешках — жемчуг</li>
+            <li><b>Доска</b> — из агата и яшмы</li>
+            <li><b>Замок</b> — орех, весь декор из серебра 925</li>
+            <li><b>Хранение</b> — шкатулка внутри замка, каждая фигура в бархатном мешочке</li>
+          </ul>
+        </div>
         <figure class="ph s"><img src="img/stupeni-s.webp" alt="Ступенчатая шахматная доска" loading="lazy"><figcaption>Доска-лестница</figcaption></figure>
         <div class="film-card" id="filmCard" role="button" tabindex="0" aria-label="Смотреть фильм о шахматном замке">
           <video src="video/loop.mp4" poster="img/loop-poster.webp" muted loop playsinline preload="none" id="loopv"></video>
-          <div class="play"><i><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></i><b>Дорога к мечте</b><small>Смотреть фильм · 3:34</small></div>
+          <div class="play"><i><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></i><b>«Сказочный Замок»</b><small>Смотреть фильм · 3:34</small></div>
         </div>
-        <figure class="ph w"><img src="img/zamok-shirokiy.webp" alt="Фасад шахматного замка" loading="lazy"><figcaption>Фигуры ждут на стенах</figcaption></figure>
+        <figure class="ph w"><img src="img/zamok-shirokiy.webp" alt="Фасад шахматного замка" loading="lazy"><figcaption>Стражники хранят покой королей</figcaption></figure>
         <figure class="ph t"><img src="img/master-hod.webp" alt="Мастер делает ход в шахматном замке" loading="lazy"><figcaption>Мастер и его замок</figcaption></figure>
         <figure class="ph s"><img src="img/perchatki-meshochek-s.webp" alt="Фигура в бархатном мешочке с монограммой" loading="lazy"><figcaption>Каждая фигура — в бархате</figcaption></figure>
-        <figure class="ph t"><img src="img/doska-figury.webp" alt="Шахматные фигуры на каменной доске" loading="lazy"><figcaption>Камень и металл</figcaption></figure>
-        <figure class="ph s"><img src="img/ruki-klyuch-s.webp" alt="Тайный ящик открывается ключом" loading="lazy"><figcaption>Тайный ящик с ключом</figcaption></figure>
-        <figure class="ph t"><img src="img/figury-zoloto.webp" alt="Позолоченные фигуры в темноте" loading="lazy"><figcaption>Позолота и жемчуг</figcaption></figure>
+        <figure class="ph t"><img src="img/doska-figury.webp" alt="Шахматные фигуры на каменной доске" loading="lazy"><figcaption>Доска из агата и яшмы</figcaption></figure>
+        <figure class="ph s"><img src="img/ruki-klyuch-s.webp" alt="Ключ от тайного подземелья замка" loading="lazy"><figcaption>Ключи от тайных подземелий</figcaption></figure>
+        <figure class="ph t"><img src="img/figury-zoloto.webp" alt="Позолоченные фигуры в темноте" loading="lazy"><figcaption>Серебро, позолота, жемчуг</figcaption></figure>
+        <div class="spec">
+          <h3 class="gold">Тайна замка</h3>
+          <p>Замок открывается только с помощью стражников. У них ключи от тайных подземелий двух королевств — Англии и Германии.</p>
+        </div>
         <div class="outro-card">
           <p>Эти же руки чинят <em class="gold">ваши часы, цепочки и очки.</em></p>
           <a class="btn main js-wa" style="margin-top:28px" href="#contact" data-msg="Здравствуйте! Видел ваш шахматный замок — хочу обратиться к вам с ремонтом.">Доверить вещь мастеру</a>
