@@ -254,6 +254,17 @@ h1 em{font-style:italic}
   .svc-stage{background:radial-gradient(ellipse 80% 40% at 50% 25%,#24170b 0,#0b0806 62%,#060403 100%)}
 }
 
+/* ---------- крест ---------- */
+.krest{padding:clamp(90px,12vw,150px) 0;background:radial-gradient(ellipse at 80% 40%,#24080b,transparent 60%)}
+.krest .laser-grid{grid-template-columns:1fr .9fr}
+.kr-ph{max-width:460px;justify-self:center;width:100%;box-shadow:0 50px 90px -40px #000,0 0 0 1px rgba(232,200,130,.25)}
+.kr-ph figcaption{transform:none}
+.kr-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
+.kr-stats div{border:1px solid var(--line);border-radius:16px;padding:16px 10px;text-align:center}
+.kr-stats b{display:block;font:600 clamp(26px,3vw,36px)/1 var(--serif)}
+.kr-stats small{display:block;margin-top:6px;color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:860px){.krest .laser-grid{grid-template-columns:1fr}.kr-stats{grid-template-columns:repeat(2,1fr)}.kr-ph{max-width:380px}}
+
 /* ---------- лазер ---------- */
 .laser{padding:clamp(90px,12vw,150px) 0;background:radial-gradient(ellipse at 20% 50%,#1a1009,transparent 60%)}
 .laser-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
@@ -687,6 +698,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       </div>
     </div>
     <div class="ggrid"><figure class="gi rv"><img src="img/master-chemodan-s.webp" data-full="img/master-chemodan.webp" alt="Мастер и шкатулка" loading="lazy"><figcaption>Мастер и шкатулка</figcaption></figure><figure class="gi rv d1"><img src="img/doska-zamok-s.webp" data-full="img/doska-zamok.webp" alt="Доска из агата и яшмы" loading="lazy"><figcaption>Доска из агата и яшмы</figcaption></figure><figure class="gi rv d2"><img src="img/ferz-s.webp" data-full="img/ferz.webp" alt="Ферзь с жемчугом" loading="lazy"><figcaption>Ферзь с жемчугом</figcaption></figure><figure class="gi rv"><img src="img/meshochki-s.webp" data-full="img/meshochki.webp" alt="Бархатные мешочки с монограммой" loading="lazy"><figcaption>Бархатные мешочки с монограммой</figcaption></figure><figure class="gi rv d1"><img src="img/figury-korol-s.webp" data-full="img/figury-korol.webp" alt="Король и свита" loading="lazy"><figcaption>Король и свита</figcaption></figure><figure class="gi rv d2"><img src="img/stupeni-2-s.webp" data-full="img/stupeni-2.webp" alt="Доска-лестница" loading="lazy"><figcaption>Доска-лестница</figcaption></figure><figure class="gi rv"><img src="img/figury-ryad-s.webp" data-full="img/figury-ryad.webp" alt="Серебро и позолота" loading="lazy"><figcaption>Серебро и позолота</figcaption></figure><figure class="gi rv d1"><img src="img/ferz-2-s.webp" data-full="img/ferz-2.webp" alt="Чёрная королева" loading="lazy"><figcaption>Чёрная королева</figcaption></figure><figure class="gi rv d2"><img src="img/zamok-larec-s.webp" data-full="img/zamok-larec.webp" alt="Шкатулка внутри замка" loading="lazy"><figcaption>Шкатулка внутри замка</figcaption></figure><figure class="gi rv"><img src="img/yashik-a-s.webp" data-full="img/yashik-a.webp" alt="Тайный ящик" loading="lazy"><figcaption>Тайный ящик</figcaption></figure><figure class="gi rv d1"><img src="img/chasy-chemodan-s.webp" data-full="img/chasy-chemodan.webp" alt="Шахматные часы" loading="lazy"><figcaption>Шахматные часы</figcaption></figure><figure class="gi rv d2"><img src="img/zamok-kreslo-s.webp" data-full="img/zamok-kreslo.webp" alt="Замок из ореха" loading="lazy"><figcaption>Замок из ореха</figcaption></figure><figure class="gi rv"><img src="img/master-kreslo-s.webp" data-full="img/master-kreslo.webp" alt="Мастер" loading="lazy"><figcaption>Мастер</figcaption></figure><figure class="gi rv d1"><img src="img/doska-sverhu-s.webp" data-full="img/doska-sverhu.webp" alt="Вид сверху" loading="lazy"><figcaption>Вид сверху</figcaption></figure><figure class="gi rv d2"><img src="img/zamok-polki-s.webp" data-full="img/zamok-polki.webp" alt="Фасад замка" loading="lazy"><figcaption>Фасад замка</figcaption></figure><figure class="gi rv"><img src="img/master-dumaet-s.webp" data-full="img/master-dumaet.webp" alt="Партия" loading="lazy"><figcaption>Партия</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="krest" id="krest">
+  <div class="wrap laser-grid">
+    <figure class="gi kr-ph rv"><img src="img/krest-s.webp" data-full="img/krest.webp" alt="Крест ручной работы мастера: золото, серебро, бриллианты, сапфиры, рубины" loading="lazy" width="720" height="1212"><figcaption>Нажмите, чтобы рассмотреть</figcaption></figure>
+    <div>
+      <span class="eyebrow rv">Работа мастера</span>
+      <h2 class="split">Крест ручной работы <em class="gold">в единственном экземпляре</em></h2>
+      <p class="lead rv">13 элементов из разных металлов и камней. Полностью ручная работа мастера.</p>
+      <div class="kr-stats rv d1">
+        <div><b class="gold">78</b><small>мм высота</small></div>
+        <div><b class="gold">40</b><small>мм ширина</small></div>
+        <div><b class="gold">31</b><small>грамм</small></div>
+        <div><b class="gold">13</b><small>элементов</small></div>
+      </div>
+      <ul class="ticks">
+        <li class="rv"><span><b>Металлы</b> — золото 585 и 750, белое золото 585, серебро 925 и чистое серебро.</span></li>
+        <li class="rv d1"><span><b>Камни</b> — бриллианты, сапфиры и рубины.</span></li>
+        <li class="rv d2"><span><b>Один экземпляр</b> — второго такого нет.</span></li>
+      </ul>
+      <a class="btn main rv d3 js-wa" style="margin-top:34px" href="#contact" data-msg="Здравствуйте! Видел крест ручной работы на сайте — хочу заказать изделие.">Обсудить изделие с мастером</a>
+    </div>
   </div>
 </section>
 
