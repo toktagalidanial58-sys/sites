@@ -137,9 +137,9 @@ const MODELS = {
     // ремешок
     [1, -1].forEach(d => {
       const lugs = [-.32, .32].map(x => { const l = new THREE.Mesh(new THREE.BoxGeometry(.1, .3, .14), gold); l.position.set(x, d * 1.05, -.02); return l; }); g.add(...lugs);
-      const strapShape = new THREE.Shape(); strapShape.moveTo(-.3, 0); strapShape.lineTo(.3, 0); strapShape.lineTo(.27, 1.5); strapShape.lineTo(-.27, 1.5); strapShape.closePath();
+      const strapShape = new THREE.Shape(); strapShape.moveTo(-.3, 0); strapShape.lineTo(.3, 0); strapShape.lineTo(.27, .85); strapShape.lineTo(-.27, .85); strapShape.closePath();
       const st = new THREE.Mesh(new THREE.ExtrudeGeometry(strapShape, { depth: .07, bevelEnabled: true, bevelThickness: .02, bevelSize: .02, bevelSegments: 3 }), leather);
-      st.rotation.x = d > 0 ? -.55 : Math.PI + .55; st.position.set(0, d * 1.12, -.08); g.add(st);
+      st.rotation.x = d > 0 ? -.95 : Math.PI + .95; st.position.set(0, d * 1.12, -.08); g.add(st);
     });
     g.userData.tick = () => { const n = new Date(Date.now() + new Date().getTimezoneOffset() * 6e4 + 5 * 36e5); const s = n.getSeconds() + n.getMilliseconds() / 1e3, m = n.getMinutes() + s / 60, h = n.getHours() % 12 + m / 60; hS.rotation.z = -s / 60 * Math.PI * 2; hM.rotation.z = -m / 60 * Math.PI * 2; hH.rotation.z = -h / 12 * Math.PI * 2; };
     g.rotation.x = -.15; g.scale.setScalar(.95); g.position.y = .2;
