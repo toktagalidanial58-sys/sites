@@ -81,8 +81,8 @@ section{position:relative;scroll-margin-top:70px}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:38px;height:auto;filter:drop-shadow(0 0 10px rgba(226,180,94,.45))}
-.brand .brand-logo{width:auto;height:62px;filter:drop-shadow(0 0 14px rgba(226,170,80,.35));transition:height .4s var(--ease)}
-.top.solid .brand .brand-logo{height:54px}
+.brand .brand-man{width:auto;height:64px;filter:drop-shadow(0 0 14px rgba(226,170,80,.4));transition:height .4s var(--ease)}
+.top.solid .brand .brand-man{height:56px}
 .brand b{font:600 24px/1 var(--serif);letter-spacing:.2em}
 .brand small{display:block;font:400 11px/1 var(--sans);letter-spacing:.18em;color:var(--dim);margin-top:5px;text-transform:uppercase}
 .nav{display:flex;gap:28px;font-size:14px;color:var(--mute)}
@@ -460,9 +460,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   .tel,.top-r .btn{display:none}
   .mcall,.burger{display:grid}
   .top-r{gap:10px}
-  .brand small{display:none}
   .brand b{font-size:21px}
-  .brand .brand-logo,.top.solid .brand .brand-logo{height:50px}
+  .brand .brand-man,.top.solid .brand .brand-man{height:52px}
+  .brand small{display:block!important;font-size:9.5px}
   #hero{align-items:flex-end;padding:0 0 92px}
   .hero-in{padding-top:52svh}
   .hero-logo{display:none}
@@ -500,7 +500,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#hero" aria-label="Маэстро — на главную"><img class="brand-logo" src="img/logo.webp" alt="Маэстро" width="1400" height="552"></a>
+    <a class="brand" href="#hero" aria-label="Маэстро — на главную"><img class="brand-man" src="img/master-logo.webp" alt="" width="356" height="400"><span><b class="gold">МАЭСТРО</b><small>мастерская · Алматы</small></span></a>
     <nav class="nav" aria-label="Разделы">
       <a href="#services">Услуги</a><a href="#laser">Лазерная пайка</a><a href="#master">Мастер</a><a href="#gallery">Шахматы</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a>
     </nav>
