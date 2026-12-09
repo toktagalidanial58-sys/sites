@@ -179,10 +179,12 @@ function makePart(poly, kind, i) {
 
   const isPill = kind === 'pill';
   const faceMat = new THREE.MeshStandardMaterial({
-    color: isPill ? 0x262a38 : 0x2a3a78, emissive: new THREE.Color(isPill ? 0xffffff : 0x3350a8),
-    emissiveMap: isPill ? GRAD : null, emissiveIntensity: 0, roughness: .24, metalness: 0,
+    // лицевая панель светится строго фирменными цветами логотипа: без бликов от цветных ламп и без тонмаппинга
+    color: 0x000000, emissive: new THREE.Color(isPill ? 0xffffff : 0x3350a8),
+    emissiveMap: isPill ? GRAD : null, emissiveIntensity: 0, roughness: 1, metalness: 0, envMapIntensity: 0,
     transparent: true, opacity: .97, side: THREE.DoubleSide
   });
+  faceMat.toneMapped = false;
   const face = new THREE.Mesh(faceGeo, faceMat);
   face.position.z = depth + .014;
   inner.add(face);
@@ -444,10 +446,10 @@ function frame() {
     P.back.position.z = -e * .02;
     if (P.kind === 'pill') {
       P.faceMat.emissive.copy(signColor);
-      P.faceMat.emissiveIntensity = P.power * (brandMode ? 1.15 : 1.75) * (1 - e * .45);
+      P.faceMat.emissiveIntensity = P.power * (1 - e * .45);
     } else {
       P.faceMat.emissive.copy(brandMode ? new THREE.Color(0x3350a8) : signColor);
-      P.faceMat.emissiveIntensity = P.power * (brandMode ? 1.5 : .9) * (1 - e * .45);
+      P.faceMat.emissiveIntensity = P.power * (brandMode ? 1 : .75) * (1 - e * .45);
     }
     P.faceMat.opacity = .97 - e * .55;
     P.ledMat.color.setScalar(P.power * (1.1 + e * 2.4));
