@@ -202,6 +202,93 @@ const cap = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, .06, 32), gold);
 hands.add(hH, hM, hS, cap);
 L(hands, .75, 5);
 
+
+/* ---------- предметы всех услуг: летают вокруг механизма ---------- */
+const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0, transmission: 1, thickness: .6, ior: 2.4, clearcoat: 1, envMapIntensity: 2.2 });
+const lensMat = new THREE.MeshPhysicalMaterial({ color: 0xbfd8ff, metalness: 0, roughness: .02, transparent: true, opacity: .22, clearcoat: 1, envMapIntensity: 2.5 });
+const wood = new THREE.MeshPhysicalMaterial({ color: 0x3a2112, roughness: .45, clearcoat: .8 });
+const blade = new THREE.MeshPhysicalMaterial({ color: 0xdfe3ea, metalness: 1, roughness: .12, clearcoat: 1, anisotropy: .6 });
+const ext = (shape, depth, mat, bevel = .015) => { const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 32 }); g.center(); return new THREE.Mesh(g, mat); };
+
+function makeKey() {
+  const g = new THREE.Group();
+  const bow = new THREE.Mesh(new THREE.TorusGeometry(.3, .09, 20, 48), gold); bow.position.x = -.62; g.add(bow);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.055, .055, 1.05, 20), gold); shaft.rotation.z = Math.PI / 2; shaft.position.x = .16; g.add(shaft);
+  const s = new THREE.Shape(); s.moveTo(0, 0); [[.1, 0], [.1, -.14], [.2, -.14], [.2, -.06], [.3, -.06], [.3, -.2], [.42, -.2], [.42, 0]].forEach(p => s.lineTo(...p)); s.lineTo(.42, .07); s.lineTo(0, .07); s.closePath();
+  const bit = ext(s, .05, gold, .008); bit.position.set(.5, -.08, 0); g.add(bit);
+  return g;
+}
+function makeGlasses() {
+  const g = new THREE.Group();
+  [-.4, .4].forEach(x => {
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(.32, .03, 14, 64), gold); rim.scale.y = .82; rim.position.x = x; g.add(rim);
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(.31, 48), lensMat); lens.scale.y = .82; lens.position.x = x; g.add(lens);
+    const tm = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, 1, 10), gold); tm.rotation.x = Math.PI / 2; tm.position.set(x * 1.8, .1, -.5); g.add(tm);
+  });
+  const br = new THREE.Mesh(new THREE.TorusGeometry(.1, .022, 10, 24, Math.PI), gold); br.position.y = .06; g.add(br);
+  return g;
+}
+function makeRing() {
+  const g = new THREE.Group();
+  const band = new THREE.Mesh(new THREE.TorusGeometry(.42, .075, 24, 80), gold); g.add(band);
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(.12, .07, .12, 6), gold); crown.position.y = .5; g.add(crown);
+  // бриллиант: корона + павильон
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(.11, .2, .1, 16), glass); top.position.y = .64; g.add(top);
+  const pav = new THREE.Mesh(new THREE.ConeGeometry(.2, .22, 16), glass); pav.rotation.x = Math.PI; pav.position.y = .48; g.add(pav);
+  g.userData.gem = top; return g;
+}
+function makeChain() {
+  const g = new THREE.Group();
+  for (let i = 0; i < 6; i++) { const l = new THREE.Mesh(new THREE.TorusGeometry(.13, .035, 12, 32), gold); l.scale.x = 1.5; l.position.x = (i - 2.5) * .27; l.rotation.x = i % 2 ? Math.PI / 2 : 0; g.add(l); }
+  return g;
+}
+function makeKnife() {
+  const g = new THREE.Group();
+  const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(1.05, 0); s.quadraticCurveTo(1.3, .05, 1.35, .18); s.quadraticCurveTo(.9, .3, 0, .26); s.closePath();
+  const b = ext(s, .025, blade, .006); b.position.x = .45; g.add(b);
+  const h = new THREE.Mesh(new THREE.BoxGeometry(.62, .2, .1), wood); h.position.set(-.48, -.02, 0); g.add(h);
+  [-.65, -.32].forEach(x => { const r = new THREE.Mesh(new THREE.CylinderGeometry(.028, .028, .12, 12), gold); r.rotation.x = Math.PI / 2; r.position.set(x, -.02, 0); g.add(r); });
+  const bol = new THREE.Mesh(new THREE.BoxGeometry(.06, .26, .12), gold); bol.position.x = -.15; g.add(bol);
+  return g;
+}
+function makeBattery() {
+  const g = new THREE.Group();
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(.32, .32, .1, 48), steel); c.rotation.x = Math.PI / 2; g.add(c);
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(.27, .27, .02, 48), blade); t.rotation.x = Math.PI / 2; t.position.z = .055; g.add(t);
+  const p1 = new THREE.Mesh(new THREE.BoxGeometry(.16, .035, .01), gold), p2 = p1.clone(); p2.rotation.z = Math.PI / 2;
+  [p1, p2].forEach(p => { p.position.z = .068; g.add(p); });
+  return g;
+}
+const ORBIT = [makeRing(), makeKey(), makeGlasses(), makeChain(), makeKnife(), makeBattery()].map((o, i, arr) => {
+  scene.add(o);
+  return { o, a0: i / arr.length * Math.PI * 2, spin: new THREE.Vector3(.3 + Math.random() * .4, .5 + Math.random() * .5, .1), ph: Math.random() * 6 };
+});
+const RING = ORBIT[0].o;
+
+/* ---------- искры лазера ---------- */
+const SP = 220, spGeo = new THREE.BufferGeometry(), spPos = new Float32Array(SP * 3), spVel = new Float32Array(SP * 3), spLife = new Float32Array(SP), spCol = new Float32Array(SP * 3);
+spGeo.setAttribute('position', new THREE.BufferAttribute(spPos, 3)); spGeo.setAttribute('color', new THREE.BufferAttribute(spCol, 3));
+const sparks = new THREE.Points(spGeo, new THREE.PointsMaterial({ size: .09, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, map: null, sizeAttenuation: true }));
+scene.add(sparks);
+let spHead = 0;
+function burst(p, n) {
+  for (let k = 0; k < n; k++) {
+    const i = spHead; spHead = (spHead + 1) % SP;
+    spPos[i * 3] = p.x; spPos[i * 3 + 1] = p.y; spPos[i * 3 + 2] = p.z;
+    const a = Math.random() * Math.PI * 2, e = Math.random() * 1.2 - .2, v = 2 + Math.random() * 4;
+    spVel[i * 3] = Math.cos(a) * Math.cos(e) * v; spVel[i * 3 + 1] = Math.sin(e) * v + 1.5; spVel[i * 3 + 2] = Math.sin(a) * Math.cos(e) * v;
+    spLife[i] = .5 + Math.random() * .7;
+  }
+}
+const beamMat = new THREE.MeshBasicMaterial({ color: 0xff3a22, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+const beamCore = new THREE.MeshBasicMaterial({ color: 0xfff0d0, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+const beam = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1, 10, 1, true), beamMat);
+const core = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 1, 6, 1, true), beamCore);
+scene.add(beam, core);
+const flashL = new THREE.PointLight(0xff6a2a, 0, 6, 2); scene.add(flashL);
+let zapT = -1, nextZap = 3.2;
+const tmpV = new THREE.Vector3(), beamFrom = new THREE.Vector3();
+
 /* ---------- свет ---------- */
 const key = new THREE.DirectionalLight(0xfff1d6, 2.2); key.position.set(4, 6, 8); scene.add(key);
 const rim = new THREE.PointLight(0xffb35a, 30, 20, 2); rim.position.set(-5, 3, 3); scene.add(rim);
@@ -276,19 +363,54 @@ function frame() {
   dialMat.opacity = .95 * ie;
 
   const m = mobile();
-  const baseX = m ? 0 : 2.55, baseY = m ? 2.05 : -.05;
+  const baseX = m ? 0 : 3.25, baseY = m ? 2.0 : .05;
   mech.position.set(baseX + prog * (m ? 0 : .6), baseY + prog * (m ? .6 : .3), 0);
   mech.rotation.set(
     -.38 - prog * .5 + pointer.y * .25,
     (m ? 0 : -.42) - prog * .35 + pointer.x * .35 + (1 - ie) * .8,
     (1 - ie) * -.6 + (reduce ? 0 : Math.sin(t * .2) * .03)
   );
-  const sc = m ? .5 : .74; mech.scale.setScalar(sc * (.85 + ie * .15));
+  const sc = m ? .4 : .58; mech.scale.setScalar(sc * (.85 + ie * .15));
   camera.position.set(0, 0, 13 + prog * 1.5);
   camera.lookAt(0, 0, 0);
 
   rim.intensity = 30 + Math.sin(t * .7) * 6;
   dust.rotation.y = t * .02; dust.position.y = Math.sin(t * .3) * .2;
+
+  // предметы на орбите
+  const R = (m ? 2.15 : 3.0) * (1 + prog * 1.4) * (.6 + ie * .4);
+  const cx = mech.position.x, cy = mech.position.y;
+  ORBIT.forEach((O, i) => {
+    const a = O.a0 + (reduce ? 0 : t * .16) + prog * 1.2;
+    const x = cx + Math.cos(a) * R, z = Math.sin(a) * R * .55, y = cy + Math.sin(a * 1 + .6) * (m ? .55 : .9) + Math.sin(t * 1.1 + O.ph) * .12;
+    O.o.position.set(x, y, z + 2.2);
+    if (!reduce) { O.o.rotation.x = Math.sin(t * .4 + O.ph) * .5 + O.spin.x * t * .25; O.o.rotation.y += O.spin.y * dt; O.o.rotation.z = Math.sin(t * .3 + O.ph) * .3; }
+    O.o.scale.setScalar((m ? .78 : 1.05) * ie * (1 - prog * .35));
+  });
+  // лазер бьёт в бриллиант
+  if (!reduce && t > nextZap) { zapT = 0; nextZap = t + 3.6 + Math.random() * 1.5; }
+  if (zapT >= 0) {
+    zapT += dt;
+    RING.userData.gem.getWorldPosition(tmpV);
+    beamFrom.set(tmpV.x + 1.2, tmpV.y + 6, tmpV.z + 1);
+    const len = beamFrom.distanceTo(tmpV);
+    [beam, core].forEach(b => { b.position.copy(beamFrom).lerp(tmpV, .5); b.scale.set(1, len, 1); b.lookAt(tmpV); b.rotateX(Math.PI / 2); });
+    const f = zapT < .6 ? 1 : Math.max(0, 1 - (zapT - .6) / .3);
+    const flick = .75 + Math.random() * .25;
+    beamMat.opacity = f * .55 * flick; beamCore.opacity = f * flick;
+    flashL.position.copy(tmpV); flashL.intensity = f * 40 * flick;
+    if (zapT < .6) burst(tmpV, 6);
+    if (zapT > .9) { zapT = -1; beamMat.opacity = beamCore.opacity = 0; flashL.intensity = 0; }
+  }
+  for (let i = 0; i < SP; i++) {
+    if (spLife[i] <= 0) { spCol[i * 3] = spCol[i * 3 + 1] = spCol[i * 3 + 2] = 0; continue; }
+    spLife[i] -= dt;
+    spVel[i * 3 + 1] -= 9 * dt;
+    spPos[i * 3] += spVel[i * 3] * dt; spPos[i * 3 + 1] += spVel[i * 3 + 1] * dt; spPos[i * 3 + 2] += spVel[i * 3 + 2] * dt;
+    const l = Math.max(0, spLife[i]);
+    spCol[i * 3] = 1.6 * l; spCol[i * 3 + 1] = (.8 + .4 * Math.random()) * l; spCol[i * 3 + 2] = .35 * l;
+  }
+  spGeo.attributes.position.needsUpdate = true; spGeo.attributes.color.needsUpdate = true;
 
   renderer.render(scene, camera);
 }

@@ -159,7 +159,33 @@ h1 em{font-style:italic}
 .sv::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(255,214,140,.16),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
 .sv:hover::after{opacity:1}
 .sv .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(255,226,160,.22),rgba(226,180,94,.05));border:1px solid rgba(226,180,94,.3);transform:translateZ(40px)}
-.sv .ic svg{width:28px;height:28px;stroke:url(#gg);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sv .ic svg{width:30px;height:30px;stroke:url(#gg);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.sv .ic{transition:transform .5s var(--ease),box-shadow .5s}
+.sv:hover .ic{transform:translateZ(60px) scale(1.12);box-shadow:0 0 30px rgba(226,180,94,.45)}
+.fillg{fill:#e2b45e}
+.a-watch .hand-m{transform-origin:12px 12px;animation:spin 3s linear infinite}
+.a-watch .hand-h{transform-origin:12px 12px;animation:spin 36s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.a-gold .gem{transform-origin:12px 5px;animation:gemb 2.4s ease-in-out infinite}
+@keyframes gemb{50%{transform:translateY(-1.2px) scale(1.1)}}
+.a-gold .tw,.a-gem .glint{animation:tw 2s ease-in-out infinite}.a-gold .t2{animation-delay:1s}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+.tw{transform-box:fill-box;transform-origin:center}
+.a-laser .beam{stroke:#ff4a2a;stroke-width:2;filter:drop-shadow(0 0 3px #ff4a2a);animation:beam 1.8s infinite}
+@keyframes beam{0%,40%{opacity:0}45%,80%{opacity:1}100%{opacity:0}}
+.a-laser .sp{animation:spk 1.8s infinite;transform-origin:12px 17px;stroke:#ffd27a}
+@keyframes spk{0%,45%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.2)}80%,100%{opacity:0;transform:scale(1.6)}}
+.a-glass .glint{stroke:#fff;opacity:0;animation:gl 3s infinite}
+@keyframes gl{0%,60%{opacity:0;transform:translate(-2px,2px)}75%{opacity:.9}90%,100%{opacity:0;transform:translate(2px,-2px)}}
+.a-key .kk{transform-origin:7.5px 12px;animation:turn 2.6s ease-in-out infinite}
+@keyframes turn{0%,30%{transform:rotateX(0)}50%,80%{transform:rotateX(180deg)}100%{transform:rotateX(360deg)}}
+.a-bat .b1,.a-bat .b2,.a-bat .b3{animation:chg 2.4s infinite;opacity:0}.a-bat .b2{animation-delay:.4s}.a-bat .b3{animation-delay:.8s}
+@keyframes chg{20%,70%{opacity:1}90%,100%{opacity:0}}
+.a-knife .kn{animation:shrp 1.4s ease-in-out infinite;transform-origin:center}
+@keyframes shrp{50%{transform:translate(2px,-2px)}}
+.a-knife .s{stroke:#ffd27a;opacity:0;animation:tw 1.4s infinite}.a-knife .s2{animation-delay:.2s}.a-knife .s3{animation-delay:.4s}
+.a-gem{animation:gemr 4s ease-in-out infinite;transform-origin:center}
+@keyframes gemr{50%{transform:rotateY(180deg)}}
 .sv h3{font:500 26px/1.1 var(--serif);margin-top:26px;transform:translateZ(30px)}
 .sv p{color:var(--mute);font-size:14.5px;margin-top:10px;transform:translateZ(20px)}
 .sv .pr{margin-top:auto;padding-top:20px;font-size:13px;color:var(--g2);letter-spacing:.04em;transform:translateZ(20px)}
@@ -181,6 +207,11 @@ h1 em{font-style:italic}
 @keyframes scan{0%{top:12%;opacity:0}10%{opacity:1}50%{top:86%}90%{opacity:1}100%{top:12%;opacity:0}}
 .flash{position:absolute;z-index:4;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;box-shadow:0 0 30px 12px rgba(255,200,120,.9),0 0 80px 30px rgba(255,120,40,.5);opacity:0;animation:flash 2.4s infinite}
 @keyframes flash{0%,86%,100%{opacity:0;transform:scale(.3)}89%{opacity:1;transform:scale(1.3)}93%{opacity:.4;transform:scale(.8)}}
+.sparkc{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
+.cursor{position:fixed;left:0;top:0;z-index:80;width:340px;height:340px;margin:-170px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,200,110,.16),transparent 60%);mix-blend-mode:screen;transition:opacity .4s;opacity:0}
+.cursor.on{opacity:1}
+.cdot{position:fixed;left:0;top:0;z-index:81;width:8px;height:8px;margin:-4px;border-radius:50%;background:#ffe2a0;box-shadow:0 0 12px 3px rgba(255,200,110,.7);pointer-events:none;opacity:0;transition:opacity .4s,width .3s,height .3s,margin .3s}
+.cdot.on{opacity:1}.cdot.big{width:44px;height:44px;margin:-22px;background:rgba(255,226,160,.12);border:1px solid rgba(255,226,160,.7);box-shadow:none}
 .hud{position:absolute;z-index:4;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;font:600 11px/1 var(--sans);letter-spacing:.2em;color:rgba(255,214,140,.85);text-transform:uppercase}
 .ticks{list-style:none;margin-top:30px;display:grid;gap:16px}
 .ticks li{display:flex;gap:16px;align-items:flex-start;color:var(--mute)}
@@ -223,6 +254,21 @@ h1 em{font-style:italic}
 .progress b{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8c5a1a,#f7d27c,#fff4c8,#d9a344);transform-origin:left;transform:scaleX(0)}
 
 /* ---------- как работаем ---------- */
+.gallery{padding:clamp(90px,12vw,150px) 0 0;background:radial-gradient(ellipse at 80% 0%,#1d1209,transparent 55%)}
+.gal-head{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:start}
+.story p{color:var(--mute);margin-bottom:14px;font-size:16px}
+.story p b{color:var(--ink);font-weight:600}
+.story .big{font:500 clamp(26px,2.6vw,36px)/1.15 var(--serif);font-style:italic;margin-top:22px;display:inline-block}
+.ggrid{columns:4 260px;column-gap:16px;margin-top:60px}
+.gi{break-inside:avoid;margin:0 0 16px;position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;transform-style:preserve-3d}
+.gi img{width:100%;height:auto;transition:transform 1.2s var(--ease),filter .8s}
+.gi:hover img{transform:scale(1.08);filter:brightness(1.1)}
+.gi figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(5,3,2,.88));font:500 18px/1.2 var(--serif);font-style:italic;transform:translateY(100%);transition:transform .6s var(--ease)}
+.gi:hover figcaption{transform:none}
+.gi::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,236,190,.35) 50%,transparent 60%);transform:translateX(-120%);pointer-events:none}
+.gi.in::after{animation:gshine 1.6s .3s var(--ease)}
+@keyframes gshine{to{transform:translateX(120%)}}
+@media (max-width:860px){.gal-head{grid-template-columns:1fr}.ggrid{columns:2 140px;column-gap:10px}.gi{margin-bottom:10px;border-radius:14px}.gi figcaption{transform:none;font-size:14px;padding:28px 10px 8px}}
 .steps{padding:clamp(90px,12vw,150px) 0}
 .st-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:60px;position:relative}
 .st-grid::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:linear-gradient(90deg,var(--g3),transparent)}
@@ -381,7 +427,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe3a5"/><stop offset=".5" stop-color="#e2b45e"/><stop offset="1" stop-color="#a8772e"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#fbe3a5"/><stop offset=".5" stop-color="#e2b45e"/><stop offset="1" stop-color="#a8772e"/></linearGradient></defs></svg>
 
 <div class="loader" id="loader" aria-hidden="true"><div class="mono"></div><small>МАЭСТРО</small></div>
 
@@ -389,7 +435,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <div class="wrap">
     <a class="brand" href="#hero" aria-label="Маэстро — на главную"><img src="img/monogram.webp" alt="" width="38" height="39"><span><b class="gold">МАЭСТРО</b><small>мастерская · Алматы</small></span></a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#services">Услуги</a><a href="#laser">Лазерная пайка</a><a href="#master">Мастер</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a>
+      <a href="#services">Услуги</a><a href="#laser">Лазерная пайка</a><a href="#master">Мастер</a><a href="#gallery">Шахматы</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a>
     </nav>
     <div class="top-r">
       <a class="tel" href="tel:+77777820508">+7 777 782 05 08</a>
@@ -450,14 +496,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <p class="lead rv">Цены договорные: мастер называет стоимость сразу, как только посмотрит вещь. Можно прислать фото в WhatsApp.</p>
     </div>
     <div class="sv-grid">
-      <article class="sv rv"><span class="idx">01</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 8v4l2.5 2M9 2h6M9 22h6"/></svg></div><h3>Ремонт часов</h3><p>Механика и кварц, чистка, замена стекла и ремешка.</p><span class="pr">Цена — сразу при осмотре</span></article>
-      <article class="sv rv d1"><span class="idx">02</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 9l-2-4-2 4-4.5.6 3.3 3.1-.8 4.5L12 15l4 2.2-.8-4.5 3.3-3.1z"/><circle cx="12" cy="20" r="1"/></svg></div><h3>Золото и серебро</h3><p>Ремонт цепочек, колец, серёг и браслетов. Пайка, восстановление.</p><span class="pr">Цена — сразу при осмотре</span></article>
-      <article class="sv rv d2"><span class="idx">03</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Лазерная пайка</h3><p>Точечный шов под микроскопом, без перегрева камней и соседних деталей.</p><span class="pr">Цена — сразу при осмотре</span></article>
-      <article class="sv rv d3"><span class="idx">04</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="13" r="3.5"/><circle cx="17.5" cy="13" r="3.5"/><path d="M10 13c.7-.6 3.3-.6 4 0M3 13 4.5 7h2M21 13l-1.5-6h-2"/></svg></div><h3>Ремонт очков</h3><p>Пайка оправ, замена винтов и носоупоров, выравнивание дужек.</p><span class="pr">Цена — сразу при осмотре</span></article>
-      <article class="sv rv"><span class="idx">05</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4.5"/><path d="M12 12h10M18 12v3M21 12v2"/></svg></div><h3>Изготовление ключей</h3><p>Ключи от дверей и домофонные ключи.</p><span class="pr">Цена — сразу при осмотре</span></article>
-      <article class="sv rv d1"><span class="idx">06</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="14" height="10" rx="2"/><path d="M18 10.5h2v3h-2M8 10v4M11 10v4"/></svg></div><h3>Замена батареек</h3><p>В часах и в автомобильных пультах. При вас.</p><span class="pr">Цена — сразу при осмотре</span></article>
-      <article class="sv rv d2"><span class="idx">07</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21 15 9M15 9c2-2 5-4 6-6-2 1-4 4-6 6ZM9 5l2 2M5 9l2 2"/></svg></div><h3>Заточка</h3><p>Ножи, ножницы и ножи от мясорубки.</p><span class="pr">Цена — сразу при осмотре</span></article>
-      <article class="sv rv d3"><span class="idx">08</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 5 9l7 12 7-12zM5 9h14M9 9l3 12 3-12"/></svg></div><h3>Бижутерия</h3><p>Чиним то, что дорого как память, даже если это не золото.</p><span class="pr">Цена — сразу при осмотре</span></article>
+      <article class="sv rv"><span class="idx">01</span><div class="ic"><svg viewBox="0 0 24 24" class="a-watch"><circle cx="12" cy="12" r="7"/><path d="M9 2h6M9 22h6"/><path class="hand-m" d="M12 12V7.5"/><path class="hand-h" d="M12 12h3"/><circle cx="12" cy="12" r=".8" class="fillg"/></svg></div><h3>Ремонт часов</h3><p>Механика и кварц, чистка, замена стекла и ремешка.</p><span class="pr">Цена — сразу при осмотре</span></article>
+      <article class="sv rv d1"><span class="idx">02</span><div class="ic"><svg viewBox="0 0 24 24" class="a-gold"><circle cx="12" cy="14" r="6"/><path class="gem" d="M9.5 5.5 12 2l2.5 3.5L12 8z"/><path class="tw t1" d="M19 4v3M17.5 5.5h3"/><path class="tw t2" d="M4 8v2M3 9h2"/></svg></div><h3>Золото и серебро</h3><p>Ремонт цепочек, колец, серёг и браслетов. Пайка, восстановление.</p><span class="pr">Цена — сразу при осмотре</span></article>
+      <article class="sv rv d2"><span class="idx">03</span><div class="ic"><svg viewBox="0 0 24 24" class="a-laser"><path d="M12 2v7"/><path class="beam" d="M12 9v7"/><path d="M5 19h14"/><g class="sp"><path d="M12 17l-3-2M12 17l3-2M12 17l-4 1M12 17l4 1"/></g></svg></div><h3>Лазерная пайка</h3><p>Точечный шов под микроскопом, без перегрева камней и соседних деталей.</p><span class="pr">Цена — сразу при осмотре</span></article>
+      <article class="sv rv d3"><span class="idx">04</span><div class="ic"><svg viewBox="0 0 24 24" class="a-glass"><circle cx="6.5" cy="13" r="3.5"/><circle cx="17.5" cy="13" r="3.5"/><path d="M10 13c.7-.6 3.3-.6 4 0M3 13 4.5 7h2M21 13l-1.5-6h-2"/><path class="glint" d="M4.5 14.5l3-3M15.5 14.5l3-3"/></svg></div><h3>Ремонт очков</h3><p>Пайка оправ, замена винтов и носоупоров, выравнивание дужек.</p><span class="pr">Цена — сразу при осмотре</span></article>
+      <article class="sv rv"><span class="idx">05</span><div class="ic"><svg viewBox="0 0 24 24" class="a-key"><g class="kk"><circle cx="7.5" cy="12" r="4.5"/><path d="M12 12h10M18 12v3M21 12v2"/></g></svg></div><h3>Изготовление ключей</h3><p>Ключи от дверей и домофонные ключи.</p><span class="pr">Цена — сразу при осмотре</span></article>
+      <article class="sv rv d1"><span class="idx">06</span><div class="ic"><svg viewBox="0 0 24 24" class="a-bat"><rect x="3" y="7" width="15" height="10" rx="2"/><path d="M18 10.5h2v3h-2"/><path class="b1" d="M6.5 10v4"/><path class="b2" d="M10 10v4"/><path class="b3" d="M13.5 10v4"/></svg></div><h3>Замена батареек</h3><p>В часах и в автомобильных пультах. При вас.</p><span class="pr">Цена — сразу при осмотре</span></article>
+      <article class="sv rv d2"><span class="idx">07</span><div class="ic"><svg viewBox="0 0 24 24" class="a-knife"><g class="kn"><path d="M3 18 15 6c2-2 4.5-3 6-3-1 2-2.5 4.5-4.5 6.5L5 21z"/></g><path class="s s1" d="M8 20l-2 2"/><path class="s s2" d="M10 21l-1 2.5"/><path class="s s3" d="M6 18.5l-3 1"/></svg></div><h3>Заточка</h3><p>Ножи, ножницы и ножи от мясорубки.</p><span class="pr">Цена — сразу при осмотре</span></article>
+      <article class="sv rv d3"><span class="idx">08</span><div class="ic"><svg viewBox="0 0 24 24" class="a-gem"><path d="M12 21 3 9l4-5h10l4 5z"/><path d="M3 9h18M9 4l3 17 3-17"/><path class="glint" d="M7 6.5l1.5-1.5"/></svg></div><h3>Бижутерия</h3><p>Чиним то, что дорого как память, даже если это не золото.</p><span class="pr">Цена — сразу при осмотре</span></article>
     </div>
   </div>
 </section>
@@ -466,7 +512,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <div class="wrap laser-grid">
     <div class="scope rv" id="scope">
       <img src="img/laser.webp" alt="Лазерная сварочная установка с микроскопом в мастерской Маэстро" loading="lazy" width="788" height="1400">
-      <div class="reticle"></div><div class="beam"></div><div class="flash"></div>
+      <div class="reticle"></div><div class="beam"></div><canvas class="sparkc" id="sparkc"></canvas>
       <div class="hud"><span>Laser · ON</span><span>×10 zoom</span></div>
     </div>
     <div>
@@ -526,6 +572,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       </div>
       <div class="progress"><b id="prog"></b></div>
     </div>
+  </div>
+</section>
+
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="gal-head">
+      <div><span class="eyebrow rv">Ювелирные шахматы</span><h2 class="split">«Сказочный <em class="gold">Замок»</em></h2></div>
+      <div class="story rv">
+        <p><b>Уникальные ювелирные шахматы ручной работы мастера из Алматы.</b></p>
+        <p>Белые и чёрные фигуры — из серебра 925 пробы с родиевым покрытием, касты и скань — в позолоте. Каждую фигуру мастер делал отдельно: агат и яшма, инкрустация цирконом, в пешках — жемчуг.</p>
+        <p>Шахматы хранятся в шкатулке, каждая фигура — в своём бархатном мешочке. Шкатулка спрятана внутри замка из благородного и прочного ореха. Весь декор замка и шкатулки — серебро 925. Доска — из агата и яшмы.</p>
+        <p>Открыть замок можно только с помощью стражников, которые охраняют покой королей и их свиты. У них — ключи от тайных подземелий королевств чёрного и белого королей, Англии и Германии.</p>
+        <p class="gold big">Больше 8 лет — от задумки до последней фигуры.</p>
+      </div>
+    </div>
+    <div class="ggrid"><figure class="gi rv"><img src="img/master-chemodan-s.webp" data-full="img/master-chemodan.webp" alt="Мастер и шкатулка" loading="lazy"><figcaption>Мастер и шкатулка</figcaption></figure><figure class="gi rv d1"><img src="img/doska-zamok-s.webp" data-full="img/doska-zamok.webp" alt="Доска из агата и яшмы" loading="lazy"><figcaption>Доска из агата и яшмы</figcaption></figure><figure class="gi rv d2"><img src="img/ferz-s.webp" data-full="img/ferz.webp" alt="Ферзь с жемчугом" loading="lazy"><figcaption>Ферзь с жемчугом</figcaption></figure><figure class="gi rv"><img src="img/meshochki-s.webp" data-full="img/meshochki.webp" alt="Бархатные мешочки с монограммой" loading="lazy"><figcaption>Бархатные мешочки с монограммой</figcaption></figure><figure class="gi rv d1"><img src="img/figury-korol-s.webp" data-full="img/figury-korol.webp" alt="Король и свита" loading="lazy"><figcaption>Король и свита</figcaption></figure><figure class="gi rv d2"><img src="img/stupeni-2-s.webp" data-full="img/stupeni-2.webp" alt="Доска-лестница" loading="lazy"><figcaption>Доска-лестница</figcaption></figure><figure class="gi rv"><img src="img/figury-ryad-s.webp" data-full="img/figury-ryad.webp" alt="Серебро и позолота" loading="lazy"><figcaption>Серебро и позолота</figcaption></figure><figure class="gi rv d1"><img src="img/ferz-2-s.webp" data-full="img/ferz-2.webp" alt="Чёрная королева" loading="lazy"><figcaption>Чёрная королева</figcaption></figure><figure class="gi rv d2"><img src="img/zamok-larec-s.webp" data-full="img/zamok-larec.webp" alt="Шкатулка внутри замка" loading="lazy"><figcaption>Шкатулка внутри замка</figcaption></figure><figure class="gi rv"><img src="img/yashik-a-s.webp" data-full="img/yashik-a.webp" alt="Тайный ящик" loading="lazy"><figcaption>Тайный ящик</figcaption></figure><figure class="gi rv d1"><img src="img/chasy-chemodan-s.webp" data-full="img/chasy-chemodan.webp" alt="Шахматные часы" loading="lazy"><figcaption>Шахматные часы</figcaption></figure><figure class="gi rv d2"><img src="img/zamok-kreslo-s.webp" data-full="img/zamok-kreslo.webp" alt="Замок из ореха" loading="lazy"><figcaption>Замок из ореха</figcaption></figure><figure class="gi rv"><img src="img/master-kreslo-s.webp" data-full="img/master-kreslo.webp" alt="Мастер" loading="lazy"><figcaption>Мастер</figcaption></figure><figure class="gi rv d1"><img src="img/doska-sverhu-s.webp" data-full="img/doska-sverhu.webp" alt="Вид сверху" loading="lazy"><figcaption>Вид сверху</figcaption></figure><figure class="gi rv d2"><img src="img/zamok-polki-s.webp" data-full="img/zamok-polki.webp" alt="Фасад замка" loading="lazy"><figcaption>Фасад замка</figcaption></figure><figure class="gi rv"><img src="img/master-dumaet-s.webp" data-full="img/master-dumaet.webp" alt="Партия" loading="lazy"><figcaption>Партия</figcaption></figure></div>
   </div>
 </section>
 
@@ -618,6 +681,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 </div>
 </main>
 
+<div class="cursor" id="cur"></div><div class="cdot" id="cdot"></div>
 <a class="fab js-wa" id="fab" href="#contact" data-msg="Здравствуйте!" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></a>
 
 <div class="modal" id="modal" aria-hidden="true">
@@ -698,7 +762,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   const close = () => { modal.classList.remove('on'); modal.setAttribute('aria-hidden', 'true'); const v = mbody.querySelector('video'); if (v) v.pause(); setTimeout(() => mbody.replaceChildren(), 400); };
   const film = () => { const v = document.createElement('video'); v.src = 'video/film.mp4'; v.controls = true; v.autoplay = true; v.playsInline = true; v.poster = 'img/film-poster.webp'; open(v); };
   const fc = document.getElementById('filmCard'); fc.addEventListener('click', film); fc.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); film(); } });
-  document.querySelectorAll('.ph img').forEach(im => im.addEventListener('click', () => { const i = document.createElement('img'); i.src = im.src.replace('-s.webp', '.webp'); i.alt = im.alt; open(i); }));
+  document.querySelectorAll('.ph img,.gi img').forEach(im => im.addEventListener('click', () => { const i = document.createElement('img'); i.src = im.dataset.full || im.src.replace('-s.webp', '.webp'); i.alt = im.alt; open(i); }));
   document.getElementById('mx').addEventListener('click', close);
   modal.addEventListener('click', e => { if (e.target === modal) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
@@ -739,6 +803,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   const phone = document.getElementById('phone'); let started = false;
   new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; play(); } }, { threshold: .3 }).observe(phone);
   const mapEl = document.getElementById('map');
+
+  // искры лазерной сварки
+  (() => {
+    const c = document.getElementById('sparkc'), g = c.getContext('2d'); let W, H, P = [], last = 0, vis = false;
+    const size = () => { const r = c.getBoundingClientRect(); W = c.width = r.width * devicePixelRatio; H = c.height = r.height * devicePixelRatio; };
+    size(); addEventListener('resize', size);
+    new IntersectionObserver(e => vis = e[0].isIntersecting).observe(c);
+    const loop = t => {
+      requestAnimationFrame(loop); if (!vis) return;
+      if (t - last > 1600 + Math.random() * 900) { last = t; const x = W * (.42 + Math.random() * .16), y = H * (.5 + Math.random() * .1); for (let i = 0; i < 70; i++) { const a = Math.random() * Math.PI * 2, v = (2 + Math.random() * 7) * devicePixelRatio; P.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3 * devicePixelRatio, l: 1, f: 0 }); } P.push({ x, y, l: 1, f: 1 }); }
+      g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';
+      P = P.filter(p => (p.l -= p.f ? .06 : .018) > 0);
+      for (const p of P) {
+        if (p.f) { const r = 60 * devicePixelRatio * p.l, gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); gr.addColorStop(0, `rgba(255,250,235,${p.l})`); gr.addColorStop(.25, `rgba(255,170,80,${p.l * .7})`); gr.addColorStop(1, 'rgba(255,80,30,0)'); g.fillStyle = gr; g.fillRect(p.x - r, p.y - r, r * 2, r * 2); continue; }
+        const ox = p.x, oy = p.y; p.vy += .25 * devicePixelRatio; p.x += p.vx; p.y += p.vy;
+        g.strokeStyle = `rgba(255,${180 + 70 * p.l | 0},${90 * p.l | 0},${p.l})`; g.lineWidth = 2 * devicePixelRatio * p.l;
+        g.beginPath(); g.moveTo(ox, oy); g.lineTo(p.x, p.y); g.stroke();
+      }
+    };
+    if (!reduce) requestAnimationFrame(loop);
+  })();
+
+  // золотое свечение за курсором
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
+    const cur = document.getElementById('cur'), dot = document.getElementById('cdot'); let x = 0, y = 0, cx = 0, cy = 0;
+    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; cur.classList.add('on'); dot.classList.add('on'); dot.classList.toggle('big', !!e.target.closest('a,button,.sv,.gi,.ph,.film-card')); }, { passive: true });
+    document.addEventListener('pointerleave', () => { cur.classList.remove('on'); dot.classList.remove('on'); });
+    const mv = () => { cx += (x - cx) * .12; cy += (y - cy) * .12; cur.style.transform = `translate(${cx}px,${cy}px)`; dot.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(mv); }; mv();
+  }
+
+  // бегущая строка ускоряется и наклоняется от скорости прокрутки
+  (() => {
+    const tr = document.querySelector('.ticker-tr'); let ly = scrollY, sk = 0, off = 0;
+    tr.style.animation = 'none';
+    const tk = () => { const v = scrollY - ly; ly = scrollY; sk += (Math.max(-12, Math.min(12, v * .4)) - sk) * .1; off -= .6 + Math.abs(v) * .25; const w = tr.scrollWidth / 2; if (-off > w) off += w; tr.style.transform = `translate3d(${off}px,0,0) skewX(${-sk}deg)`; requestAnimationFrame(tk); };
+    if (!reduce) tk();
+  })();
 
   // форма -> WhatsApp
   document.getElementById('form').addEventListener('submit', e => {
