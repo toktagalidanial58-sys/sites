@@ -317,6 +317,16 @@ h1 em{font-style:italic}
 .progress b{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8c5a1a,#f7d27c,#fff4c8,#d9a344);transform-origin:left;transform:scaleX(0)}
 
 /* ---------- как работаем ---------- */
+.film{padding:clamp(90px,12vw,150px) 0 0;background:radial-gradient(ellipse at 70% 50%,#1f1309,transparent 60%)}
+.film-grid{display:grid;grid-template-columns:1fr auto;gap:clamp(30px,6vw,90px);align-items:center}
+.film-frame{position:relative;width:min(400px,80vw);aspect-ratio:478/850;border-radius:34px;overflow:hidden;padding:0;box-shadow:0 0 0 1px rgba(226,180,94,.55),0 0 0 8px #0c0806,0 0 0 9px rgba(226,180,94,.35),0 60px 120px -40px rgba(226,170,80,.45)}
+.film-frame video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.film-frame::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,rgba(255,236,190,.14),transparent 30%)}
+.film-full{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(10,7,5,.6);border:1px solid rgba(226,180,94,.45);color:var(--g1)}
+.film-full svg{width:18px;height:18px}
+.film-bar{position:absolute;left:18px;right:18px;bottom:16px;height:2px;background:rgba(255,255,255,.18);border-radius:2px;z-index:2}
+.film-bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9a344,#fff4c8);border-radius:2px}
+@media (max-width:860px){.film-grid{grid-template-columns:1fr;justify-items:center}.film-txt{justify-self:stretch}.film-frame{width:min(360px,86vw)}}
 .gallery{padding:clamp(90px,12vw,150px) 0 0;background:radial-gradient(ellipse at 80% 0%,#1d1209,transparent 55%)}
 .gal-head{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:start}
 .story p{color:var(--mute);margin-bottom:14px;font-size:16px}
@@ -502,7 +512,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <div class="wrap">
     <a class="brand" href="#hero" aria-label="Маэстро — на главную"><img class="brand-man" src="img/master-logo.webp" alt="" width="356" height="400"><span><b class="gold">МАЭСТРО</b><small>мастерская · Алматы</small></span></a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#services">Услуги</a><a href="#laser">Лазерная пайка</a><a href="#master">Мастер</a><a href="#gallery">Шахматы</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a>
+      <a href="#services">Услуги</a><a href="#laser">Лазерная пайка</a><a href="#master">Мастер</a><a href="#gallery">Шахматы</a><a href="#film">Фильм</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a>
     </nav>
     <div class="top-r">
       <a class="tel" href="tel:+77777820508">+7 777 782 05 08</a>
@@ -647,6 +657,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   </div>
 </section>
 
+
+<section class="film" id="film">
+  <div class="wrap film-grid">
+    <div class="film-txt">
+      <span class="eyebrow rv">Фильм</span>
+      <h2 class="split">Дорога к мечте <em class="gold">заняла 8 лет</em></h2>
+      <p class="lead rv">Короткий фильм о шахматах «Сказочный Замок»: как открываются ворота, где спрятана шкатулка и как стражники хранят ключи от подземелий.</p>
+      <button class="btn main rv" id="filmSound" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Включить звук</span></button>
+    </div>
+    <div class="film-frame rv d1">
+      <video id="filmV" src="video/film.mp4" poster="img/film-poster.webp" muted loop playsinline preload="metadata"></video>
+      <button class="film-full" id="filmFull" type="button" aria-label="Открыть на весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <div class="film-bar"><b id="filmProg"></b></div>
+    </div>
+  </div>
+</section>
 
 <section class="gallery" id="gallery">
   <div class="wrap">
@@ -902,6 +928,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     if (innerWidth < 1000) b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   }));
   fill(document.querySelector('.svc-btn.on').dataset.model, true);
+
+  // фильм: играет без звука, когда виден; кнопка включает звук
+  (() => {
+    const v = document.getElementById('filmV'), sb = document.getElementById('filmSound'), pb = document.getElementById('filmProg');
+    new IntersectionObserver(es => { if (es[0].isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }, { threshold: .35 }).observe(v);
+    sb.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted) { v.currentTime = v.currentTime < 1 ? 0 : v.currentTime; v.play(); } sb.querySelector('span').textContent = v.muted ? 'Включить звук' : 'Выключить звук'; });
+    v.addEventListener('timeupdate', () => { pb.style.width = (v.currentTime / v.duration * 100 || 0) + '%'; });
+    document.getElementById('filmFull').addEventListener('click', () => { v.muted = false; sb.querySelector('span').textContent = 'Выключить звук'; (v.requestFullscreen || v.webkitEnterFullscreen || v.webkitRequestFullscreen).call(v); v.play(); });
+  })();
 
   // искры лазерной сварки
   (() => {
