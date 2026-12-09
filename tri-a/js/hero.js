@@ -93,6 +93,42 @@ function radialTex() {
 }
 const GRAD = gradTex(), WHITE = whiteTex(), DOT = radialTex();
 
+/* лицо светового короба: молочный акрил, подсвеченный диодами изнутри —
+   ровный цвет логотипа, чуть ярче в центре и мягко темнее к бортам */
+function faceTex(poly, fillStyle) {
+  const xs = poly.map(p => p[0]), ys = poly.map(p => p[1]);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0;
+  const S = 2, W = Math.ceil(w * S), H = Math.ceil(h * S);
+  const path = g => { g.beginPath(); poly.forEach(([x, y], k) => k ? g.lineTo((x - x0) * S, (y - y0) * S) : g.moveTo((x - x0) * S, (y - y0) * S)); g.closePath(); };
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  if (fillStyle === 'grad') {
+    const gr = g.createLinearGradient(0, 0, 0, H);
+    gr.addColorStop(0, BRAND[0]); gr.addColorStop(.5, BRAND[1]); gr.addColorStop(1, BRAND[2]);
+    g.fillStyle = gr;
+  } else g.fillStyle = fillStyle;
+  g.fillRect(0, 0, W, H);
+  // маска диффузии
+  const m = document.createElement('canvas'); m.width = W; m.height = H;
+  const mg = m.getContext('2d');
+  mg.fillStyle = '#000'; mg.fillRect(0, 0, W, H);
+  if ('filter' in mg) mg.filter = `blur(${Math.round(16 * S)}px)`;
+  mg.fillStyle = '#fff'; path(mg); mg.fill();
+  const img = g.getImageData(0, 0, W, H), d = img.data, md = mg.getImageData(0, 0, W, H).data;
+  for (let i = 0; i < d.length; i += 4) {
+    const k = .72 + .34 * (md[i] / 255); // борт ~0.8, центр ~1.06
+    d[i] = Math.min(255, d[i] * k); d[i + 1] = Math.min(255, d[i + 1] * k); d[i + 2] = Math.min(255, d[i + 2] * k);
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+}
+const glossMat = new THREE.MeshPhysicalMaterial({
+  color: 0x000000, roughness: .16, metalness: 0, clearcoat: 1, clearcoatRoughness: .08,
+  transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: .45
+});
+glossMat.envMap = scene.environment;
+
 /* ---------- фасад и асфальт ---------- */
 const wallTex = facadeTex(1024, 512); wallTex.repeat.set(4, 2);
 const wall = new THREE.Mesh(new THREE.PlaneGeometry(36, 14),
@@ -178,16 +214,21 @@ function makePart(poly, kind, i) {
   uv.needsUpdate = true;
 
   const isPill = kind === 'pill';
+  const texBrand = faceTex(poly, isPill ? 'grad' : '#3350a8'), texMono = faceTex(poly, '#ffffff');
   const faceMat = new THREE.MeshStandardMaterial({
     // лицевая панель светится строго фирменными цветами логотипа: без бликов от цветных ламп и без тонмаппинга
-    color: 0x000000, emissive: new THREE.Color(isPill ? 0xffffff : 0x3350a8),
-    emissiveMap: isPill ? GRAD : null, emissiveIntensity: 0, roughness: 1, metalness: 0, envMapIntensity: 0,
+    color: 0x000000, emissive: new THREE.Color(0xffffff),
+    emissiveMap: texBrand, emissiveIntensity: 0, roughness: 1, metalness: 0, envMapIntensity: 0,
     transparent: true, opacity: .97, side: THREE.DoubleSide
   });
   faceMat.toneMapped = false;
   const face = new THREE.Mesh(faceGeo, faceMat);
   face.position.z = depth + .014;
   inner.add(face);
+  // глянец акрила: только отражения и блики поверх свечения
+  const gloss = new THREE.Mesh(faceGeo, glossMat);
+  gloss.position.z = depth + .02;
+  inner.add(gloss);
 
   // светодиоды внутри короба
   const ledPts = [];
@@ -217,7 +258,7 @@ function makePart(poly, kind, i) {
 
   const order = isPill ? i * 2 : i * 2 + 1; // порядок сборки: деталь, связка, деталь...
   return {
-    kind, pivot, face, faceMat, leds, ledMat, back, depth, target, ledPts, y0, y1,
+    kind, pivot, face, gloss, texBrand, texMono, faceMat, leds, ledMat, back, depth, target, ledPts, y0, y1,
     top: new THREE.Vector3(ctr.x, box.max.y, depth),
     v: new THREE.Vector3(), rv: new THREE.Vector3(),
     delay: reduce ? 0 : .3 + order * .14,
@@ -283,6 +324,36 @@ const bloom = new THREE.Sprite(bloomMat);
 bloom.scale.set(5.2, 4.2, 1); bloom.position.set(0, .1, .6);
 sign.add(bloom);
 
+/* свечение поверх граней — как свет диодов «размывается» в камере/глазу */
+function glowTexture(colored) {
+  const pad = 60, W = 600 + pad * 2, Hh = 470 + pad * 2, ox = 470 - pad, oy = 130 - pad;
+  const src = document.createElement('canvas'); src.width = W; src.height = Hh;
+  const s = src.getContext('2d');
+  const fill = (poly, style) => { s.fillStyle = style; s.beginPath(); poly.forEach(([x, y], k) => k ? s.lineTo(x - ox, y - oy) : s.moveTo(x - ox, y - oy)); s.closePath(); s.fill(); };
+  LOGO.conn.forEach(p => fill(p, colored ? '#3350a8' : '#fff'));
+  LOGO.pills.forEach(p => {
+    const ys = p.map(q => q[1]); const gr = s.createLinearGradient(0, Math.min(...ys) - oy, 0, Math.max(...ys) - oy);
+    BRAND.forEach((c, k) => gr.addColorStop(k / 2, colored ? c : '#fff'));
+    fill(p, gr);
+  });
+  const c = document.createElement('canvas'); c.width = W; c.height = Hh;
+  const g = c.getContext('2d');
+  if ('filter' in g) { for (const [b, a] of [[22, .8], [8, .6]]) { g.filter = `blur(${b}px)`; g.globalAlpha = a; g.drawImage(src, 0, 0); } }
+  else { g.globalAlpha = .25; g.drawImage(src, 0, 0); }
+  // свечение только вокруг граней — сам цвет акрила не «выбеливаем»
+  g.filter = 'none'; g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out';
+  if ('filter' in g) g.filter = 'blur(2px)';
+  g.drawImage(src, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return { t, w: W * PX, h: Hh * PX, cx: (ox + W / 2 - CX) * PX, cy: (CY - (oy + Hh / 2)) * PX };
+}
+const glowBrand = glowTexture(true), glowWhite = glowTexture(false);
+const glowMat = new THREE.MeshBasicMaterial({ map: glowBrand.t, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, toneMapped: false });
+const glow = new THREE.Mesh(new THREE.PlaneGeometry(glowBrand.w, glowBrand.h), glowMat);
+glow.position.set(glowBrand.cx, glowBrand.cy, DEPTH + .06);
+glow.renderOrder = 5;
+sign.add(glow);
+
 /* ---------- свет ---------- */
 scene.add(new THREE.HemisphereLight(0x3a4670, 0x06070c, .35));
 const moon = new THREE.DirectionalLight(0x8fa6e8, .35); moon.position.set(-6, 8, 6); scene.add(moon);
@@ -333,13 +404,14 @@ const beamState = { t: -1, p: new THREE.Vector3() };
 const state = { power: 1 };
 const COLORS_CHANGED = () => {
   parts.forEach(P => {
-    if (P.kind === 'pill') { P.faceMat.emissiveMap = brandMode ? GRAD : WHITE; P.faceMat.needsUpdate = true; }
+    P.faceMat.emissiveMap = brandMode ? P.texBrand : P.texMono; P.faceMat.needsUpdate = true;
     P.ledPts.forEach((p, k) => P.leds.setColorAt(k, brandMode
       ? (P.kind === 'pill' ? brandAt(1 - (p[1] - P.y0) / (P.y1 - P.y0)) : new THREE.Color(0x4a66d0))
       : signColor.clone()));
     if (P.leds.instanceColor) P.leds.instanceColor.needsUpdate = true;
   });
   haloMat.map = brandMode ? haloBrand.t : haloWhite.t; haloMat.needsUpdate = true;
+  glowMat.map = brandMode ? glowBrand.t : glowWhite.t; glowMat.needsUpdate = true;
 };
 addEventListener('tria:power', e => { state.power = e.detail ? 1 : 0; if (e.detail) parts.forEach(P => burst(P.top, 8)); });
 addEventListener('tria:color', e => {
@@ -442,13 +514,14 @@ function frame() {
 
     const e = explode;
     P.face.position.z = P.depth + .014 + e * (P.kind === 'pill' ? .95 : .6);
+    P.gloss.position.z = P.face.position.z + .006;
     P.leds.position.z = e * .42;
     P.back.position.z = -e * .02;
     if (P.kind === 'pill') {
       P.faceMat.emissive.copy(signColor);
       P.faceMat.emissiveIntensity = P.power * (1 - e * .45);
     } else {
-      P.faceMat.emissive.copy(brandMode ? new THREE.Color(0x3350a8) : signColor);
+      P.faceMat.emissive.copy(signColor);
       P.faceMat.emissiveIntensity = P.power * (brandMode ? 1 : .75) * (1 - e * .45);
     }
     P.faceMat.opacity = .97 - e * .55;
@@ -474,6 +547,7 @@ function frame() {
   }
 
   haloMat.color.copy(brandMode ? new THREE.Color(1, 1, 1) : signColor); haloMat.opacity = lit * .7;
+  glowMat.color.copy(brandMode ? new THREE.Color(1, 1, 1) : signColor); glowMat.opacity = lit * .55 * (1 - explode);
   bloomMat.color.copy(brandMode ? new THREE.Color(BRAND[1]) : signColor); bloomMat.opacity = lit * .14;
   lightTop.color.copy(brandMode ? new THREE.Color(BRAND[0]) : signColor); lightTop.intensity = lit * 10;
   lightLow.color.copy(brandMode ? new THREE.Color(BRAND[2]) : signColor); lightLow.intensity = lit * 9;
