@@ -191,6 +191,51 @@ h1 em{font-style:italic}
 .sv .pr{margin-top:auto;padding-top:20px;font-size:13px;color:var(--g2);letter-spacing:.04em;transform:translateZ(20px)}
 .sv .idx{position:absolute;top:24px;right:24px;font:500 15px/1 var(--serif);font-style:italic;color:var(--dim)}
 
+
+.show{display:grid;grid-template-columns:330px 1fr;gap:22px;margin-top:50px;align-items:stretch}
+.svc-list{display:grid;gap:8px;align-content:start}
+.svc-btn{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,#130d08,#0a0705);text-align:left;transition:border-color .4s,background .4s,transform .4s var(--ease)}
+.svc-btn:hover{border-color:rgba(226,180,94,.45);transform:translateX(4px)}
+.svc-btn.on{border-color:rgba(226,180,94,.8);background:linear-gradient(160deg,#2a1b0d,#120c07);box-shadow:0 12px 40px -18px rgba(226,170,80,.6),inset 0 1px 0 rgba(255,230,170,.15)}
+.svc-btn .ic{width:44px;height:44px;flex:none;border-radius:13px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(255,226,160,.22),rgba(226,180,94,.05));border:1px solid rgba(226,180,94,.3)}
+.svc-btn .ic svg{width:24px;height:24px;stroke:url(#gg);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.svc-btn .nm{flex:1;font:500 21px/1.15 var(--serif)}
+.svc-btn .ar{color:var(--g2);opacity:0;transform:translateX(-6px);transition:.4s var(--ease)}
+.svc-btn.on .ar,.svc-btn:hover .ar{opacity:1;transform:none}
+.svc-stage{position:relative;min-height:min(640px,calc(100svh - 120px));border-radius:30px;overflow:hidden;border:1px solid rgba(226,180,94,.22);background:radial-gradient(ellipse 45% 55% at 66% 42%,#24170b 0,#0b0806 62%,#060403 100%)}
+.svc-stage::before{content:"";position:absolute;left:66%;top:-20%;width:60%;height:90%;transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,rgba(255,220,150,.10) 175deg,rgba(255,220,150,.16) 180deg,rgba(255,220,150,.10) 185deg,transparent 200deg);pointer-events:none}
+#sc{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#sc:active{cursor:grabbing}
+.stage-hint{position:absolute;top:20px;right:20px;display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--g1);padding:9px 14px;border-radius:999px;background:rgba(10,7,5,.6);border:1px solid var(--line);transition:opacity .6s;pointer-events:none}
+.stage-hint svg{width:18px;height:18px;stroke:var(--g2);fill:none;stroke-width:1.5;animation:swipe 2s ease-in-out infinite}
+@keyframes swipe{50%{transform:translateX(-6px) rotate(-8deg)}}
+.svc-stage.touched .stage-hint{opacity:0}
+.svc-info{position:absolute;left:44px;top:50%;transform:translateY(-50%);width:min(310px,36%);transition:opacity .35s,transform .45s var(--ease);pointer-events:auto}
+.svc-info::before{content:"";position:absolute;left:-44px;top:-40%;bottom:-40%;width:calc(100% + 120px);background:linear-gradient(90deg,rgba(7,5,4,.85),rgba(7,5,4,.5) 60%,transparent);z-index:-1;pointer-events:none}
+.svc-info.swap{opacity:0;transform:translateY(calc(-50% + 14px))}
+.svc-info .n{font:500 64px/1 var(--serif);font-style:italic}
+.svc-info h3{font:500 clamp(32px,3vw,44px)/1.05 var(--serif);margin-top:6px}
+.svc-info p{color:var(--mute);font-size:15px;margin-top:12px}
+.svc-info ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
+.svc-info li{font-size:12px;padding:6px 11px;border-radius:999px;border:1px solid rgba(226,180,94,.28);color:var(--ink);background:rgba(20,14,9,.5)}
+.no-gl #sc{display:none}
+@media (max-width:1000px){
+  .show{grid-template-columns:1fr}
+  .svc-list{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -20px;padding-left:20px;padding-right:20px;scrollbar-width:none}
+  .svc-list::-webkit-scrollbar{display:none}
+  .svc-btn{flex:none;scroll-snap-align:start;padding:9px 14px 9px 9px;border-radius:999px}
+  .svc-btn .ic{width:36px;height:36px;border-radius:50%}.svc-btn .ic svg{width:20px;height:20px}
+  .svc-btn .nm{font-size:17px;white-space:nowrap}.svc-btn .ar{display:none}
+  .svc-btn:hover{transform:none}
+  .svc-stage{min-height:0;height:auto;display:flex;flex-direction:column}
+  #sc{position:relative;height:min(92vw,460px);flex:none}
+  .svc-info{position:relative;left:auto;top:auto;transform:none;width:auto;margin:0 18px 22px}
+  .svc-info::before{display:none}
+  .svc-info.swap{transform:translateY(12px)}
+  .svc-stage::before{left:50%}
+  .svc-stage{background:radial-gradient(ellipse 80% 40% at 50% 25%,#24170b 0,#0b0806 62%,#060403 100%)}
+}
+
 /* ---------- лазер ---------- */
 .laser{padding:clamp(90px,12vw,150px) 0;background:radial-gradient(ellipse at 20% 50%,#1a1009,transparent 60%)}
 .laser-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
@@ -493,17 +538,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <div class="wrap">
     <div class="sv-head">
       <div><span class="eyebrow rv">Услуги</span><h2 class="split">Всё, что тикает, <em class="gold">блестит и режет</em></h2></div>
-      <p class="lead rv">Цены договорные: мастер называет стоимость сразу, как только посмотрит вещь. Можно прислать фото в WhatsApp.</p>
+      <p class="lead rv">Выберите услугу и покрутите вещь. Цены договорные: мастер называет стоимость сразу, как только посмотрит.</p>
     </div>
-    <div class="sv-grid">
-      <article class="sv rv"><span class="idx">01</span><div class="ic"><svg viewBox="0 0 24 24" class="a-watch"><circle cx="12" cy="12" r="7"/><path d="M9 2h6M9 22h6"/><path class="hand-m" d="M12 12V7.5"/><path class="hand-h" d="M12 12h3"/><circle cx="12" cy="12" r=".8" class="fillg"/></svg></div><h3>Ремонт часов</h3><p>Механика и кварц, чистка, замена стекла и ремешка.</p><span class="pr">Цена — сразу при осмотре</span></article>
-      <article class="sv rv d1"><span class="idx">02</span><div class="ic"><svg viewBox="0 0 24 24" class="a-gold"><circle cx="12" cy="14" r="6"/><path class="gem" d="M9.5 5.5 12 2l2.5 3.5L12 8z"/><path class="tw t1" d="M19 4v3M17.5 5.5h3"/><path class="tw t2" d="M4 8v2M3 9h2"/></svg></div><h3>Золото и серебро</h3><p>Ремонт цепочек, колец, серёг и браслетов. Пайка, восстановление.</p><span class="pr">Цена — сразу при осмотре</span></article>
-      <article class="sv rv d2"><span class="idx">03</span><div class="ic"><svg viewBox="0 0 24 24" class="a-laser"><path d="M12 2v7"/><path class="beam" d="M12 9v7"/><path d="M5 19h14"/><g class="sp"><path d="M12 17l-3-2M12 17l3-2M12 17l-4 1M12 17l4 1"/></g></svg></div><h3>Лазерная пайка</h3><p>Точечный шов под микроскопом, без перегрева камней и соседних деталей.</p><span class="pr">Цена — сразу при осмотре</span></article>
-      <article class="sv rv d3"><span class="idx">04</span><div class="ic"><svg viewBox="0 0 24 24" class="a-glass"><circle cx="6.5" cy="13" r="3.5"/><circle cx="17.5" cy="13" r="3.5"/><path d="M10 13c.7-.6 3.3-.6 4 0M3 13 4.5 7h2M21 13l-1.5-6h-2"/><path class="glint" d="M4.5 14.5l3-3M15.5 14.5l3-3"/></svg></div><h3>Ремонт очков</h3><p>Пайка оправ, замена винтов и носоупоров, выравнивание дужек.</p><span class="pr">Цена — сразу при осмотре</span></article>
-      <article class="sv rv"><span class="idx">05</span><div class="ic"><svg viewBox="0 0 24 24" class="a-key"><g class="kk"><circle cx="7.5" cy="12" r="4.5"/><path d="M12 12h10M18 12v3M21 12v2"/></g></svg></div><h3>Изготовление ключей</h3><p>Ключи от дверей и домофонные ключи.</p><span class="pr">Цена — сразу при осмотре</span></article>
-      <article class="sv rv d1"><span class="idx">06</span><div class="ic"><svg viewBox="0 0 24 24" class="a-bat"><rect x="3" y="7" width="15" height="10" rx="2"/><path d="M18 10.5h2v3h-2"/><path class="b1" d="M6.5 10v4"/><path class="b2" d="M10 10v4"/><path class="b3" d="M13.5 10v4"/></svg></div><h3>Замена батареек</h3><p>В часах и в автомобильных пультах. При вас.</p><span class="pr">Цена — сразу при осмотре</span></article>
-      <article class="sv rv d2"><span class="idx">07</span><div class="ic"><svg viewBox="0 0 24 24" class="a-knife"><g class="kn"><path d="M3 18 15 6c2-2 4.5-3 6-3-1 2-2.5 4.5-4.5 6.5L5 21z"/></g><path class="s s1" d="M8 20l-2 2"/><path class="s s2" d="M10 21l-1 2.5"/><path class="s s3" d="M6 18.5l-3 1"/></svg></div><h3>Заточка</h3><p>Ножи, ножницы и ножи от мясорубки.</p><span class="pr">Цена — сразу при осмотре</span></article>
-      <article class="sv rv d3"><span class="idx">08</span><div class="ic"><svg viewBox="0 0 24 24" class="a-gem"><path d="M12 21 3 9l4-5h10l4 5z"/><path d="M3 9h18M9 4l3 17 3-17"/><path class="glint" d="M7 6.5l1.5-1.5"/></svg></div><h3>Бижутерия</h3><p>Чиним то, что дорого как память, даже если это не золото.</p><span class="pr">Цена — сразу при осмотре</span></article>
+    <div class="show rv">
+      <div class="svc-list" role="tablist" aria-label="Выберите услугу"><button class="svc-btn on" role="tab" aria-selected="true" data-model="watch" data-i="0"><span class="ic"><svg viewBox="0 0 24 24" class="a-watch"><circle cx="12" cy="12" r="7"/><path d="M9 2h6M9 22h6"/><path class="hand-m" d="M12 12V7.5"/><path class="hand-h" d="M12 12h3"/><circle cx="12" cy="12" r=".8" class="fillg"/></svg></span><span class="nm">Ремонт часов</span><span class="ar">→</span></button><button class="svc-btn" role="tab" aria-selected="false" data-model="glasses" data-i="1"><span class="ic"><svg viewBox="0 0 24 24" class="a-glass"><circle cx="6.5" cy="13" r="3.5"/><circle cx="17.5" cy="13" r="3.5"/><path d="M10 13c.7-.6 3.3-.6 4 0M3 13 4.5 7h2M21 13l-1.5-6h-2"/><path class="glint" d="M4.5 14.5l3-3M15.5 14.5l3-3"/></svg></span><span class="nm">Ремонт очков</span><span class="ar">→</span></button><button class="svc-btn" role="tab" aria-selected="false" data-model="chain" data-i="2"><span class="ic"><svg viewBox="0 0 24 24" class="a-gold"><circle cx="12" cy="14" r="6"/><path class="gem" d="M9.5 5.5 12 2l2.5 3.5L12 8z"/><path class="tw t1" d="M19 4v3M17.5 5.5h3"/><path class="tw t2" d="M4 8v2M3 9h2"/></svg></span><span class="nm">Золото и серебро</span><span class="ar">→</span></button><button class="svc-btn" role="tab" aria-selected="false" data-model="laser" data-i="3"><span class="ic"><svg viewBox="0 0 24 24" class="a-laser"><path d="M12 2v7"/><path class="beam" d="M12 9v7"/><path d="M5 19h14"/><g class="sp"><path d="M12 17l-3-2M12 17l3-2M12 17l-4 1M12 17l4 1"/></g></svg></span><span class="nm">Лазерная пайка</span><span class="ar">→</span></button><button class="svc-btn" role="tab" aria-selected="false" data-model="key" data-i="4"><span class="ic"><svg viewBox="0 0 24 24" class="a-key"><g class="kk"><circle cx="7.5" cy="12" r="4.5"/><path d="M12 12h10M18 12v3M21 12v2"/></g></svg></span><span class="nm">Изготовление ключей</span><span class="ar">→</span></button><button class="svc-btn" role="tab" aria-selected="false" data-model="fob" data-i="5"><span class="ic"><svg viewBox="0 0 24 24" class="a-bat"><rect x="3" y="7" width="15" height="10" rx="2"/><path d="M18 10.5h2v3h-2"/><path class="b1" d="M6.5 10v4"/><path class="b2" d="M10 10v4"/><path class="b3" d="M13.5 10v4"/></svg></span><span class="nm">Замена батареек</span><span class="ar">→</span></button><button class="svc-btn" role="tab" aria-selected="false" data-model="knife" data-i="6"><span class="ic"><svg viewBox="0 0 24 24" class="a-knife"><g class="kn"><path d="M3 18 15 6c2-2 4.5-3 6-3-1 2-2.5 4.5-4.5 6.5L5 21z"/></g><path class="s s1" d="M8 20l-2 2"/><path class="s s2" d="M10 21l-1 2.5"/><path class="s s3" d="M6 18.5l-3 1"/></svg></span><span class="nm">Заточка</span><span class="ar">→</span></button><button class="svc-btn" role="tab" aria-selected="false" data-model="bijou" data-i="7"><span class="ic"><svg viewBox="0 0 24 24" class="a-gem"><path d="M12 21 3 9l4-5h10l4 5z"/><path d="M3 9h18M9 4l3 17 3-17"/><path class="glint" d="M7 6.5l1.5-1.5"/></svg></span><span class="nm">Бижутерия</span><span class="ar">→</span></button></div>
+      <div class="svc-stage">
+        <canvas id="sc" aria-label="3D-модель выбранной услуги"></canvas>
+        <div class="stage-hint"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v1.5m0-.5a1.5 1.5 0 0 1 3 0V17a5 5 0 0 1-5 5h-2.5a5 5 0 0 1-4-2l-3-4a1.6 1.6 0 0 1 2.4-2L8 15"/></svg>Покрутите</div>
+        <div class="svc-info" id="svcInfo"><span class="n gold" id="siN">01</span><h3 id="siT"></h3><p id="siD"></p><ul id="siB"></ul><a class="btn main sm js-wa" id="siBtn" href="#contact" data-msg="Здравствуйте!">Узнать цену</a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -804,6 +847,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; play(); } }, { threshold: .3 }).observe(phone);
   const mapEl = document.getElementById('map');
 
+
+  // выбор услуги -> 3D-витрина
+  const SVC = {"watch": {"n": "01", "t": "Ремонт часов", "d": "Механические и кварцевые часы. Батарейку меняем при вас.", "b": ["Механика и кварц", "Замена батарейки — при вас", "Цена — сразу при осмотре", "Гарантия 1 год"]}, "glasses": {"n": "02", "t": "Ремонт очков", "d": "Пайка оправ лазером: металл, который обычной пайкой не возьмёшь.", "b": ["Пайка оправы лазером", "Шов почти незаметен", "Цена — сразу при осмотре", "Гарантия 1 год"]}, "chain": {"n": "03", "t": "Золото и серебро", "d": "Ремонт цепочек, колец, серёг и браслетов из золота и серебра.", "b": ["Цепочки, кольца, серьги, браслеты", "Камни снимать не нужно", "Цена — сразу при осмотре", "Гарантия 1 год"]}, "laser": {"n": "04", "t": "Лазерная пайка", "d": "Профессиональная установка с микроскопом. Точечный шов без перегрева камней.", "b": ["Под микроскопом", "Без перегрева камней", "Цена — сразу при осмотре", "Гарантия 1 год"]}, "key": {"n": "05", "t": "Изготовление ключей", "d": "Ключи от дверей и домофонные ключи — быстро, на месте.", "b": ["Ключи от дверей", "Домофонные ключи", "Цена — сразу при осмотре", "Гарантия 1 год"]}, "fob": {"n": "06", "t": "Замена батареек", "d": "В часах и в автомобильных пультах. Делаем при вас за пару минут.", "b": ["В часах", "В автопультах", "Цена — сразу при осмотре", "Гарантия 1 год"]}, "knife": {"n": "07", "t": "Заточка", "d": "Ножи, ножницы и ножи от мясорубки — острые, как новые.", "b": ["Ножи и ножницы", "Ножи от мясорубки", "Цена — сразу при осмотре", "Гарантия 1 год"]}, "bijou": {"n": "08", "t": "Бижутерия", "d": "Чиним то, что дорого как память, даже если это не золото.", "b": ["Серьги, кулоны, браслеты", "Бережно, с гарантией", "Цена — сразу при осмотре", "Гарантия 1 год"]}};
+  const info = document.getElementById('svcInfo');
+  const fill = (m, first) => {
+    const d = SVC[m]; const set = () => {
+      document.getElementById('siN').textContent = d.n; document.getElementById('siT').textContent = d.t; document.getElementById('siD').textContent = d.d;
+      document.getElementById('siB').replaceChildren(...d.b.map(x => { const li = document.createElement('li'); li.textContent = x; return li; }));
+      document.getElementById('siBtn').href = wa('Здравствуйте! Хочу узнать цену: ' + d.t.toLowerCase() + '.');
+      info.classList.remove('swap');
+    };
+    if (first) return set(); info.classList.add('swap'); setTimeout(set, 300);
+  };
+  document.querySelectorAll('.svc-btn').forEach(b => b.addEventListener('click', () => {
+    if (b.classList.contains('on')) return;
+    document.querySelectorAll('.svc-btn').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+    fill(b.dataset.model); dispatchEvent(new CustomEvent('maestro:show', { detail: b.dataset.model }));
+    if (innerWidth < 1000) b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }));
+  fill(document.querySelector('.svc-btn.on').dataset.model, true);
+
   // искры лазерной сварки
   (() => {
     const c = document.getElementById('sparkc'), g = c.getContext('2d'); let W, H, P = [], last = 0, vis = false;
@@ -852,5 +916,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 })();
 </script>
 <script type="module" src="js/movement.js"></script>
+<script type="module" src="js/showcase.js"></script>
 </body>
 </html>
