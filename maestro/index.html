@@ -794,6 +794,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   document.querySelectorAll('.js-wa').forEach(a => { a.href = wa(a.dataset.msg || 'Здравствуйте!'); a.target = '_blank'; a.rel = 'noopener noreferrer'; });
   document.getElementById('yr').textContent = new Date().getFullYear();
 
+  // сайт всегда открывается с первого экрана: без прыжка по #якорю и без восстановления старой прокрутки
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  scrollTo(0, 0); addEventListener('load', () => scrollTo(0, 0));
+
   // мобильное меню
   const burger = document.getElementById('burger');
   const toggleMenu = on => { document.documentElement.classList.toggle('menu-open', on); burger.setAttribute('aria-expanded', on); };
