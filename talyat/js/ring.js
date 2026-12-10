@@ -182,11 +182,11 @@ let W = 0, H = 0, wide = true;
 function resize() {
   const r = canvas.getBoundingClientRect(); W = r.width; H = r.height;
   renderer.setSize(W, H, false); camera.aspect = W / H;
-  wide = W / H > 1.05;
+  wide = innerWidth > 820;
   camera.position.set(0, .2, wide ? 9.2 : 10.5);
   camera.updateProjectionMatrix();
 }
-resize(); addEventListener('resize', resize);
+resize(); let lastW = innerWidth; addEventListener('resize', () => { if (innerWidth > 820 || innerWidth !== lastW) { lastW = innerWidth; resize(); } });
 
 const target = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
 let drag = null, spinV = 0, spin = 0;
