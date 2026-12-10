@@ -73,17 +73,40 @@ function progress() {
 }
 const t0 = performance.now();
 let running = true, parked = false;
+/* нажатие на шкатулку: проигрывается целиком в естественной скорости видео (12 с);
+   нажали в конце — заново с начала. Любая прокрутка возвращает управление прокрутке. */
+const PLAY_S = 12;
+let mode = 'scroll', autoT0 = 0, autoFrom = 0, lastScrollY = scrollY;
+const btn = document.getElementById('boxPlay');
+function playBox() {
+  autoFrom = cur >= N - 2 ? 0 : cur;
+  if (autoFrom === 0) cur = 0;
+  autoT0 = performance.now(); mode = 'auto'; lastScrollY = scrollY;
+  hero.classList.add('playing'); hero.classList.remove('ended');
+  wake();
+}
+scene.addEventListener('click', playBox);
+if (btn) btn.addEventListener('click', e => { e.stopPropagation(); playBox(); });
 function loop(now) {
   const t = (now - t0) / 1000, p = progress();
-  // через пару секунд крышка сама чуть приоткрывается — видно, что сцена живая
-  const intro = reduce ? 0 : Math.min(1, Math.max(0, (t - 2.8) / 2.6));
-  const target = Math.max(p * (N - 1), (1 - Math.pow(1 - intro, 3)) * 18);
-  cur += (target - cur) * (reduce ? 1 : .12);
+  if (mode !== 'scroll' && Math.abs(scrollY - lastScrollY) > 40) { mode = 'scroll'; hero.classList.remove('playing', 'ended'); }
+  let target, ease = .07;
+  if (mode === 'auto') {
+    const k = Math.min(1, (now - autoT0) / 1000 / (PLAY_S * (1 - autoFrom / (N - 1))));
+    target = autoFrom + (N - 1 - autoFrom) * k; ease = .35;
+    if (k >= 1) { mode = 'hold'; hero.classList.remove('playing'); hero.classList.add('ended'); }
+  } else if (mode === 'hold') target = N - 1;
+  else {
+    // через пару секунд крышка сама чуть приоткрывается — видно, что сцена живая
+    const intro = reduce ? 0 : Math.min(1, Math.max(0, (t - 2.8) / 2.6));
+    target = Math.max(p * (N - 1), (1 - Math.pow(1 - intro, 3)) * 18);
+  }
+  cur += (target - cur) * (reduce ? 1 : ease);
   if (Math.abs(target - cur) < .01) cur = target;
   draw();
   if (cue) cue.classList.toggle('off', p > .03);
   chaps.forEach(c => c.el.classList.toggle('on', cur >= c.a && cur < c.b));
-  hero.classList.toggle('done', p > .92);
+  hero.classList.toggle('done', cur > N - 12);
   if (running && hero.getBoundingClientRect().bottom > 0) requestAnimationFrame(loop); else parked = true;
 }
 const wake = () => {
