@@ -8,67 +8,69 @@
 h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:22px 0 8px}
 .mu{color:var(--mu);font-size:13px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.box b{color:var(--ye)}
-input{width:100%;background:#11161a;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;margin:6px 0}
+.bar{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.95);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog{font-weight:700}.prog span{color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.c.done{opacity:.45}
+.nm{font-weight:700;font-size:16px}.tag{font-size:12px;color:var(--mu);margin-top:2px}
+.fl{display:inline-block;font-size:12px;background:#3a2f0b;color:var(--ye);border-radius:6px;padding:1px 6px;margin-top:4px}
 .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-a.b,button.b{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:14px;cursor:pointer;min-height:46px;display:flex;align-items:center;justify-content:center}
+a.b,button.b{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:13px;cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:center}
 .wa{background:var(--ac);color:#06210f}.o{background:var(--or);color:#1a0d04}.g{background:#232835;color:var(--tx)}
-.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.c .nm{font-weight:700}.c .tag{font-size:12px;color:var(--mu)}
+input{width:100%;background:#11161a;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;margin:6px 0}
+label.ck{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);margin-top:8px}label.ck input{width:20px;height:20px;margin:0}
 pre{white-space:pre-wrap;background:#11161a;border-radius:10px;padding:10px;font:14px/1.45 -apple-system,system-ui,sans-serif;margin:6px 0}
 .err{color:#ff7a6a;font-size:13px;min-height:18px}
 </style></head><body><div class="w">
 <h1>Рассылка: меховые ателье, Алматы</h1>
-<div class="mu">Перешив, ремонт и пошив шуб. Демо: живой 3D-мех + ярлык с названием ателье.</div>
-<div class="box"><b>Как слать:</b> в 2ГИС ищи «меховое ателье», «ремонт шуб», «перешив шуб». Бери только тех, у кого <b>нет сайта</b> в карточке и в шапке Instagram. Вставь название и номер → «Первое сообщение» → WhatsApp откроется с готовым текстом. 3 варианта чередуются сами.<br><br>
-Когда ответят «да» — найди ателье в списке ниже и жми «Ответ на ДА»: уйдёт ссылка на демо с ИХ названием и ИХ WhatsApp.<br><br>
-<b>Анти-бан:</b> по 8 ателье, пауза 20–30 минут. Сети химчисток с 10+ филиалами пропускай: у них сайт и менеджеры.</div>
-
-<div class="box">
-<input id="nm" placeholder="Название ателье (как в 2ГИС)" maxlength="40" autocomplete="off">
-<input id="ph" placeholder="WhatsApp: 8 777 123 45 67" inputmode="tel" maxlength="20" autocomplete="off">
-<div class="err" id="er"></div>
-<div class="btns"><button class="b wa" id="go">Первое сообщение</button></div>
-<div class="mu" id="nx"></div>
-</div>
-
-<h2>Отправленные <span class="mu" id="cnt"></span></h2>
+<div class="mu">Справочник меховых ателье Алматы, 10.12.2026. Сети и тех, у кого есть сайт, убрал. Остались те, у кого нет сайта и есть мобильный номер — 39 ателье. 2ГИС в момент сборки не открывался, поэтому перед отправкой открой карточку в 2ГИС: если закрыто или есть сайт — пропусти.</div>
+<div class="box"><b>Фишка демо:</b> живой 3D-мех, который гладят пальцем, и пришитый ярлык с ИХ названием. «Отправить мастеру» в расчёте цены шлёт заявку на ИХ WhatsApp.<br><br>
+<b>Как слать:</b> «WhatsApp» → откроется их чат с текстом → отправь → галочка. 3 варианта текста чередуются сами. Казахоязычным — «KZ».<br>
+Ответили «да» → жми «Ответ на ДА»: уйдёт демо с их названием и их номером.<br><br>
+<b>Анти-бан:</b> по 8 ателье, пауза 20–30 минут.</div>
+<div class="bar"><div class="prog">Отправлено: <span id="pc">0</span> / <span id="pt"></span></div><button class="b g" style="flex:0 0 auto;padding:8px 12px" id="rs">Сбросить</button></div>
 <div id="list"></div>
-
+<h2>Добавить своё из 2ГИС</h2>
+<div class="box"><input id="nm" placeholder="Название ателье" maxlength="40" autocomplete="off"><input id="ph" placeholder="WhatsApp: 8 777 123 45 67" inputmode="tel" maxlength="20" autocomplete="off"><div class="err" id="er"></div><button class="b wa" style="width:100%" id="add">Добавить в список</button></div>
 <h2>Тексты</h2>
-<div class="box"><b>Первое сообщение (вариант 1)</b><pre id="t1"></pre></div>
-<div class="box"><b>Первое сообщение (вариант 2)</b><pre id="t2"></pre></div>
-<div class="box"><b>Первое сообщение (вариант 3)</b><pre id="t3"></pre></div>
-<div class="box"><b>Ответ на «да» / «покажите» / «это сайт?»</b><pre id="s2"></pre></div>
+<div class="box"><b>Вариант 1</b><pre id="t1"></pre></div>
+<div class="box"><b>Вариант 2</b><pre id="t2"></pre></div>
+<div class="box"><b>Вариант 3</b><pre id="t3"></pre></div>
+<div class="box"><b>KZ</b><pre id="tk"></pre></div>
+<div class="box"><b>Ответ на «да»</b><pre id="s2"></pre></div>
 </div>
 <script>
-const K='rassylka-shuby-v1', GH='https://toktagalidanial58-sys.github.io/sites/shuby/';
-const T=[
- n=>'Добрый день! Вы перешиваете и ремонтируете шубы? 🧥\n\nЯ сделал для *'+n+'* черновик *сайта* с необычной вещью: живой 3D-мех, который клиент гладит пальцем прямо на телефоне, а внутри ярлык с вашим названием. Клиент сразу видит цену перешива, и заявка приходит вам в WhatsApp.\n\nПоказать?',
- n=>'Здравствуйте! В декабре люди достают шубы и ищут, где их перешить или починить. Ищут в Google, а у *'+n+'* нет *сайта*. Эти клиенты уходят к тем, у кого сайт есть.\n\nЯ сделал черновик вашего сайта: живой 3D-мех и ярлык с вашим названием. Скинуть?',
- n=>'Добрый день! Вы работаете с шубами: перешив, ремонт, пошив?\n\nСделал для *'+n+'* черновик *сайта*, где клиент сам считает цену перешива и отправляет вам заявку в WhatsApp. Показать?'];
-const demo=(n,w)=>GH+'?n='+encodeURIComponent(n)+'&wa='+w;
-const S2=(n,w)=>'Вот черновик *сайта* для '+n+', откройте с телефона 👇\n'+demo(n,w)+'\n\nПроведите пальцем по меху на первом экране, он живой 😉 Пролистайте вниз и посмотрите, что написано на ярлыке.\n\nНиже есть шторка «до и после» реставрации и расчёт цены: клиент выбирает, что сделать, и заявка приходит вам в WhatsApp.\n\nКак вам сайт?';
-const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{"i":0,"s":[]}')}catch(e){return{i:0,s:[]}}};
+const BASE=[[1, "Az Art Furs", "Az Art Furs", "77017137182", "Жамбыла, 211/71", ""], [2, "Unikum Class", "Unikum Class", "77777703322", "просп. Абая, 109В", ""], [3, "Takha", "Takha", "77019938353", "просп. Достык, 162", ""], [4, "Карлыгаш", "Карлыгаш", "77472418937", "мкр Кокжиек, 19", ""], [5, "Мех и Кожа Bis Image", "Bis Image", "77051812951", "просп. Абая, 52В", ""], [6, "Gulnar S'tyle", "Gulnar Style", "77081194898", "мкр Мамыр-4, 197А", ""], [7, "Шырай", "Шырай", "77477434204", "Ауэзова, 125", ""], [8, "Марина", "Марина", "77074439350", "Шекспира, 14", ""], [9, "Renew", "Renew", "77775881538", "Римского-Корсакова, 3", ""], [10, "Амели", "Амели", "77752828862", "мкр Самал-3, 1", ""], [11, "Золотая игла", "Золотая игла", "77051139947", "Байтурсынова, 4", ""], [12, "Atelier Tava", "Atelier Tava", "77773438218", "Макатаева, 12", ""], [13, "Натали", "Натали", "77718473055", "Уалиханова, 139", ""], [14, "Winter Fantasy", "Winter Fantasy", "77073554040", "Макатаева, 99", ""], [15, "Малика", "Малика", "77015092021", "Толе би, 221", ""], [16, "Lyudmila", "Lyudmila", "77055630240", "просп. Достык, 278", ""], [17, "Fuss", "Fuss", "77016117064", "мкр Коктем-1, 20", ""], [18, "Алтын оймак", "Алтын оймак", "77786233541", "Жибек Жолы, 55", ""], [19, "Ainur", "Ainur", "77479169447", "Пушкина, 25", ""], [20, "Fashion Hall Bekzat Alpisheva", "Fashion Hall", "77015134480", "Ажарлы, 30/8", "Дизайнерский бренд — глянь Instagram, может быть сайт"], [21, "Sulu 2016", "Sulu", "77782190001", "Толе би, 298/3", ""], [22, "Salem Workshop", "Salem Workshop", "77073330408", "Акшатыр, 45", ""], [23, "Ателье № 1", "Ателье № 1", "77016109870", "просп. Достык, 2", ""], [24, "Меховое ателье (Жибек Жолы, 117)", "", "77473723902", "Жибек Жолы, 117", ""], [25, "Евгения", "Евгения", "77014673827", "2-й мкр, 34", ""], [26, "Виола", "Виола", "77757145614", "мкр Нур Алатау, Мамыр, 1", ""], [27, "Ремонт одежды (11-й мкр, 27)", "", "77079074437", "11-й мкр, 27", ""], [28, "Ателье (Байтурсынова, 78Б)", "", "77025619054", "Байтурсынова, 78Б", ""], [29, "Marimax", "Marimax", "77051182256", "Тимирязева, 83", ""], [30, "Ателье кожаных изделий (Аль-Фараби, 21/9)", "", "77471392784", "просп. Аль-Фараби, 21/9", ""], [31, "Ателье (Ожет)", "", "77079920025", "мкр Ожет, Садуакасова, 19В", ""], [32, "Naz", "Naz", "77780476486", "12-й мкр, 3", ""], [33, "Our Lady", "Our Lady", "77078378618", "Коммунальная, 4", ""], [34, "Шик", "Шик", "77778451915", "Навои, 310", ""], [35, "Ателье (Розыбакиева, 77)", "", "77472457148", "Розыбакиева, 77", ""], [36, "Prim'erka", "Primerka", "77472555175", "мкр Атырау, 3/1", ""], [37, "Асия", "Асия", "77015934933", "мкр Акбулак, Байтерекова, 81", ""], [38, "Ателье (Желтоксан, 118)", "", "77017728176", "Желтоксан, 118", ""], [39, "Ателье (Жандарбекова, 239)", "", "77773883818", "Жандарбекова, 239", ""]];
+const K='rassylka-shuby-v2', GH='https://toktagalidanial58-sys.github.io/sites/shuby/';
+const B=d=>d[2]?'*'+d[2]+'*':'вашего ателье';
+const T1=[
+ d=>'Добрый день! Вы перешиваете и ремонтируете шубы? 🧥\n\nЯ сделал для '+B(d)+' черновик *сайта* с необычной вещью: живой 3D-мех, который клиент гладит пальцем прямо на телефоне, а внутри ярлык с вашим названием. Клиент сразу видит цену перешива, и заявка приходит вам в WhatsApp.\n\nПоказать?',
+ d=>'Здравствуйте! В декабре люди достают шубы и ищут, где их перешить или починить. Ищут в Google, а у '+B(d)+' нет *сайта*. Эти клиенты уходят к тем, у кого сайт есть.\n\nЯ сделал черновик вашего сайта: живой 3D-мех и ярлык с вашим названием. Скинуть?',
+ d=>'Добрый день! Вы работаете с шубами: перешив, ремонт, пошив?\n\nСделал для '+B(d)+' черновик *сайта*, где клиент сам считает цену перешива и отправляет вам заявку в WhatsApp. Показать?'];
+const KZ=d=>'Сәлеметсіз бе! Сіздер тон тігесіздер ме, жөндейсіздер ме? 🧥\n\n'+(d[2]?'*'+d[2]+'* үшін':'Сіздің ательеңіз үшін')+' *сайттың* жобасын жасадым: клиент телефонда саусағымен сипай алатын тірі 3D-мех, ішінде сіздің атауыңыз жазылған заттаңба. Клиент тонды қайта тігу бағасын бірден көреді, ал өтінім сіздің WhatsApp-қа келеді.\n\nКөрсетейін бе?';
+const demo=d=>GH+'?n='+encodeURIComponent(d[2]||'Ателье меха')+'&wa='+d[3];
+const S2=d=>'Вот черновик *сайта* для '+(d[2]||'вашего ателье')+', откройте с телефона 👇\n'+demo(d)+'\n\nПроведите пальцем по меху на первом экране, он живой 😉 Пролистайте вниз и посмотрите, что написано на ярлыке.\n\nНиже есть шторка «до и после» реставрации и расчёт цены: клиент выбирает, что сделать, и заявка приходит вам в WhatsApp.\n\nКак вам сайт?';
+const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}};
 const set=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{let d=String(v).replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;return d.length===11&&d[0]==='7'?d:''};
 const clean=v=>String(v).replace(/[<>"'`*_~]/g,'').trim().slice(0,40);
-['t1','t2','t3'].forEach((id,i)=>document.getElementById(id).textContent=T[i]('Название'));
-document.getElementById('s2').textContent=S2('Название','77000000000');
-function render(){const s=get();
- document.getElementById('nx').textContent='Следующий текст: вариант '+(s.i%3+1);
- document.getElementById('cnt').textContent=s.s.length?'('+s.s.length+')':'';
- document.getElementById('list').innerHTML=s.s.slice().reverse().map(x=>'<div class="c"><div><div class="nm">'+esc(x.n)+'</div><div class="tag">+'+x.w+' · текст '+x.t+'</div></div><a class="b o" style="flex:0 0 auto;padding:10px 14px" target="_blank" rel="noopener" href="https://wa.me/'+x.w+'?text='+encodeURIComponent(S2(x.n,x.w))+'">Ответ на ДА</a></div>').join('')||'<div class="mu">Пока никому не писал.</div>';}
-document.getElementById('go').onclick=()=>{
- const n=clean(document.getElementById('nm').value), w=num(document.getElementById('ph').value), er=document.getElementById('er');
- if(!n){er.textContent='Впиши название';return}
- if(!w){er.textContent='Номер не похож на казахстанский';return}
- const s=get();
- if(s.s.some(x=>x.w===w)){er.textContent='Этому номеру ты уже писал';return}
- er.textContent='';
- const t=s.i%3; s.i++; s.s.push({n,w,t:t+1}); set(s);
- window.open('https://wa.me/'+w+'?text='+encodeURIComponent(T[t](n)),'_blank','noopener');
- document.getElementById('nm').value='';document.getElementById('ph').value='';render();};
+const all=()=>BASE.concat((get().extra||[]).map((x,i)=>[BASE.length+i+1,x[0],x[0],x[1],'добавлено вручную','']));
+const ex=[0,'','Название','77000000000'];
+['t1','t2','t3'].forEach((id,i)=>document.getElementById(id).textContent=T1[i](ex));
+document.getElementById('tk').textContent=KZ(ex);document.getElementById('s2').textContent=S2(ex);
+function render(){const s=get(),sent=s.sent||{},D=all();let c=0;
+ document.getElementById('list').innerHTML=D.map((d,i)=>{const on=!!sent[d[3]];if(on)c++;
+  return '<div class="c'+(on?' done':'')+'"><div class="nm">'+d[0]+'. '+esc(d[1])+'</div><div class="tag">+'+d[3]+' · '+esc(d[4])+' · текст '+(i%3+1)+'</div>'+(d[5]?'<div class="fl">'+esc(d[5])+'</div>':'')
+  +'<div class="btns"><a class="b wa" data-s="'+d[3]+'" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(T1[i%3](d))+'" target="_blank" rel="noopener">WhatsApp</a><a class="b g" data-s="'+d[3]+'" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(KZ(d))+'" target="_blank" rel="noopener">KZ</a><a class="b o" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(S2(d))+'" target="_blank" rel="noopener">Ответ на ДА</a><a class="b g" href="https://2gis.kz/almaty/search/'+encodeURIComponent(d[1])+'" target="_blank" rel="noopener">2ГИС</a></div>'
+  +'<label class="ck"><input type="checkbox" data-k="'+d[3]+'"'+(on?' checked':'')+'> Отправил</label></div>'}).join('');
+ document.getElementById('pc').textContent=c;document.getElementById('pt').textContent=D.length;}
+document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(a){const s=get();s.sent=s.sent||{};s.sent[a.dataset.s]=1;set(s);setTimeout(render,300);}});
+document.getElementById('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const s=get();s.sent=s.sent||{};if(e.target.checked)s.sent[k]=1;else delete s.sent[k];set(s);render();});
+document.getElementById('rs').onclick=()=>{if(confirm('Сбросить все галочки?')){const s=get();s.sent={};set(s);render();}};
+document.getElementById('add').onclick=()=>{const n=clean(document.getElementById('nm').value),w=num(document.getElementById('ph').value),er=document.getElementById('er');
+ if(!n){er.textContent='Впиши название';return} if(!w){er.textContent='Номер не похож на казахстанский';return}
+ if(all().some(d=>d[3]===w)){er.textContent='Этот номер уже в списке';return}
+ const s=get();s.extra=s.extra||[];s.extra.push([n,w]);set(s);er.textContent='';document.getElementById('nm').value='';document.getElementById('ph').value='';render();};
 render();
-</script>
-</body></html>
+</script></body></html>
