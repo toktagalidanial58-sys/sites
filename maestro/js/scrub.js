@@ -39,12 +39,25 @@ const below = i => { for (let j = i; j >= 0; j--) if (frames[j]) return j; retur
 const above = i => { for (let j = i; j < N; j++) if (frames[j]) return j; return -1; };
 
 /* ---------- размеры ---------- */
+/* на телефоне шкатулка подстраивается под экран: между кнопкой «Открыть шкатулку»
+   и заголовком всегда нормальный отступ, кнопка не налезает на текст */
+const heroIn = hero.querySelector('.hero-in'), stageEl = hero.querySelector('.stage'), btnEl = document.getElementById('boxPlay');
+function fit() {
+  if (innerWidth >= 860) { scene.style.left = scene.style.width = scene.style.height = ''; if (btnEl) btnEl.style.top = ''; return; }
+  const textTop = heroIn.getBoundingClientRect().top - stageEl.getBoundingClientRect().top;
+  const maxW = innerWidth * (matchMedia('(max-height:780px)').matches ? 1.2 : 1.48);
+  const h = Math.max(innerWidth * .9 * .5625, Math.min(maxW * .5625, textTop - 10 - 56)), w = h / .5625;
+  scene.style.width = w + 'px'; scene.style.height = h + 'px'; scene.style.left = (innerWidth - w) / 2 + 'px';
+  if (btnEl) btnEl.style.top = (56 + h - 70) + 'px';
+}
 function size() {
+  fit();
   const dpr = Math.min(devicePixelRatio || 1, innerWidth < 860 ? 1.5 : 2), r = scene.getBoundingClientRect();
   cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
   ctx.imageSmoothingQuality = 'high'; dirty = true;
 }
 addEventListener('resize', size);
+if (document.fonts) document.fonts.ready.then(size);
 
 /* ---------- отрисовка с плавным смешиванием кадров ---------- */
 let cur = 0, dirty = true, lastKey = '';
