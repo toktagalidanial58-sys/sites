@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Рассылка: меховые ателье, Алматы</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262b36;--tx:#e9ecf2;--mu:#8a93a6;--ac:#25d366;--ye:#ffd23f;--or:#ff6a1a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:22px 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.box b{color:var(--ye)}
+input{width:100%;background:#11161a;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;margin:6px 0}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+a.b,button.b{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:14px;cursor:pointer;min-height:46px;display:flex;align-items:center;justify-content:center}
+.wa{background:var(--ac);color:#06210f}.o{background:var(--or);color:#1a0d04}.g{background:#232835;color:var(--tx)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.c .nm{font-weight:700}.c .tag{font-size:12px;color:var(--mu)}
+pre{white-space:pre-wrap;background:#11161a;border-radius:10px;padding:10px;font:14px/1.45 -apple-system,system-ui,sans-serif;margin:6px 0}
+.err{color:#ff7a6a;font-size:13px;min-height:18px}
+</style></head><body><div class="w">
+<h1>Рассылка: меховые ателье, Алматы</h1>
+<div class="mu">Перешив, ремонт и пошив шуб. Демо: живой 3D-мех + ярлык с названием ателье.</div>
+<div class="box"><b>Как слать:</b> в 2ГИС ищи «меховое ателье», «ремонт шуб», «перешив шуб». Бери только тех, у кого <b>нет сайта</b> в карточке и в шапке Instagram. Вставь название и номер → «Первое сообщение» → WhatsApp откроется с готовым текстом. 3 варианта чередуются сами.<br><br>
+Когда ответят «да» — найди ателье в списке ниже и жми «Ответ на ДА»: уйдёт ссылка на демо с ИХ названием и ИХ WhatsApp.<br><br>
+<b>Анти-бан:</b> по 8 ателье, пауза 20–30 минут. Сети химчисток с 10+ филиалами пропускай: у них сайт и менеджеры.</div>
+
+<div class="box">
+<input id="nm" placeholder="Название ателье (как в 2ГИС)" maxlength="40" autocomplete="off">
+<input id="ph" placeholder="WhatsApp: 8 777 123 45 67" inputmode="tel" maxlength="20" autocomplete="off">
+<div class="err" id="er"></div>
+<div class="btns"><button class="b wa" id="go">Первое сообщение</button></div>
+<div class="mu" id="nx"></div>
+</div>
+
+<h2>Отправленные <span class="mu" id="cnt"></span></h2>
+<div id="list"></div>
+
+<h2>Тексты</h2>
+<div class="box"><b>Первое сообщение (вариант 1)</b><pre id="t1"></pre></div>
+<div class="box"><b>Первое сообщение (вариант 2)</b><pre id="t2"></pre></div>
+<div class="box"><b>Первое сообщение (вариант 3)</b><pre id="t3"></pre></div>
+<div class="box"><b>Ответ на «да» / «покажите» / «это сайт?»</b><pre id="s2"></pre></div>
+</div>
+<script>
+const K='rassylka-shuby-v1', GH='https://toktagalidanial58-sys.github.io/sites/shuby/';
+const T=[
+ n=>'Добрый день! Вы перешиваете и ремонтируете шубы? 🧥\n\nЯ сделал для *'+n+'* черновик *сайта* с необычной вещью: живой 3D-мех, который клиент гладит пальцем прямо на телефоне, а внутри ярлык с вашим названием. Клиент сразу видит цену перешива, и заявка приходит вам в WhatsApp.\n\nПоказать?',
+ n=>'Здравствуйте! В декабре люди достают шубы и ищут, где их перешить или починить. Ищут в Google, а у *'+n+'* нет *сайта*. Эти клиенты уходят к тем, у кого сайт есть.\n\nЯ сделал черновик вашего сайта: живой 3D-мех и ярлык с вашим названием. Скинуть?',
+ n=>'Добрый день! Вы работаете с шубами: перешив, ремонт, пошив?\n\nСделал для *'+n+'* черновик *сайта*, где клиент сам считает цену перешива и отправляет вам заявку в WhatsApp. Показать?'];
+const demo=(n,w)=>GH+'?n='+encodeURIComponent(n)+'&wa='+w;
+const S2=(n,w)=>'Вот черновик *сайта* для '+n+', откройте с телефона 👇\n'+demo(n,w)+'\n\nПроведите пальцем по меху на первом экране, он живой 😉 Пролистайте вниз и посмотрите, что написано на ярлыке.\n\nНиже есть шторка «до и после» реставрации и расчёт цены: клиент выбирает, что сделать, и заявка приходит вам в WhatsApp.\n\nКак вам сайт?';
+const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{"i":0,"s":[]}')}catch(e){return{i:0,s:[]}}};
+const set=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{let d=String(v).replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;return d.length===11&&d[0]==='7'?d:''};
+const clean=v=>String(v).replace(/[<>"'`*_~]/g,'').trim().slice(0,40);
+['t1','t2','t3'].forEach((id,i)=>document.getElementById(id).textContent=T[i]('Название'));
+document.getElementById('s2').textContent=S2('Название','77000000000');
+function render(){const s=get();
+ document.getElementById('nx').textContent='Следующий текст: вариант '+(s.i%3+1);
+ document.getElementById('cnt').textContent=s.s.length?'('+s.s.length+')':'';
+ document.getElementById('list').innerHTML=s.s.slice().reverse().map(x=>'<div class="c"><div><div class="nm">'+esc(x.n)+'</div><div class="tag">+'+x.w+' · текст '+x.t+'</div></div><a class="b o" style="flex:0 0 auto;padding:10px 14px" target="_blank" rel="noopener" href="https://wa.me/'+x.w+'?text='+encodeURIComponent(S2(x.n,x.w))+'">Ответ на ДА</a></div>').join('')||'<div class="mu">Пока никому не писал.</div>';}
+document.getElementById('go').onclick=()=>{
+ const n=clean(document.getElementById('nm').value), w=num(document.getElementById('ph').value), er=document.getElementById('er');
+ if(!n){er.textContent='Впиши название';return}
+ if(!w){er.textContent='Номер не похож на казахстанский';return}
+ const s=get();
+ if(s.s.some(x=>x.w===w)){er.textContent='Этому номеру ты уже писал';return}
+ er.textContent='';
+ const t=s.i%3; s.i++; s.s.push({n,w,t:t+1}); set(s);
+ window.open('https://wa.me/'+w+'?text='+encodeURIComponent(T[t](n)),'_blank','noopener');
+ document.getElementById('nm').value='';document.getElementById('ph').value='';render();};
+render();
+</script>
+</body></html>
