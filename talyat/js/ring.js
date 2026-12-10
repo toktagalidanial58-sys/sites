@@ -80,7 +80,34 @@ const fieldShape = new THREE.Shape();
   fieldShape.lineTo(w, h - c); fieldShape.quadraticCurveTo(w, h, w - c, h); fieldShape.lineTo(-w + c, h);
   fieldShape.quadraticCurveTo(-w, h, -w, h - c); fieldShape.lineTo(-w, -h + c); fieldShape.quadraticCurveTo(-w, -h, -w + c, -h);
 }
-const field = new THREE.Mesh(new THREE.ShapeGeometry(fieldShape, 18), goldSatin);
+const fieldGeo = new THREE.ShapeGeometry(fieldShape, 18);
+{ const p = fieldGeo.attributes.position, uv = fieldGeo.attributes.uv;
+  for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + .5) / 1, (p.getY(i) + .38) / .76); }
+const engCanvas = document.createElement('canvas'); engCanvas.width = 1024; engCanvas.height = 778;
+const ectx = engCanvas.getContext('2d');
+const engTex = new THREE.CanvasTexture(engCanvas); engTex.colorSpace = THREE.SRGBColorSpace; engTex.anisotropy = 4;
+const fieldMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: engTex, bumpMap: engTex, bumpScale: -2.2, metalness: 1, roughness: .42, envMapIntensity: .9 });
+function paintField(text, reveal) {
+  const W = engCanvas.width, H = engCanvas.height;
+  const g = ectx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#c99543'); g.addColorStop(.5, '#a8762c'); g.addColorStop(1, '#d1a052');
+  ectx.fillStyle = g; ectx.fillRect(0, 0, W, H);
+  // сатиновая штриховка
+  ectx.globalAlpha = .08; ectx.fillStyle = '#fff';
+  for (let y = 0; y < H; y += 3) ectx.fillRect(0, y, W, 1);
+  ectx.globalAlpha = 1;
+  if (!text) { engTex.needsUpdate = true; return; }
+  let fs = 300;
+  ectx.font = `italic 500 ${fs}px "Cormorant Garamond", Georgia, serif`;
+  while (ectx.measureText(text).width > W * .84 && fs > 60) { fs -= 6; ectx.font = `italic 500 ${fs}px "Cormorant Garamond", Georgia, serif`; }
+  ectx.save(); ectx.beginPath(); ectx.rect(0, 0, W * reveal, H); ectx.clip();
+  ectx.textAlign = 'center'; ectx.textBaseline = 'middle';
+  ectx.translate(W / 2, H / 2);
+  ectx.fillStyle = 'rgba(255,240,200,.9)'; ectx.fillText(text, 2, -3);
+  ectx.fillStyle = '#2e1c06'; ectx.fillText(text, 0, 0);
+  ectx.restore(); engTex.needsUpdate = true;
+}
+paintField('', 0);
+const field = new THREE.Mesh(fieldGeo, fieldMat);
 field.rotation.x = -Math.PI / 2; field.position.y = 1.2 + .13 + .071; ring.add(field);
 
 // рельефная монограмма «Т» с засечками
@@ -99,6 +126,15 @@ const frameLine = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ co
 frameLine.rotation.x = -Math.PI / 2; frameLine.position.y = 1.2 + .13 + .074; ring.add(frameLine);
 
 ring.rotation.set(.55, -.5, .12);
+
+/* ---------- гравировка ---------- */
+let eng = null, focus = 0, focusT = 0;
+window.talyatEngrave = (text) => {
+  text = (text || '').replace(/[<>]/g, '').trim().slice(0, 14);
+  if (!text) { mono.visible = true; frameLine.visible = true; paintField('', 0); focusT = 0; return; }
+  mono.visible = false; frameLine.visible = true;
+  eng = { text, t: 0 }; focusT = 1;
+};
 
 /* ---------- искры пайки ---------- */
 const N = mobile ? 70 : 140;
@@ -180,12 +216,20 @@ function frame() {
 
   const baseX = wide ? 2.1 : 0, baseY = wide ? .1 : -.25;
   ring.position.set(baseX, baseY - scrollK * 1.4 + Math.sin(t * .8) * .06 + (1 - ei) * -1.2, 0);
-  ring.rotation.set(.5 + cur.y * .35 + scrollK * .9, -.6 + spin + cur.x * .6, .1 + Math.sin(t * .5) * .05);
+  focus += (focusT - focus) * .06;
+  if (focus > .02) { spin += (Math.round(spin / (Math.PI * 2)) * Math.PI * 2 - spin) * .08 * focus; }
+  ring.rotation.set(.5 + cur.y * .35 + scrollK * .9 + focus * .55, -.6 + spin + cur.x * .6 + focus * .6, .1 + Math.sin(t * .5) * .05);
   const s = (wide ? 1 : .95) * (.7 + .3 * ei); ring.scale.setScalar(s);
 
   // точка пайки — на краю щитка
-  tmp.set(.62, 1.42, 0); ring.localToWorld(tmp); emitter.copy(tmp);
-  nextBurst -= dt; if (nextBurst <= 0 && !reduce) { burst = 1; nextBurst = 2.6 + Math.random() * 2.2; }
+  if (eng && focus > .85) {
+    eng.t = Math.min(1, eng.t + dt / 1.6);
+    paintField(eng.text, eng.t);
+    tmp.set(-.46 + .92 * eng.t, 1.41, Math.sin(eng.t * 40) * .1); ring.localToWorld(tmp); emitter.copy(tmp);
+    if (Math.random() < .7) { let k = 0; for (let i = 0; i < N && k < 4; i++) if (sLife[i] <= 0) { emit(i); sVel[i*3+1] *= .6; k++; } spark.intensity = 14; }
+    if (eng.t >= 1) { eng = null; setTimeout(() => { if (!eng) focusT = .35; }, 1400); }
+  } else { tmp.set(.62, 1.42, 0); ring.localToWorld(tmp); emitter.copy(tmp); }
+  nextBurst -= dt; if (nextBurst <= 0 && !reduce && !eng) { burst = 1; nextBurst = 2.6 + Math.random() * 2.2; }
   if (burst > 0) { let k = 0; for (let i = 0; i < N && k < 26; i++) if (sLife[i] <= 0) { emit(i); k++; } burst = 0; spark.intensity = 26; }
   spark.position.copy(emitter); spark.intensity *= .88;
   for (let i = 0; i < N; i++) {
