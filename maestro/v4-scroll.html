@@ -565,7 +565,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .scrub-cue{position:absolute;z-index:3;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);transition:opacity .5s}
 .scrub-cue::after{content:"";width:1px;height:40px;background:linear-gradient(var(--g2),transparent);animation:drip 2.2s ease-in-out infinite;transform-origin:top}
 .scrub-cue.off{opacity:0}
-.scene{cursor:pointer}
+.scene{cursor:default}
 .box-play{position:absolute;z-index:3;right:6%;bottom:calc(12% + 112px);display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px 0 8px;border-radius:999px;border:1px solid rgba(226,180,94,.55);background:rgba(10,7,5,.82);color:#fff1cf;font:600 13px/1 var(--sans);letter-spacing:.04em;cursor:pointer;transition:opacity .5s,transform .5s var(--ease)}
 .box-play i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#fff2c6,#f4cf78 35%,#d29a3e 75%,#e9bd62);box-shadow:0 0 18px rgba(240,190,90,.6)}
 .box-play svg{width:13px;height:13px;fill:#2a1803}
@@ -649,7 +649,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <div class="chap-i" data-a="68" data-b="106"><small>Золото и серебро</small><b>Лазерная пайка — шов не видно</b></div>
       <div class="chap-i" data-a="106" data-b="999"><small>Гарантия 1 год</small><b>Вещь снова как новая</b></div>
     </div>
-    <button class="box-play" id="boxPlay" type="button"><i><svg class="p" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><svg class="r" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 8 8h-2.5A5.5 5.5 0 1 1 12 6.5V9l4-3.5L12 2z"/></svg></i><span class="t1">Открыть шкатулку</span><span class="t2">Смотреть ещё раз</span></button>
     <div class="scrub-cue" id="scrubCue" aria-hidden="true">листайте</div>
   </div>
 </section>
@@ -1116,7 +1115,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   });
 })();
 </script>
-<script src="js/scrub.js?v=20261211-0455" defer></script>
+<script src="js/scrub.js?v=20261211-0500" defer></script>
 <script type="module" src="js/showcase.js"></script>
 </body>
 </html>
