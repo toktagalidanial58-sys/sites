@@ -6,9 +6,10 @@ import { RoomEnvironment } from './RoomEnvironment.js';
    за пальцем / мышкой и при прокрутке. */
 
 const canvas = document.getElementById('ring');
+const REC = new URLSearchParams(location.search).has('rec');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: REC }); }
 catch (e) { document.documentElement.classList.add('no-gl'); throw e; }
 const mobile = matchMedia('(max-width: 820px)').matches;
 renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
@@ -175,7 +176,7 @@ const dMat = new THREE.ShaderMaterial({
       vA = .35 + .65*abs(sin(t*1.3+seed*3.)); vec4 mv = modelViewMatrix*vec4(p,1.); gl_Position = projectionMatrix*mv; gl_PointSize = px * (1.5 + fract(seed)*2.) * (6./-mv.z); }`,
   fragmentShader: `varying float vA; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor = vec4(1.,.78,.4, smoothstep(.5,0.,d)*vA*.55); }`
 });
-scene.add(new THREE.Points(dGeo, dMat));
+if (!REC) scene.add(new THREE.Points(dGeo, dMat));
 
 /* ---------- раскладка и управление ---------- */
 let W = 0, H = 0, wide = true;
@@ -203,8 +204,21 @@ let visible = true;
 new IntersectionObserver(([en]) => visible = en.isIntersecting).observe(canvas);
 
 const clock = new THREE.Clock(); let t = 0, nextBurst = 1.2, intro = 0;
+if (REC) {
+  window.__rec = (i, n) => {
+    const a = i / n * Math.PI * 2;
+    ring.position.set(0, -.25 + Math.sin(a) * .06, 0);
+    ring.rotation.set(.5, -.6 + a, .1 + Math.sin(a) * .05);
+    ring.scale.setScalar(.95);
+    rim.intensity = 26 + Math.sin(a * 2) * 6;
+    dMat.uniforms.t.value = 0;
+    renderer.render(scene, camera);
+    return canvas.toDataURL('image/png');
+  };
+}
 const tmp = new THREE.Vector3();
 function frame() {
+  if (REC) return;
   requestAnimationFrame(frame);
   if (!visible || document.hidden) return;
   const dt = Math.min(clock.getDelta(), .05); t += dt;
