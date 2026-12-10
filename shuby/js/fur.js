@@ -107,9 +107,9 @@ export function createFur(canvas, opt = {}) {
     if (opt.mode === 1) { paint(a[2], a[3], 0.16); opt.onPaint && opt.onPaint(); }
   }
   let touched = 0, down = false;
-  canvas.style.touchAction = opt.mode === 1 ? 'none' : 'pan-y';
+  canvas.style.touchAction = 'pan-y';
   canvas.addEventListener('pointerdown', e => { down = true; poke(e.clientX, e.clientY); touched = performance.now(); });
-  addEventListener('pointerup', () => down = false);
+  addEventListener('pointerup', () => down = false); canvas.addEventListener('pointercancel', () => down = false);
   canvas.addEventListener('pointermove', e => { if (opt.mode === 1 && e.pointerType !== 'mouse' && !down) return; poke(e.clientX, e.clientY); touched = performance.now(); });
 
   let gS = -1;

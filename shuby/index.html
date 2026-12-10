@@ -288,7 +288,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .cnt{font-variant-numeric:tabular-nums}
 
 /* реставрация пальцем */
-.rest{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);height:min(72vh,640px);min-height:440px;background:#140c08;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.rest{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);height:min(56vh,520px);min-height:360px;background:#140c08;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
 #rest-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
 .rhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#f6efe2;pointer-events:none;transition:opacity .6s;text-shadow:0 2px 12px #000}
 .rhint i{width:64px;height:64px;border-radius:50%;border:1px solid rgba(246,239,226,.7);position:relative;animation:rub 1.8s ease-in-out infinite}
@@ -395,11 +395,11 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="w">
     <div class="head rv">
       <div><div class="eyebrow">До и после</div><h2><span class="mw"><span>Верните меху <em class="ch">жизнь сами</em></span></span></h2></div>
-      <p class="lead">Перед вами мех, который десять лет пролежал в шкафу. Потрите его пальцем, и увидите, что делает реставрация.</p>
+      <p class="lead">Перед вами мех, который десять лет пролежал в шкафу. Водите по нему пальцем влево-вправо, и увидите, что делает реставрация.</p>
     </div>
     <div class="rest rv" id="rest">
       <canvas id="rest-canvas" aria-label="Потрите мех пальцем, чтобы его восстановить"></canvas>
-      <div class="rhint" id="rhint"><i></i>Потрите мех пальцем</div>
+      <div class="rhint" id="rhint"><i></i>Водите пальцем влево-вправо</div>
       <div class="rmeter"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="28" id="rarc"/></svg><div><b id="rpct">0</b>%<small>восстановлено</small></div></div>
       <button class="rreset" id="rreset" aria-label="Начать заново">↺</button>
       <div class="rdone" id="rdone"><p>Так мастер вернёт к жизни <em class="ch">вашу шубу</em></p><a href="#calc" class="btn btn-g">Рассчитать цену</a></div>
