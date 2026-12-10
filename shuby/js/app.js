@@ -1,4 +1,4 @@
-import { createFur } from './fur.js';
+import { createFur, setTilt } from './fur.js';
 
 const Q = new URLSearchParams(location.search);
 const clean = (v, n) => String(v || '').replace(/[<>"'`]/g, '').trim().slice(0, n);
@@ -97,4 +97,47 @@ $('#form').addEventListener('submit', e => {
   open(wa(`Здравствуйте! Заявка с сайта ${NAME}.\nИмя: ${name}\nТелефон: ${phone}${msg ? '\n' + msg : ''}`), '_blank', 'noopener');
   f.reset();
 });
+// шов прошивается по мере прокрутки
+const seamL = document.getElementById('seamline'), needle = document.getElementById('needle');
+function seam() {
+  const p = Math.min(1, Math.max(0, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+  const y = p * 1000; seamL.setAttribute('y2', y.toFixed(1)); needle.setAttribute('cy', y.toFixed(1));
+}
+addEventListener('scroll', seam, { passive: true }); seam();
+
+// наклон телефона двигает блик на меху
+let gyroAsked = false;
+function onOri(e) { if (e.gamma == null) return; setTilt(Math.max(-1, Math.min(1, e.gamma / 35)) * 0.9, Math.max(-1, Math.min(1, (e.beta - 50) / 35)) * 0.6); }
+function askGyro() {
+  if (gyroAsked) return; gyroAsked = true;
+  const D = window.DeviceOrientationEvent;
+  if (D && typeof D.requestPermission === 'function') D.requestPermission().then(r => { if (r === 'granted') addEventListener('deviceorientation', onOri); }).catch(() => {});
+  else if (D) addEventListener('deviceorientation', onOri);
+}
+addEventListener('pointerdown', askGyro, { once: true, passive: true });
+addEventListener('mousemove', e => { if (!gyroAsked) setTilt((e.clientX / innerWidth - .5) * 1.2, -(e.clientY / innerHeight - .5) * 0.8); }, { passive: true });
+
+// бегущие цифры
+const countIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; countIO.unobserve(e.target);
+  const el = e.target, to = parseFloat(el.dataset.to) || 0, dec = +el.dataset.dec || 0, t0 = performance.now();
+  (function tick(now) { const k = Math.min(1, (now - t0) / 1800), v = to * (1 - Math.pow(1 - k, 3));
+    el.textContent = v.toFixed(dec).replace('.', ','); if (k < 1) requestAnimationFrame(tick); })(t0);
+}), { threshold: .5 });
+const rb = document.querySelector('[data-rbig]');
+if (RATE > 0 && CNT >= 5) { const b = rb.querySelector('b'); b.dataset.to = RATE; rb.querySelector('[data-rtext]').textContent = CNT + ' ' + plural(CNT) + ' в 2ГИС'; }
+else rb.hidden = true;
+document.querySelectorAll('.cnt').forEach(e => countIO.observe(e));
+
+// лента отзывов бесконечная
+const tr = document.getElementById('rtrack'); tr.innerHTML += tr.innerHTML;
+
+// 3D-наклон карточек услуг за пальцем или мышью
+document.querySelectorAll('.svc article').forEach(c => {
+  c.addEventListener('pointermove', e => { if (!c.classList.contains('vis')) return; const r = c.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transition = 'transform .15s'; c.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`; });
+  c.addEventListener('pointerleave', () => { c.style.transition = 'transform .8s cubic-bezier(.2,.8,.2,1)'; c.style.transform = ''; });
+});
+
 if (Q.has('still')) window.__f = { hero, ba };
