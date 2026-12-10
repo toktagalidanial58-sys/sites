@@ -282,10 +282,43 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .rc .st{color:#f3d49a;letter-spacing:3px;font-size:14px}
 .rc p{font:500 22px/1.3 var(--serif);margin:14px 0 18px}
 .rc small{color:var(--mu);font-size:13px}
-.rc .ba2{display:flex;gap:8px;margin-top:14px}
-.rc .ba2 span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);border-radius:100px;padding:5px 10px;color:var(--ch)}
+.rc .ba2{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.rc .ba2 span{white-space:nowrap;font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);border-radius:100px;padding:5px 10px;color:var(--ch)}
 /* бегущие цифры */
 .cnt{font-variant-numeric:tabular-nums}
+
+/* реставрация пальцем */
+.rest{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);height:min(72vh,640px);min-height:440px;background:#140c08;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+#rest-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.rhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#f6efe2;pointer-events:none;transition:opacity .6s;text-shadow:0 2px 12px #000}
+.rhint i{width:64px;height:64px;border-radius:50%;border:1px solid rgba(246,239,226,.7);position:relative;animation:rub 1.8s ease-in-out infinite}
+.rhint i:after{content:"";position:absolute;inset:22px;border-radius:50%;background:#f6efe2;box-shadow:0 0 20px #dcc196}
+@keyframes rub{0%,100%{transform:translateX(-30px) rotate(-8deg)}50%{transform:translateX(30px) rotate(8deg)}}
+.rmeter{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:12px;background:rgba(12,9,7,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:100px;padding:8px 18px 8px 8px;pointer-events:none}
+.rmeter svg{width:48px;height:48px;transform:rotate(-90deg)}
+.rmeter circle{fill:none;stroke:rgba(255,255,255,.1);stroke-width:4}
+#rarc{stroke:#dcc196;stroke-dasharray:176;stroke-dashoffset:176;stroke-linecap:round;transition:stroke-dashoffset .5s}
+.rmeter b{font:500 28px/1 var(--serif)}
+.rmeter small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);margin-top:2px}
+.rreset{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(12,9,7,.6);color:var(--tx);font-size:20px;cursor:pointer}
+.rdone{position:absolute;inset:auto 18px 90px 18px;text-align:center;opacity:0;transform:translateY(30px) scale(.96);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.rdone.on{opacity:1;transform:none;pointer-events:auto}
+.rdone p{font:500 clamp(28px,4vw,44px)/1.1 var(--serif);margin-bottom:18px;text-shadow:0 4px 24px #000}
+.no3d .rest{background:linear-gradient(135deg,#3a2618,#140c08)}
+/* отзывы: 3D-кольцо */
+.r3d{height:440px;perspective:1100px;position:relative;touch-action:pan-y;cursor:grab;margin-top:10px}
+.ring{position:absolute;left:50%;top:20px;width:0;height:0;transform-style:preserve-3d}
+.r3d .rc{position:absolute;left:-150px;top:0;width:300px;min-height:360px;border:1px solid var(--line);border-radius:24px;padding:30px 26px;background:linear-gradient(160deg,#1c1510,#0e0a08);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:border-color .5s,box-shadow .5s}
+.r3d .rc.front{border-color:rgba(220,193,150,.55);box-shadow:0 30px 70px -20px rgba(0,0,0,.9),0 0 60px -20px rgba(220,193,150,.35)}
+.rc .qm{font:500 120px/.6 var(--serif);color:var(--ch);opacity:.35;height:46px}
+.rc .st{width:96px;height:16px;position:relative;background:linear-gradient(90deg,rgba(243,212,154,.2) 0 100%);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 16'%3E%3Cg fill='%23000'%3E%3Cpath id='s' d='M8 0l2.4 5 5.6.6-4.2 3.8 1.2 5.6L8 12.2 3 15l1.2-5.6L0 5.6 5.6 5z'/%3E%3Cuse href='%23s' x='20'/%3E%3Cuse href='%23s' x='40'/%3E%3Cuse href='%23s' x='60'/%3E%3Cuse href='%23s' x='80'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 16'%3E%3Cg fill='%23000'%3E%3Cpath id='s' d='M8 0l2.4 5 5.6.6-4.2 3.8 1.2 5.6L8 12.2 3 15l1.2-5.6L0 5.6 5.6 5z'/%3E%3Cuse href='%23s' x='20'/%3E%3Cuse href='%23s' x='40'/%3E%3Cuse href='%23s' x='60'/%3E%3Cuse href='%23s' x='80'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.rc .st i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,#f3d49a,#fff3d6);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.rc.front .st i{width:100%}
+.r3d .rc p{font:500 23px/1.3 var(--serif);margin:16px 0 18px}
+.rdots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.rdots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .4s,width .4s}
+.rdots i.on{background:var(--ch);width:22px;border-radius:4px}
+@media (max-width:560px){.r3d{height:420px}.r3d .rc{width:270px;left:-135px;padding:26px 22px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -361,14 +394,15 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="ba">
   <div class="w">
     <div class="head rv">
-      <div><div class="eyebrow">До и после</div><h2><span class="mw"><span>Тот же мех. <em class="ch">После реставрации</em></span></span></h2></div>
-      <p class="lead">Двигайте шторку. Слева мех, который пролежал в шкафу десять лет. Справа он же после чистки и реставрации.</p>
+      <div><div class="eyebrow">До и после</div><h2><span class="mw"><span>Верните меху <em class="ch">жизнь сами</em></span></span></h2></div>
+      <p class="lead">Перед вами мех, который десять лет пролежал в шкафу. Потрите его пальцем, и увидите, что делает реставрация.</p>
     </div>
-    <div class="bawrap rv">
-      <canvas id="ba-canvas" aria-label="Мех до и после реставрации"></canvas>
-      <div class="batag l">До</div><div class="batag r">После</div>
-      <div class="baline" id="baline"><i></i></div>
-      <input type="range" id="ba-range" min="0" max="100" value="50" aria-label="Сравнить до и после">
+    <div class="rest rv" id="rest">
+      <canvas id="rest-canvas" aria-label="Потрите мех пальцем, чтобы его восстановить"></canvas>
+      <div class="rhint" id="rhint"><i></i>Потрите мех пальцем</div>
+      <div class="rmeter"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="28" id="rarc"/></svg><div><b id="rpct">0</b>%<small>восстановлено</small></div></div>
+      <button class="rreset" id="rreset" aria-label="Начать заново">↺</button>
+      <div class="rdone" id="rdone"><p>Так мастер вернёт к жизни <em class="ch">вашу шубу</em></p><a href="#calc" class="btn btn-g">Рассчитать цену</a></div>
     </div>
     <div class="bafoot">
       <div class="rv"><h4>Мех свалялся</h4><p>Расчёсываем и восстанавливаем ворс, он снова лежит ровно и блестит.</p></div>
@@ -443,13 +477,8 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="rbig rv" data-rbig><b class="cnt" data-to="4.9" data-dec="1">0</b><div><div class="st">★★★★★</div><p data-rtext>средняя оценка клиентов в 2ГИС</p></div></div>
     <div class="note rv">Примеры отзывов. На вашем сайте здесь будут ваши настоящие отзывы из 2ГИС</div>
   </div>
-  <div class="rtrack" id="rtrack">
-    <div class="rc"><div class="st">★★★★★</div><p>«Перешили мамину шубу в короткую модель. Никто не верит, что ей двадцать лет»</p><small>Перешив · норка</small><div class="ba2"><span>до: в пол</span><span>после: до бедра</span></div></div>
-    <div class="rc"><div class="st">★★★★★</div><p>«Заменили подклад за несколько дней, шуба как из магазина»</p><small>Замена подклада · мутон</small></div>
-    <div class="rc"><div class="st">★★★★★</div><p>«Цену назвали сразу и не подняли ни на тенге. Мастер всё объяснил»</p><small>Ремонт · соболь</small></div>
-    <div class="rc"><div class="st">★★★★★</div><p>«Из остатков меха сшили ещё и шапку. Очень довольна!»</p><small>Перешив + шапка · норка</small><div class="ba2"><span>до: шуба</span><span>после: шуба + шапка</span></div></div>
-    <div class="rc"><div class="st">★★★★★</div><p>«Мех свалялся, думала выбрасывать. Вернули блеск, носится как новая»</p><small>Реставрация · норка</small></div>
-  </div>
+  <div class="r3d" id="r3d"><div class="ring" id="ring"><div class="rc" style="--i:0"><div class="qm">“</div><div class="st"><i></i></div><p>Перешили мамину шубу в короткую модель. Никто не верит, что ей двадцать лет</p><small>Перешив · норка</small><div class="ba2"><span>было: в пол</span><span>стало: до бедра</span></div></div><div class="rc" style="--i:1"><div class="qm">“</div><div class="st"><i></i></div><p>Заменили подклад за несколько дней, шуба как из магазина</p><small>Замена подклада · мутон</small></div><div class="rc" style="--i:2"><div class="qm">“</div><div class="st"><i></i></div><p>Цену назвали сразу и не подняли ни на тенге. Мастер всё объяснил</p><small>Ремонт · соболь</small></div><div class="rc" style="--i:3"><div class="qm">“</div><div class="st"><i></i></div><p>Из остатков меха сшили ещё и шапку. Очень довольна!</p><small>Перешив · норка</small><div class="ba2"><span>было: шуба</span><span>стало: шуба + шапка</span></div></div><div class="rc" style="--i:4"><div class="qm">“</div><div class="st"><i></i></div><p>Мех свалялся, думала выбрасывать. Вернули блеск, носится как новая</p><small>Реставрация · норка</small></div><div class="rc" style="--i:5"><div class="qm">“</div><div class="st"><i></i></div><p>Укоротили и подогнали по фигуре. Сидит, как будто шили на меня</p><small>Подгонка · норка</small></div></div></div>
+  <div class="rdots" id="rdots"></div>
 </section>
 
 <section id="faq">

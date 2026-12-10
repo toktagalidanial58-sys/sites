@@ -33,11 +33,20 @@ $$('.rv').forEach(e => io.observe(e));
 // 3D-мех
 let hero = null, ba = null;
 try { hero = createFur($('#hero-canvas')); } catch (e) { console.warn(e); }
-try { ba = createFur($('#ba-canvas'), { mode: 1, ghost: false }); } catch (e) { console.warn(e); }
+let restDone = false;
+const restUpd = () => {
+  if (!ba) return; const v = Math.min(1, ba.restored() * 1.35), pc = Math.round(v * 100);
+  $('#rpct').textContent = pc; $('#rarc').style.strokeDashoffset = 176 * (1 - v);
+  $('#rhint').style.opacity = 0;
+  if (pc >= 70 && !restDone) { restDone = true; $('#rdone').classList.add('on'); }
+};
+let restT = 0;
+try { ba = createFur($('#rest-canvas'), { mode: 1, fur: 'brown', len: 0.13, onPaint() { clearTimeout(restT); restT = setTimeout(restUpd, 120); } }); } catch (e) { console.warn(e); }
 if (!hero) document.documentElement.classList.add('no3d');
 const watch = (el, f) => f && new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? f.start() : f.stop()), { rootMargin: '100px' }).observe(el);
 if (hero) { hero.setFur('brown', true); watch($('#hero .stage'), hero); }
-if (ba) { ba.setFur('brown', true); watch($('.bawrap'), ba); }
+if (ba) watch($('#rest'), ba);
+$('#rreset').addEventListener('click', () => { ba && ba.reset(); restDone = false; $('#rdone').classList.remove('on'); $('#rpct').textContent = 0; $('#rarc').style.strokeDashoffset = 176; $('#rhint').style.opacity = 1; });
 
 $$('#furs button').forEach(b => b.addEventListener('click', () => {
   $$('#furs button').forEach(x => x.classList.toggle('on', x === b));
@@ -62,15 +71,6 @@ addEventListener('scroll', heroScroll, { passive: true }); addEventListener('res
 setTimeout(() => c1.classList.add('on'), 1300);
 
 // до/после
-const rng = $('#ba-range'), line = $('#baline');
-const setBA = v => { line.style.left = v + '%'; ba && ba.setSplit(v / 100); };
-rng.addEventListener('input', () => { autoBA = false; setBA(+rng.value); });
-let autoBA = true, baT = 0;
-(function sweep() {
-  if (!autoBA) return;
-  baT += 0.012; const v = 50 + Math.sin(baT) * 28; rng.value = v; setBA(v);
-  requestAnimationFrame(sweep);
-})();
 
 // калькулятор
 const pick = id => $(`#${id} .on`);
@@ -130,7 +130,33 @@ else rb.hidden = true;
 document.querySelectorAll('.cnt').forEach(e => countIO.observe(e));
 
 // лента отзывов бесконечная
-const tr = document.getElementById('rtrack'); tr.innerHTML += tr.innerHTML;
+(function ring3d() {
+  const wrap = $('#r3d'), ring = $('#ring'), cards = $$('.rc', ring), n = cards.length, dots = $('#rdots');
+  dots.innerHTML = cards.map(() => '<i></i>').join('');
+  const di = $$('i', dots);
+  let rot = 0, vel = 0, drag = null, auto = true, last = performance.now(), R = 0, visible = false;
+  new IntersectionObserver(es => visible = es[0].isIntersecting).observe(wrap);
+  function lay() { const w = cards[0].offsetWidth; R = Math.round(w / 2 / Math.tan(Math.PI / n)) + 30; }
+  lay(); addEventListener('resize', lay);
+  wrap.addEventListener('pointerdown', e => { drag = { x: e.clientX, r: rot, t: performance.now() }; auto = false; vel = 0; wrap.setPointerCapture(e.pointerId); });
+  wrap.addEventListener('pointermove', e => { if (!drag) return; const nr = drag.r - (e.clientX - drag.x) * 0.35; vel = (nr - rot) * 0.6; rot = nr; });
+  const end = () => { if (!drag) return; drag = null; setTimeout(() => auto = true, 4000); };
+  wrap.addEventListener('pointerup', end); wrap.addEventListener('pointercancel', end);
+  (function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!visible) return;
+    const step = 360 / n;
+    if (!drag) { if (auto) rot += dt * 9; else { rot += vel; vel *= 0.9; const snap = Math.round(rot / step) * step; if (Math.abs(vel) < 0.3) rot += (snap - rot) * Math.min(1, dt * 6); } }
+    ring.style.transform = `translateZ(${-R}px) rotateY(${-rot}deg)`;
+    const front = ((Math.round(rot / step) % n) + n) % n;
+    cards.forEach((c, i) => {
+      const ang = i * step; c.style.transform = `rotateY(${ang}deg) translateZ(${R}px)`;
+      let d = ((ang - rot) % 360 + 540) % 360 - 180; const k = Math.cos(d * Math.PI / 180);
+      c.style.opacity = (0.15 + 0.85 * Math.max(0, k)).toFixed(3); c.classList.toggle('front', i === front);
+    });
+    di.forEach((d, i) => d.classList.toggle('on', i === front));
+  })(last);
+})();
 
 // 3D-наклон карточек услуг за пальцем или мышью
 document.querySelectorAll('.svc article').forEach(c => {
