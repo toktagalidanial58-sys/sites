@@ -68,9 +68,26 @@ section{position:relative;scroll-margin-top:70px}
 /* ---------- загрузка ---------- */
 .loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .9s var(--ease),visibility .9s}
 .loader.out{opacity:0;visibility:hidden}
-.loader .mono{width:min(86vw,560px);aspect-ratio:960/591;position:relative;-webkit-mask:url(img/loader-logo.webp) center/contain no-repeat;mask:url(img/loader-logo.webp) center/contain no-repeat}
-.loader .mono::before{content:"";position:absolute;inset:0;background:url(img/loader-logo.webp) center/contain no-repeat;opacity:0;animation:mIn 1.4s .1s var(--ease) forwards}
-.loader .mono::after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 40%,rgba(255,250,230,.95) 50%,transparent 60%);transform:translateX(-120%);animation:sweep 1.6s .6s var(--ease) forwards;mix-blend-mode:overlay}
+.loader .mono{width:min(88vw,580px);aspect-ratio:960/591;position:relative}
+.loader .mono i,.l-sweep{position:absolute;inset:0;background:url(img/loader-logo.webp) center/100% 100% no-repeat}
+.l-man{clip-path:inset(0 0 38% 0);opacity:0;filter:blur(12px) brightness(.2);transform:scale(1.06) translateY(10px);animation:lMan 1.2s .1s var(--ease) forwards}
+.l-txt{clip-path:inset(62% 100% 16% 0);animation:lTxt 1s .85s cubic-bezier(.65,0,.25,1) forwards}
+.l-orn{clip-path:inset(84% 0 0 0);transform:scaleX(0);animation:lOrn 1s 1.5s var(--ease) forwards}
+.l-edge{position:absolute;top:60%;height:26%;width:9%;left:0;transform:translateX(-50%);background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,240,200,.9),rgba(255,190,90,.35) 45%,transparent 75%);filter:blur(5px);mix-blend-mode:screen;opacity:0;animation:lEdge 1s .85s cubic-bezier(.65,0,.25,1) forwards}
+.l-sweep{background:none;-webkit-mask:url(img/loader-logo.webp) center/100% 100% no-repeat;mask:url(img/loader-logo.webp) center/100% 100% no-repeat;overflow:hidden}
+.l-sweep::after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 42%,rgba(255,250,230,.95) 50%,transparent 58%);transform:translateX(-120%);animation:sweep 1.3s 1.75s var(--ease) forwards;mix-blend-mode:overlay}
+.l-eye{position:absolute;left:55.4%;top:41.6%;width:20%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);border-radius:50%;background:radial-gradient(circle,rgba(255,246,210,1) 0,rgba(255,190,80,.75) 14%,rgba(255,150,40,.25) 38%,transparent 66%);mix-blend-mode:screen;opacity:0;animation:lEye .7s .75s ease-out forwards,lPulse 1.8s 1.45s ease-in-out infinite}
+.l-fl{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);opacity:0;mix-blend-mode:screen;animation:lFl 1s var(--d) ease-out forwards}
+.l-fl::before,.l-fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,#fff6d8,transparent)}
+.l-fl::after{transform:rotate(90deg)}
+.l-fl b{position:absolute;inset:35%;border-radius:50%;background:radial-gradient(circle,#fff,rgba(255,200,110,.6) 40%,transparent 70%)}
+@keyframes lMan{to{opacity:1;filter:none;transform:none}}
+@keyframes lTxt{to{clip-path:inset(62% 0 16% 0)}}
+@keyframes lOrn{to{transform:none}}
+@keyframes lEdge{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes lEye{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}45%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}100%{opacity:.85;transform:translate(-50%,-50%) scale(1)}}
+@keyframes lPulse{50%{opacity:.5;transform:translate(-50%,-50%) scale(.85)}}
+@keyframes lFl{0%{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(0)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(20deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(70deg)}}
 .loader small{position:absolute;bottom:14vh;left:0;right:0;text-align:center;font:500 14px/1 var(--serif);letter-spacing:.6em;color:var(--g3);opacity:0;animation:mIn 1s .8s forwards}
 @keyframes mIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @keyframes sweep{to{transform:translateX(120%)}}
@@ -522,7 +539,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#fbe3a5"/><stop offset=".5" stop-color="#e2b45e"/><stop offset="1" stop-color="#a8772e"/></linearGradient></defs></svg>
 
-<div class="loader" id="loader" aria-hidden="true"><div class="mono"></div></div>
+<div class="loader" id="loader" aria-hidden="true"><div class="mono"><i class="l-man"></i><i class="l-txt"></i><i class="l-orn"></i><span class="l-edge"></span><span class="l-sweep"></span><span class="l-eye"></span><span class="l-fl" style="left:42.3%;top:5.4%;--d:1s"><b></b></span><span class="l-fl" style="left:11%;top:65%;--d:1.75s"><b></b></span><span class="l-fl" style="left:89%;top:77%;--d:1.95s"><b></b></span><span class="l-fl" style="left:49.1%;top:89%;--d:2.15s"><b></b></span></div></div>
 
 <header class="top" id="top">
   <div class="wrap">
@@ -847,8 +864,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   // загрузка
   const loader = document.getElementById('loader');
   const done = () => { loader.classList.add('out'); document.body.classList.add('ready'); };
-  addEventListener('load', () => setTimeout(done, 1500));
-  setTimeout(done, 4000);
+  const lt0 = performance.now(); // заставка-анимация длится ~2.9 с
+  addEventListener('load', () => setTimeout(done, Math.max(300, 2900 - (performance.now() - lt0))));
+  setTimeout(done, 5200);
 
   // шапка и кнопка WhatsApp
   const top = document.getElementById('top'), fab = document.getElementById('fab');
