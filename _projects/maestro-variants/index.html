@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маэстро — варианты первого экрана</title>
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:600;src:url(fonts/cormorant-garamond-cyrillic-600-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:400;src:url(fonts/manrope-cyrillic-400-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:600;src:url(fonts/manrope-cyrillic-600-normal.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#070504;overflow:hidden;color:#f3e6cf;font-family:Manrope,sans-serif}
+.bg{position:fixed;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 46%,#2c1c0c 0,#0c0806 60%,#060403 100%)}
+canvas,#bgl{position:fixed;left:0;top:9%;width:100%;height:62%}
+#bgl{background-size:100% 100%;filter:blur(5px) brightness(.8)}
+.fx{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 65% at 50% 40%,transparent 50%,rgba(0,0,0,.55) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E")}
+.top{position:fixed;top:4.5%;left:0;right:0;text-align:center}
+.top b{font:600 7.2vw/1 "Cormorant Garamond",serif;letter-spacing:.32em;background:linear-gradient(180deg,#fff1c4,#e7b860 55%,#a8732a);-webkit-background-clip:text;color:transparent}
+.top small{display:block;margin-top:1.6vw;font-size:2.3vw;letter-spacing:.42em;color:#a89277}
+.cap{position:fixed;left:7%;right:7%;bottom:5.5%}
+.cap i{font-style:normal;font:600 2.6vw/1 Manrope;letter-spacing:.3em;color:#e2b45e}
+.cap h1{margin:2.4vw 0 0;font:600 7.6vw/1.02 "Cormorant Garamond",serif;text-transform:uppercase}
+.cap p{margin:2.6vw 0 0;font-size:3.2vw;line-height:1.45;color:#cdbb9f}
+.cap .ln{display:block;width:16vw;height:2px;margin-top:4vw;background:linear-gradient(90deg,#e2b45e,transparent)}
+</style></head><body>
+<div class="bg"></div><div id="bgl"></div><canvas id="c"></canvas><div class="fx"></div>
+<div class="top"><b>МАЭСТРО</b><small>МАСТЕРСКАЯ · АЛМАТЫ</small></div>
+<div class="cap"><i id="num"></i><h1 id="ttl"></h1><p id="txt"></p><span class="ln"></span></div>
+<script type="module" src="scene.js"></script>
+</body></html>
