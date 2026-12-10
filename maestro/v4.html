@@ -533,6 +533,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .pin{height:auto}.stage{position:relative;height:auto;padding:80px 0}.track{overflow-x:auto;transform:none!important}
 }
+@media (max-width:860px) and (max-height:780px){
+  .scene{left:-10vw;width:120vw;height:calc(120vw * .5625)}
+  #hero.scrub h1{font-size:28px}
+  #hero.scrub .hero-p{font-size:14px;margin-top:14px}
+  #hero.scrub .hero-cta{margin-top:20px}
+  #hero.scrub .hero-cta .btn.ghost{display:none}
+}
 </style>
 <meta name="robots" content="noindex">
 <style>
@@ -560,7 +567,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   .scene{left:-24vw;right:auto;width:148vw;top:56px;height:calc(148vw * .5625);-webkit-mask:linear-gradient(transparent 0,#000 8%,#000 80%,transparent 100%);mask:linear-gradient(transparent 0,#000 8%,#000 80%,transparent 100%)}
   #hero.scrub .hero-in{padding-top:0}
   #hero.scrub .chips{display:none}
-  .chap{left:20px;right:20px;width:auto;top:calc(56px + 148vw * .5625 - 70px);bottom:auto;height:60px}
+  .chap{left:20px;right:20px;width:auto;top:70px;bottom:auto;height:60px}
+  .stage::before{content:"";position:absolute;left:0;right:0;top:0;height:170px;background:linear-gradient(rgba(7,5,4,.85),rgba(7,5,4,.35) 60%,transparent);z-index:1;pointer-events:none}
   .chap-i small{font-size:10px}
   .chap-i b{font-size:20px;margin-top:7px}
   .scrub-cue{display:none}
