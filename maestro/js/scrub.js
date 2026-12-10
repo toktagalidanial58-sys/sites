@@ -17,12 +17,13 @@ const frames = new Array(N);
 const order = [];
 [8, 4, 2, 1].forEach(st => { for (let i = 0; i < N; i += st) if (!order.includes(i)) order.push(i); });
 if (!order.includes(N - 1)) order.splice(1, 0, N - 1);
-function loadNext(k) {
+function loadNext(k, tries = 0) {
   if (k >= order.length) return;
-  const i = order[k], im = new Image(); im.decoding = 'async';
-  im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { frames[i] = im; dirty = true; loadNext(k + 3); }); };
-  im.onerror = () => loadNext(k + 3);
-  im.src = SRC(i);
+  const i = order[k], im = new Image();
+  im.onload = () => { frames[i] = im; dirty = true; loadNext(k + 3); };
+  // кадр не загрузился (плохая связь) — пробуем ещё раз, потом идём дальше
+  im.onerror = () => tries < 3 ? setTimeout(() => loadNext(k, tries + 1), 1500 * (tries + 1)) : loadNext(k + 3);
+  im.src = SRC(i) + (tries ? '?r=' + tries : '');
 }
 for (let s = 0; s < 3; s++) loadNext(s);
 const below = i => { for (let j = i; j >= 0; j--) if (frames[j]) return j; return -1; };

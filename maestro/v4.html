@@ -10,6 +10,7 @@
 <meta property="og:description" content="Ремонт часов, украшений и очков, лазерная пайка, ключи. 30 лет опыта, гарантия 1 год.">
 <meta property="og:image" content="img/og.jpg">
 <meta property="og:type" content="website">
+<link rel="preload" as="image" href="seq/f001.webp">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -541,7 +542,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
 .stage::after{content:"";position:absolute;inset:auto 0 0;height:16vh;background:linear-gradient(transparent,var(--bg));pointer-events:none;z-index:1}
 .scene{position:absolute;right:0;top:0;width:68%;height:100%;-webkit-mask:linear-gradient(90deg,transparent 0,#000 28%);mask:linear-gradient(90deg,transparent 0,#000 28%)}
-.scene canvas{width:100%;height:100%;display:block;background:#070504}
+.scene canvas{width:100%;height:100%;display:block;background:#070504 url(seq/f001.webp) center/cover no-repeat}
 .stage .wrap{position:relative;z-index:2}
 .chap{position:absolute;z-index:3;right:6%;bottom:12%;width:min(400px,30vw);height:90px;pointer-events:none}
 .chap-i{position:absolute;inset:auto 0 0 0;opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
