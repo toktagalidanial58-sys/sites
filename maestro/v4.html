@@ -546,11 +546,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <meta name="robots" content="noindex">
 <style>
 .hero-mono{display:none!important}
-#hero.scrub{display:block;height:520vh;min-height:0;padding:0}
+#hero.scrub{display:block;height:300vh;min-height:0;padding:0}
 #hero.scrub::after{display:none}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
 .stage::after{content:"";position:absolute;inset:auto 0 0;height:16vh;background:linear-gradient(transparent,var(--bg));pointer-events:none;z-index:1}
-.scene{position:absolute;right:0;top:0;width:68%;height:100%;-webkit-mask:linear-gradient(90deg,transparent 0,#000 28%);mask:linear-gradient(90deg,transparent 0,#000 28%)}
+.scene{position:absolute;right:0;top:0;width:68%;height:100%}
+.scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#070504 0,rgba(7,5,4,0) 28%)}
+.top.solid{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(7,5,4,.94)!important}
 .scene canvas{width:100%;height:100%;display:block;background:#070504 url(seq/f001.webp) center/cover no-repeat}
 .stage .wrap{position:relative;z-index:2;pointer-events:none}
 .stage .wrap a,.stage .wrap button,.stage .wrap .chip{pointer-events:auto}
@@ -563,7 +565,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .scrub-cue::after{content:"";width:1px;height:40px;background:linear-gradient(var(--g2),transparent);animation:drip 2.2s ease-in-out infinite;transform-origin:top}
 .scrub-cue.off{opacity:0}
 .scene{cursor:pointer}
-.box-play{position:absolute;z-index:3;right:6%;bottom:calc(12% + 112px);display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px 0 8px;border-radius:999px;border:1px solid rgba(226,180,94,.55);background:rgba(10,7,5,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff1cf;font:600 13px/1 var(--sans);letter-spacing:.04em;cursor:pointer;transition:opacity .5s,transform .5s var(--ease)}
+.box-play{position:absolute;z-index:3;right:6%;bottom:calc(12% + 112px);display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px 0 8px;border-radius:999px;border:1px solid rgba(226,180,94,.55);background:rgba(10,7,5,.82);color:#fff1cf;font:600 13px/1 var(--sans);letter-spacing:.04em;cursor:pointer;transition:opacity .5s,transform .5s var(--ease)}
 .box-play i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#fff2c6,#f4cf78 35%,#d29a3e 75%,#e9bd62);box-shadow:0 0 18px rgba(240,190,90,.6)}
 .box-play svg{width:13px;height:13px;fill:#2a1803}
 .box-play .r{display:none}
@@ -575,10 +577,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 #hero.done .btn.main{animation:ctaGlow 1.8s ease-in-out infinite}
 @keyframes ctaGlow{50%{box-shadow:0 0 0 5px rgba(226,180,94,.16),0 0 36px 4px rgba(240,190,90,.5)}}
 @media (max-width:860px){
-  #hero.scrub{height:470vh}
+  #hero.scrub{height:250vh}
   .stage{align-items:flex-end;padding-bottom:26px}
   .scene canvas{background-image:url(seq-m/f001.webp)}
-  .scene{left:-24vw;right:auto;width:148vw;top:56px;height:calc(148vw * .5625);-webkit-mask:linear-gradient(transparent 0,#000 8%,#000 80%,transparent 100%);mask:linear-gradient(transparent 0,#000 8%,#000 80%,transparent 100%)}
+  .scene{left:-24vw;right:auto;width:148vw;top:56px;height:calc(148vw * .5625)}
+  .scene::after{background:linear-gradient(#070504 0,rgba(7,5,4,0) 9%,rgba(7,5,4,0) 78%,#070504 100%)}
   #hero.scrub .hero-in{padding-top:0}
   #hero.scrub .chips{display:none}
   .chap{left:20px;right:20px;width:auto;top:70px;bottom:auto;height:60px}

@@ -40,7 +40,7 @@ const above = i => { for (let j = i; j < N; j++) if (frames[j]) return j; return
 
 /* ---------- размеры ---------- */
 function size() {
-  const dpr = Math.min(devicePixelRatio || 1, 2), r = scene.getBoundingClientRect();
+  const dpr = Math.min(devicePixelRatio || 1, innerWidth < 860 ? 1.5 : 2), r = scene.getBoundingClientRect();
   cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
   ctx.imageSmoothingQuality = 'high'; dirty = true;
 }
