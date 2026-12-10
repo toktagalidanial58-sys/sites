@@ -10,8 +10,7 @@
 <meta property="og:description" content="Ремонт часов, украшений и очков, лазерная пайка, ключи. 30 лет опыта, гарантия 1 год.">
 <meta property="og:image" content="img/og.jpg">
 <meta property="og:type" content="website">
-<link rel="preload" as="image" href="seq/f001.webp" media="(min-width:860px)">
-<link rel="preload" as="image" href="seq-m/f001.webp" media="(max-width:859px)">
+<link rel="preload" as="image" href="seq-m/f001.webp">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -317,7 +316,7 @@ h1 em{font-style:italic}
 /* ---------- шедевр: горизонтальная галерея ---------- */
 .master{background:#050302}
 .pin{height:400vh}
-.stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.stage{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:center}
 .track{display:flex;gap:28px;padding-left:max(20px,calc((100vw - 1240px)/2));will-change:transform;align-items:center}
 .intro-card{flex:none;width:min(520px,86vw);padding-right:30px}
 .big8{font:500 clamp(130px,17vw,240px)/.8 var(--serif);display:flex;align-items:baseline;gap:14px;margin-top:10px}
@@ -546,14 +545,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <meta name="robots" content="noindex">
 <style>
 .hero-mono{display:none!important}
-#hero.scrub{display:block;height:300vh;min-height:0;padding:0}
+#hero.scrub{display:block;height:auto;min-height:0;padding:0}
 #hero.scrub::after{display:none}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
 .stage::after{content:"";position:absolute;inset:auto 0 0;height:16vh;background:linear-gradient(transparent,var(--bg));pointer-events:none;z-index:1}
 .scene{position:absolute;right:0;top:0;width:68%;height:100%}
 .scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#070504 0,rgba(7,5,4,0) 28%)}
 .top.solid{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(7,5,4,.94)!important}
-.scene canvas{width:100%;height:100%;display:block;background:#070504 url(seq/f001.webp) center/cover no-repeat}
+.scene video{width:100%;height:100%;display:block;object-fit:cover;background:#070504}
 .stage .wrap{position:relative;z-index:2;pointer-events:none}
 .stage .wrap a,.stage .wrap button,.stage .wrap .chip{pointer-events:auto}
 .chap{position:absolute;z-index:3;right:6%;bottom:12%;width:min(400px,30vw);height:90px;pointer-events:none}
@@ -577,9 +576,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 #hero.done .btn.main{animation:ctaGlow 1.8s ease-in-out infinite}
 @keyframes ctaGlow{50%{box-shadow:0 0 0 5px rgba(226,180,94,.16),0 0 36px 4px rgba(240,190,90,.5)}}
 @media (max-width:860px){
-  #hero.scrub{height:250vh}
   .stage{align-items:flex-end;padding-bottom:26px}
-  .scene canvas{background-image:url(seq-m/f001.webp)}
   .scene{left:-24vw;right:auto;width:148vw;top:56px;height:calc(148vw * .5625)}
   .scene::after{background:linear-gradient(#070504 0,rgba(7,5,4,0) 9%,rgba(7,5,4,0) 78%,#070504 100%)}
   #hero.scrub .hero-in{padding-top:0}
@@ -624,7 +621,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <main>
 <section id="hero" class="scrub">
   <div class="stage">
-    <div class="scene"><canvas id="seq" aria-label="Шкатулка мастера открывается"></canvas></div>
+    <div class="scene"><video id="boxV" muted playsinline webkit-playsinline preload="auto" poster="seq-m/f001.webp" aria-label="Шкатулка мастера открывается"></video></div>
     <div class="wrap">
     <div class="hero-in">
       <img class="hero-logo" src="img/logo.webp" alt="Маэстро" width="1800" height="710">
@@ -649,7 +646,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <div class="chap-i" data-a="106" data-b="999"><small>Гарантия 1 год</small><b>Вещь снова как новая</b></div>
     </div>
     <button class="box-play" id="boxPlay" type="button"><i><svg class="p" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><svg class="r" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 8 8h-2.5A5.5 5.5 0 1 1 12 6.5V9l4-3.5L12 2z"/></svg></i><span class="t1">Открыть шкатулку</span><span class="t2">Смотреть ещё раз</span></button>
-    <div class="scrub-cue" id="scrubCue" aria-hidden="true">листайте</div>
   </div>
 </section>
 
@@ -1114,7 +1110,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   });
 })();
 </script>
-<script src="js/scrub.js?v=20261210-2012" defer></script>
+<script src="js/box.js?v=20261210-2022" defer></script>
 <script type="module" src="js/showcase.js"></script>
 </body>
 </html>
