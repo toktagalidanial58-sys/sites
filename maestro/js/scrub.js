@@ -86,10 +86,16 @@ function playBox() {
   wake();
 }
 scene.addEventListener('click', playBox);
+/* показ отменяется только настоящей прокруткой пальцем/колёсиком — не сдвигом страницы от панели Safari */
+function stopPlay() { if (mode !== 'scroll') { mode = 'scroll'; hero.classList.remove('playing', 'ended'); } }
+let ty0 = 0;
+addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchmove', e => { if (Math.abs(e.touches[0].clientY - ty0) > 14) stopPlay(); }, { passive: true });
+addEventListener('wheel', e => { if (Math.abs(e.deltaY) > 4) stopPlay(); }, { passive: true });
+addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) stopPlay(); });
 if (btn) btn.addEventListener('click', e => { e.stopPropagation(); playBox(); });
 function loop(now) {
   const t = (now - t0) / 1000, p = progress();
-  if (mode !== 'scroll' && Math.abs(scrollY - lastScrollY) > 40) { mode = 'scroll'; hero.classList.remove('playing', 'ended'); }
   let target, ease = .07;
   if (mode === 'auto') {
     const k = Math.min(1, (now - autoT0) / 1000 / (PLAY_S * (1 - autoFrom / (N - 1))));
