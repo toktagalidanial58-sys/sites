@@ -17,13 +17,13 @@ try {
 renderer.setPixelRatio(Math.min(devicePixelRatio, mobile() ? 1.7 : 2));
 renderer.setSize(innerWidth, innerHeight, false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1.4;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
-scene.environmentIntensity = .85;
+scene.environmentIntensity = 1.25;
 
 const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, .1, 100);
 
@@ -38,12 +38,12 @@ const ruby = new THREE.MeshPhysicalMaterial({ color: 0x8a0a1c, metalness: .2, ro
 function plateTex() {
   const c = document.createElement('canvas'); c.width = c.height = 1024;
   const g = c.getContext('2d');
-  g.fillStyle = '#1c150e'; g.fillRect(0, 0, 1024, 1024);
+  g.fillStyle = '#2e1d0e'; g.fillRect(0, 0, 1024, 1024);
   // женевские волны: широкие мягкие полосы под углом
   g.save(); g.translate(512, 512); g.rotate(-.5); g.translate(-900, -900);
   for (let i = 0; i < 36; i++) {
     const gr = g.createLinearGradient(0, i * 50, 0, i * 50 + 50);
-    gr.addColorStop(0, 'rgba(255,225,170,.02)'); gr.addColorStop(.55, 'rgba(255,230,185,.13)'); gr.addColorStop(1, 'rgba(0,0,0,.10)');
+    gr.addColorStop(0, 'rgba(255,225,170,.02)'); gr.addColorStop(.55, 'rgba(255,230,185,.22)'); gr.addColorStop(1, 'rgba(0,0,0,.10)');
     g.fillStyle = gr; g.fillRect(0, i * 50, 1800, 50);
   }
   g.restore();
@@ -54,7 +54,7 @@ function plateTex() {
   }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
-const plateMat = new THREE.MeshPhysicalMaterial({ map: plateTex(), color: 0xb08a55, metalness: 1, roughness: .34, clearcoat: .4 });
+const plateMat = new THREE.MeshPhysicalMaterial({ map: plateTex(), color: 0xb98a52, metalness: 1, roughness: .34, clearcoat: .4 });
 
 /* ---------- генератор колёс ---------- */
 function gearShape(R, teeth, { tooth = .09, spokes = 5, hub = .22, rim = .16, escape = false } = {}) {
@@ -290,10 +290,32 @@ let zapT = -1, nextZap = 3.2;
 const tmpV = new THREE.Vector3(), beamFrom = new THREE.Vector3();
 
 /* ---------- свет ---------- */
-const key = new THREE.DirectionalLight(0xfff1d6, 2.2); key.position.set(4, 6, 8); scene.add(key);
+const key = new THREE.DirectionalLight(0xfff1d6, 3.2); key.position.set(4, 6, 8); scene.add(key);
 const rim = new THREE.PointLight(0xffb35a, 30, 20, 2); rim.position.set(-5, 3, 3); scene.add(rim);
 const low = new THREE.PointLight(0xff7a2a, 14, 14, 2); low.position.set(3, -4, 2.5); scene.add(low);
-scene.add(new THREE.AmbientLight(0x2a1c10, .6));
+scene.add(new THREE.AmbientLight(0x3a2814, .9));
+const front = new THREE.PointLight(0xfff4e0, 8, 18, 2); front.position.set(0, 1, 9); scene.add(front);
+
+/* ---------- сияние за механизмом: мягкий ореол и лучи ---------- */
+function haloTex() {
+  const c = document.createElement('canvas'); c.width = c.height = 1024;
+  const g = c.getContext('2d'); g.translate(512, 512);
+  g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 28; i++) {
+    g.save(); g.rotate(i / 28 * Math.PI * 2 + (i % 2) * .05);
+    const len = i % 2 ? 380 : 500, w = i % 2 ? .035 : .055;
+    const gr = g.createLinearGradient(0, 0, 0, -len);
+    gr.addColorStop(0, 'rgba(255,214,140,.55)'); gr.addColorStop(.5, 'rgba(255,190,100,.16)'); gr.addColorStop(1, 'rgba(255,190,100,0)');
+    g.fillStyle = gr; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.tan(w) * len, -len); g.lineTo(-Math.tan(w) * len, -len); g.closePath(); g.fill();
+    g.restore();
+  }
+  const r = g.createRadialGradient(0, 0, 0, 0, 0, 512);
+  r.addColorStop(0, 'rgba(255,226,160,.95)'); r.addColorStop(.28, 'rgba(255,190,95,.55)'); r.addColorStop(.6, 'rgba(220,140,50,.16)'); r.addColorStop(1, 'rgba(200,120,40,0)');
+  g.fillStyle = r; g.fillRect(-512, -512, 1024, 1024);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const haloMat = new THREE.MeshBasicMaterial({ map: haloTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, opacity: 0 });
+const halo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), haloMat); halo.renderOrder = -1; scene.add(halo);
 
 /* ---------- искры-пылинки золота ---------- */
 const N = mobile() ? 160 : 360;
@@ -301,7 +323,7 @@ const pg = new THREE.BufferGeometry(), pp = new Float32Array(N * 3), ps = new Fl
 for (let i = 0; i < N; i++) { pp[i * 3] = (Math.random() - .5) * 14; pp[i * 3 + 1] = (Math.random() - .5) * 10; pp[i * 3 + 2] = (Math.random() - .5) * 6; ps[i] = Math.random(); }
 pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
 const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,230,170,1)'); r.addColorStop(.3, 'rgba(255,200,110,.5)'); r.addColorStop(1, 'rgba(255,200,110,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
-const dust = new THREE.Points(pg, new THREE.PointsMaterial({ size: .07, map: dot, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending }));
+const dust = new THREE.Points(pg, new THREE.PointsMaterial({ size: .1, map: dot, transparent: true, opacity: .9, depthWrite: false, blending: THREE.AdditiveBlending }));
 scene.add(dust);
 
 /* ---------- компоновка и прокрутка ---------- */
@@ -370,7 +392,11 @@ function frame() {
     (m ? 0 : -.42) - prog * .35 + pointer.x * .35 + (1 - ie) * .8,
     (1 - ie) * -.6 + (reduce ? 0 : Math.sin(t * .2) * .03)
   );
-  const sc = m ? .4 : .58; mech.scale.setScalar(sc * (.85 + ie * .15));
+  const sc = m ? .47 : .6; mech.scale.setScalar(sc * (.85 + ie * .15));
+  halo.position.set(mech.position.x, mech.position.y, -3);
+  halo.scale.setScalar((m ? 7.2 : 9.5) * (.7 + ie * .3) * (1 + (reduce ? 0 : Math.sin(t * .9) * .04)));
+  halo.rotation.z = reduce ? 0 : t * .05;
+  haloMat.opacity = ie * (.85 + (reduce ? 0 : Math.sin(t * 1.3) * .1)) * (1 - prog * .6);
   camera.position.set(0, 0, 13 + prog * 1.5);
   camera.lookAt(0, 0, 0);
 

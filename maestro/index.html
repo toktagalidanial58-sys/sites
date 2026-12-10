@@ -126,7 +126,10 @@ section{position:relative;scroll-margin-top:70px}
 #hero::after{content:"";position:absolute;inset:auto 0 0;height:30vh;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .hero-in{position:relative;z-index:2;max-width:610px}
 .hero-logo{width:min(100%,460px);height:auto;margin:0 0 6px -12px;opacity:0;transform:translateY(16px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
-h1{font:500 clamp(40px,5.2vw,76px)/1.02 var(--serif);letter-spacing:-.01em}
+h1{font:600 clamp(34px,4.6vw,68px)/1.02 var(--serif);letter-spacing:.02em;text-transform:uppercase}
+h1 .shine{font-style:normal;background:linear-gradient(100deg,#b07a2c 0%,#f3cf7a 25%,#fff4d2 40%,#f3cf7a 55%,#b07a2c 80%,#f3cf7a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#f3cf7a;animation:shine 5s linear infinite;filter:drop-shadow(0 0 18px rgba(240,190,90,.35))}
+@keyframes shine{to{background-position:-250% 0}}
+@media (prefers-reduced-motion:reduce){h1 .shine{animation:none}}
 h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 h1 .ln span{display:block;transform:translateY(105%);transition:transform 1.2s var(--ease)}
 h1 em{font-style:italic}
@@ -548,7 +551,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <div class="wrap">
     <div class="hero-in">
       <img class="hero-logo" src="img/logo.webp" alt="Маэстро" width="1800" height="710">
-      <h1><span class="ln"><span>Вернём вашим вещам</span></span><span class="ln"><span><em class="gold">вторую жизнь</em></span></span></h1>
+      <h1><span class="ln"><span>Вернём вашим вещам</span></span><span class="ln"><span><em class="shine">вторую жизнь</em></span></span></h1>
       <p class="hero-p fade">Ремонт часов, очков, золота и серебра, лазерная пайка, ключи и домофонные ключи, батарейки, заточка. 30 лет опыта, и цену мастер называет сразу, до начала работы.</p>
       <div class="hero-cta fade">
         <a class="btn main js-wa" href="#contact" data-msg="Здравствуйте! Хочу узнать стоимость ремонта."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>Узнать цену в WhatsApp</a>
