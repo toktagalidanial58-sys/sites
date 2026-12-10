@@ -11,7 +11,7 @@ let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
 catch (e) { document.documentElement.classList.add('no-gl'); throw e; }
 const mobile = matchMedia('(max-width: 820px)').matches;
-renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.75 : 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -137,7 +137,7 @@ window.talyatEngrave = (text) => {
 };
 
 /* ---------- искры пайки ---------- */
-const N = mobile ? 70 : 140;
+const N = mobile ? 50 : 140;
 const sGeo = new THREE.BufferGeometry();
 const sPos = new Float32Array(N * 3), sVel = new Float32Array(N * 3), sLife = new Float32Array(N), sSize = new Float32Array(N);
 sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
@@ -163,7 +163,7 @@ function emit(i) {
 for (let i = 0; i < N; i++) sLife[i] = 0;
 
 /* ---------- золотая пыль ---------- */
-const D = mobile ? 160 : 320;
+const D = mobile ? 90 : 320;
 const dGeo = new THREE.BufferGeometry(), dPos = new Float32Array(D * 3), dSeed = new Float32Array(D);
 for (let i = 0; i < D; i++) { dPos[i * 3] = (Math.random() - .5) * 12; dPos[i * 3 + 1] = (Math.random() - .5) * 8; dPos[i * 3 + 2] = -1 - Math.random() * 6; dSeed[i] = Math.random() * 100; }
 dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3)); dGeo.setAttribute('seed', new THREE.BufferAttribute(dSeed, 1));
@@ -197,7 +197,7 @@ addEventListener('pointermove', e => {
   if (drag) { const ns = drag.s + (e.clientX - drag.x) * .01; spinV = ns - spin; spin = ns; }
 });
 let scrollK = 0;
-addEventListener('scroll', () => { scrollK = Math.min(1, scrollY / innerHeight); }, { passive: true });
+addEventListener('scroll', () => { scrollK = innerWidth > 820 ? Math.min(1, Math.max(0, scrollY) / innerHeight) : 0; }, { passive: true });
 
 let visible = true;
 new IntersectionObserver(([en]) => visible = en.isIntersecting).observe(canvas);
@@ -206,7 +206,7 @@ const clock = new THREE.Clock(); let t = 0, nextBurst = 1.2, intro = 0;
 const tmp = new THREE.Vector3();
 function frame() {
   requestAnimationFrame(frame);
-  if (!visible) return;
+  if (!visible || document.hidden) return;
   const dt = Math.min(clock.getDelta(), .05); t += dt;
   intro = Math.min(1, intro + dt * .5);
   const ei = 1 - Math.pow(1 - intro, 3);
