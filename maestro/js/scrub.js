@@ -4,7 +4,9 @@
    Между соседними кадрами — плавное смешивание, поэтому движение мягкое без рывков.
    Всё лёгкое: один холст, без тяжёлых фильтров. */
 
-const N = 144, SRC = i => `seq/f${String(i + 1).padStart(3, '0')}.webp`;
+// на телефоне — облегчённые кадры: меньше памяти, видео ниже на странице не тормозит
+const DIR = innerWidth < 860 ? 'seq-m' : 'seq';
+const N = 144, SRC = i => `${DIR}/f${String(i + 1).padStart(3, '0')}.webp`;
 const hero = document.getElementById('hero');
 const scene = hero.querySelector('.scene');
 const cv = document.getElementById('seq'), ctx = cv.getContext('2d', { alpha: false });
@@ -18,14 +20,21 @@ const order = [];
 [8, 4, 2, 1].forEach(st => { for (let i = 0; i < N; i += st) if (!order.includes(i)) order.push(i); });
 if (!order.includes(N - 1)) order.splice(1, 0, N - 1);
 function loadNext(k, tries = 0) {
-  if (k >= order.length) return;
-  const i = order[k], im = new Image();
-  im.onload = () => { frames[i] = im; dirty = true; loadNext(k + 3); };
+  if (k >= order.length || released) return;
+  const i = order[k];
+  if (frames[i]) return loadNext(k + 3);
+  const im = new Image();
+  im.onload = () => { if (!released) frames[i] = im; dirty = true; loadNext(k + 3); };
   // кадр не загрузился (плохая связь) — пробуем ещё раз, потом идём дальше
   im.onerror = () => tries < 3 ? setTimeout(() => loadNext(k, tries + 1), 1500 * (tries + 1)) : loadNext(k + 3);
   im.src = SRC(i) + (tries ? '?r=' + tries : '');
 }
-for (let s = 0; s < 3; s++) loadNext(s);
+let loading = false, released = false;
+function startLoad() { if (loading) return; loading = true; for (let s = 0; s < 3; s++) loadNext(s); }
+startLoad();
+// ушли ниже первого экрана — освобождаем память (оставляем каждый 8-й кадр), вернулись — догружаем
+function release() { if (released) return; released = true; for (let i = 0; i < N; i++) if (i % 8 && i !== N - 1) frames[i] = undefined; }
+function restore() { if (!released) return; released = false; loading = false; startLoad(); }
 const below = i => { for (let j = i; j >= 0; j--) if (frames[j]) return j; return -1; };
 const above = i => { for (let j = i; j < N; j++) if (frames[j]) return j; return -1; };
 
@@ -77,7 +86,11 @@ function loop(now) {
   hero.classList.toggle('done', p > .92);
   if (running && hero.getBoundingClientRect().bottom > 0) requestAnimationFrame(loop); else parked = true;
 }
-const wake = () => { if (parked && running && hero.getBoundingClientRect().bottom > 0) { parked = false; requestAnimationFrame(loop); } };
+const wake = () => {
+  const b = hero.getBoundingClientRect().bottom;
+  if (b < -innerHeight * 1.5) release(); else if (b > -innerHeight * .5) restore();
+  if (parked && running && b > 0) { parked = false; requestAnimationFrame(loop); }
+};
 addEventListener('scroll', wake, { passive: true });
 document.addEventListener('visibilitychange', () => { running = !document.hidden; wake(); });
 

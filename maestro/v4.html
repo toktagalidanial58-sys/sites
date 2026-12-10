@@ -10,7 +10,8 @@
 <meta property="og:description" content="Ремонт часов, украшений и очков, лазерная пайка, ключи. 30 лет опыта, гарантия 1 год.">
 <meta property="og:image" content="img/og.jpg">
 <meta property="og:type" content="website">
-<link rel="preload" as="image" href="seq/f001.webp">
+<link rel="preload" as="image" href="seq/f001.webp" media="(min-width:860px)">
+<link rel="preload" as="image" href="seq-m/f001.webp" media="(max-width:859px)">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -564,6 +565,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 @media (max-width:860px){
   #hero.scrub{height:260vh}
   .stage{align-items:flex-end;padding-bottom:26px}
+  .scene canvas{background-image:url(seq-m/f001.webp)}
   .scene{left:-24vw;right:auto;width:148vw;top:56px;height:calc(148vw * .5625);-webkit-mask:linear-gradient(transparent 0,#000 8%,#000 80%,transparent 100%);mask:linear-gradient(transparent 0,#000 8%,#000 80%,transparent 100%)}
   #hero.scrub .hero-in{padding-top:0}
   #hero.scrub .chips{display:none}
