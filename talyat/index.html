@@ -29,7 +29,7 @@
 :root{--bg:#0a0705;--bg2:#120c08;--ink:#f3ece0;--mute:#b4a68f;--dim:#7c6f5c;--line:rgba(233,182,92,.16);--g1:#fff0c4;--g2:#e9b65c;--g3:#9b6a26;--ember:#ff7a24;
 --serif:"Cormorant Garamond",Georgia,serif;--sans:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
 body{overscroll-behavior-y:none;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
 ::selection{background:var(--g2);color:#1a1008}
@@ -282,20 +282,6 @@ h2 em{font-style:italic}
 .shop-ph b{font:500 24px/1.1 var(--serif);display:block}.shop-ph span{color:var(--mute);font-size:13.5px}
 .shop-ph{min-height:560px}
 @media(max-width:820px){.place{grid-template-columns:1fr;gap:26px}.shop-ph{min-height:0;aspect-ratio:3/4}}
-
-/* ---------- телефон: всё лёгкое, без перехвата прокрутки ---------- */
-@media(max-width:820px){
- body::after{display:none}
- header.sc,.chip,.eng div,.mapcard,.shop-ph figcaption,.lb{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
- header.sc{background:rgba(10,7,5,.96)}
- .vit{height:auto!important}
- .vit-sticky{position:relative;height:auto;overflow:visible;perspective:none;padding:10px 0 0}
- .vit-track{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;transform:none!important;padding-bottom:16px;scrollbar-width:none}
- .vit-track::-webkit-scrollbar{display:none}
- .vc{scroll-snap-align:center;transform:none!important}
- .vc img{transform:none!important}
- .vit-hint{order:-1;margin:0 auto 12px}
-}
 /* ---------- почему ---------- */
 .why{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:26px;overflow:hidden;margin-top:60px}
 .wi{background:var(--bg);padding:34px 28px;min-height:240px;display:flex;flex-direction:column}
@@ -486,7 +472,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;color:var(--dim);fo
       <figure class="vc"><div class="im"><img src="img/filigran.webp" alt="Кольцо с филигранью" loading="lazy" decoding="async"></div><figcaption><i>11</i><b>Кольцо с филигранью</b></figcaption></figure>
       <figure class="vc"><div class="im"><img src="img/monety.webp" alt="Золотые серьги" loading="lazy" decoding="async"></div><figcaption><i>12</i><b>Золотые серьги</b></figcaption></figure>
     </div>
-    <div class="vit-bar"><i id="vitP"></i></div><div class="vit-hint" id="vitH">Листайте вниз — витрина едет</div>
+    <div class="vit-bar"><i id="vitP"></i></div><div class="vit-hint">Листайте вниз — витрина едет</div>
 </div></div>
 <div class="wrap">
   <div class="open-all rv"><button class="btn ghost" id="openAll" type="button">Смотреть все 48 работ</button></div>
@@ -665,7 +651,6 @@ const now=new Date(Date.now()+(new Date().getTimezoneOffset()+300)*6e4),d=now.ge
 const isOpen=d!==0&&h>=10&&h<19,o=document.getElementById('open');o.classList.toggle('yes',isOpen);
 o.querySelector('span').textContent=isOpen?'Сейчас открыто до 19:00':(d===6&&h>=19||d===0?'Сейчас закрыто · откроемся в понедельник в 10:00':'Сейчас закрыто · откроемся в 10:00');
 
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t||a.classList.contains('js-wa'))return;e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+scrollY-60,behavior:'smooth'})}));
 // загрузка
 const done=()=>{document.getElementById('ld').classList.add('out');document.documentElement.classList.add('ready');document.body.classList.add('ready')};
 addEventListener('load',()=>setTimeout(done,1500));setTimeout(done,4500);
@@ -711,16 +696,14 @@ engF.addEventListener('submit',e=>{e.preventDefault();engI.blur();const v=engI.v
 const csv=document.getElementById('chainSvg');let links=[];
 const buildChain=()=>{const h=ch.offsetHeight;const n=Math.floor(h/22);let out='';for(let i=0;i<n;i++){const y=i*22+11;out+=i%2?`<rect class="l" x="8.5" y="${y-12}" width="3" height="24" rx="1.5"/>`:`<ellipse class="l" cx="10" cy="${y}" rx="6.5" ry="12.5"/>`}csv.setAttribute('viewBox',`0 0 20 ${h}`);csv.innerHTML=out;links=[...csv.querySelectorAll('.l')];links.forEach(l=>{const L=l.getTotalLength?l.getTotalLength():80;l.style.strokeDasharray=L;l.style.strokeDashoffset=L;l.dataset.L=L})};
 const updChain=()=>{const r=ch.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.8-r.top)/r.height));links.forEach((l,i)=>{l.style.strokeDashoffset=(i/links.length<p)?0:l.dataset.L})};
-buildChain();let cw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==cw){cw=innerWidth;buildChain();updChain()}});addEventListener('scroll',updChain,{passive:true});updChain();
+buildChain();addEventListener('resize',()=>{buildChain();updChain()});addEventListener('scroll',updChain,{passive:true});updChain();
 
 // витрина: вертикальный скролл -> горизонтальная лента
 const vit=document.getElementById('vit'),vt=document.getElementById('vitT'),vp=document.getElementById('vitP'),vcs=[...vt.children];
-const PC=()=>innerWidth>820;
-if(!PC())document.getElementById('vitH').textContent='Листайте вбок →';
-const sizeVit=()=>{if(!PC()){vit.style.height='';return}vit.style.height=(vt.scrollWidth-innerWidth+innerHeight)+'px'};
-const updVit=()=>{if(!PC()){vp.style.width=(vt.scrollLeft/Math.max(1,vt.scrollWidth-vt.clientWidth)*100)+'%';return}const r=vit.getBoundingClientRect(),max=vt.scrollWidth-innerWidth,p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));vt.style.transform=`translate3d(${-max*p}px,0,0)`;vp.style.width=p*100+'%';
+const sizeVit=()=>{vit.style.height=(vt.scrollWidth-innerWidth+innerHeight)+'px'};
+const updVit=()=>{const r=vit.getBoundingClientRect(),max=vt.scrollWidth-innerWidth,p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));vt.style.transform=`translate3d(${-max*p}px,0,0)`;vp.style.width=p*100+'%';
  const c=innerWidth/2;vcs.forEach(v=>{const b=v.getBoundingClientRect(),d=(b.left+b.width/2-c)/innerWidth;v.style.transform=`rotateY(${Math.max(-35,Math.min(35,d*-28))}deg) scale(${1-Math.min(.18,Math.abs(d)*.18)})`;v.querySelector('img').style.transform=`scale(1.12) translateX(${d*-30}px)`;v.querySelector('.im').style.setProperty('--sh',`${(d*-240)}%`)})};
-sizeVit();let vw=innerWidth;addEventListener('resize',()=>{if(PC()||innerWidth!==vw){vw=innerWidth;sizeVit();updVit()}});vt.addEventListener('scroll',updVit,{passive:true});addEventListener('scroll',updVit,{passive:true});addEventListener('load',()=>{sizeVit();updVit()});updVit();
+sizeVit();addEventListener('resize',()=>{sizeVit();updVit()});addEventListener('scroll',updVit,{passive:true});addEventListener('load',()=>{sizeVit();updVit()});updVit();
 vcs.forEach((v,i)=>v.addEventListener('click',()=>{const im=v.querySelector('img');li.src=im.src;lc.textContent=v.querySelector('b').textContent;lb.hidden=false;document.body.style.overflow='hidden';cur=-1}));
 
 // все работы
@@ -752,6 +735,6 @@ const mw=document.getElementById('mapW'),mf=document.getElementById('mapF');new 
 document.querySelectorAll('.sc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
 })();
 </script>
-<script type="module" src="js/ring.js?v=8"></script>
+<script type="module" src="js/ring.js?v=7"></script>
 </body>
 </html>
