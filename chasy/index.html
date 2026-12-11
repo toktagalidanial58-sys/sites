@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ремонт часов в Алматы — часовая мастерская</title>
+<meta name="description" content="Ремонт механических и кварцевых часов в Алматы. Замена батарейки при вас, чистка механизма, стекло, браслет. Цену мастер называет до ремонта.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0806">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-500-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/cormorant-garamond-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(fonts/manrope-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(fonts/manrope-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--bg:#0b0806;--bg2:#120d09;--card:#17110c;--line:rgba(226,180,94,.16);--tx:#f3ead9;--mu:#a8987f;--g1:#fbe3a5;--g2:#e2b45e;--g3:#a8772e;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.serif,h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05}
+.gold{background:linear-gradient(100deg,var(--g1),var(--g2) 45%,var(--g3) 80%,var(--g1));-webkit-background-clip:text;background-clip:text;color:transparent}
+em{font-style:italic}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--g2);margin-bottom:18px}
+h2{font-size:clamp(38px,5.4vw,68px);margin-bottom:22px}
+.lead{color:var(--mu);font-size:18px;max-width:560px}
+.btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .3s,box-shadow .3s;cursor:pointer;border:0}
+.btn svg{width:20px;height:20px}
+.btn.main{background:linear-gradient(100deg,var(--g1),var(--g2) 50%,var(--g3));color:#1a1006;box-shadow:0 10px 40px -10px rgba(226,180,94,.55)}
+.btn.main:hover{transform:translateY(-2px);box-shadow:0 18px 50px -12px rgba(226,180,94,.75)}
+.btn.ghost{border:1px solid var(--line);color:var(--tx);background:rgba(255,255,255,.02)}
+.btn.sm{min-height:42px;padding:0 20px;font-size:14px}
+
+/* загрузка */
+.loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+.loader.out{opacity:0;visibility:hidden}
+.ld{width:120px;height:120px;position:relative}
+.ld svg{width:100%;height:100%}
+.ld .tk{stroke:var(--g2);stroke-width:2;opacity:.35}
+.ld .arc{fill:none;stroke:url(#lg);stroke-width:2;stroke-dasharray:340;stroke-dashoffset:340;animation:arc 1.8s cubic-bezier(.6,0,.2,1) forwards}
+.ld .hm{stroke:var(--g1);stroke-width:2.5;stroke-linecap:round;transform-origin:60px 60px;animation:spin 1.8s cubic-bezier(.6,0,.2,1) forwards}
+.ld .hh{stroke:var(--g2);stroke-width:3;stroke-linecap:round;transform-origin:60px 60px;animation:spin2 1.8s cubic-bezier(.6,0,.2,1) forwards}
+.ld-n{position:absolute;left:50%;top:calc(100% + 22px);transform:translateX(-50%);white-space:nowrap;font:italic 500 22px "Cormorant Garamond",serif;color:var(--g1);opacity:0;animation:fin .8s .9s forwards}
+@keyframes arc{to{stroke-dashoffset:0}}@keyframes spin{to{transform:rotate(720deg)}}@keyframes spin2{to{transform:rotate(60deg)}}@keyframes fin{to{opacity:1}}
+
+/* шапка */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;padding:16px 0;transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(11,8,6,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 0;border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-m{width:40px;height:40px;border-radius:50%;border:1px solid var(--g3);display:grid;place-items:center;font:italic 500 24px "Cormorant Garamond",serif;color:var(--g1);background:radial-gradient(circle at 35% 30%,#3a2914,#120c06)}
+.brand b{display:block;font:600 19px/1.1 "Cormorant Garamond",serif;letter-spacing:.04em;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand small{display:block;font-size:11px;color:var(--mu);letter-spacing:.14em;text-transform:uppercase}
+.nav{display:flex;gap:28px;font-size:14px;color:var(--mu)}.nav a:hover{color:var(--g1)}
+@media(max-width:900px){.nav{display:none}}
+
+/* первый экран */
+#hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#hero>.wrap{width:100%}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(60% 55% at 70% 45%,rgba(226,180,94,.14),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(168,119,46,.10),transparent 70%)}
+.hero-in{position:relative;z-index:2;max-width:560px;padding:120px 0 80px}
+.hero-in h1{font-size:clamp(52px,7.6vw,104px);margin:0 0 24px}
+.hero-in h1 .ln{display:block;overflow:hidden}
+.hero-in h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.ready .hero-in h1 .ln>span{transform:none}.ready .hero-in h1 .ln:nth-child(2)>span{transition-delay:.12s}
+.hero-p{color:#d8ccb6;font-size:18px;max-width:480px;margin-bottom:34px}
+.fade{opacity:0;transform:translateY(20px);transition:opacity 1s .5s,transform 1s .5s}.ready .fade{opacity:1;transform:none}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{font-size:13px;color:#d8ccb6;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:rgba(11,8,6,.5);backdrop-filter:blur(6px)}
+.chip i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g2);margin-right:8px;vertical-align:middle;box-shadow:0 0 10px var(--g2)}
+.now{position:absolute;z-index:2;right:24px;bottom:28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.now b{color:var(--g1);font:600 18px "Cormorant Garamond",serif;letter-spacing:.06em;margin-left:6px}
+@media(max-width:860px){
+ #hero{align-items:flex-end}
+ .hero-in{padding:56vh 0 48px}
+ .hero-in h1{font-size:clamp(44px,12vw,64px);margin-bottom:16px}
+ .hero-p{font-size:16px;margin-bottom:24px}
+ .chips{display:none}.now{display:none}
+ .hero-glow{background:radial-gradient(80% 45% at 50% 28%,rgba(226,180,94,.16),transparent 70%)}
+ #hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(transparent,rgba(11,8,6,.92) 38%);z-index:1;pointer-events:none}
+}
+html.no-gl #gl{display:none}
+
+/* бегущая строка */
+.ticker{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
+.ticker-tr{display:flex;gap:56px;width:max-content;animation:tk 34s linear infinite;font:italic 500 26px "Cormorant Garamond",serif;color:var(--g2)}
+.ticker-tr span::after{content:"✦";margin-left:56px;font-style:normal;font-size:14px;color:var(--g3)}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+section{padding:120px 0}
+@media(max-width:700px){section{padding:84px 0}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* диагностика */
+.diag-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start;margin-top:44px}
+@media(max-width:900px){.diag-grid{grid-template-columns:1fr;gap:28px}}
+.sym{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sym button{text-align:left;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:16px;padding:18px 16px;font:600 15px/1.3 Manrope,sans-serif;cursor:pointer;transition:border-color .3s,background .3s,transform .3s;display:flex;gap:12px;align-items:center;min-height:72px}
+.sym button svg{width:26px;height:26px;flex:none;stroke:var(--g2);fill:none;stroke-width:1.5}
+.sym button:hover{transform:translateY(-2px);border-color:rgba(226,180,94,.4)}
+.sym button.on{border-color:var(--g2);background:linear-gradient(140deg,rgba(226,180,94,.16),rgba(226,180,94,.03))}
+.ans{position:relative;background:linear-gradient(160deg,#1c140c,#100b07);border:1px solid var(--line);border-radius:24px;padding:36px 34px;min-height:380px;overflow:hidden}
+.ans::before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-160px;border-radius:50%;border:1px dashed rgba(226,180,94,.18);animation:rot 60s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ans small{color:var(--g2);font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+.ans h3{font-size:36px;margin:10px 0 14px}
+.ans p{color:#d8ccb6;margin-bottom:18px}
+.ans ul{list-style:none;margin-bottom:28px}
+.ans li{padding:9px 0 9px 30px;border-bottom:1px solid var(--line);position:relative;color:#e8dcc6;font-size:15px}
+.ans li::before{content:"";position:absolute;left:4px;top:17px;width:12px;height:6px;border-left:2px solid var(--g2);border-bottom:2px solid var(--g2);transform:rotate(-45deg)}
+.ans-in{transition:opacity .35s,transform .35s}.ans.swap .ans-in{opacity:0;transform:translateY(10px)}
+
+/* механизм */
+.mech{background:var(--bg2);position:relative;overflow:hidden}
+.mech-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+@media(max-width:900px){.mech-grid{grid-template-columns:1fr;gap:36px}}
+.gears{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto}
+.gears svg{position:absolute;inset:0;width:100%;height:100%}
+.gw{transform-box:fill-box;transform-origin:center}
+.g-a{animation:rot 24s linear infinite}.g-b{animation:rot 16s linear infinite reverse}.g-c{animation:rot 9.6s linear infinite}.g-d{animation:rot 6s linear infinite reverse}
+.bal{transform-box:fill-box;transform-origin:center;animation:bal 1s ease-in-out infinite alternate}
+@keyframes bal{from{transform:rotate(-140deg)}to{transform:rotate(140deg)}}
+.jewel{fill:#c0263a;filter:drop-shadow(0 0 6px rgba(255,60,80,.7))}
+.ticks{list-style:none;margin-top:30px}
+.ticks li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ticks b{display:block;font:600 22px "Cormorant Garamond",serif;color:var(--g1);margin-bottom:2px}
+.ticks .n{font:italic 500 30px "Cormorant Garamond",serif;color:var(--g3);min-width:34px}
+.ticks span{color:var(--mu);font-size:15px}
+
+/* услуги */
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+@media(max-width:900px){.sv-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.sv-grid{grid-template-columns:1fr}}
+.sv{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 26px;overflow:hidden;transition:border-color .4s,transform .4s}
+.sv:hover{border-color:rgba(226,180,94,.45);transform:translateY(-4px)}
+.sv::after{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(226,180,94,.13),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.sv:hover::after{opacity:1}
+.sv svg{width:42px;height:42px;stroke:var(--g2);fill:none;stroke-width:1.3;margin-bottom:22px}
+.sv h3{font-size:28px;margin-bottom:8px}
+.sv p{color:var(--mu);font-size:15px;margin-bottom:20px}
+.sv a{font-size:14px;font-weight:600;color:var(--g1);display:inline-flex;gap:8px;align-items:center}
+.sv a::after{content:"→";transition:transform .3s}.sv:hover a::after{transform:translateX(4px)}
+
+/* шаги */
+.st-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+@media(max-width:900px){.st-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.st-grid{grid-template-columns:1fr}}
+.st{border-top:1px solid var(--g3);padding-top:24px}
+.st .n{font:italic 500 46px "Cormorant Garamond",serif;line-height:1;margin-bottom:14px}
+.st h3{font-size:26px;margin-bottom:8px}.st p{color:var(--mu);font-size:15px}
+
+/* чат */
+.chat-grid{display:grid;grid-template-columns:1fr 380px;gap:64px;align-items:center}
+@media(max-width:900px){.chat-grid{grid-template-columns:1fr;gap:40px}}
+.phone{width:100%;max-width:380px;margin:0 auto;border-radius:38px;border:1px solid var(--line);background:#0e1512;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 8px #18120c}
+.ph-top{display:flex;align-items:center;gap:12px;padding:16px 18px;background:#1b2723}
+.ph-top .brand-m{width:38px;height:38px;font-size:22px}
+.ph-top b{display:block;font-size:15px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ph-top small{color:#8fb3a3;font-size:12px}
+.ph-body{height:400px;padding:16px 14px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;background:#0b1310}
+.msg{max-width:82%;padding:9px 12px 18px;border-radius:12px;font-size:14px;line-height:1.4;position:relative;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+.msg small{position:absolute;right:9px;bottom:3px;font-size:10px;opacity:.6}
+.msg.c{align-self:flex-end;background:#065e4c;border-bottom-right-radius:4px}
+.msg.m{align-self:flex-start;background:#1f2a26;border-bottom-left-radius:4px}
+.msg b{color:var(--g1);font-weight:600}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(6px)}}
+.typing{align-self:flex-start;background:#1f2a26;border-radius:12px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#8fb3a3;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+.ph-in{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#1b2723;font-size:14px;color:#cfe;min-height:52px}
+.ph-in span{flex:1;background:#0b1310;border-radius:999px;padding:9px 14px;min-height:38px}
+.ph-in i{width:38px;height:38px;border-radius:50%;background:var(--wa);flex:none}
+
+/* вопросы */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+@media(max-width:900px){.faq-grid{grid-template-columns:1fr;gap:20px}}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;font:500 24px/1.25 "Cormorant Garamond",serif;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--g2);font-size:28px;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mu);margin-top:12px}
+
+/* контакты */
+.contact{background:var(--bg2)}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+@media(max-width:900px){.ct-grid{grid-template-columns:1fr}}
+.row{display:flex;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.row svg{width:24px;height:24px;stroke:var(--g2);fill:none;stroke-width:1.5;flex:none}
+.row b{display:block;font-size:17px}.row span span{color:var(--mu);font-size:14px}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px 28px}
+form h3{font-size:34px;margin-bottom:6px}form>p{color:var(--mu);font-size:15px;margin-bottom:20px}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:6px;background:#0f0b08;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--tx);font:16px Manrope,sans-serif}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g2)}
+form .btn{width:100%;margin-top:6px}
+.consent{font-size:12px;color:var(--mu);margin-top:12px;text-align:center}
+footer{padding:36px 0 110px;border-top:1px solid var(--line);font-size:13px;color:var(--mu)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px -6px rgba(37,211,102,.6);transform:scale(0);transition:transform .4s cubic-bezier(.2,.9,.3,1.4)}
+.fab.on{transform:scale(1)}.fab svg{width:30px;height:30px;fill:#fff}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ring 2.2s infinite}
+@keyframes ring{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.fade{opacity:1;transform:none}.hero-in h1 .ln>span{transform:none}}
+</style>
+<script>
+/* название и номер мастерской берутся из ссылки (?n=...&wa=...&a=...) */
+(() => {
+  const q = new URLSearchParams(location.search);
+  const clean = (v, max) => String(v || '').replace(/[<>"'`]/g, '').trim().slice(0, max);
+  const name = clean(q.get('n'), 40) || 'Часовая мастерская';
+  let wa = String(q.get('wa') || '').replace(/\D/g, '');
+  if (wa.length === 11 && wa[0] === '8') wa = '7' + wa.slice(1);
+  if (!(wa.length === 11 && wa[0] === '7')) wa = '';
+  window.BRAND = { name, wa, addr: clean(q.get('a'), 50) };
+})();
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe3a5"/><stop offset=".5" stop-color="#e2b45e"/><stop offset="1" stop-color="#a8772e"/></linearGradient></defs></svg>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld">
+    <svg viewBox="0 0 120 120"><g id="ldTicks"></g><circle class="arc" cx="60" cy="60" r="54"/><line class="hh" x1="60" y1="60" x2="60" y2="34"/><line class="hm" x1="60" y1="60" x2="60" y2="18"/><circle cx="60" cy="60" r="3" fill="#fbe3a5"/></svg>
+    <div class="ld-n js-name"></div>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#hero"><span class="brand-m js-ini"></span><span><b class="gold js-name"></b><small>ремонт часов · Алматы</small></span></a>
+    <nav class="nav"><a href="#diag">Что случилось</a><a href="#services">Услуги</a><a href="#mech">Механизм</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav>
+    <a class="btn main sm js-wa" href="#contact" data-msg="Здравствуйте! Хочу узнать про ремонт часов.">Написать</a>
+  </div>
+</header>
+
+<main>
+<section id="hero">
+  <div class="hero-glow"></div>
+  <canvas id="gl" aria-label="Золотые карманные часы показывают время Алматы"></canvas>
+  <div class="wrap">
+    <div class="hero-in">
+      <span class="eyebrow fade">Часовая мастерская · Алматы</span>
+      <h1><span class="ln"><span>Ваши часы</span></span><span class="ln"><span><em class="gold">снова пойдут</em></span></span></h1>
+      <p class="hero-p fade">Ремонт механических и кварцевых часов. Батарейку меняем при вас, а цену мастер называет до начала работы.</p>
+      <div class="cta fade">
+        <a class="btn main js-wa" href="#contact" data-msg="Здравствуйте! Хочу узнать цену ремонта часов. Пришлю фото."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>Прислать фото часов</a>
+        <a class="btn ghost" href="#diag">Что с моими часами?</a>
+      </div>
+      <div class="chips fade"><span class="chip"><i></i>Механика и кварц</span><span class="chip"><i></i>Батарейка при вас</span><span class="chip"><i></i>Цена до ремонта</span></div>
+    </div>
+  </div>
+  <div class="now">Сейчас в Алматы <b id="nowT">--:--</b></div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-tr">
+  <span>Замена батарейки</span><span>Чистка механизма</span><span>Замена стекла</span><span>Браслеты и ремешки</span><span>Механические часы</span><span>Кварцевые часы</span><span>Подгонка браслета</span>
+  <span>Замена батарейки</span><span>Чистка механизма</span><span>Замена стекла</span><span>Браслеты и ремешки</span><span>Механические часы</span><span>Кварцевые часы</span><span>Подгонка браслета</span>
+</div></div>
+
+<section id="diag">
+  <div class="wrap">
+    <span class="eyebrow rv">Быстрая подсказка</span>
+    <h2 class="rv">Что случилось <em class="gold">с вашими часами?</em></h2>
+    <p class="lead rv">Выберите, что вы заметили. Подскажем, в чём обычно причина и что сделает мастер.</p>
+    <div class="diag-grid">
+      <div class="sym rv d1" id="sym">
+        <button class="on" data-k="stop"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5"/><path d="M9 3h6"/></svg>Встали</button>
+        <button data-k="fast"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-3M12 12V6"/><path d="M19 3l2 2"/></svg>Спешат или отстают</button>
+        <button data-k="fog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M12 8h.01M15 11h.01M10 14h.01M14 15h.01"/></svg>Запотело стекло</button>
+        <button data-k="glass"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 6l3 6-2 5M11 12l6-3"/></svg>Треснуло стекло</button>
+        <button data-k="band"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="8" y="17" width="8" height="5" rx="1"/><circle cx="12" cy="12" r="5"/></svg>Порвался браслет</button>
+        <button data-k="wind"><svg viewBox="0 0 24 24"><circle cx="11" cy="12" r="8"/><rect x="19" y="10" width="3" height="4" rx="1"/><path d="M11 12V7"/></svg>Не заводятся</button>
+      </div>
+      <div class="ans rv d2" id="ans"><div class="ans-in">
+        <small id="aS"></small><h3 id="aT"></h3><p id="aD"></p><ul id="aL"></ul>
+        <a class="btn main js-wa" id="aB" href="#contact" data-msg="Здравствуйте!">Узнать цену у мастера</a>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="mech" id="mech">
+  <div class="wrap mech-grid">
+    <div class="gears rv" aria-hidden="true">
+      <svg viewBox="0 0 520 520" id="gearSvg"></svg>
+    </div>
+    <div>
+      <span class="eyebrow rv">Внутри</span>
+      <h2 class="rv">Сотни деталей, <em class="gold">которые работают вместе</em></h2>
+      <p class="lead rv">Механизм не любит грубых рук. Мастер открывает часы, смотрит, что именно сломалось, и только потом говорит цену и срок.</p>
+      <ul class="ticks">
+        <li class="rv"><span class="n">i</span><span><b>Сначала осмотр</b>Мастер называет цену до ремонта, а не после.</span></li>
+        <li class="rv d1"><span class="n">ii</span><span><b>Чистка и смазка</b>Механические часы иногда надо чистить, тогда они снова ходят точно.</span></li>
+        <li class="rv d2"><span class="n">iii</span><span><b>Бережно к памяти</b>Часы деда и подарок на свадьбу ремонтируем с той же заботой, что и дорогие.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <span class="eyebrow rv">Услуги</span>
+    <h2 class="rv">Всё, что нужно <em class="gold">вашим часам</em></h2>
+    <div class="sv-grid">
+      <div class="sv rv"><svg viewBox="0 0 48 48"><rect x="12" y="14" width="24" height="20" rx="4"/><path d="M36 21h4v6h-4M18 20v8M24 20v8"/></svg><h3>Замена батарейки</h3><p>Меняем при вас, пока вы ждёте.</p><a class="js-wa" href="#contact" data-msg="Здравствуйте! Нужно поменять батарейку в часах.">Узнать цену</a></div>
+      <div class="sv rv d1"><svg viewBox="0 0 48 48"><circle cx="20" cy="22" r="10"/><circle cx="33" cy="31" r="6"/><path d="M20 12v-3M20 35v-3M10 22H7M33 22h-3"/></svg><h3>Ремонт механизма</h3><p>Механические и кварцевые часы, чистка и смазка.</p><a class="js-wa" href="#contact" data-msg="Здравствуйте! Нужен ремонт механизма часов.">Узнать цену</a></div>
+      <div class="sv rv d2"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><path d="M15 17l7 8-3 8M22 25l10-5"/></svg><h3>Замена стекла</h3><p>Если треснуло или поцарапалось.</p><a class="js-wa" href="#contact" data-msg="Здравствуйте! Нужно поменять стекло на часах.">Узнать цену</a></div>
+      <div class="sv rv"><svg viewBox="0 0 48 48"><rect x="16" y="4" width="16" height="10" rx="2"/><rect x="16" y="34" width="16" height="10" rx="2"/><circle cx="24" cy="24" r="10"/></svg><h3>Браслеты и ремешки</h3><p>Ремонт, укорачивание, новый ремешок.</p><a class="js-wa" href="#contact" data-msg="Здравствуйте! Вопрос по браслету / ремешку часов.">Узнать цену</a></div>
+      <div class="sv rv d1"><svg viewBox="0 0 48 48"><path d="M24 8c6 8 10 13 10 19a10 10 0 0 1-20 0c0-6 4-11 10-19Z"/><path d="M19 28a5 5 0 0 0 5 5"/></svg><h3>Попала вода</h3><p>Чем раньше принесёте, тем больше шансов спасти.</p><a class="js-wa" href="#contact" data-msg="Здравствуйте! В часы попала вода, что делать?">Спросить мастера</a></div>
+      <div class="sv rv d2"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><path d="M24 15v9l6 4"/><path d="M24 4v4M44 24h-4"/></svg><h3>Настройка хода</h3><p>Часы спешат или отстают, настроим точность.</p><a class="js-wa" href="#contact" data-msg="Здравствуйте! Часы спешат / отстают.">Узнать цену</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow rv">Как это работает</span>
+    <h2 class="rv">Четыре шага <em class="gold">без сюрпризов</em></h2>
+    <div class="st-grid">
+      <div class="st rv"><div class="n gold">I</div><h3>Пишете или приносите</h3><p>Пришлите фото часов в WhatsApp или приходите в мастерскую.</p></div>
+      <div class="st rv d1"><div class="n gold">II</div><h3>Цена до ремонта</h3><p>Мастер смотрит часы и сразу называет цену и срок.</p></div>
+      <div class="st rv d2"><div class="n gold">III</div><h3>Ремонт</h3><p>Батарейку меняем при вас, сложный ремонт — к сроку.</p></div>
+      <div class="st rv d3"><div class="n gold">IV</div><h3>Часы идут</h3><p>Забираете часы и проверяете ход при мастере.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="mech">
+  <div class="wrap chat-grid">
+    <div>
+      <span class="eyebrow rv">Как заказать</span>
+      <h2 class="rv">Пишете, а мастер <em class="gold">сразу отвечает</em></h2>
+      <p class="lead rv">Сфотографируйте часы и отправьте в WhatsApp. Мастер посмотрит и скажет, что можно сделать.</p>
+      <a class="btn main rv js-wa" style="margin-top:30px" href="#contact" data-msg="Здравствуйте! Хочу показать часы мастеру.">Написать мастеру</a>
+    </div>
+    <div class="phone rv d1" id="phone">
+      <div class="ph-top"><span class="brand-m js-ini"></span><div><b class="js-name"></b><small id="phSt">в сети</small></div></div>
+      <div class="ph-body" id="phBody"></div>
+      <div class="ph-in"><span id="phType"></span><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div><span class="eyebrow rv">Вопросы</span><h2 class="rv">Коротко <em class="gold">о главном</em></h2></div>
+    <div>
+      <details class="rv"><summary>Сколько стоит ремонт часов?</summary><p>Зависит от часов и поломки. Мастер называет цену сразу при осмотре, до начала работы. Можно прислать фото в WhatsApp и спросить заранее.</p></details>
+      <details class="rv"><summary>Сколько ждать замену батарейки?</summary><p>Обычно меняем при вас, пока вы ждёте.</p></details>
+      <details class="rv"><summary>Берёте старые механические часы?</summary><p>Да. Пришлите фото — мастер скажет, можно ли их восстановить.</p></details>
+      <details class="rv"><summary>В часы попала вода — что делать?</summary><p>Не ждите, пока высохнет: несите в мастерскую как можно скорее. Влага внутри портит механизм.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow rv">Контакты</span>
+    <h2 class="rv">Принесите часы <em class="gold">мастеру</em></h2>
+    <div class="ct-grid">
+      <div>
+        <div class="row rv"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span><b id="cAddr">Алматы</b><span>Адрес мастерской</span></span></div>
+        <a class="row rv d1 js-tel" href="#contact"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><span><b id="cTel">Телефон мастерской</b><span>Позвонить</span></span></a>
+        <a class="row rv d2 js-wa" href="#contact" data-msg="Здравствуйте!"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/></svg><span><b>WhatsApp</b><span>Пришлите фото часов</span></span></a>
+      </div>
+      <form id="form" class="rv d1" novalidate>
+        <h3>Узнать цену</h3>
+        <p>Опишите, что с часами. Заявка уйдёт мастеру в WhatsApp, а фото можно приложить уже в чате.</p>
+        <label>Ваше имя<input name="nm" autocomplete="name" maxlength="60" required></label>
+        <label>Что случилось<select name="svc"><option>Встали часы</option><option>Замена батарейки</option><option>Спешат или отстают</option><option>Треснуло стекло</option><option>Браслет или ремешок</option><option>Попала вода</option><option>Другое</option></select></label>
+        <label>Комментарий<textarea name="msg" maxlength="600" placeholder="Например: механические часы встали после падения"></textarea></label>
+        <button class="btn main" type="submit">Отправить в WhatsApp</button>
+        <p class="consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span class="brand"><span class="brand-m js-ini" style="width:30px;height:30px;font-size:18px"></span><b class="gold js-name" style="font-size:18px"></b></span><span>Ремонт часов в Алматы · © <span id="yr">2026</span></span></div></footer>
+
+<a class="fab js-wa" id="fab" href="#contact" data-msg="Здравствуйте!" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></a>
+
+<script>
+(() => {
+  const B = window.BRAND;
+  const ini = (B.name.replace(/[^A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі0-9]/g, '')[0] || 'Ч').toUpperCase();
+  document.querySelectorAll('.js-name').forEach(e => e.textContent = B.name);
+  document.querySelectorAll('.js-ini').forEach(e => e.textContent = ini);
+  document.title = B.name + ' — ремонт часов в Алматы';
+  if (B.addr) document.getElementById('cAddr').textContent = B.addr + ', Алматы';
+  const wa = t => B.wa ? 'https://wa.me/' + B.wa + '?text=' + encodeURIComponent(t) : '#contact';
+  document.querySelectorAll('.js-wa').forEach(a => { a.href = wa(a.dataset.msg || 'Здравствуйте!'); if (B.wa) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } });
+  if (B.wa) { const p = B.wa; document.getElementById('cTel').textContent = '+' + p[0] + ' ' + p.slice(1, 4) + ' ' + p.slice(4, 7) + ' ' + p.slice(7, 9) + ' ' + p.slice(9); document.querySelectorAll('.js-tel').forEach(a => a.href = 'tel:+' + p); }
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  scrollTo(0, 0);
+
+  // заставка: деления циферблата
+  const lt = document.getElementById('ldTicks');
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.setAttribute('x1', 60 + Math.sin(a) * 46); l.setAttribute('y1', 60 - Math.cos(a) * 46); l.setAttribute('x2', 60 + Math.sin(a) * (i % 3 ? 50 : 42)); l.setAttribute('y2', 60 - Math.cos(a) * (i % 3 ? 50 : 42)); l.setAttribute('class', 'tk'); lt.append(l); }
+  const loader = document.getElementById('loader');
+  const done = () => { loader.classList.add('out'); document.body.classList.add('ready'); };
+  const t0 = performance.now();
+  addEventListener('load', () => setTimeout(done, Math.max(200, 2000 - (performance.now() - t0))));
+  setTimeout(done, 4500);
+
+  // время Алматы
+  const fmt = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Asia/Almaty', hour: '2-digit', minute: '2-digit' });
+  const nowT = document.getElementById('nowT'); const tick = () => nowT.textContent = fmt.format(new Date()); tick(); setInterval(tick, 10000);
+
+  // шапка и кнопка
+  const top = document.getElementById('top'), fab = document.getElementById('fab');
+  const onScroll = () => { top.classList.toggle('solid', scrollY > 40); fab.classList.toggle('on', scrollY > innerHeight * .6); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // появления
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // подсветка карточек
+  if (matchMedia('(hover:hover)').matches) document.querySelectorAll('.sv').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
+
+  // диагностика
+  const D = {
+    stop: ['Часто бывает', 'Часы встали', 'У кварцевых часов чаще всего села батарейка. У механических — механизм загрязнился или его нужно почистить и смазать.', ['Кварц: замена батарейки при вас', 'Механика: осмотр и чистка механизма', 'Цена — до начала ремонта'], 'Здравствуйте! У меня встали часы.'],
+    fast: ['Точность хода', 'Спешат или отстают', 'Механизм можно отрегулировать. Иногда причина в том, что часы намагнитились или им пора на чистку.', ['Проверка и регулировка хода', 'Чистка и смазка, если нужно', 'Цена — до начала ремонта'], 'Здравствуйте! Мои часы спешат / отстают.'],
+    fog: ['Срочно', 'Запотело стекло', 'Внутрь попала влага. Это вредно для механизма, поэтому лучше не ждать, а сразу принести часы мастеру.', ['Просушка и проверка механизма', 'Замена уплотнителей, если нужно', 'Чем быстрее, тем лучше'], 'Здравствуйте! У часов запотело стекло изнутри.'],
+    glass: ['Стекло', 'Треснуло стекло', 'Стекло можно заменить. Носить с трещиной не стоит: внутрь попадает пыль и влага.', ['Подбор стекла под ваши часы', 'Замена и проверка', 'Цена — до начала ремонта'], 'Здравствуйте! На часах треснуло стекло.'],
+    band: ['Браслет', 'Порвался браслет', 'Звено, застёжку или ремешок можно починить или заменить, а браслет — подогнать по руке.', ['Ремонт звена и застёжки', 'Новый ремешок', 'Подгонка по руке'], 'Здравствуйте! Порвался браслет на часах.'],
+    wind: ['Механика', 'Не заводятся', 'Если заводная головка крутится, а часы не идут, нужно смотреть механизм. Силой не крутите, так можно сломать больше.', ['Осмотр механизма', 'Ремонт заводного узла', 'Цена — до начала ремонта'], 'Здравствуйте! Механические часы не заводятся.']
+  };
+  const ans = document.getElementById('ans');
+  const show = (k, first) => { const d = D[k]; const set = () => { aS.textContent = d[0]; aT.textContent = d[1]; aD.textContent = d[2]; aL.replaceChildren(...d[3].map(x => { const li = document.createElement('li'); li.textContent = x; return li; })); aB.href = wa(d[4]); ans.classList.remove('swap'); }; if (first) return set(); ans.classList.add('swap'); setTimeout(set, 300); };
+  const [aS, aT, aD, aL, aB] = ['aS', 'aT', 'aD', 'aL', 'aB'].map(i => document.getElementById(i));
+  document.querySelectorAll('#sym button').forEach(b => b.addEventListener('click', () => { if (b.classList.contains('on')) return; document.querySelectorAll('#sym button').forEach(x => x.classList.toggle('on', x === b)); show(b.dataset.k); }));
+  show('stop', true);
+
+  // механизм: шестерёнки
+  const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('gearSvg');
+  const gear = (cx, cy, r, teeth, cls, spokes) => {
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'gw ' + cls);
+    let d = ''; const ri = r * .9;
+    for (let i = 0; i < teeth; i++) { const a0 = i / teeth * Math.PI * 2, a1 = (i + .5) / teeth * Math.PI * 2, s = Math.PI / teeth * .35;
+      const P = (a, rr) => (cx + Math.cos(a) * rr).toFixed(1) + ' ' + (cy + Math.sin(a) * rr).toFixed(1);
+      d += (i ? 'L' : 'M') + P(a0 - s, ri) + 'L' + P(a0 - s * .6, r) + 'L' + P(a0 + s * .6, r) + 'L' + P(a0 + s, ri) + 'L' + P(a1 - s, ri); }
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d + 'Z'); p.setAttribute('fill', 'url(#gfill)'); p.setAttribute('stroke', '#5a3a12'); p.setAttribute('stroke-width', '1'); g.append(p);
+    const hole = document.createElementNS(NS, 'circle'); hole.setAttribute('cx', cx); hole.setAttribute('cy', cy); hole.setAttribute('r', r * .62); hole.setAttribute('fill', '#120d09'); g.append(hole);
+    for (let i = 0; i < spokes; i++) { const a = i / spokes * Math.PI * 2, l = document.createElementNS(NS, 'line'); l.setAttribute('x1', cx); l.setAttribute('y1', cy); l.setAttribute('x2', cx + Math.cos(a) * r * .64); l.setAttribute('y2', cy + Math.sin(a) * r * .64); l.setAttribute('stroke', '#d9a24e'); l.setAttribute('stroke-width', r * .09); g.append(l); }
+    const hub = document.createElementNS(NS, 'circle'); hub.setAttribute('cx', cx); hub.setAttribute('cy', cy); hub.setAttribute('r', Math.max(5, r * .14)); hub.setAttribute('class', 'jewel'); g.append(hub);
+    svg.append(g);
+  };
+  svg.innerHTML = '<defs><radialGradient id="gfill" cx=".35" cy=".3"><stop offset="0" stop-color="#fbe3a5"/><stop offset=".55" stop-color="#d9a24e"/><stop offset="1" stop-color="#8c5a1a"/></radialGradient></defs><circle cx="260" cy="260" r="250" fill="none" stroke="rgba(226,180,94,.18)" stroke-dasharray="2 8"/>';
+  gear(225, 250, 140, 60, 'g-a', 5);
+  gear(392, 152, 70, 30, 'g-b', 4);
+  gear(398, 330, 54, 22, 'g-c', 3);
+  gear(318, 422, 38, 16, 'g-d', 3);
+  const bal = document.createElementNS(NS, 'g'); bal.setAttribute('class', 'bal');
+  bal.innerHTML = '<circle cx="110" cy="410" r="56" fill="none" stroke="#e2b45e" stroke-width="6"/><line x1="54" y1="410" x2="166" y2="410" stroke="#e2b45e" stroke-width="5"/><circle cx="110" cy="410" r="8" class="jewel"/>';
+  svg.append(bal);
+
+  // живой чат
+  const body = document.getElementById('phBody'), typeEl = document.getElementById('phType'), st = document.getElementById('phSt');
+  const now = () => fmt.format(new Date());
+  const SCRIPT = [['c', 'Здравствуйте! Встали часы, можно починить?'], ['m', 'Здравствуйте! Пришлите фото, посмотрю 👌'], ['c', 'Отправил. Это кварц'], ['m', 'Скорее всего, <b>села батарейка</b>. Поменяю при вас, это быстро.'], ['c', 'Сколько стоит?'], ['m', 'Цену скажу сразу, как посмотрю часы. Приходите!'], ['c', 'Хорошо, буду через час 🙏']];
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const add = el => { body.append(el); while (body.scrollHeight > body.clientHeight + 4 && body.children.length > 1) body.firstElementChild.remove(); };
+  async function play() { for (;;) { body.replaceChildren(); for (const [who, txt] of SCRIPT) {
+    if (who === 'c') { for (let i = 1; i <= txt.length; i++) { typeEl.textContent = txt.slice(0, i); await wait(30 + Math.random() * 35); } await wait(250); typeEl.textContent = ''; }
+    else { st.textContent = 'печатает…'; const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>'; add(t); await wait(1000 + txt.length * 16); t.remove(); st.textContent = 'в сети'; }
+    const m = document.createElement('div'); m.className = 'msg ' + who; m.innerHTML = txt + '<small>' + now() + (who === 'c' ? ' ✓✓' : '') + '</small>'; add(m); await wait(who === 'c' ? 600 : 1100); } await wait(4000); } }
+  let started = false; new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; play(); } }, { threshold: .3 }).observe(document.getElementById('phone'));
+
+  // форма -> WhatsApp
+  document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); const f = e.target; const nm = f.nm.value.trim().slice(0, 60);
+    if (!nm) { f.nm.focus(); return; }
+    const t = 'Здравствуйте! Меня зовут ' + nm + '.\n' + f.svc.value + (f.msg.value.trim() ? '\n' + f.msg.value.trim().slice(0, 600) : '');
+    if (B.wa) window.open(wa(t), '_blank', 'noopener'); });
+})();
+</script>
+<script type="module" src="js/watch.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Рассылка: часовые мастерские, Алматы</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262b36;--tx:#e9ecf2;--mu:#8a93a6;--ac:#25d366;--ye:#ffd23f;--or:#ff6a1a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:22px 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.box b{color:var(--ye)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.95);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog{font-weight:700}.prog span{color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.c.done{opacity:.45}
+.nm{font-weight:700;font-size:16px}.tag{font-size:12px;color:var(--mu);margin-top:2px}
+.fl{display:inline-block;font-size:12px;background:#3a2f0b;color:var(--ye);border-radius:6px;padding:1px 6px;margin-top:4px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+a.b,button.b{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:13px;cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:center}
+.wa{background:var(--ac);color:#06210f}.o{background:var(--or);color:#1a0d04}.g{background:#232835;color:var(--tx)}
+input{width:100%;background:#11161a;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;margin:6px 0}
+label.ck{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);margin-top:8px}label.ck input{width:20px;height:20px;margin:0}
+pre{white-space:pre-wrap;background:#11161a;border-radius:10px;padding:10px;font:14px/1.45 -apple-system,system-ui,sans-serif;margin:6px 0}
+.err{color:#ff7a6a;font-size:13px;min-height:18px}
+</style></head><body><div class="w">
+<h1>Рассылка: часовые мастерские, Алматы</h1>
+<div class="mu">Справочник «Ремонт часов» по Алматы, 11.12.2026. Убрал тех, у кого есть сайт, магазины, ремонт телефонов и обуви, ключи. Тимирязева, 60 убрал специально: это сосед нашего Маэстро. Номера взяты из справочника — если WhatsApp не открывается, сверь номер в 2ГИС.</div>
+<div class="box"><b>Фишка демо:</b> золотые 3D-часы на первом экране, на циферблате и на крышке — ИХ название, стрелки показывают точное время Алматы. Ниже клиент выбирает «что случилось с часами» и одной кнопкой пишет на ИХ WhatsApp.<br><br>
+<b>Как слать:</b> «WhatsApp» → откроется их чат с текстом → отправь → галочка. 3 варианта текста чередуются сами. Казахоязычным — «KZ».<br>
+Ответили «да» → жми «Ответ на ДА»: уйдёт демо с их названием и номером.<br><br>
+<b>№1–17</b> — точно часовщики. <b>№18–27</b> — сначала открой 2ГИС и проверь, что чинят часы.<br><br>
+<b>Анти-бан:</b> по 8 мастерских, пауза 20–30 минут.</div>
+<div class="bar"><div class="prog">Отправлено: <span id="pc">0</span> / <span id="pt"></span></div><button class="b g" style="flex:0 0 auto;padding:8px 12px" id="rs">Сбросить</button></div>
+<div id="list"></div>
+<h2>Добавить своё из 2ГИС</h2>
+<div class="box"><input id="nm" placeholder="Название мастерской" maxlength="40" autocomplete="off"><input id="ph" placeholder="WhatsApp: 8 777 123 45 67" inputmode="tel" maxlength="20" autocomplete="off"><div class="err" id="er"></div><button class="b wa" style="width:100%" id="add">Добавить в список</button></div>
+<h2>Тексты</h2>
+<div class="box"><b>Вариант 1</b><pre id="t1"></pre></div>
+<div class="box"><b>Вариант 2</b><pre id="t2"></pre></div>
+<div class="box"><b>Вариант 3</b><pre id="t3"></pre></div>
+<div class="box"><b>KZ</b><pre id="tk"></pre></div>
+<div class="box"><b>Ответ на «да»</b><pre id="s2"></pre></div>
+</div>
+<script>
+const BASE=[[1, "Old-Clock", "Old-Clock", "77055552241", "Желтоксан, 158", ""], [2, "Top Master", "Top Master", "77078558570", "Жандосова, 162А", "Второй номер: 8 777 837 00 00"], [3, "Watches Service Center", "Watches Service Center", "77472553551", "просп. Назарбаева, 226", "Есть филиал в Самал-2 (8 707 255 35 51), отдельно не пиши"], [4, "Chronolux", "Chronolux", "77003999990", "Кабанбай батыра, 89", ""], [5, "Часовой", "Часовой", "77071466216", "просп. Серкебаева, 54", ""], [6, "Алтын Сағат", "Алтын Сағат", "77471017988", "Сатпаева, 90", "Казахское название — лучше текст KZ"], [7, "Ремонт часов (Станкевича, 3/5)", "", "77085330790", "Станкевича, 3/5", "Второй номер: 8 747 229 07 11"], [8, "Мастерская часов и ювелирки (2-й мкр, 4)", "", "77773785355", "2-й мкр, 4", ""], [9, "Мастерская часов (Байтурсынова, 56А)", "", "77072437273", "Байтурсынова, 56А", ""], [10, "Мастерская часов (Кабанбай батыра, 122)", "", "77017393936", "Кабанбай батыра, 122", "Этот же номер у точки на Гоголя, 87 — один хозяин"], [11, "Ремонт часов (Желтоксан, 115)", "", "77013476714", "Желтоксан, 115", ""], [12, "Ремонт часов (Тулебаева, 39)", "", "77017594003", "Тулебаева, 39", ""], [13, "Ремонт часов (Абылай хана, 12/16)", "", "77051904321", "просп. Абылай хана, 12/16", ""], [14, "Мастерская часов (Розыбакиева, 77)", "", "77051372959", "Розыбакиева, 77", ""], [15, "Мастерская часов (4-й мкр, 28/1)", "", "77071023838", "4-й мкр, 28/1", ""], [16, "Мастерская часов (4-й мкр, 3)", "", "77773581139", "4-й мкр, 3", ""], [17, "Ремонт часов (Зорге, 18)", "", "77075855808", "Зорге, 18", "На этом адресе ещё изготовление ключей — проверь в 2ГИС, что это часовщик"], [18, "Зенит (Карасай батыра, 88Б)", "Зенит", "77075646010", "Карасай батыра, 88Б", "Сначала глянь в 2ГИС: чинят ли часы"], [19, "Зенит (Гоголя, 174)", "Зенит", "77077997013", "Гоголя, 174", "Сначала глянь в 2ГИС. Если это одна сеть с №18 — пиши только одному"], [20, "Мастерцум", "Мастерцум", "77772680350", "просп. Жибек Жолы, 85", "Сначала глянь в 2ГИС: чинят ли часы"], [21, "Мастер хан", "Мастер хан", "77016095555", "Дунентаева, 20", "Сначала глянь в 2ГИС: чинят ли часы"], [22, "Eco-Service", "Eco-Service", "77780211316", "Кабанбай батыра, 260А", "Сначала глянь в 2ГИС: чинят ли часы"], [23, "Hacks", "Hacks", "77078447838", "просп. Сейфуллина, 420", "Сначала глянь в 2ГИС: чинят ли часы"], [24, "Wow Watch", "Wow Watch", "77088363328", "10-й мкр, 12", "Может быть магазин часов — проверь в 2ГИС"], [25, "Заман", "Заман", "77025019150", "Пушкина, 25", "Сначала глянь в 2ГИС: чинят ли часы"], [26, "Evrica", "Evrica", "77077375885", "мкр Айнабулак-2, 71Д", "Сначала глянь в 2ГИС: чинят ли часы"], [27, "Блэк", "Блэк", "77771666397", "Жандосова, 30", "Сначала глянь в 2ГИС: чинят ли часы"]];
+const K='rassylka-chasy-v1', GH='https://toktagalidanial58-sys.github.io/sites/chasy/';
+const B=d=>d[2]?'*'+d[2]+'*':'вашей мастерской';
+const T1=[
+ d=>'Здравствуйте! Вы ремонтируете часы? ⌚\n\nЯ сделал для '+B(d)+' черновик *сайта*: на первом экране золотые 3D-часы с вашим названием на циферблате, и они показывают точное время Алматы. Клиент выбирает, что случилось с его часами, и сразу пишет вам в WhatsApp.\n\nПоказать?',
+ d=>'Здравствуйте! Когда у человека встают часы, он ищет в Google «ремонт часов Алматы». У '+B(d)+' нет *сайта*, поэтому эти клиенты уходят в другие мастерские.\n\nЯ сделал черновик вашего сайта: ваше название на циферблате золотых 3D-часов. Скинуть?',
+ d=>'Добрый день! Сделал для '+B(d)+' черновик *сайта* часовой мастерской: клиент присылает фото часов, и заявка приходит вам в WhatsApp.\n\nПосмотрите?'];
+const KZ=d=>'Сәлеметсіз бе! Сағат жөндейсіздер ме? ⌚\n\n'+(d[2]?'*'+d[2]+'* үшін':'Сіздің шеберханаңыз үшін')+' *сайттың* жобасын жасадым: бірінші экранда циферблатында сіздің атауыңыз жазылған алтын 3D-сағат, ол Алматының нақты уақытын көрсетеді. Клиент сағатына не болғанын таңдап, сізге бірден WhatsApp-қа жазады.\n\nКөрсетейін бе?';
+const demo=d=>GH+'?n='+encodeURIComponent(d[2]||'Часовая мастерская')+'&wa='+d[3];
+const S2=d=>'Вот черновик *сайта* для '+(d[2]||'вашей мастерской')+', откройте с телефона 👇\n'+demo(d)+'\n\nПосмотрите на циферблат: там ваше название, а стрелки показывают точное время Алматы 😉\n\nНиже клиент выбирает, что случилось с часами, и одной кнопкой пишет вам в WhatsApp.\n\nКак вам сайт?';
+const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}};
+const set=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{let d=String(v).replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;return d.length===11&&d[0]==='7'?d:''};
+const clean=v=>String(v).replace(/[<>"'`*_~]/g,'').trim().slice(0,40);
+const all=()=>BASE.concat((get().extra||[]).map((x,i)=>[BASE.length+i+1,x[0],x[0],x[1],'добавлено вручную','']));
+const ex=[0,'','Название','77000000000'];
+['t1','t2','t3'].forEach((id,i)=>document.getElementById(id).textContent=T1[i](ex));
+document.getElementById('tk').textContent=KZ(ex);document.getElementById('s2').textContent=S2(ex);
+function render(){const s=get(),sent=s.sent||{},D=all();let c=0;
+ document.getElementById('list').innerHTML=D.map((d,i)=>{const on=!!sent[d[3]];if(on)c++;
+  return '<div class="c'+(on?' done':'')+'"><div class="nm">'+d[0]+'. '+esc(d[1])+'</div><div class="tag">+'+d[3]+' · '+esc(d[4])+' · текст '+(i%3+1)+'</div>'+(d[5]?'<div class="fl">'+esc(d[5])+'</div>':'')
+  +'<div class="btns"><a class="b wa" data-s="'+d[3]+'" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(T1[i%3](d))+'" target="_blank" rel="noopener">WhatsApp</a><a class="b g" data-s="'+d[3]+'" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(KZ(d))+'" target="_blank" rel="noopener">KZ</a><a class="b o" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(S2(d))+'" target="_blank" rel="noopener">Ответ на ДА</a><a class="b g" href="https://2gis.kz/almaty/search/'+encodeURIComponent(d[1])+'" target="_blank" rel="noopener">2ГИС</a></div>'
+  +'<label class="ck"><input type="checkbox" data-k="'+d[3]+'"'+(on?' checked':'')+'> Отправил</label></div>'}).join('');
+ document.getElementById('pc').textContent=c;document.getElementById('pt').textContent=D.length;}
+document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(a){const s=get();s.sent=s.sent||{};s.sent[a.dataset.s]=1;set(s);setTimeout(render,300);}});
+document.getElementById('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const s=get();s.sent=s.sent||{};if(e.target.checked)s.sent[k]=1;else delete s.sent[k];set(s);render();});
+document.getElementById('rs').onclick=()=>{if(confirm('Сбросить все галочки?')){const s=get();s.sent={};set(s);render();}};
+document.getElementById('add').onclick=()=>{const n=clean(document.getElementById('nm').value),w=num(document.getElementById('ph').value),er=document.getElementById('er');
+ if(!n){er.textContent='Впиши название';return} if(!w){er.textContent='Номер не похож на казахстанский';return}
+ if(all().some(d=>d[3]===w)){er.textContent='Этот номер уже в списке';return}
+ const s=get();s.extra=s.extra||[];s.extra.push([n,w]);set(s);er.textContent='';document.getElementById('nm').value='';document.getElementById('ph').value='';render();};
+render();
+</script></body></html>
