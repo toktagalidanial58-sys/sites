@@ -92,12 +92,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* hero */
 .hero{position:relative;min-height:100svh;color:var(--ivory);background:radial-gradient(120% 90% at 70% 30%,#3a2b21 0%,#1a130f 55%,#0e0a08 100%);overflow:hidden;display:flex;align-items:flex-end}
-.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none;animation:orb 18s ease-in-out infinite alternate}
+.orb{position:absolute;border-radius:50%;opacity:.55;pointer-events:none;will-change:transform;animation:orb 18s ease-in-out infinite alternate}
 .orb.o1{width:46vw;height:46vw;right:-8vw;top:-6vw;background:radial-gradient(circle,#8a6a4a,transparent 70%)}
 .orb.o2{width:34vw;height:34vw;left:-10vw;bottom:-10vw;background:radial-gradient(circle,#5a4434,transparent 70%);animation-duration:24s}
 @keyframes orb{to{transform:translate(-6vw,5vw) scale(1.15)}}
-#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s var(--ease)}
-#gl.on{opacity:1}
+.hart{position:absolute;right:7vw;top:13vh;height:74vh;aspect-ratio:400/560;color:var(--gold2);pointer-events:none}
+.hart>svg:first-child{width:100%;height:100%}
+.hart .dr{transition-duration:3.2s}
+.halo{transform-origin:200px 330px;animation:halo 6s ease-in-out infinite}@keyframes halo{50%{transform:scale(1.12);opacity:.7}}
+.hart .rise{animation:rise2 9s ease-in-out infinite}@keyframes rise2{50%{transform:translateY(-14px)}}
+.hart .rp{transform-origin:200px 500px}.hart .wv.w2{animation-delay:-2.5s}
+.ring{position:absolute;width:34%;right:-12%;bottom:12%;animation:spin 28s linear infinite;color:var(--gold2)}
+.ring text{font:500 12.5px var(--sans);letter-spacing:.32em;fill:currentColor}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hart .tw,.hart .st{opacity:0;transition:opacity 1.5s 2s}.hart.drawn .tw,.hart.drawn .st{opacity:1}
+@media (max-width:759px){.hart{right:auto;left:50%;top:72px;height:min(34svh,300px);transform:translateX(-50%);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.ring{width:40%;right:-22%;bottom:6%}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,10,8,.55) 0%,rgba(14,10,8,0) 30%,rgba(14,10,8,.15) 55%,rgba(14,10,8,.82) 100%);pointer-events:none}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,8vh,90px)}
 .h1{font:500 clamp(48px,8.6vw,138px)/.92 var(--serif);letter-spacing:-.02em;margin:22px 0 0;max-width:12.5ch}
@@ -391,7 +400,27 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;f
 
 <header class="hero" id="top">
   <div class="orb o1"></div><div class="orb o2"></div>
-  <canvas id="gl"></canvas>
+  <div class="hart art" id="hart" aria-hidden="true">
+<svg viewBox="0 0 400 560" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+<defs><clipPath id="ac"><path d="M74 560V206a126 126 0 0 1 252 0v354z"/></clipPath>
+<radialGradient id="sg"><stop offset="0" stop-color="#e7c995" stop-opacity=".55"/><stop offset="1" stop-color="#e7c995" stop-opacity="0"/></radialGradient></defs>
+<path class="dr" d="M60 560V200a140 140 0 0 1 280 0v360"/>
+<path class="dr" d="M74 560V206a126 126 0 0 1 252 0v354" opacity=".45"/>
+<g clip-path="url(#ac)">
+ <circle class="halo" cx="200" cy="330" r="150" fill="url(#sg)" stroke="none"/>
+ <g class="rise"><circle class="dr" cx="200" cy="330" r="62"/><circle class="dr" cx="200" cy="330" r="78" opacity=".35"/></g>
+ <rect x="60" y="372" width="280" height="200" fill="#16100c" stroke="none"/>
+ <path class="dr" d="M74 372h252"/>
+ <path class="dr wv" d="M60 398c20-7 36-7 56 0s36 7 56 0 36-7 56 0 36 7 56 0 36-7 56 0"/>
+ <path class="dr wv w2" d="M40 424c20-7 36-7 56 0s36 7 56 0 36-7 56 0 36 7 56 0 36-7 56 0" opacity=".55"/>
+ <path class="dr wv" d="M60 452c20-6 36-6 56 0s36 6 56 0 36-6 56 0 36 6 56 0" opacity=".3"/>
+ <ellipse class="rp" cx="200" cy="500" rx="22" ry="5"/><ellipse class="rp r2" cx="200" cy="500" rx="22" ry="5"/><ellipse class="rp r3" cx="200" cy="500" rx="22" ry="5"/>
+ <path class="st" d="M150 360c-10-16 10-26 0-42s10-26 0-42"/><path class="st s2" d="M250 360c-10-16 10-26 0-42s10-26 0-42"/>
+ <path class="tw" d="M118 170l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path class="tw t2" d="M286 214l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z"/><path class="tw t3" d="M240 140l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z"/>
+</g>
+</svg>
+<svg class="ring" viewBox="0 0 200 200"><defs><path id="rc" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#rc">SPA ДЛЯ ЖЕНЩИН · ТИШИНА · ЗАБОТА · АЛМАТЫ · </textPath></text><circle cx="100" cy="100" r="3" fill="currentColor"/></svg>
+</div>
   <div class="wrap">
     <div class="eyebrow">SPA для женщин · Алматы</div>
     <h1 class="h1" id="h1">Пространство, где начинается <em>забота</em> о себе</h1>

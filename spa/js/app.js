@@ -208,46 +208,6 @@ $('#cbF').addEventListener('submit', e => {
 $('#burger').onclick = () => document.body.classList.toggle('menu-open');
 $$('#mm a.big').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
 
-// ---------- первый экран: живая вода (свет на дне хаммама) ----------
-const canvas = $('#gl');
-let glStarted = false;
-function startGL() {
-  if (glStarted) return; glStarted = true;
-  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false }); if (!gl) return;
-  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  const fs = `precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;
-  float cst(vec2 p){vec2 i=p;float c=1.;float k=.005;for(int n=0;n<4;n++){float tt=t*(1.-(3.5/float(n+1)));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));c+=1./length(vec2(p.x/(sin(i.x+tt)/k),p.y/(cos(i.y+tt)/k)));}c/=4.;c=1.17-pow(c,1.4);return pow(abs(c),8.);}
-  void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*vec2(r.x/r.y,1.);
-  vec2 p=mod(q*2.2+m*.18,6.28318)-250.;float v=cst(p);
-  float d=length((uv-vec2(.68,.62))*vec2(r.x/r.y,1.));
-  vec3 base=mix(vec3(.055,.04,.032),vec3(.2,.15,.115),smoothstep(1.1,.0,d));
-  vec3 col=base+vec3(.95,.76,.5)*v*(.55+.55*smoothstep(1.2,.1,d));
-  col*=1.-.35*smoothstep(.4,1.2,length(uv-.5));
-  gl_FragColor=vec4(col,1.);}`;
-  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
-  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
-  gl.useProgram(pr);
-  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uM = gl.getUniformLocation(pr, 'm');
-  const sc = Math.min(devicePixelRatio, 1.5) * (innerWidth < 760 ? .6 : .75);
-  const size = () => { canvas.width = canvas.clientWidth * sc | 0; canvas.height = canvas.clientHeight * sc | 0; gl.viewport(0, 0, canvas.width, canvas.height); };
-  size(); addEventListener('resize', size);
-  let mx = 0, my = 0, tx = 0, ty = 0, vis = true, t0 = performance.now(), first = true;
-  new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(canvas);
-  addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
-  if (!FINE) addEventListener('touchmove', e => { const p = e.touches[0]; tx = p.clientX / innerWidth - .5; ty = p.clientY / innerHeight - .5; }, { passive: true });
-  const loop = now => {
-    requestAnimationFrame(loop); if (!vis || document.hidden) return;
-    mx += (tx - mx) * .04; my += (ty - my) * .04;
-    gl.uniform2f(uR, canvas.width, canvas.height); gl.uniform1f(uT, REDUCED ? 20 : (now - t0) / 1000 * .22 + 20); gl.uniform2f(uM, mx, -my);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (first) { first = false; canvas.classList.add('on'); }
-  };
-  requestAnimationFrame(loop);
-}
-
 // ---------- анимации ----------
 function splitWords(el) {
   const walk = node => {
@@ -270,9 +230,11 @@ function animations() {
   const hw = splitWords($('#h1'));
   G.set(hw, { yPercent: 110 });
   G.ticker.lagSmoothing(0);
-  G.timeline({ delay: .15, onComplete: startGL }).to(hw, { yPercent: 0, duration: 1.4, ease: 'expo.out', stagger: .07 })
+  setTimeout(() => $('#hart').classList.add('drawn'), 350);
+  G.timeline({ delay: .15 }).to(hw, { yPercent: 0, duration: 1.4, ease: 'expo.out', stagger: .07 })
     .to('.hero .rv', { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: .12 }, '-=1.0')
     .from('.hero .eyebrow', { opacity: 0, x: -20, duration: 1 }, 0.2);
+  G.to('#hart', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   G.to('.hero .wrap', { yPercent: -18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   // заголовки
   $$('.split').forEach(h => { const w = splitWords(h); G.set(w, { yPercent: 110 }); G.to(w, { yPercent: 0, duration: 1.3, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: h, start: 'top 85%' } }); });
@@ -330,8 +292,6 @@ function start() {
   if (started) return; started = true;
   $('#pre').classList.add('out');
   animations();
-  if (!window.gsap || REDUCED) startGL();
-  setTimeout(startGL, 4000); // страховка
 }
 addEventListener('load', () => setTimeout(start, 900));
 setTimeout(start, 3200);
