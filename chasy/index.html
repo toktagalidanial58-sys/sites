@@ -152,8 +152,6 @@ h2 em{font-style:normal;font-weight:300}
 .ct .kick{color:#8D897E}
 .ct .btn.ink{background:var(--paper);color:var(--ink)}
 .ct .btn.line{border-color:var(--paper);color:var(--paper)}
-.ct .addr{margin-top:18px;font-size:15px;color:#D9D4C8}
-.ct .addr:empty{display:none}
 .ct .big{position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;border:1px solid #34322A}
 .ct .big:before{content:"";position:absolute;inset:24px;border-radius:50%;border:1px dashed #34322A}
 .ft{color:#6E6A60;font-size:12px;margin-top:44px}
@@ -165,7 +163,66 @@ h2 em{font-style:normal;font-weight:300}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 
+
+/* before/after */
+.ba{position:relative;margin:26px auto 0;width:min(84vw,400px);aspect-ratio:1;border-radius:22px;background:#E3DED3;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:inset 0 0 0 1px var(--line)}
+.ba .side{position:absolute;inset:0;display:grid;place-items:center}
+.ba .side .watch{--s:72%;cursor:default;pointer-events:none}
+.ba .old{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.ba .old .dial{filter:grayscale(.75) sepia(.55) brightness(.72) contrast(.9)}
+.ba .old .case{filter:sepia(.6) brightness(.82)}
+.ba .old .crack{position:absolute;inset:8.5%;border-radius:50%;pointer-events:none}
+.ba .old .dust{position:absolute;inset:8.5%;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,240,210,.18),transparent 40%),repeating-radial-gradient(circle at 60% 40%,rgba(255,255,255,.07) 0 1px,transparent 1px 5px)}
+.ba .knob{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:var(--ink)}
+.ba .knob:after{content:"‹ ›";position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:J,monospace;font-size:14px;letter-spacing:2px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.ba .tag{position:absolute;top:14px;font-size:10px;padding:5px 10px;border-radius:999px;background:rgba(21,20,15,.85);color:var(--paper)}
+.ba .tag.l{left:14px}.ba .tag.r{right:14px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+
+/* reviews */
+.rate2{display:flex;align-items:center;gap:16px;margin-top:22px;padding:18px;border-radius:18px;background:#F6F3EC;box-shadow:inset 0 0 0 1px var(--line)}
+.rate2 .big{font-size:52px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.rate2 .st{color:#E2A11B;font-size:18px;letter-spacing:2px}
+.rate2 small{display:block;color:var(--mut);font-size:13px}
+.revs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -22px 0;padding:4px 22px 18px;scrollbar-width:none}
+.revs::-webkit-scrollbar{display:none}
+.rev{flex:0 0 82%;max-width:340px;scroll-snap-align:start;background:#FBFAF6;border-radius:18px;padding:18px;box-shadow:0 10px 24px rgba(40,34,20,.08),inset 0 0 0 1px rgba(21,20,15,.05)}
+.rev .who{display:flex;align-items:center;gap:10px}
+.rev .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
+.rev .who b{display:block;font-size:15px;line-height:1.2}
+.rev .who small{color:var(--mut);font-size:12px}
+.rev .st{color:#E2A11B;letter-spacing:2px;margin:10px 0 4px}
+.rev p{font-size:14.5px;color:#34322B}
+.rev .src{margin-top:12px;color:var(--mut);font-size:9.5px}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:width .3s,background .3s}
+.dots i.on{width:18px;border-radius:3px;background:var(--ink)}
+
+/* faq */
+.faq{margin-top:22px;border-top:1.5px solid var(--ink)}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.qa button:after{content:"+";font-family:J,monospace;font-weight:400;font-size:20px;transition:transform .3s}
+.qa.open button:after{transform:rotate(45deg)}
+.qa .an{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.qa.open .an{grid-template-rows:1fr}
+.qa .an>div{overflow:hidden;color:#4A473F;font-size:15px}
+.qa .an>div>p{padding:0 0 18px}
+
+/* map */
+.map{margin-top:26px;border-radius:20px;overflow:hidden;position:relative;height:220px;background:#24231D}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .pinm{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.map .pinm b{background:var(--paper);color:var(--ink);font-size:13px;padding:7px 12px;border-radius:10px;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.map .pinm i{width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid var(--paper);margin-top:8px;box-shadow:0 0 0 0 rgba(210,64,28,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 22px rgba(210,64,28,0)}}
+.ct .row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ct .info{margin-top:22px;display:grid;gap:12px}
+.ct .info div{display:grid;grid-template-columns:86px 1fr;gap:10px;font-size:15px;color:#D9D4C8;border-bottom:1px solid #2E2C25;padding-bottom:12px}
+.ct .info span{font-family:J,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8D897E;padding-top:3px}
+
 @media (min-width:900px){
+ .rev{flex-basis:32%}
+
  .hero{padding-top:96px}
  .hero .wrap{grid-template-columns:1fr 1fr;align-items:center;column-gap:40px}
  .hero .txt{grid-row:2;grid-column:1}
@@ -241,6 +298,18 @@ h2 em{font-style:normal;font-weight:300}
  </div>
 </section>
 
+<section class="sec" id="ba"><div class="wrap">
+ <div class="kick mono">До и после</div>
+ <h2 class="rv">Принесли такие. <em>Забрали такие.</em></h2>
+ <p class="sub rv">Потяните ползунок: слева часы до мастерской, справа после ремонта.</p>
+ <div class="ba" id="bab">
+  <div class="side new" id="baNew"></div>
+  <div class="side old" id="baOld"></div>
+  <div class="knob"></div>
+  <span class="tag mono l">До</span><span class="tag mono r">После</span>
+ </div>
+</div></section>
+
 <section class="sec" id="diag"><div class="wrap dg">
  <div>
   <div class="kick mono">Быстрая заявка</div>
@@ -286,12 +355,42 @@ h2 em{font-style:normal;font-weight:300}
  </div>
 </div></section>
 
+<section class="sec" id="reviews" style="padding-top:20px"><div class="wrap">
+ <div class="kick mono">Отзывы</div>
+ <h2 class="rv">Что говорят <em>клиенты</em></h2>
+ <div class="rate2 rv" id="rate2"><div class="big" id="r2">5,0</div><div><div class="st">★★★★★</div><small id="r2c">Оценка в 2ГИС</small></div></div>
+ <div class="revs" id="revs">
+  <div class="rev"><div class="who"><div class="av" style="background:#1E3F8F">А</div><div><b>Айгерим</b><small>Механические часы</small></div></div><div class="st">★★★★★</div><p>Папины часы лежали в ящике лет десять. Мастер почистил механизм, теперь идут, папа очень рад.</p><div class="src mono">Пример отзыва · сюда встанут ваши из 2ГИС</div></div>
+  <div class="rev"><div class="who"><div class="av" style="background:#D2401C">Е</div><div><b>Ерлан</b><small>Замена батарейки</small></div></div><div class="st">★★★★★</div><p>Поменяли батарейку при мне за пару минут, сразу проверили ход. Быстро и без очереди.</p><div class="src mono">Пример отзыва · сюда встанут ваши из 2ГИС</div></div>
+  <div class="rev"><div class="who"><div class="av" style="background:#2F6B4F">М</div><div><b>Марина</b><small>Стекло и браслет</small></div></div><div class="st">★★★★★</div><p>Треснуло стекло и порвался браслет. Цену сказали сразу, сделали к вечеру, как новые.</p><div class="src mono">Пример отзыва · сюда встанут ваши из 2ГИС</div></div>
+  <div class="rev"><div class="who"><div class="av" style="background:#6B4A1E">Д</div><div><b>Данияр</b><small>Попала вода</small></div></div><div class="st">★★★★★</div><p>Часы запотели после моря. Мастер всё просушил и поменял прокладку, больше не запотевают.</p><div class="src mono">Пример отзыва · сюда встанут ваши из 2ГИС</div></div>
+ </div>
+ <div class="dots" id="dots"></div>
+</div></section>
+
+<section class="sec" style="padding-top:20px"><div class="wrap">
+ <div class="kick mono">Вопросы</div>
+ <h2 class="rv">Часто <em>спрашивают</em></h2>
+ <div class="faq" id="faq">
+  <div class="qa"><button>Сколько стоит ремонт?</button><div class="an"><div><p>Зависит от часов и поломки. Мастер смотрит часы и называет точную цену до начала работы, без сюрпризов.</p></div></div></div>
+  <div class="qa"><button>Можно узнать цену по фото?</button><div class="an"><div><p>Да, пришлите фото в WhatsApp и опишите, что случилось. Мастер скажет примерную цену, а точную — после осмотра.</p></div></div></div>
+  <div class="qa"><button>Сколько ждать?</button><div class="an"><div><p>Батарейку меняем при вас. Срок сложного ремонта мастер называет сразу, когда посмотрит часы.</p></div></div></div>
+  <div class="qa"><button>Берёте старые часы?</button><div class="an"><div><p>Да, приносите и старые, и памятные часы. Мастер посмотрит и честно скажет, можно ли их восстановить.</p></div></div></div>
+ </div>
+</div></section>
+
 <section class="ct" id="contact"><div class="big"></div><div class="wrap">
  <div class="kick mono">Контакты</div>
  <h2 class="rv" id="ctn">Часовая мастерская</h2>
  <p class="sub">Напишите, и мастер ответит. Можно сразу прислать фото часов.</p>
- <div class="addr" id="addr"></div>
- <div class="cta" style="margin-top:24px">
+ <div class="map"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="220" fill="#24231D"/><g stroke="#34322A" stroke-width="10" fill="none"><path d="M-10 70 L410 52"/><path d="M-10 160 L410 176"/><path d="M90 -10 L70 230"/><path d="M300 -10 L322 230"/></g><g stroke="#2D2B24" stroke-width="5" fill="none"><path d="M-10 115 L410 112"/><path d="M190 -10 L198 230"/><path d="M-10 20 L410 8"/><path d="M-10 205 L410 214"/><path d="M380 -10 L392 230"/></g><g fill="#2B3A2A"><rect x="120" y="128" width="50" height="22" rx="4"/><rect x="224" y="72" width="60" height="28" rx="4"/></g><path d="M80 115 L198 112 L200 92" stroke="#D2401C" stroke-width="3" stroke-dasharray="6 6" fill="none" opacity=".8"/></svg><div class="pinm"><b id="mapn">Часовая мастерская</b><i></i></div></div>
+ <div class="info">
+  <div><span>Адрес</span><b id="addr" style="font-weight:500">Уточните в WhatsApp, мастер пришлёт точку</b></div>
+  <div><span>Город</span><b style="font-weight:500">Алматы</b></div>
+  <div><span>Связь</span><b style="font-weight:500">WhatsApp и звонок</b></div>
+ </div>
+ <div class="row2"><a class="btn line" id="gis" href="#" target="_blank" rel="noopener">Открыть в 2ГИС</a></div>
+ <div class="cta" style="margin-top:12px">
   <a class="btn ink" data-wa href="#">Написать в WhatsApp</a>
   <a class="btn line" id="call" href="#">Позвонить</a>
  </div>
@@ -319,7 +418,9 @@ document.title=NAME+' — ремонт часов в Алматы';
 $('backtxt').textContent=(NAME.toUpperCase()+' · АЛМАТЫ · ').repeat(NAME.length>16?1:2);
 $('yr').textContent=new Date().getFullYear();
 if(ADDR)$('addr').textContent=ADDR+', Алматы';
-if(R>=1&&R<=5&&C>0){$('rate').hidden=false;$('rv').textContent=R.toFixed(1).replace('.',',');const m=C%10,h=C%100;$('rc').textContent=C+' '+(m===1&&h!==11?'отзыв':(m>=2&&m<=4&&(h<10||h>=20))?'отзыва':'отзывов')}
+$('mapn').textContent=NAME;
+$('gis').href='https://2gis.kz/almaty/search/'+encodeURIComponent(ADDR?NAME+' '+ADDR:NAME);
+if(R>=1&&R<=5&&C>0){$('r2').textContent=R.toFixed(1).replace('.',',');$('r2c').textContent='Оценка в 2ГИС · '+C+' '+(C%10===1&&C%100!==11?'отзыв':(C%10>=2&&C%10<=4&&(C%100<10||C%100>=20))?'отзыва':'отзывов');$('rate').hidden=false;$('rv').textContent=R.toFixed(1).replace('.',',');const m=C%10,h=C%100;$('rc').textContent=C+' '+(m===1&&h!==11?'отзыв':(m>=2&&m<=4&&(h<10||h>=20))?'отзыва':'отзывов')}
 const waLink=t=>WA?'https://wa.me/'+WA+'?text='+encodeURIComponent(t):'#';
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waLink('Здравствуйте! Пишу с сайта '+NAME+'. Хочу узнать про ремонт часов.');if(WA){a.target='_blank';a.rel='noopener'}else a.addEventListener('click',e=>e.preventDefault())});
 $('call').href=WA?'tel:+'+WA:'#';
@@ -423,6 +524,37 @@ let ticking=false;
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;xpTick();fabTick()})}},{passive:true});
 addEventListener('resize',xpTick,{passive:true});
 xpTick();fabTick();
+
+
+/* before/after */
+(function(){
+ const src=$('w'),mk=(el,old)=>{const c=src.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+  const H=c.querySelectorAll('.hand');
+  if(old){H[0].style.transform='rotate(-62deg)';H[1].style.transform='rotate(52deg)';H[2].style.transform='rotate(155deg)';
+   const d=document.createElement('div');d.className='dust';c.appendChild(d);
+   const k=document.createElementNS('http://www.w3.org/2000/svg','svg');k.setAttribute('viewBox','0 0 200 200');k.setAttribute('class','crack');
+   k.innerHTML='<g stroke="rgba(255,255,255,.85)" stroke-width="1.1" fill="none" stroke-linecap="round"><path d="M138 34 L118 66 L124 82 L104 104 L112 120 L92 150 L98 176"/><path d="M118 66 L148 76 L170 72"/><path d="M104 104 L78 98 L52 110 L30 104"/><path d="M112 120 L140 134 L158 160"/><path d="M124 82 L150 96"/><path d="M78 98 L70 78"/></g><g stroke="rgba(0,0,0,.35)" stroke-width=".6" fill="none"><path d="M139 35 L119 67 L125 83 L105 105 L113 121 L93 151"/></g>';
+   c.appendChild(k);
+  }else{H[0].style.transform='rotate(-50deg)';H[1].style.transform='rotate(60deg)';H[2].style.transform='rotate(30deg)'}
+  el.appendChild(c)};
+ mk($('baNew'),false);mk($('baOld'),true);
+ const b=$('bab');let on=false,auto=true;
+ const set=x=>{const r=b.getBoundingClientRect();b.style.setProperty('--x',Math.min(100,Math.max(0,(x-r.left)/r.width*100))+'%')};
+ b.addEventListener('pointerdown',e=>{on=true;auto=false;set(e.clientX)});
+ addEventListener('pointermove',e=>{if(on)set(e.clientX)},{passive:true});
+ addEventListener('pointerup',()=>on=false);
+ const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting&&auto){io2.disconnect();const t0=performance.now();(function an(t){if(!auto)return;const k=(t-t0)/1800;if(k>1){b.style.setProperty('--x','50%');return}b.style.setProperty('--x',(50+30*Math.sin(k*Math.PI*2))+'%');requestAnimationFrame(an)})(t0)}},{threshold:.6});
+ io2.observe(b);
+})();
+
+/* reviews dots + faq */
+(function(){
+ const rv=$('revs'),cards=[...rv.children],dots=$('dots');
+ cards.forEach(()=>dots.appendChild(document.createElement('i')));
+ const upd=()=>{const i=Math.round(rv.scrollLeft/(cards[0].offsetWidth+12));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))};
+ rv.addEventListener('scroll',upd,{passive:true});upd();
+ document.querySelectorAll('.qa button').forEach(b=>b.addEventListener('click',()=>b.parentNode.classList.toggle('open')));
+})();
 
 /* receipt */
 let type='Кварц';const sel=[];let added=null;
