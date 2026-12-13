@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ремонт телефонов · Алматы</title>
+<meta name="description" content="Ремонт телефонов в Алматы: замена экрана, батареи, разъёма. Скупка и продажа телефонов. Цена до начала ремонта.">
+<meta name="theme-color" content="#08090B">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>
+@font-face{font-family:M;font-weight:300;font-display:swap;src:url(fonts/manrope-cyrillic-300-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:M;font-weight:300;font-display:swap;src:url(fonts/manrope-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
+@font-face{font-family:M;font-weight:400;font-display:swap;src:url(fonts/manrope-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:M;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
+@font-face{font-family:M;font-weight:500;font-display:swap;src:url(fonts/manrope-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:M;font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
+@font-face{font-family:M;font-weight:700;font-display:swap;src:url(fonts/manrope-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:M;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
+@font-face{font-family:J;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:J;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:J;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:J;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+
+:root{--bg:#08090B;--bg2:#101216;--card:#14171C;--fg:#EEF1F5;--mut:#8B93A1;--line:rgba(238,241,245,.1);--acc:#38F2A0;--acc2:#2BD3FF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:M,system-ui,sans-serif;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+.mono{font-family:J,ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+.hd{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(8,9,11,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.lg{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;flex:none;color:#04140C}
+.lg svg{width:18px;height:18px}
+.hd .nm{flex:1;min-width:0;font-weight:700;font-size:15px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .nm small{display:block;font-family:J,monospace;font-weight:400;font-size:9.5px;letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:52px;padding:0 22px;border-radius:14px;font-weight:700;font-size:15px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.acc{background:var(--acc);color:#04140C;box-shadow:0 10px 30px rgba(56,242,160,.25)}
+.btn.line{border:1px solid rgba(238,241,245,.25)}
+.btn.sm{height:38px;padding:0 14px;font-size:13.5px;border-radius:11px}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* hero */
+.hero{padding:82px 0 30px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:520px;height:520px;left:50%;top:120px;margin-left:-260px;border-radius:50%;background:radial-gradient(circle,rgba(56,242,160,.18),rgba(43,211,255,.06) 45%,transparent 70%);filter:blur(10px);pointer-events:none}
+.hero .wrap{display:grid;gap:10px;position:relative}
+.kick{display:inline-flex;align-items:center;gap:8px;color:var(--acc)}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(56,242,160,.6);animation:pu 1.8s infinite}
+@keyframes pu{to{box-shadow:0 0 0 10px rgba(56,242,160,0)}}
+h1{font-size:clamp(38px,10.6vw,74px);line-height:.98;letter-spacing:-.04em;font-weight:700}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#B5BCC8;font-size:16.5px;max-width:30em}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.rate{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.rate .st{color:#FFC23D;letter-spacing:1px}
+.rate b{color:var(--fg)}
+
+.stage{display:flex;flex-direction:column;align-items:center;padding:18px 0 4px}
+.ph{--w:min(50vw,270px);width:var(--w);aspect-ratio:9/19.3;border-radius:calc(var(--w)*.16);padding:calc(var(--w)*.035);background:linear-gradient(145deg,#4B4F57,#17191D 40%,#2E3138 70%,#1A1C20);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.05);position:relative;transform:rotate(-4deg);transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.ph.fixed{transform:rotate(0)}
+.ph:before,.ph:after{content:"";position:absolute;right:-3px;width:3px;border-radius:0 3px 3px 0;background:#2A2D33}
+.ph:before{top:22%;height:12%}
+.ph:after{top:38%;height:7%}
+.scr{position:absolute;inset:calc(var(--w)*.035);border-radius:calc(var(--w)*.13);overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
+.wall{position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 10%,#1D6B57 0%,transparent 55%),radial-gradient(100% 70% at 90% 90%,#163E7A 0%,transparent 60%),#05070A;display:flex;flex-direction:column;align-items:center;padding-top:22%;text-align:center}
+.wall .t{font-weight:300;font-size:calc(var(--w)*.24);letter-spacing:-.04em;line-height:1}
+.wall .d{font-size:calc(var(--w)*.052);color:rgba(238,241,245,.75);margin-top:4px}
+.wall .badge{margin-top:auto;margin-bottom:16%;width:78%;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-align:left;display:flex;gap:10px;align-items:center;opacity:0;transform:translateY(10px);transition:all .6s .2s}
+.ph.fixed .wall .badge{opacity:1;transform:none}
+.wall .badge i{width:30px;height:30px;border-radius:9px;background:var(--acc);display:grid;place-items:center;color:#04140C;font-style:normal;font-weight:700;flex:none}
+.wall .badge b{display:block;font-size:calc(var(--w)*.046);line-height:1.2}
+.wall .badge small{font-size:calc(var(--w)*.04);color:rgba(238,241,245,.7)}
+.island{position:absolute;top:2.4%;left:50%;width:31%;height:3.6%;margin-left:-15.5%;background:#000;border-radius:20px;z-index:3}
+#crack{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.hint{margin-top:18px;display:flex;align-items:center;gap:8px;color:var(--mut);font-size:10px;transition:opacity .4s}
+.hint b{display:inline-block;animation:sw 1.6s ease-in-out infinite;color:var(--acc);font-size:15px}
+@keyframes sw{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+.meter{width:min(50vw,270px);height:4px;border-radius:4px;background:var(--line);margin-top:12px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .2s}
+
+/* brands */
+.mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;white-space:nowrap;margin-top:24px}
+.mq div{display:inline-flex;gap:30px;animation:mq 26s linear infinite;padding-right:30px}
+.mq span{font-weight:700;font-size:20px;color:#C9D0DA;letter-spacing:-.01em}
+.mq em{font-style:normal;color:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.sec{padding:70px 0}
+h2{font-size:clamp(30px,8.4vw,52px);line-height:1;letter-spacing:-.035em;font-weight:700}
+h2 em{font-style:normal;color:var(--acc)}
+.sub{color:#A9B1BD;font-size:15.5px;margin-top:12px;max-width:34em}
+.lbl{display:block;color:var(--mut);margin:22px 0 10px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:24px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{height:40px;padding:0 15px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:14px;transition:all .2s}
+.seg button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.inp{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:#0C0E12;padding:0 16px;font-size:16px;outline:none;transition:border-color .2s}
+.inp:focus{border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:14px;transition:all .2s}
+.chip svg{width:18px;height:18px;color:var(--acc)}
+.chip.on{background:rgba(56,242,160,.12);border-color:var(--acc)}
+.tog{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding:14px 16px;border-radius:14px;background:#0C0E12;border:1px solid var(--line);cursor:pointer}
+.tog span{font-weight:600;font-size:15px}
+.tog small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
+.sw{width:48px;height:28px;border-radius:20px;background:#2A2F38;position:relative;transition:background .2s;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .25s}
+.tog.on .sw{background:var(--acc)}
+.tog.on .sw:after{transform:translateX(20px)}
+
+.tk{margin-top:20px;border-radius:18px;background:#0B0D11;border:1px dashed rgba(56,242,160,.4);padding:16px 16px 14px;font-family:J,monospace;font-size:12.5px;color:#CBD2DC}
+.tk .h{display:flex;justify-content:space-between;color:var(--mut);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.tk .r{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid rgba(238,241,245,.06)}
+.tk .r span:first-child{color:var(--mut);min-width:84px}
+.tk .r:last-child{border:0}
+.tk .r.new{animation:nw .5s cubic-bezier(.2,.9,.2,1)}
+@keyframes nw{from{opacity:0;transform:translateX(-8px)}}
+.go{width:100%;margin-top:16px}
+.legal{font-size:11.5px;color:var(--mut);text-align:center;margin-top:10px;line-height:1.4}
+
+/* sell */
+.sell{position:relative;overflow:hidden}
+.sell .gl{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(43,211,255,.25),transparent 70%)}
+.cond{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cond button{border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font-weight:600;font-size:13.5px;transition:all .2s}
+.cond button i{display:block;font-style:normal;font-size:22px;margin-bottom:4px}
+.cond button.on{border-color:var(--acc2);background:rgba(43,211,255,.1)}
+.btn.blue{background:var(--acc2);color:#031018;box-shadow:0 10px 30px rgba(43,211,255,.22)}
+
+/* why */
+.why{display:grid;gap:10px;margin-top:26px}
+.wy{display:flex;gap:14px;padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.wy .ic{width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;background:rgba(56,242,160,.1);color:var(--acc)}
+.wy .ic svg{width:22px;height:22px}
+.wy h3{font-size:17px;letter-spacing:-.01em}
+.wy p{color:#A9B1BD;font-size:14.5px;margin-top:2px}
+
+.steps{margin-top:26px;position:relative}
+.steps:before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--acc),var(--acc2),transparent)}
+.st{display:flex;gap:16px;padding:12px 0;position:relative}
+.st b{width:44px;height:44px;border-radius:50%;background:var(--bg);border:2px solid var(--acc);display:grid;place-items:center;flex:none;font-family:J,monospace;font-size:13px;color:var(--acc);z-index:1}
+.st h3{font-size:17px;padding-top:2px}
+.st p{color:#A9B1BD;font-size:14.5px}
+
+.faq{margin-top:22px;border-top:1px solid var(--line)}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;font-weight:700;font-size:16.5px}
+.qa button:after{content:"+";font-family:J,monospace;font-weight:400;font-size:20px;color:var(--acc);transition:transform .3s}
+.qa.open button:after{transform:rotate(45deg)}
+.qa .an{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.qa.open .an{grid-template-rows:1fr}
+.qa .an>div{overflow:hidden;color:#A9B1BD;font-size:15px}
+.qa .an p{padding-bottom:18px}
+
+.ct{padding:70px 0 40px;background:linear-gradient(180deg,transparent,rgba(56,242,160,.06))}
+.map{margin-top:24px;height:200px;border-radius:22px;overflow:hidden;position:relative;background:#0D1014;border:1px solid var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:50%;top:48%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin b{background:var(--fg);color:var(--bg);font-size:13px;padding:7px 12px;border-radius:10px;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}
+.pin i{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);margin-top:8px;box-shadow:0 0 0 0 rgba(56,242,160,.6);animation:pu 1.8s infinite}
+.info{margin-top:18px;display:grid;gap:0;border-top:1px solid var(--line)}
+.info div{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.info span{color:var(--mut);padding-top:2px}
+.ft{color:#5C6370;font-size:12px;margin-top:40px}
+
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.4);transition:transform .3s,opacity .3s}
+.fab svg{width:28px;height:28px}
+.fab.hide{opacity:0;transform:scale(.6);pointer-events:none}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:899px){.stage{order:-1;padding-top:4px}}
+@media (min-width:900px){
+ .hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;column-gap:40px}
+ .hero .txt{grid-column:1;grid-row:1}
+ .stage{grid-column:2;grid-row:1}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+ .why{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hd"><div class="wrap">
+ <div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+ <div class="nm"><span id="bn">Ремонт телефонов</span><small>Сервис · Алматы</small></div>
+ <a class="btn acc sm" data-wa href="#">Написать</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+ <div class="txt">
+  <div class="kick mono"><i></i>Ремонт · Скупка · Продажа</div>
+  <h1 style="margin-top:12px">Разбили телефон?<br><em>Сделаем как новый.</em></h1>
+  <p class="lead" style="margin-top:12px">Экран, батарея, разъём, камера. Сначала диагностика и честная цена, потом ремонт. Скупаем и продаём телефоны.</p>
+  <div class="cta" style="margin-top:18px">
+   <a class="btn acc" data-wa href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Узнать цену ремонта</a>
+   <button class="btn line" data-go="sell">Продать телефон</button>
+  </div>
+  <div class="rate" id="rate" style="margin-top:14px" hidden><span class="st">★★★★★</span><span><b id="rv"></b> в 2ГИС · <span id="rcn"></span></span></div>
+ </div>
+ <div class="stage">
+  <div class="ph" id="ph">
+   <div class="scr" id="scr">
+    <div class="island"></div>
+    <div class="wall">
+     <div class="t" id="clk">12:00</div>
+     <div class="d" id="dt">Алматы</div>
+     <div class="badge"><i>✓</i><div><b id="bdg">Ремонт готов</b><small>Можно забирать</small></div></div>
+    </div>
+    <canvas id="crack"></canvas>
+   </div>
+  </div>
+  <div class="meter"><i id="mt"></i></div>
+  <div class="hint mono" id="hint"><b>←→</b>Проведите пальцем по экрану</div>
+ </div>
+</div>
+<div class="mq"><div id="mq"></div></div>
+</section>
+
+<section class="sec" id="calc"><div class="wrap">
+ <div class="kick mono"><i></i>Заявка за 20 секунд</div>
+ <h2 class="rv" style="margin-top:12px">Что с вашим <em>телефоном?</em></h2>
+ <p class="sub rv">Выберите модель и поломку. Заявка придёт мастеру в WhatsApp, и он скажет цену и срок.</p>
+ <div class="two">
+ <div class="panel">
+  <span class="lbl mono" style="margin-top:0">Марка</span>
+  <div class="seg" id="brand"><button class="on">iPhone</button><button>Samsung</button><button>Xiaomi</button><button>Другая</button></div>
+  <span class="lbl mono">Модель</span>
+  <input class="inp" id="model" placeholder="Например, iPhone 13 Pro" maxlength="30" autocomplete="off">
+  <span class="lbl mono">Что случилось</span>
+  <div class="chips" id="probs">
+   <button class="chip" data-p="Разбит экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="m9 7 3 4-2 3 4 4"/></svg>Разбит экран</button>
+   <button class="chip" data-p="Не заряжается"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Не заряжается</button>
+   <button class="chip" data-p="Быстро садится батарея"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M5 10v4"/></svg>Садится батарея</button>
+   <button class="chip" data-p="Попала вода"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12z"/></svg>Попала вода</button>
+   <button class="chip" data-p="Не работает камера"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Камера</button>
+   <button class="chip" data-p="Нет звука или микрофона"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4zM16 9a4 4 0 0 1 0 6"/></svg>Звук / микрофон</button>
+   <button class="chip" data-p="Не включается"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v10M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>Не включается</button>
+   <button class="chip" data-p="Другое"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg>Другое</button>
+  </div>
+  <div class="tog" id="urg"><div><span>Нужно сегодня</span><small>Мастер постарается сделать в тот же день</small></div><div class="sw"></div></div>
+ </div>
+ <div class="panel">
+  <div class="tk">
+   <div class="h"><span>Заявка на ремонт</span><span id="tno">№ 0000</span></div>
+   <div style="margin-top:10px" id="tk"></div>
+  </div>
+  <a class="btn acc go" id="send" href="#">Отправить мастеру в WhatsApp</a>
+  <p class="legal">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+ </div>
+ </div>
+</div></section>
+
+<section class="sec sell" id="sell" style="padding-top:10px"><div class="gl"></div><div class="wrap">
+ <div class="kick mono" style="color:var(--acc2)"><i style="background:var(--acc2)"></i>Скупка</div>
+ <h2 class="rv" style="margin-top:12px">Продайте <em style="color:var(--acc2)">свой телефон</em></h2>
+ <p class="sub rv">Покупаем рабочие, разбитые и нерабочие телефоны, даже на запчасти. Напишите модель, и мы назовём цену.</p>
+ <div class="panel">
+  <span class="lbl mono" style="margin-top:0">Модель</span>
+  <input class="inp" id="smodel" placeholder="Например, Samsung S23" maxlength="30" autocomplete="off">
+  <span class="lbl mono">Состояние</span>
+  <div class="cond" id="cond"><button class="on"><i>✨</i>Рабочий</button><button><i>💥</i>Разбит</button><button><i>⛔</i>Не включается</button></div>
+  <span class="lbl mono">Память</span>
+  <div class="seg" id="mem"><button>64 ГБ</button><button class="on">128 ГБ</button><button>256 ГБ</button><button>512 ГБ+</button></div>
+  <a class="btn blue go" id="sellbtn" href="#">Узнать цену выкупа</a>
+  <p class="legal">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:10px"><div class="wrap">
+ <div class="kick mono"><i></i>Почему к нам</div>
+ <h2 class="rv" style="margin-top:12px">Без <em>сюрпризов</em></h2>
+ <div class="why">
+  <div class="wy rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><div><h3>Сначала диагностика</h3><p>Находим причину, а не меняем всё подряд.</p></div></div>
+  <div class="wy rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V7H4v13h8"/><path d="M4 7l2-4h12l2 4M16 19l2 2 4-4"/></svg></div><div><h3>Цена до ремонта</h3><p>Называем цену и срок до начала работы. Без доплат потом.</p></div></div>
+  <div class="wy rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>Многое делаем при вас</h3><p>Простой ремонт можно подождать на месте.</p></div></div>
+  <div class="wy rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><div><h3>Проверка при вас</h3><p>Перед выдачей проверяем телефон вместе с вами.</p></div></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:10px"><div class="wrap">
+ <div class="kick mono"><i></i>Как это работает</div>
+ <h2 class="rv" style="margin-top:12px">3 шага до <em>рабочего телефона</em></h2>
+ <div class="steps">
+  <div class="st rv"><b>01</b><div><h3>Пишете или приходите</h3><p>Отправьте заявку выше или просто принесите телефон.</p></div></div>
+  <div class="st rv"><b>02</b><div><h3>Диагностика и цена</h3><p>Мастер находит поломку и говорит цену и срок.</p></div></div>
+  <div class="st rv"><b>03</b><div><h3>Забираете готовый</h3><p>Проверяете телефон при мастере и уходите довольным.</p></div></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:10px"><div class="wrap">
+ <div class="kick mono"><i></i>Вопросы</div>
+ <h2 class="rv" style="margin-top:12px">Часто <em>спрашивают</em></h2>
+ <div class="faq">
+  <div class="qa"><button>Сколько стоит ремонт?</button><div class="an"><div><p>Зависит от модели и поломки. Напишите модель и что случилось, и мастер назовёт цену до начала работы.</p></div></div></div>
+  <div class="qa"><button>Покупаете разбитые телефоны?</button><div class="an"><div><p>Да, покупаем рабочие, разбитые и нерабочие телефоны, в том числе на запчасти. Напишите модель и состояние.</p></div></div></div>
+  <div class="qa"><button>Сколько ждать?</button><div class="an"><div><p>Простой ремонт часто делаем в тот же день. Точный срок мастер скажет после диагностики.</p></div></div></div>
+  <div class="qa"><button>Сохранятся мои данные?</button><div class="an"><div><p>При обычном ремонте данные на телефоне остаются. Если есть риск, мастер предупредит заранее.</p></div></div></div>
+ </div>
+</div></section>
+
+<section class="ct" id="contact"><div class="wrap">
+ <div class="kick mono"><i></i>Контакты</div>
+ <h2 class="rv" style="margin-top:12px" id="ctn">Ремонт телефонов</h2>
+ <div class="map"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="200" fill="#0D1014"/><g stroke="#1A1F27" stroke-width="10" fill="none"><path d="M-10 60 L410 48"/><path d="M-10 150 L410 164"/><path d="M95 -10 L76 210"/><path d="M305 -10 L326 210"/></g><g stroke="#151A21" stroke-width="5" fill="none"><path d="M-10 104 L410 100"/><path d="M196 -10 L203 210"/></g><path d="M85 104 L198 101 L200 84" stroke="#38F2A0" stroke-width="3" stroke-dasharray="6 6" fill="none" opacity=".8"/></svg><div class="pin"><b id="mapn">Ремонт телефонов</b><i></i></div></div>
+ <div class="info">
+  <div><span>Адрес</span><b id="addr" style="font-weight:500">Уточните в WhatsApp, пришлём точку</b></div>
+  <div><span>Город</span><b style="font-weight:500">Алматы</b></div>
+  <div><span>Услуги</span><b style="font-weight:500">Ремонт, скупка и продажа телефонов</b></div>
+ </div>
+ <div class="cta" style="margin-top:22px">
+  <a class="btn acc" data-wa href="#">Написать в WhatsApp</a>
+  <a class="btn line" id="call" href="#">Позвонить</a>
+  <a class="btn line" id="gis" href="#" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+ </div>
+ <p class="ft">© <span id="yr"></span> <span id="ftn">Ремонт телефонов</span> · Алматы</p>
+</div></section>
+
+<a class="fab hide" id="fab" data-wa href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+const clean=(v,n)=>String(v||'').replace(/[<>"'`\\&]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
+const NAME=clean(q.get('n'),40)||'Ремонт телефонов';
+let WA=String(q.get('wa')||'').replace(/\D/g,'');
+if(WA.length===11&&WA[0]==='8')WA='7'+WA.slice(1);
+if(WA.length===10)WA='7'+WA;
+if(!/^7\d{10}$/.test(WA))WA='';
+const ADDR=clean(q.get('a'),60);
+const R=parseFloat(String(q.get('r')||'').replace(',','.')),C=parseInt(q.get('c'),10);
+
+document.title=NAME+' — ремонт телефонов в Алматы';
+['bn','ctn','ftn','mapn'].forEach(i=>$(i).textContent=NAME);
+$('bdg').textContent=NAME.length>20?'Ремонт готов':NAME;
+$('yr').textContent=new Date().getFullYear();
+if(ADDR)$('addr').textContent=ADDR+', Алматы';
+$('gis').href='https://2gis.kz/almaty/search/'+encodeURIComponent(ADDR?NAME+' '+ADDR:NAME);
+if(R>=1&&R<=5&&C>0){$('rate').hidden=false;$('rv').textContent=R.toFixed(1).replace('.',',');const m=C%10,h=C%100;$('rcn').textContent=C+' '+(m===1&&h!==11?'отзыв':(m>=2&&m<=4&&(h<10||h>=20))?'отзыва':'отзывов')}
+const waLink=t=>WA?'https://wa.me/'+WA+'?text='+encodeURIComponent(t):'#';
+const bind=a=>{if(WA){a.target='_blank';a.rel='noopener'}else a.addEventListener('click',e=>e.preventDefault())};
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waLink('Здравствуйте! Пишу с сайта '+NAME+'. Хочу узнать про ремонт телефона.');bind(a)});
+$('call').href=WA?'tel:+'+WA:'#';
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const el=$(b.dataset.go);scrollTo({top:el.getBoundingClientRect().top+scrollY-64,behavior:'smooth'})}));
+const BR=['iPhone','Samsung','Xiaomi','Redmi','Poco','Honor','Huawei','Realme','Tecno','Infinix','Oppo','Vivo'];
+const mq=BR.map(b=>`<span>${b}</span><em>✦</em>`).join('');$('mq').innerHTML=mq+mq;
+
+/* clock on the phone */
+const tz='Asia/Almaty';
+const tick=()=>{const d=new Date();$('clk').textContent=new Intl.DateTimeFormat('ru-RU',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false}).format(d);$('dt').textContent=new Intl.DateTimeFormat('ru-RU',{timeZone:tz,weekday:'long',day:'numeric',month:'long'}).format(d)};
+tick();setInterval(tick,15000);
+
+/* cracked screen you can rub away */
+const cv=$('crack'),scr=$('scr'),ph=$('ph'),mt=$('mt');
+let ctx,W,H,dpr,fixed=false,touched=false,checkT=0;
+function seedRand(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+function drawCrack(){
+ const r=scr.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.globalCompositeOperation='source-over';
+ /* dark dead-ish screen with glitch */
+ const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'rgba(10,12,16,.93)');g.addColorStop(1,'rgba(4,5,8,.97)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ const rnd=seedRand(7);
+ for(let i=0;i<5;i++){ctx.fillStyle=`rgba(${rnd()>.5?'255,40,120':'40,200,255'},.10)`;ctx.fillRect(0,rnd()*H,W,2+rnd()*5)}
+ const cx=W*.62,cy=H*.36;
+ const shard=(x,y,a,len,w,depth)=>{ctx.beginPath();ctx.moveTo(x,y);let px=x,py=y;const seg=6+Math.floor(rnd()*5);
+  for(let i=0;i<seg;i++){const aa=a+(rnd()-.5)*.6;px+=Math.cos(aa)*len/seg;py+=Math.sin(aa)*len/seg;ctx.lineTo(px,py);
+   if(depth<2&&rnd()<.28){ctx.stroke();shard(px,py,aa+(rnd()-.5)*1.6,len*.45,w*.7,depth+1);ctx.beginPath();ctx.moveTo(px,py)}}
+  ctx.lineWidth=w;ctx.stroke()};
+ ctx.lineCap='round';ctx.lineJoin='round';
+ for(let k=0;k<2;k++){
+  ctx.strokeStyle=k?'rgba(255,255,255,.85)':'rgba(0,0,0,.6)';
+  const rr=seedRand(11);const save=rnd;
+  for(let i=0;i<14;i++){const a=i/14*Math.PI*2+rr()*.3;shard(cx+(k?0:1),cy+(k?0:1),a,Math.max(W,H)*(.45+rr()*.5),k?1.1:2,0)}
+ }
+ /* rings around impact */
+ ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=.8;
+ for(let i=1;i<=3;i++){ctx.beginPath();for(let a=0;a<=Math.PI*2+.01;a+=.25){const rr=i*W*.06*(0.85+rnd()*.3);const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;a?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+ /* impact spot */
+ const sp=ctx.createRadialGradient(cx,cy,0,cx,cy,W*.09);sp.addColorStop(0,'rgba(255,255,255,.75)');sp.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=sp;ctx.beginPath();ctx.arc(cx,cy,W*.09,0,7);ctx.fill();
+ ctx.globalCompositeOperation='destination-out';
+}
+function erase(x,y,px,py){
+ ctx.lineWidth=W*.2;ctx.lineCap='round';ctx.strokeStyle='#000';ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke();
+ if(performance.now()-checkT>120){checkT=performance.now();measure()}
+}
+function measure(){
+ const s=8,w=Math.floor(cv.width/s),h=Math.floor(cv.height/s);if(!w||!h)return;
+ const t=document.createElement('canvas');t.width=w;t.height=h;const c=t.getContext('2d');c.drawImage(cv,0,0,w,h);
+ const d=c.getImageData(0,0,w,h).data;let clear=0;for(let i=3;i<d.length;i+=4)if(d[i]<40)clear++;
+ const p=clear/(w*h);mt.style.width=Math.min(100,p/.62*100)+'%';
+ if(p>.62&&!fixed)fix();
+}
+function fix(){fixed=true;mt.style.width='100%';cv.style.transition='opacity .6s';cv.style.opacity=0;ph.classList.add('fixed');$('hint').innerHTML='<b style="animation:none">✓</b>Готово: как новый';if(navigator.vibrate)try{navigator.vibrate([20,40,20])}catch(_){}}
+let down=false,lx=0,ly=0;
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+scr.addEventListener('pointerdown',e=>{if(fixed)return;down=true;[lx,ly]=pos(e);if(!touched){touched=true;$('hint').style.opacity=.6}try{scr.setPointerCapture(e.pointerId)}catch(_){}erase(lx,ly,lx,ly)});
+scr.addEventListener('pointermove',e=>{if(!down||fixed)return;const[x,y]=pos(e);erase(x,y,lx,ly);lx=x;ly=y});
+const up=()=>{if(down){down=false;measure()}};scr.addEventListener('pointerup',up);scr.addEventListener('pointercancel',up);
+scr.addEventListener('dblclick',()=>{if(!fixed)fix()});
+drawCrack();
+addEventListener('resize',()=>{if(!fixed&&!touched)drawCrack()},{passive:true});
+
+/* repair ticket */
+let brand='iPhone',urg=false;const probs=[];let added=null;
+const tno='№ '+(1000+Math.floor(Math.random()*8999));$('tno').textContent=tno;
+const row=(k,v,n)=>{const d=document.createElement('div');d.className='r'+(n?' new':'');const a=document.createElement('span');a.textContent=k;const b=document.createElement('span');b.textContent=v;d.append(a,b);return d};
+function draw(){
+ const tk=$('tk');tk.textContent='';
+ const model=clean($('model').value,30);
+ tk.append(row('Телефон',brand+(model?' · '+model:'')));
+ if(probs.length)probs.forEach(p=>tk.append(row('Поломка',p,p===added)));else{const r=row('Поломка','выберите выше');r.style.opacity=.5;tk.append(r)}
+ tk.append(row('Срок',urg?'нужно сегодня':'как скажет мастер'));
+ tk.append(row('Цена','назовём до ремонта'));
+ added=null;
+ const msg='Здравствуйте! Пишу с сайта '+NAME+'.\nЗаявка на ремонт '+tno+'\nТелефон: '+brand+(model?' '+model:'')+'\n'+(probs.length?'Что случилось: '+probs.join(', ').toLowerCase()+'\n':'')+(urg?'Нужно сегодня\n':'')+'Сколько будет стоить ремонт?';
+ $('send').href=waLink(msg);
+}
+const segs=(id,cb)=>$(id).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(b)}));
+segs('brand',b=>{brand=b.textContent;$('model').placeholder=brand==='iPhone'?'Например, iPhone 13 Pro':brand==='Samsung'?'Например, Galaxy A54':brand==='Xiaomi'?'Например, Redmi Note 12':'Например, Honor X8';draw()});
+$('model').addEventListener('input',draw);
+document.querySelectorAll('#probs .chip').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.p,i=probs.indexOf(p);if(i<0){probs.push(p);added=p}else probs.splice(i,1);b.classList.toggle('on',i<0);if(navigator.vibrate)try{navigator.vibrate(6)}catch(_){}draw()}));
+$('urg').addEventListener('click',()=>{urg=!urg;$('urg').classList.toggle('on',urg);draw()});
+bind($('send'));draw();
+
+/* sell */
+let cond='Рабочий',mem='128 ГБ';
+segs('cond',b=>{cond=b.lastChild.textContent.trim();sellDraw()});
+segs('mem',b=>{mem=b.textContent;sellDraw()});
+function sellDraw(){const m=clean($('smodel').value,30);$('sellbtn').href=waLink('Здравствуйте! Пишу с сайта '+NAME+'.\nХочу продать телефон.\nМодель: '+(m||'—')+'\nСостояние: '+cond.toLowerCase()+'\nПамять: '+mem+'\nЗа сколько выкупите?')}
+$('smodel').addEventListener('input',sellDraw);bind($('sellbtn'));sellDraw();
+
+/* faq, reveal, fab */
+document.querySelectorAll('.qa button').forEach(b=>b.addEventListener('click',()=>b.parentNode.classList.toggle('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const fab=$('fab'),ct=$('contact');
+const gos=[...document.querySelectorAll('.go')];
+const ft=()=>fab.classList.toggle('hide',scrollY<300||ct.getBoundingClientRect().top<innerHeight*.85||gos.some(g=>{const r=g.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}));
+addEventListener('scroll',ft,{passive:true});ft();
+})();
+</script>
+</body>
+</html>

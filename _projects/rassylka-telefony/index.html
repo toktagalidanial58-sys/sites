@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Рассылка: ремонт телефонов, Алматы</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262b36;--tx:#e9ecf2;--mu:#8a93a6;--ac:#25d366;--ye:#ffd23f;--or:#ff6a1a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:22px 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.box b{color:var(--ye)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.95);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog{font-weight:700}.prog span{color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.c.done{opacity:.45}
+.nm{font-weight:700;font-size:16px}.tag{font-size:12px;color:var(--mu);margin-top:2px}
+.fl{display:inline-block;font-size:12px;background:#3a2f0b;color:var(--ye);border-radius:6px;padding:1px 6px;margin-top:4px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+a.b,button.b{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:13px;cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:center}
+.wa{background:var(--ac);color:#06210f}.o{background:var(--or);color:#1a0d04}.g{background:#232835;color:var(--tx)}
+input{width:100%;background:#11161a;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;margin:6px 0}
+label.ck{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);margin-top:8px}label.ck input{width:20px;height:20px;margin:0}
+pre{white-space:pre-wrap;background:#11161a;border-radius:10px;padding:10px;font:14px/1.45 -apple-system,system-ui,sans-serif;margin:6px 0}
+.chk{display:flex;gap:6px;margin-top:6px}.chk a{flex:1;text-align:center;font-size:12px;padding:7px 6px;border-radius:8px;background:#1d2230;color:var(--mu);text-decoration:none}
+.err{color:#ff7a6a;font-size:13px;min-height:18px}
+</style></head><body><div class="w">
+<h1>Рассылка: ремонт телефонов, Алматы</h1>
+<div class="mu">Источник: справочник «Ремонт сотовых телефонов» Алматы (879 сервисов), 13.12.2026. Убрал сети и официальные сервисы (Technodom, iSpace, Apples, Huawei, Oppo, LG, Белый Ветер, Pulser), тех, у кого точно есть сайт (iRepair, Best Care, Almaphone, IFix, Pcmac, Appleservice), базары и рынки (Алтын Орда, барахолка на Зорге), ТЦ-будки на Жибек Жолы 104–115 и ЦУМ. 2ГИС и Instagram отсюда не открываются, поэтому у каждого есть кнопки проверки: открой перед отправкой.</div>
+<div class="box"><b>Фишка демо:</b> на первом экране разбитый телефон с трещинами. Клиент проводит пальцем, и экран становится как новый, с ИХ названием. Ниже клиент выбирает модель и поломку, и заявка уходит на ИХ WhatsApp. Отдельно раздел «Продать телефон» для скупки.<br><br>
+<b>Перед отправкой (10 секунд):</b> нажми «2ГИС». Если в карточке есть сайт или это сеть с 5+ филиалами, пропускай. Если это будка с чехлами в ТЦ или на рынке, тоже пропускай. Нужен сервис с адресом, фото работ и отзывами.<br><br>
+<b>Как слать:</b> «WhatsApp» → откроется их чат с текстом → отправь → галочка. Ответили «да» → «Ответ на ДА».<br><br>
+<b>Основной поток бери из 2ГИС:</b> там 800+ сервисов. Ищи «ремонт телефонов», смотри карточку по тем же правилам и добавляй внизу в «Добавить своё».<br><br>
+<b>Анти-бан:</b> по 8 сообщений, пауза 20–30 минут, не больше 25 новых чатов в день.</div>
+<div class="bar"><div class="prog">Отправлено: <span id="pc">0</span> / <span id="pt"></span></div><button class="b g" style="flex:0 0 auto;padding:8px 12px" id="rs">Сбросить</button></div>
+<div id="list"></div>
+<h2>Добавить своё из 2ГИС</h2>
+<div class="box"><input id="nm" placeholder="Название сервиса" maxlength="40" autocomplete="off"><input id="ph" placeholder="WhatsApp: 8 777 123 45 67" inputmode="tel" maxlength="20" autocomplete="off"><div class="err" id="er"></div><button class="b wa" style="width:100%" id="add">Добавить в список</button></div>
+<h2>Тексты</h2>
+<div class="box"><b>Вариант 1</b><pre id="t1"></pre></div>
+<div class="box"><b>Вариант 2</b><pre id="t2"></pre></div>
+<div class="box"><b>Вариант 3</b><pre id="t3"></pre></div>
+<div class="box"><b>KZ</b><pre id="tk"></pre></div>
+<div class="box"><b>Ответ на «да»</b><pre id="s2"></pre></div>
+</div>
+<script>
+const BASE=[[1, "Тех-Сервис", "Тех-Сервис", "77787463459", "Жамбыла, 175", ""], [2, "PaPaGadget", "PaPaGadget", "77071886838", "Курмангазы, 70", ""], [3, "IRemont", "IRemont", "77080757575", "Ауэзова, 163А", "Проверь сайт в 2ГИС: по названию может быть iremont.kz"], [4, "Imaster", "Imaster", "77477777235", "Манаса, 55, цоколь", "В Яндекс Картах сайта нет. Есть второй адрес, это может быть сеть"], [5, "Pro100fix", "Pro100fix", "77076772032", "Толе би, 201", ""], [6, "Юрий", "", "77078932445", "Кунаева, 21", "Мастер, не сервис: пиши без названия"], [7, "Ремонт телефонов, 8-й мкр", "", "77019014600", "8-й микрорайон, 8", ""], [8, "AppleSim", "AppleSim", "77019999912", "Самал-2, 111", "Это ТЦ: проверь, что бутик, а не будка"], [9, "Smart service", "Smart service", "77027852437", "Аксай-4, 60", "Похожих Smart Service много: проверь, что не сеть"], [10, "Nur mobiles", "Nur mobiles", "77780211199", "Кабанбай батыра, 260А", ""], [11, "Pixelfix", "Pixelfix", "77003230353", "Шевченко, 162А", "Много отзывов в 2ГИС: проверь, нет ли сайта"], [12, "Banana Service", "Banana Service", "77003537000", "Муканова, 223Б", ""], [13, "Ne Service", "Ne Service", "77064127070", "Назарбаева, 113", ""], [14, "I-center", "I-center", "77017220607", "Тимирязева, 42, корп. 3", "Тимирязева 42 — павильоны: проверь, что не будка"]];
+const K='rassylka-telefony-v1', GH='https://toktagalidanial58-sys.github.io/sites/telefony/';
+const B=d=>d[2]?'*'+d[2]+'*':'вашего сервиса';
+const T1=[
+ d=>'Здравствуйте! Вы ремонтируете телефоны? 📱\n\nЯ сделал для '+B(d)+' черновик *сайта*: на первом экране разбитый телефон, клиент проводит пальцем, и экран становится как новый. Ниже клиент выбирает модель и поломку, и заявка сразу приходит вам в WhatsApp. Есть и раздел скупки телефонов.\n\nПоказать?',
+ d=>'Здравствуйте! Когда у человека разбивается телефон, он ищет в Google «ремонт телефонов Алматы». У '+B(d)+' нет *сайта*, и эти клиенты уходят к тем, у кого он есть.\n\nЯ сделал для вас черновик *сайта*: заявки на ремонт и на скупку телефонов сразу приходят вам в WhatsApp. Скинуть?',
+ d=>'Добрый день! Сделал для '+B(d)+' черновик *сайта* по ремонту телефонов: клиент выбирает модель и поломку, и заявка приходит вам в WhatsApp.\n\nПосмотрите?'];
+const KZ=d=>'Сәлеметсіз бе! Телефон жөндейсіздер ме? 📱\n\n'+(d[2]?'*'+d[2]+'* үшін':'Сіздің сервисіңіз үшін')+' *сайттың* жобасын жасадым: клиент телефонның моделі мен ақауын таңдайды, өтінім бірден сізге WhatsApp-қа келеді. Телефон сатып алу бөлімі де бар.\n\nКөрсетейін бе?';
+const demo=d=>GH+'?n='+encodeURIComponent(d[2]||'Ремонт телефонов')+'&wa='+d[3];
+const S2=d=>'Вот черновик *сайта* для '+(d[2]||'вашего сервиса')+', откройте с телефона 👇\n'+demo(d)+'\n\nНа первом экране разбитый телефон: проведите пальцем по экрану, и он станет как новый 😉\n\nНиже клиент выбирает модель и поломку, и заявка сразу приходит вам в WhatsApp. Есть раздел «Продать телефон» для скупки.\n\nКак вам *сайт*?';
+const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}};
+const set=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{let d=String(v).replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;return d.length===11&&d[0]==='7'?d:''};
+const clean=v=>String(v).replace(/[<>"'`*_~]/g,'').trim().slice(0,40);
+const all=()=>BASE.concat((get().extra||[]).map((x,i)=>[BASE.length+i+1,x[0],x[0],x[1],'добавлено вручную','']));
+const ex=[0,'','Название','77000000000'];
+['t1','t2','t3'].forEach((id,i)=>document.getElementById(id).textContent=T1[i](ex));
+document.getElementById('tk').textContent=KZ(ex);document.getElementById('s2').textContent=S2(ex);
+const gis=d=>'https://2gis.kz/almaty/search/'+encodeURIComponent(d[1]+(d[4]&&d[4]!=='добавлено вручную'?' '+d[4]:''));
+const ig=d=>'https://www.google.com/search?q='+encodeURIComponent('instagram '+d[1]+' ремонт телефонов Алматы');
+function render(){const s=get(),sent=s.sent||{},D=all();let c=0;
+ document.getElementById('list').innerHTML=D.map((d,i)=>{const on=!!sent[d[3]];if(on)c++;
+  return '<div class="c'+(on?' done':'')+'"><div class="nm">'+d[0]+'. '+esc(d[1])+'</div><div class="tag">+'+d[3]+' · '+esc(d[4])+' · текст '+(i%3+1)+'</div>'+(d[5]?'<div class="fl">'+esc(d[5])+'</div>':'')
+  +'<div class="chk"><a href="'+gis(d)+'" target="_blank" rel="noopener">2ГИС: есть сайт?</a><a href="'+ig(d)+'" target="_blank" rel="noopener">Instagram</a></div>'
+  +'<div class="btns"><a class="b wa" data-s="'+d[3]+'" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(T1[i%3](d))+'" target="_blank" rel="noopener">WhatsApp</a><a class="b g" data-s="'+d[3]+'" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(KZ(d))+'" target="_blank" rel="noopener">KZ</a><a class="b o" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(S2(d))+'" target="_blank" rel="noopener">Ответ на ДА</a></div>'
+  +'<label class="ck"><input type="checkbox" data-k="'+d[3]+'"'+(on?' checked':'')+'> Отправил</label></div>'}).join('');
+ document.getElementById('pc').textContent=c;document.getElementById('pt').textContent=D.length;}
+document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(a){const s=get();s.sent=s.sent||{};s.sent[a.dataset.s]=1;set(s);setTimeout(render,300);}});
+document.getElementById('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const s=get();s.sent=s.sent||{};if(e.target.checked)s.sent[k]=1;else delete s.sent[k];set(s);render();});
+document.getElementById('rs').onclick=()=>{if(confirm('Сбросить все галочки?')){const s=get();s.sent={};set(s);render();}};
+document.getElementById('add').onclick=()=>{const n=clean(document.getElementById('nm').value),w=num(document.getElementById('ph').value),er=document.getElementById('er');
+ if(!n){er.textContent='Впиши название';return} if(!w){er.textContent='Номер не похож на казахстанский';return}
+ if(all().some(d=>d[3]===w)){er.textContent='Этот номер уже в списке';return}
+ const s=get();s.extra=s.extra||[];s.extra.push([n,w]);set(s);er.textContent='';document.getElementById('nm').value='';document.getElementById('ph').value='';render();};
+render();
+</script></body></html>
