@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Рассылка: частные сады, Алматы</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262b36;--tx:#e9ecf2;--mu:#8a93a6;--ac:#25d366;--ye:#ffd23f;--or:#ff6a1a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:22px 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.box b{color:var(--ye)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.95);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog{font-weight:700}.prog span{color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.c.done{opacity:.45}
+.nm{font-weight:700;font-size:16px}.tag{font-size:12px;color:var(--mu);margin-top:2px}
+.fl{display:inline-block;font-size:12px;background:#3a2f0b;color:var(--ye);border-radius:6px;padding:1px 6px;margin-top:4px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+a.b,button.b{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:13px;cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:center}
+.wa{background:var(--ac);color:#06210f}.o{background:var(--or);color:#1a0d04}.g{background:#232835;color:var(--tx)}
+input{width:100%;background:#11161a;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;margin:6px 0}
+label.ck{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);margin-top:8px}label.ck input{width:20px;height:20px;margin:0}
+pre{white-space:pre-wrap;background:#11161a;border-radius:10px;padding:10px;font:14px/1.45 -apple-system,system-ui,sans-serif;margin:6px 0}
+.chk{display:flex;gap:6px;margin-top:6px}.chk a{flex:1;text-align:center;font-size:12px;padding:7px 6px;border-radius:8px;background:#1d2230;color:var(--mu);text-decoration:none}
+.err{color:#ff7a6a;font-size:13px;min-height:18px}
+</style></head><body><div class="w">
+<h1>Рассылка: частные сады, Алматы</h1>
+<div class="mu">2ГИС, 14.12.2026. Убраны все 171 сад из рассылок 02–06.11 (сверка по номерам и названиям), а также сады с тем же номером, что у уже написанных (Венера = Алем, Айзара = Zangar, Остров детства = Win-Win, Elite Baby Garden = i.Сәби). Сады с сайтом убраны (NGS, Integral, Academ Kids, Classic, Bambika, IQ Sabi, Kinderhouse, Dostyk baby, Балажан, Зердеш, Oxford, Toddler, Дочки-Сыночки, Аль Дами Рам, Ordogen, Alatau Kids и др.). Осталось 33: мобильный номер и нет сайта.</div>
+<div class="box"><b>Язык:</b> Алгабас, Шанырак, Акжар, Калкаман, Шугыла — почти все казахоязычные. Им жми <b>KZ</b>.<br><br>
+<b>Перед отправкой:</b> нажми «Instagram» и глянь шапку. Если там сайт (не Taplink), пропускай.<br><br>
+<b>Как слать:</b> «WhatsApp» или «KZ» → отправь → галочка. Ответили «да» → «Ответ на ДА». Понравилось → «Цена».<br><br>
+<b>Анти-бан:</b> по 8 сообщений, пауза 20–30 минут, до 25 новых чатов в день с одного номера.</div>
+<div class="bar"><div class="prog">Отправлено: <span id="pc">0</span> / <span id="pt"></span></div><button class="b g" style="flex:0 0 auto;padding:8px 12px" id="rs">Сбросить</button></div>
+<div id="list"></div>
+<h2>Добавить своё из 2ГИС</h2>
+<div class="box"><input id="nm" placeholder="Название сада" maxlength="40" autocomplete="off"><input id="ph" placeholder="WhatsApp: 8 777 123 45 67" inputmode="tel" maxlength="20" autocomplete="off"><div class="err" id="er"></div><button class="b wa" style="width:100%" id="add">Добавить в список</button></div>
+<h2>Тексты</h2>
+<div class="box"><b>Вариант 1</b><pre id="t1"></pre></div>
+<div class="box"><b>Вариант 2</b><pre id="t2"></pre></div>
+<div class="box"><b>Вариант 3</b><pre id="t3"></pre></div>
+<div class="box"><b>KZ</b><pre id="tk"></pre></div>
+<div class="box"><b>Ответ на «да»</b><pre id="s2"></pre></div>
+<div class="box"><b>Цена (когда понравилось)</b><pre id="s3"></pre></div>
+</div>
+<script>
+const BASE=[[1, "Lumi Garden", "Lumi Garden", "77014939007", "ул. Карибжанова, 81, Горный гигант", "", "5", "8"], [2, "Нұрдария", "Нұрдария", "77085751635", "ул. Кенжетаева, 103, Наурызбайский р-н", "", "4.9", "145"], [3, "Zangar", "Zangar", "77074150799", "ул. Орбулак, 94, Шанырак-1", "", "4.8", "99"], [4, "Kasym_kids", "Kasym kids", "77770942202", "ул. Келес, 4/1, мкр Думан", "", "4.8", "59"], [5, "MynBala", "MynBala", "77079335616", "ул. Казтуган жырау, 29/1, Алгабас", "", "4.9", "94"], [6, "Чебурашка", "Чебурашка", "77752898341", "мкр Алтын Бесик, 177, Аксай-3Б", "", "4.4", "37"], [7, "Бал Сапар", "Бал Сапар", "77474480125", "ул. Чуланова, 83, Акбулак", "", "5", "65"], [8, "Мөлдір Бұлақ", "Мөлдір Бұлақ", "77012251838", "ул. Наурызбаева, 33, Алгабас", "", "4.7", "51"], [9, "Акбота", "Акбота", "77475281023", "ул. Тайторы батыра, 58, Калкаман-2", "", "5", "53"], [10, "Солнечный лучик", "Солнечный лучик", "77011689996", "ул. Водная, 31, Медеуский р-н", "", "4.3", "47"], [11, "Әй-Керім", "Әй-Керім", "77785961607", "ул. Доспановой, 37, Алгабас", "", "4.7", "54"], [12, "Еркетай", "Еркетай", "77077207555", "ул. Талбесик, 65, Шапагат", "", "4.9", "35"], [13, "Айналайын Самға", "Айналайын Самға", "77479286988", "ул. Султанбаева, 9, Акжар", "", "5", "50"], [14, "Baby Нур", "Baby Нур", "77013810770", "ул. Иштвана Коныра, 86, Медеуский р-н", "", "5", "19"], [15, "Баурай", "Баурай", "77783432550", "ул. Акбулак, 67, мкр Саялы", "", "4.6", "58"], [16, "Ainam", "Ainam", "77071511580", "ул. Базарбаева, 24/16, Медеуский р-н", "", "4.9", "25"], [17, "Тұмар", "Тұмар", "77011414696", "ул. Сафи Утебаева, 2, Алгабас", "", "4.9", "48"], [18, "Айбар Жулдыз", "Айбар Жулдыз", "77054006640", "ул. Алтын Емел, 2, мкр Думан", "", "4.4", "36"], [19, "Mykid", "Mykid", "77017536913", "ул. Шанкобыз, 25, Ерменсай", "", "4.9", "45"], [20, "Amanat kids", "Amanat kids", "77071026767", "пр. Гагарина, 133Б, ЖК Оркендеу", "", "4.6", "42"], [21, "Apple-City", "Apple-City", "77715357161", "ул. Усенова, 10, Калкаман-2", "", "4.8", "81"], [22, "Байкадам", "Байкадам", "77077232237", "ул. Дауленова, 100Б, Таугуль-3", "", "4.9", "80"], [23, "Балауса", "Балауса", "77007247471", "ПКСТ Мамыр-кар, 105, Таусамалы", "", "4.8", "29"], [24, "Чудо-садик", "Чудо-садик", "77028233536", "ул. Белжайлау, 57, Акжар", "", "4.9", "46"], [25, "Bambino", "Bambino", "77777760677", "ул. Коктерек, 50, Шугыла", "", "5", "9"], [26, "Ziatker-2023", "Ziatker-2023", "77018999979", "ул. Аширбек Сыгай, 39, Наурызбайский р-н", "", "4.8", "51"], [27, "Wonderkids", "Wonderkids", "77076700180", "мкр Баянауыл, 8, Ауэзовский р-н", "", "5", "15"], [28, "Ақбота", "Ақбота", "77076081594", "ул. Жуалы, 81, Калкаман", "", "4.9", "63"], [29, "Бал-Дария 4", "Бал-Дария 4", "77471422225", "мкр Шугыла, Наурызбайский р-н", "", "4.3", "52"], [30, "Top Kids", "Top Kids", "77074033737", "ул. Кенжетаева, 121, Наурызбайский р-н", "", "5", "223"], [31, "Nursila kids", "Nursila kids", "77478925016", "ул. Балкарагай, 1, Алгабас", "", "4.9", "43"], [32, "Үкі", "Үкі", "77772812266", "ул. Жалантос Бахадур, 47, Шанырак-2", "", "4.7", "34"], [33, "Nur Kids", "Nur Kids", "77756939243", "ул. Егинсу, 3, Улжан-1", "", "4.4", "39"]];
+const K='rassylka-sady2-v1', GH='https://toktagalidanial58-sys.github.io/sites/sad/';
+const B=d=>d[2]?'*«'+d[2]+'»*':'вашего сада';
+const T1=[
+ d=>'Здравствуйте! Сейчас мамы выбирают садик в 2ГИС: открывают карточку и ищут *сайт*, чтобы спокойно посмотреть группы, цены, меню и фото. У '+B(d)+' в 2ГИС *сайта* нет, и мама уходит к соседнему саду, у которого он есть.\n\nМы уже сделали *сайты* садам «Ботақан» и «Ниет 7» в Алматы. Сделаю и вам: группы и цены, режим дня, меню, фото, а запись на экскурсию сразу приходит вам в WhatsApp. Поставлю *сайт* в 2ГИС и Google. Сам приеду, сниму садик, готово за 1 день.\n\nПоказать, как это выглядит?',
+ d=>'Добрый день! Скоро январь, и родители ищут сад на новый год. Ищут в 2ГИС и Google, а там побеждает тот, у кого есть *сайт*: с ценами, группами и фото. У '+B(d)+' хорошие отзывы, но *сайта* нет, и часть мам уходит к соседям.\n\nЯ делаю *сайты* для садов (уже сделал «Ботақан» и «Ниет 7»). Мама видит группу и цену под возраст ребёнка и записывается на экскурсию прямо в ваш WhatsApp. Сам приеду, сниму садик и запущу за 1 день.\n\nСкинуть пример?',
+ d=>'Здравствуйте! Я делаю *сайты* для частных садов Алматы, уже сделал «Ботақан» и «Ниет 7». У '+B(d)+' в 2ГИС нет *сайта*, а мамы смотрят именно туда.\n\nСделаю вам *сайт* с группами, ценами и записью на экскурсию в WhatsApp за 1 день. Показать пример?'];
+const KZ=d=>'Сәлеметсіз бе! Қазір аналар балабақшаны 2ГИС-тен таңдайды: топтарды, бағаны, мәзірді, суреттерді көру үшін *сайтты* іздейді. '+(d[2]?'*«'+d[2]+'»* балабақшасының':'Сіздің балабақшаңыздың')+' 2ГИС-те *сайты* жоқ, сондықтан ана сайты бар көрші балабақшаға кетеді.\n\nБіз Алматыдағы «Ботақан» және «Ниет 7» балабақшаларына *сайт* жасадық. Сіздерге де жасаймын: топтар мен бағалар, күн тәртібі, мәзір, суреттер, ал экскурсияға жазылу бірден WhatsApp-қа келеді. *Сайтты* 2ГИС пен Google-ға қосамын. Өзім келіп түсіремін, 1 күнде дайын.\n\nМысалын көрсетейін бе?';
+const demo=d=>GH;
+const S2=d=>'Вот *сайты*, которые мы уже сделали садам в Алматы, откройте с телефона 👇\n\n«Ботақан»: https://botaqan.pages.dev\n«Ниет 7»: https://niet7.pages.dev\n\nИ пример *сайта* для частного сада: '+GH+'\nТам мама выбирает возраст ребёнка, сразу видит группу и цену, смотрит режим дня и меню и записывается на экскурсию в ваш WhatsApp.\n\nДля '+(d[2]?'«'+d[2]+'»':'вас')+' сделаю так же: ваши фото, группы, цены и цвета. Как вам?';
+const S3=d=>'Под ключ *50 000 ₸* ~200 000 ₸~\n\n*Что входит:*\n✅ *Сайт* с вашими группами, ценами, меню и записью на экскурсию в WhatsApp\n✅ Сам приеду и сфотографирую садик\n✅ Добавлю *сайт* в 2ГИС и Google\n✅ Защита *сайта* и согласие на обработку данных родителей\n✅ Готово за 1 день, без ежемесячных платежей\n\nОплата: 50% на старте, 50% после запуска, когда всё понравится.\n\nКогда вам удобно, чтобы я подъехал: сегодня или завтра?';
+const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}};
+const set=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{let d=String(v).replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;return d.length===11&&d[0]==='7'?d:''};
+const clean=v=>String(v).replace(/[<>"'`*_~]/g,'').trim().slice(0,40);
+const all=()=>BASE.concat((get().extra||[]).map((x,i)=>[BASE.length+i+1,x[0],x[0],x[1],'добавлено вручную','','','']));
+const ex=[0,'','Название','77000000000','','','',''];
+['t1','t2','t3'].forEach((id,i)=>document.getElementById(id).textContent=T1[i](ex));
+document.getElementById('tk').textContent=KZ(ex);document.getElementById('s2').textContent=S2(ex);document.getElementById('s3').textContent=S3(ex);
+const gis=d=>'https://2gis.kz/almaty/search/'+encodeURIComponent(d[1]);
+const ig=d=>'https://www.google.com/search?q='+encodeURIComponent('instagram '+d[1]+' детский сад Алматы');
+function render(){const s=get(),sent=s.sent||{},D=all();let c=0;
+ document.getElementById('list').innerHTML=D.map((d,i)=>{const on=!!sent[d[3]];if(on)c++;
+  return '<div class="c'+(on?' done':'')+'"><div class="nm">'+d[0]+'. '+esc(d[1])+'</div><div class="tag">+'+d[3]+' · '+esc(d[4])+(d[6]?' · ★'+esc(d[6])+' ('+esc(d[7])+')':'')+' · текст '+(i%3+1)+'</div>'+(d[5]?'<div class="fl">'+esc(d[5])+'</div>':'')
+  +'<div class="chk"><a href="'+gis(d)+'" target="_blank" rel="noopener">2ГИС</a><a href="'+ig(d)+'" target="_blank" rel="noopener">Instagram</a></div>'
+  +'<div class="btns"><a class="b wa" data-s="'+d[3]+'" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(T1[i%3](d))+'" target="_blank" rel="noopener">WhatsApp</a><a class="b g" data-s="'+d[3]+'" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(KZ(d))+'" target="_blank" rel="noopener">KZ</a><a class="b o" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(S2(d))+'" target="_blank" rel="noopener">Ответ на ДА</a><a class="b g" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(S3(d))+'" target="_blank" rel="noopener">Цена</a></div>'
+  +'<label class="ck"><input type="checkbox" data-k="'+d[3]+'"'+(on?' checked':'')+'> Отправил</label></div>'}).join('');
+ document.getElementById('pc').textContent=c;document.getElementById('pt').textContent=D.length;}
+document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(a){const s=get();s.sent=s.sent||{};s.sent[a.dataset.s]=1;set(s);setTimeout(render,300);}});
+document.getElementById('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const s=get();s.sent=s.sent||{};if(e.target.checked)s.sent[k]=1;else delete s.sent[k];set(s);render();});
+document.getElementById('rs').onclick=()=>{if(confirm('Сбросить все галочки?')){const s=get();s.sent={};set(s);render();}};
+document.getElementById('add').onclick=()=>{const n=clean(document.getElementById('nm').value),w=num(document.getElementById('ph').value),er=document.getElementById('er');
+ if(!n){er.textContent='Впиши название';return} if(!w){er.textContent='Номер не похож на казахстанский';return}
+ if(all().some(d=>d[3]===w)){er.textContent='Этот номер уже в списке';return}
+ const s=get();s.extra=s.extra||[];s.extra.push([n,w]);set(s);er.textContent='';document.getElementById('nm').value='';document.getElementById('ph').value='';render();};
+render();
+</script></body></html>
