@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Рассылка: спа для женщин, Алматы</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262b36;--tx:#e9ecf2;--mu:#8a93a6;--ac:#25d366;--ye:#ffd23f;--or:#ff6a1a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:22px 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.box b{color:var(--ye)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.95);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog{font-weight:700}.prog span{color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.c.done{opacity:.45}
+.nm{font-weight:700;font-size:16px}.tag{font-size:12px;color:var(--mu);margin-top:2px}
+.fl{display:inline-block;font-size:12px;background:#3a2f0b;color:var(--ye);border-radius:6px;padding:1px 6px;margin-top:4px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+a.b,button.b{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:13px;cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:center}
+.wa{background:var(--ac);color:#06210f}.o{background:var(--or);color:#1a0d04}.g{background:#232835;color:var(--tx)}
+input{width:100%;background:#11161a;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;margin:6px 0}
+label.ck{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);margin-top:8px}label.ck input{width:20px;height:20px;margin:0}
+pre{white-space:pre-wrap;background:#11161a;border-radius:10px;padding:10px;font:14px/1.45 -apple-system,system-ui,sans-serif;margin:6px 0}
+.chk{display:flex;gap:6px;margin-top:6px}.chk a{flex:1;text-align:center;font-size:12px;padding:7px 6px;border-radius:8px;background:#1d2230;color:var(--mu);text-decoration:none}
+.err{color:#ff7a6a;font-size:13px;min-height:18px}
+</style></head><body><div class="w">
+<h1>Рассылка: спа для женщин, Алматы</h1>
+<div class="mu">2ГИС + Google, 14.12.2026. Важно: по запросу «спа» 2ГИС показывает ~300 мест, но почти всё это бани, гостиницы и аквапарки. Настоящих спа-салонов около 40. У этих есть сайт, их тут нет: Dosale, Infinity Spa, AsiaThaiSpa, Siam, Platinum Corona, Relax Thai, Lux Thai, Pattaya, Lotus, Golden Thai, ApaThai, Thai Foot Spa, Imbir, Watpho, Ember, SPA-Vostok, Arasan, Meliora, Jam Beauty. Убраны «боди-массаж», бани, отели, фитнес и спа в других городах. Осталось 23 без сайта.</div>
+<div class="box"><b>Фишка демо:</b> дорогой сайт в стиле Aesop: живые 3D-камни на воде со свечами, ИХ название в логотипе и на подарочных сертификатах, ИХ рейтинг из 2ГИС, онлайн-запись в 6 шагов — заявка сразу приходит в ИХ WhatsApp.<br><br><b>Пишут чаще женщины-владелицы.</b> Тон мягкий, без давления, на «вы».<br><br><b>Перед отправкой:</b> нажми «Instagram» и глянь шапку профиля. Если там есть сайт (не Taplink), пропускай.<br><br><b>Как слать:</b> «WhatsApp» → отправь → галочка. 3 текста чередуются сами. Ответили «да» → «Ответ на ДА». Понравилось → «Цена».<br><br><b>Анти-бан:</b> по 8 сообщений, пауза 20–30 минут, до 25 новых чатов в день с одного номера.</div>
+<div class="bar"><div class="prog">Отправлено: <span id="pc">0</span> / <span id="pt"></span></div><button class="b g" style="flex:0 0 auto;padding:8px 12px" id="rs">Сбросить</button></div>
+<div id="list"></div>
+<h2>Добавить своё из 2ГИС</h2>
+<div class="box"><input id="nm" placeholder="Название спа" maxlength="40" autocomplete="off"><input id="ph" placeholder="WhatsApp: 8 777 123 45 67" inputmode="tel" maxlength="20" autocomplete="off"><div class="err" id="er"></div><button class="b wa" style="width:100%" id="add">Добавить в список</button></div>
+<h2>Тексты</h2>
+<div class="box"><b>Вариант 1</b><pre id="t1"></pre></div>
+<div class="box"><b>Вариант 2</b><pre id="t2"></pre></div>
+<div class="box"><b>Вариант 3</b><pre id="t3"></pre></div>
+<div class="box"><b>KZ</b><pre id="tk"></pre></div>
+<div class="box"><b>Ответ на «да»</b><pre id="s2"></pre></div>
+<div class="box"><b>Цена (когда понравилось)</b><pre id="s3"></pre></div>
+</div>
+<script>
+const BASE=[[1, "Healing Thai SPA", "Healing Thai SPA", "77000808320", "Сатпаева, 56", "", "4.9", "392"], [2, "Sansara Thai Spa", "Sansara Thai Spa", "77779767733", "Самал-2, 63 (ЖК Триумф 2)", "3 филиала — перед отправкой глянь Instagram, нет ли сайта", "4.9", "272"], [3, "Iris Thai Spa", "Iris Thai Spa", "77004900198", "Маркова, 61/1", "2 филиала, много отзывов — глянь Instagram на сайт", "4.9", "1772"], [4, "Joali Spa", "Joali Spa", "77077254529", "Кабанбай батыра, 252", "", "5", "395"], [5, "Royal Thai Spa & Esthetic", "Royal Thai Spa", "77475153131", "Серкебаева, 101 (ЖК Seven Hills)", "У них только онлайн-запись Altegio, сайта нет", "4.9", "1394"], [6, "Soul SPA", "Soul SPA", "77765550800", "Радостовца, 270 к2", "", "4.9", "1580"], [7, "Dusha Spa", "Dusha Spa", "77011151125", "Казахфильм, 19Б (ЖК Art Villa)", "2 филиала", "5", "824"], [8, "Spa Harmony", "Spa Harmony", "77078209811", "Абая, 68", "", "4.9", "569"], [9, "Ma SPA", "Ma SPA", "77015559459", "Кенесары хана, 54/34а", "Японский спа", "5", "174"], [10, "Sense Thai Spa", "Sense Thai Spa", "77764567070", "Серкебаева, 146/4", "", "5", "55"], [11, "Kiparis", "Kiparis", "77085740639", "Байзакова, 223", "", "5", "541"], [12, "Na massage Almaty", "Na massage", "77477937407", "Абая, 31", "Бутик-спа", "4.9", "288"], [13, "Ok Spa", "Ok Spa", "77019408488", "Макатаева, 131 к8 (ЖК Atlant)", "Семейный спа", "4.9", "266"], [14, "Этно Spa Sop", "Этно Spa Sop", "77017202727", "Аль-Фараби, 128/7", "", "4.9", "219"], [15, "DreamPoint", "DreamPoint", "77785550100", "Керей-Жанибек хандар, 582а", "Проверь в 2ГИС, что это спа, а не просто массажист", "5", "19"], [16, "OMBU THAI SPA", "OMBU SPA", "77088880307", "Сейфуллина, 574/5Б", "", "4.9", "527"], [17, "Mandarin Thai Spa", "Mandarin Thai Spa", "77474257777", "Зенкова, 33", "", "", ""], [18, "Sipa Su", "Sipa Su", "77076788881", "Гоголя, 111", "Женский. Тот же номер, что у салона Sisters Secrets — пишешь один раз", "4.9", "423"], [19, "Crystal Spa", "Crystal Spa", "77789211168", "Шашкина, 11", "Салон красоты со спа-зоной", "", ""], [20, "Respace SPA&Bathhouse", "Respace SPA", "77010168555", "Аль-Фараби, 116/24", "", "", ""], [21, "SPA Sana", "SPA Sana", "77019301094", "Ауэзова, 109", "", "", ""], [22, "Zabota O Tele", "Zabota O Tele", "77776605272", "Фурманова, 117", "Студия ухода за телом", "", ""], [23, "Alma_spa.beauty", "Alma Spa", "77003224567", "Шамалган (за городом)", "Женский спа. Не в самом Алматы", "5", "25"]];
+const K='rassylka-spa-v1', GH='https://toktagalidanial58-sys.github.io/sites/spa/';
+const B=d=>d[2]?'*'+d[2]+'*':'вашего спа';
+const T1=[
+ d=>'Здравствуйте! 🌿\n\nПеред Новым годом многие ищут в Google «подарочный сертификат в спа Алматы». У '+B(d)+' нет *сайта*, и такие подарки покупают в других спа.\n\nЯ сделал для вас черновик *сайта*: процедуры с ценами, подарочные сертификаты и онлайн-запись — заявка сразу приходит вам в WhatsApp. Салон сфотографирую сам, запуск за 1 день.\n\nМожно показать?',
+ d=>'Добрый день! 🌿\n\nКлиентки выбирают спа по фото и ценам: открывают *сайт*, смотрят интерьер и сразу записываются. У '+B(d)+' *сайта* пока нет, и часть гостей уходит туда, где он есть.\n\nЯ подготовил для вас черновик *сайта* в спокойном премиальном стиле: процедуры, цены, сертификаты и запись в WhatsApp.\n\nПосмотрите?',
+ d=>'Здравствуйте! Сделал для '+B(d)+' черновик *сайта*: ваши процедуры, цены, подарочные сертификаты и онлайн-запись сразу в WhatsApp. Интерьер сфотографирую сам 🌿\n\nМожно скинуть ссылку?'];
+const KZ=d=>'Сәлеметсіз бе! 🌿\n\nЖаңа жыл алдында көп адам Google-дан «спа сертификат Алматы» деп іздейді. '+(d[2]?'*'+d[2]+'*':'Сіздің спаның')+' *сайты* жоқ, сондықтан мұндай сыйлықтарды басқа спа сатады.\n\nСіздер үшін *сайттың* жобасын жасадым: процедуралар, бағалар, сыйлық сертификаттары және онлайн-жазылу бірден WhatsApp-қа келеді. Салонды өзім түсіріп, 1 күнде іске қосамын.\n\nКөрсетуге бола ма?';
+const demo=d=>GH+'?n='+encodeURIComponent(d[2]||'SPA')+'&wa='+d[3]+(d[6]?'&r='+d[6]+'&c='+d[7]:'');
+const S2=d=>'Вот черновик *сайта* для '+(d[2]||'вашего спа')+', откройте с телефона 👇\n'+demo(d)+'\n\nВверху живые 3D-камни на воде, ниже ваши процедуры с ценами, подарочные сертификаты с вашим названием и онлайн-запись: гостья выбирает процедуру, мастера и время, и заявка сразу приходит вам в WhatsApp.\n\nВ *сайт* поставлю фото вашего салона, ваши цены и настоящие отзывы. Как вам?';
+const S3=d=>'Под ключ *50 000 ₸* ~200 000 ₸~\n\n*Что входит:*\n✅ *Сайт* с вашими процедурами, ценами и онлайн-записью в WhatsApp\n✅ Подарочные сертификаты на *сайте*\n✅ Сам приеду и сфотографирую ваш салон\n✅ Добавлю *сайт* в Google, 2GIS и Instagram\n✅ Защита *сайта*\n✅ Готово за 1 день, без ежемесячных платежей\n\nОплата: 50% на старте, 50% после запуска, когда всё понравится.\n\nКогда вам удобно, чтобы я подъехал?';
+const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}};
+const set=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{let d=String(v).replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;return d.length===11&&d[0]==='7'?d:''};
+const clean=v=>String(v).replace(/[<>"'`*_~]/g,'').trim().slice(0,40);
+const all=()=>BASE.concat((get().extra||[]).map((x,i)=>[BASE.length+i+1,x[0],x[0],x[1],'добавлено вручную','','','']));
+const ex=[0,'','Название','77000000000','','','',''];
+['t1','t2','t3'].forEach((id,i)=>document.getElementById(id).textContent=T1[i](ex));
+document.getElementById('tk').textContent=KZ(ex);document.getElementById('s2').textContent=S2(ex);document.getElementById('s3').textContent=S3(ex);
+const gis=d=>'https://2gis.kz/almaty/search/'+encodeURIComponent(d[1]);
+const ig=d=>'https://www.google.com/search?q='+encodeURIComponent('instagram '+d[1]+' спа Алматы');
+function render(){const s=get(),sent=s.sent||{},D=all();let c=0;
+ document.getElementById('list').innerHTML=D.map((d,i)=>{const on=!!sent[d[3]];if(on)c++;
+  return '<div class="c'+(on?' done':'')+'"><div class="nm">'+d[0]+'. '+esc(d[1])+'</div><div class="tag">+'+d[3]+' · '+esc(d[4])+(d[6]?' · ★'+esc(d[6])+' ('+esc(d[7])+')':'')+' · текст '+(i%3+1)+'</div>'+(d[5]?'<div class="fl">'+esc(d[5])+'</div>':'')
+  +'<div class="chk"><a href="'+gis(d)+'" target="_blank" rel="noopener">2ГИС</a><a href="'+ig(d)+'" target="_blank" rel="noopener">Instagram</a></div>'
+  +'<div class="btns"><a class="b wa" data-s="'+d[3]+'" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(T1[i%3](d))+'" target="_blank" rel="noopener">WhatsApp</a><a class="b g" data-s="'+d[3]+'" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(KZ(d))+'" target="_blank" rel="noopener">KZ</a><a class="b o" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(S2(d))+'" target="_blank" rel="noopener">Ответ на ДА</a><a class="b g" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(S3(d))+'" target="_blank" rel="noopener">Цена</a></div>'
+  +'<label class="ck"><input type="checkbox" data-k="'+d[3]+'"'+(on?' checked':'')+'> Отправил</label></div>'}).join('');
+ document.getElementById('pc').textContent=c;document.getElementById('pt').textContent=D.length;}
+document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(a){const s=get();s.sent=s.sent||{};s.sent[a.dataset.s]=1;set(s);setTimeout(render,300);}});
+document.getElementById('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const s=get();s.sent=s.sent||{};if(e.target.checked)s.sent[k]=1;else delete s.sent[k];set(s);render();});
+document.getElementById('rs').onclick=()=>{if(confirm('Сбросить все галочки?')){const s=get();s.sent={};set(s);render();}};
+document.getElementById('add').onclick=()=>{const n=clean(document.getElementById('nm').value),w=num(document.getElementById('ph').value),er=document.getElementById('er');
+ if(!n){er.textContent='Впиши название';return} if(!w){er.textContent='Номер не похож на казахстанский';return}
+ if(all().some(d=>d[3]===w)){er.textContent='Этот номер уже в списке';return}
+ const s=get();s.extra=s.extra||[];s.extra.push([n,w]);set(s);er.textContent='';document.getElementById('nm').value='';document.getElementById('ph').value='';render();};
+render();
+</script></body></html>
