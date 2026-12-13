@@ -556,7 +556,7 @@ if(renderer){
  /* light strips for reflections */
  const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(3,6,4);scene.add(key);
  const rim=new THREE.DirectionalLight(0xffb080,1.4);rim.position.set(-5,3,-5);scene.add(rim);
- const strip=new THREE.Mesh(new THREE.PlaneGeometry(6,.25),new THREE.MeshBasicMaterial({color:0xffffff}));strip.position.set(0,4.2,0);strip.rotation.x=Math.PI/2;scene.add(strip);
+ const strip=new THREE.Mesh(new THREE.PlaneGeometry(6,.25),new THREE.MeshBasicMaterial({color:0xffffff}));strip.position.set(0,4.2,0);strip.rotation.x=Math.PI/2;
  const root=new THREE.Group();scene.add(root);
  let car=null,parser=null,lights=[],variants=[],spin=0;
  const paint=new THREE.MeshPhysicalMaterial({color:0x2a2d33,metalness:.75,roughness:.28,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.4});
@@ -604,12 +604,13 @@ if(renderer){
   if(!vis)return;
   const k=car?Math.min(1,(t-t0)/3200):0,e=ease(k);
   sp+=(spT-sp)*.08;
-  const narrow=cam.aspect<1,D=narrow?(cam.aspect<.6?11.5:10):8.6;
+  const narrow=cam.aspect<1,hf=Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect),D=Math.max(8.6,2.35/Math.tan(hf));scene.fog.near=D*1.1;scene.fog.far=D*2.4;
   const f=sp*(KF.length-1),i=Math.min(KF.length-2,Math.floor(f)),u=sm(f-i),A=KF[i],B=KF[i+1];
   let az=lerp(A[0],B[0],u),y=lerp(A[1],B[1],u),df=lerp(A[2],B[2],u),ly=lerp(A[3],B[3],u);
   /* intro dolly: from far low front into first pose */
   az=lerp(.05,az,e);y=lerp(.3,y,e);df=lerp(1.5,df,e);
   az+=yaw;
+  if(narrow)df=Math.max(df,.97);
   const dist=D*df;
   cam.position.set(Math.sin(az)*dist,y,Math.cos(az)*dist);
   cam.lookAt(0,ly,0);
