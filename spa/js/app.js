@@ -1,3 +1,4 @@
+import { ART } from './art.js';
 // ---------- персонализация ----------
 const Q = new URLSearchParams(location.search);
 const clean = (v, n) => String(v || '').replace(/[<>"'`]/g, '').trim().slice(0, n);
@@ -14,6 +15,7 @@ const GIS = 'https://2gis.kz/almaty/search/' + encodeURIComponent(NAME);
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
 
+function prepArt(root) { root.classList.remove('drawn'); root.querySelectorAll('.dr').forEach(p => { try { p.style.setProperty('--len', Math.ceil(p.getTotalLength() + 2)); } catch (e) { } }); }
 document.title = NAME + ' · SPA для женщин в Алматы';
 $$('[data-name]').forEach(e => e.textContent = NAME);
 $$('[data-initial]').forEach(e => e.textContent = initial);
@@ -32,18 +34,18 @@ $('#mapF').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(NAME + '
 
 // ---------- данные (пример) ----------
 const SV = [
-  { id: 'mas', t: 'Расслабляющий массаж', d: 'Медленный массаж всего тела тёплым маслом. Снимает напряжение в шее и спине.', m: 60, p: 18000, img: 'stones' },
-  { id: 'rit', t: 'SPA-ритуал «Тёплый камень»', d: 'Пилинг, массаж горячими базальтовыми камнями и травяной чай после процедуры.', m: 90, p: 32000, img: 'candles' },
-  { id: 'face', t: 'Уход за лицом', d: 'Очищение, массаж лица и маска по типу кожи. Лицо отдохнувшее и сияющее.', m: 60, p: 20000, img: 'oil', pos: '50% 40%' },
-  { id: 'body', t: 'Уход за телом', d: 'Скраб, увлажнение и лёгкий массаж. Кожа гладкая и бархатная.', m: 75, p: 24000, img: 'towels' },
-  { id: 'ham', t: 'Хаммам', d: 'Восточная баня на тёплом мраморе, кесе-пилинг и мыльная пена.', m: 60, p: 22000, img: 'hammam' },
-  { id: 'wrap', t: 'Обёртывания', d: 'Водоросли, глина или шоколад. Детокс, тонус и ощущение лёгкости.', m: 60, p: 19000, img: 'salt' },
-  { id: 'anti', t: 'Антистресс-программа', d: 'Массаж головы, стоп и спины при свечах. Для тех, кто давно не высыпался.', m: 90, p: 28000, img: 'candles', pos: '30% 50%' },
-  { id: 'kompl', t: 'SPA-программа «День для себя»', d: 'Хаммам, обёртывание, массаж и уход за лицом. Три часа полной перезагрузки.', m: 180, p: 65000, img: 'hero', pos: '60% 50%' },
-  { id: 'gift', t: 'Подарочные сертификаты', d: 'На сумму, на процедуру или на целую программу. Красивая упаковка.', m: 0, p: 15000, img: 'oil', pos: '30% 60%' }
+  { id: 'mas', t: 'Расслабляющий массаж', d: 'Медленный массаж всего тела тёплым маслом. Снимает напряжение в шее и спине.', m: 60, p: 18000, img: 'stones', art: 'stones', bg: '#2a201a', st: '#d8bd8f' },
+  { id: 'rit', t: 'SPA-ритуал «Тёплый камень»', d: 'Пилинг, массаж горячими базальтовыми камнями и травяной чай после процедуры.', m: 90, p: 32000, art: 'candle', bg: '#e9dccb', st: '#7a5a40' },
+  { id: 'face', t: 'Уход за лицом', d: 'Очищение, массаж лица и маска по типу кожи. Лицо отдохнувшее и сияющее.', m: 60, p: 20000, art: 'drop', bg: '#d9c9b3', st: '#5f4a3c' },
+  { id: 'body', t: 'Уход за телом', d: 'Скраб, увлажнение и лёгкий массаж. Кожа гладкая и бархатная.', m: 75, p: 24000, art: 'leaf', bg: '#c9cdb8', st: '#4f5a46' },
+  { id: 'ham', t: 'Хаммам', d: 'Восточная баня на тёплом мраморе, кесе-пилинг и мыльная пена.', m: 60, p: 22000, art: 'steam', bg: '#3a2c23', st: '#e4d3bb' },
+  { id: 'wrap', t: 'Обёртывания', d: 'Водоросли, глина или шоколад. Детокс, тонус и ощущение лёгкости.', m: 60, p: 19000, art: 'lotus', bg: '#efe3d2', st: '#9a7350' },
+  { id: 'anti', t: 'Антистресс-программа', d: 'Массаж головы, стоп и спины при свечах. Для тех, кто давно не высыпался.', m: 90, p: 28000, art: 'moon', bg: '#1c1714', st: '#d8bd8f' },
+  { id: 'kompl', t: 'SPA-программа «День для себя»', d: 'Хаммам, обёртывание, массаж и уход за лицом. Три часа полной перезагрузки.', m: 180, p: 65000, art: 'sun', bg: '#b89566', st: '#2b201a' },
+  { id: 'gift', t: 'Подарочные сертификаты', d: 'На сумму, на процедуру или на целую программу. Красивая упаковка.', m: 0, p: 15000, art: 'gift', bg: '#f3ece2', st: '#8a6a4a' }
 ];
 const dur = m => m ? (m >= 120 ? `${m / 60} ч` : `${m} мин`) : 'любой номинал';
-$('#svc').innerHTML = SV.map((s, i) => `<article class="card" data-sv="${s.id}"><div class="ph clip"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="dur">${dur(s.m)}</span><img src="img/${s.img}.webp" alt="${esc(s.t)}" loading="lazy" style="object-position:${s.pos || '50% 50%'}"></div><h3>${esc(s.t)}<span>от ${money(s.p)}</span></h3><p>${esc(s.d)}</p><button class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i>${s.id === 'gift' ? 'Заказать' : 'Записаться'}</button></article>`).join('');
+$('#svc').innerHTML = SV.map((s, i) => `<article class="card" data-sv="${s.id}"><div class="ph clip art" style="--bgp:${s.bg};--stp:${s.st};--gx:${20 + (i * 37) % 60}%;--gy:${15 + (i * 23) % 50}%"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="dur">${dur(s.m)}</span>${ART[s.art]}<span class="big">${String(i + 1).padStart(2, '0')}</span></div><h3>${esc(s.t)}<span>от ${money(s.p)}</span></h3><p>${esc(s.d)}</p><button class="go"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i>${s.id === 'gift' ? 'Заказать' : 'Записаться'}</button></article>`).join('');
 $('#svc').addEventListener('click', e => { const c = e.target.closest('[data-sv]'); if (!c) return; c.dataset.sv === 'gift' ? orderGift() : openBook(c.dataset.sv); });
 
 const OF = [
@@ -53,16 +55,15 @@ const OF = [
   { t: 'Зимний «Тёплый кедр»', d: 'Сезонная программа: прогрев, кедровое масло и массаж горячими камнями.', p: 'от 35 000 ₸', img: 'stones', sv: 'rit' },
   { t: 'Абонемент «Каждую неделю»', d: 'Четыре массажа в месяц по специальной цене. Для постоянной заботы о себе.', p: 'от 60 000 ₸', img: 'oil', sv: 'mas' }
 ];
-$('#offs').innerHTML = OF.map((o, i) => `<div class="off rv" data-sv="${o.sv}"><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(o.t)}</h3><p>${esc(o.d)}</p><span class="pr">${esc(o.p)}</span><div class="peek"><img src="img/${o.img}.webp" alt="" loading="lazy"></div></div>`).join('');
+$('#offs').innerHTML = OF.map((o, i) => `<div class="off rv" data-sv="${o.sv}"><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(o.t)}</h3><p>${esc(o.d)}</p><span class="pr">${esc(o.p)}</span></div>`).join('');
 $('#offs').addEventListener('click', e => { const c = e.target.closest('[data-sv]'); if (c) openBook(c.dataset.sv); });
 
 const MS = [{ n: 'Айгерим', r: 'Мастер массажа · 9 лет' }, { n: 'Диана', r: 'SPA-терапевт · 6 лет' }, { n: 'Мадина', r: 'Косметолог-эстетист · 8 лет' }, { n: 'Алия', r: 'Мастер хаммама · 5 лет' }];
-const MIMG = ['towels', 'oil', 'salt', 'hammam'];
-$('#teamL').innerHTML = MS.map((m, i) => `<div class="tm rv"><div class="av"><img src="img/${MIMG[i]}.webp" alt="" loading="lazy"><span>${m.n[0]}</span></div><h4>${m.n}</h4><p>${m.r}</p></div>`).join('') + '<p class="note" style="grid-column:1/-1;margin-top:0">Пример: здесь будут фото и имена ваших мастеров.</p>';
+const MC = [['#3a2c23', '#7a6151'], ['#b89566', '#7a5a40'], ['#9aa08a', '#5f6652'], ['#cdb89c', '#8a6a4a']];
+$('#teamL').innerHTML = MS.map((m, i) => `<div class="tm rv"><div class="av" style="--c1:${MC[i][0]};--c2:${MC[i][1]}"><span>${m.n[0]}</span></div><h4>${m.n}</h4><p>${m.r}</p></div>`).join('') + '<p class="note" style="grid-column:1/-1;margin-top:0">Пример: здесь будут фото и имена ваших мастеров.</p>';
 
-const GL = [['stones', 'Зал массажа'], ['hammam', 'Хаммам'], ['candles', 'Комната отдыха'], ['towels', 'Ритуальная'], ['salt', 'Кабинет ухода'], ['oil', 'Чайная зона']];
-$('#gal').innerHTML = GL.map(([f, c], i) => `<figure><div class="im"><img src="img/${f}.webp" alt="${c}" loading="lazy"></div><figcaption><span>${c}</span><span>${String(i + 1).padStart(2, '0')}</span></figcaption></figure>`).join('');
-$('#ig').innerHTML = ['stones', 'towels', 'candles', 'oil', 'salt', 'hammam'].map(f => `<a href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="img/${f}.webp" alt="" loading="lazy"></a>`).join('');
+const VIS = [['tea', 'Встреча и чай', 'Вас встречают, предлагают травяной чай и халат. Никакой спешки.'], ['hands', 'Беседа с мастером', 'Мастер спрашивает о самочувствии и подбирает давление и масла.'], ['stones', 'Ритуал', 'Тёплые камни, масла и медленные движения. Вы просто отдыхаете.'], ['lotus', 'Тишина после', 'Комната отдыха, чай и время прийти в себя перед возвращением в город.']];
+$('#vis').innerHTML = VIS.map(([k, t, d], i) => `<div class="vs rv art"><div class="ic">${ART[k]}</div><b>${String(i + 1).padStart(2, '0')}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 const RV = [
   ['Пришла с болью в шее после работы, ушла как новая. Очень тихо, чисто и спокойно, мастер всё объяснила.', 'Пример отзыва'],
@@ -113,7 +114,7 @@ const PROG = {
   energy: { 1: ['anti', 'Антистресс-программа', 'Голова, стопы и спина при свечах. Возвращает сон и силы.'], 2: ['ham', 'Хаммам и массаж', 'Прогрев на мраморе, кесе-пилинг и восстанавливающий массаж.'], 3: ['kompl', 'День для себя', 'Три часа, после которых снова хочется жить в полную силу.'] },
   beauty: { 1: ['face', 'Уход за лицом', 'Очищение, массаж и маска по типу кожи. Сияние сразу после процедуры.'], 2: ['body', 'Уход за телом и лицом', 'Скраб, обёртывание и маска. Кожа гладкая и увлажнённая.'], 3: ['kompl', 'Beauty-день', 'Хаммам, обёртывание, уход за лицом и телом.'] }
 };
-const PIMG = { mas: 'stones', rit: 'candles', kompl: 'hero', anti: 'candles', ham: 'hammam', face: 'oil', body: 'towels' };
+const PART = { mas: 'stones', rit: 'candle', kompl: 'sun', anti: 'moon', ham: 'steam', face: 'drop', body: 'leaf' };
 function renderPick() {
   const [sv, t, d] = PROG[pickState.goal][pickState.time];
   const s = SV.find(x => x.id === sv) || SV[0];
@@ -121,8 +122,8 @@ function renderPick() {
   $('#resT').textContent = (two ? 'Для двоих: ' : '') + t;
   $('#resD').textContent = d + (two ? ' Две процедуры в одном кабинете.' : '');
   $('#resP').textContent = 'от ' + money(s.p * (two ? 2 : 1));
-  const img = $('#resImg'); const src = `img/${PIMG[sv] || 'stones'}.webp`;
-  if (!img.src.endsWith(src)) { img.style.opacity = 0; setTimeout(() => { img.src = src; img.style.opacity = .45; }, 300); }
+  const ra = $('#resArt'), k = PART[sv] || 'stones';
+  if (ra.dataset.k !== k) { ra.style.opacity = 0; setTimeout(() => { ra.innerHTML = ART[k]; ra.dataset.k = k; prepArt(ra); requestAnimationFrame(() => ra.classList.add('drawn')); ra.style.opacity = .5; }, 300); }
   $('#resB').onclick = () => openBook(sv);
 }
 $$('.chips').forEach(g => g.addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; $$('.chip', g).forEach(x => x.classList.toggle('on', x === c)); pickState[g.dataset.q] = c.dataset.v; renderPick(); }));
@@ -207,28 +208,44 @@ $('#cbF').addEventListener('submit', e => {
 $('#burger').onclick = () => document.body.classList.toggle('menu-open');
 $$('#mm a.big').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
 
-// ---------- 3D первый экран ----------
+// ---------- первый экран: живая вода (свет на дне хаммама) ----------
 const canvas = $('#gl');
-let studio = null, alive = true;
-const lowPower = (navigator.hardwareConcurrency || 4) <= 4 && innerWidth < 760;
 let glStarted = false;
-async function startGL() {
+function startGL() {
   if (glStarted) return; glStarted = true;
-  try {
-    const test = document.createElement('canvas').getContext('webgl2'); if (!test) return;
-    const { createStudio } = await import('./studio.js');
-    const W = canvas.clientWidth, H = canvas.clientHeight;
-    studio = createStudio(canvas, { preset: 'hero', width: W, height: H, shiftX: W / H > 1.25 ? Math.min(2.2, (W / H - 1) * 2.4) : 0, dpr: Math.min(devicePixelRatio, lowPower ? 1 : 1.6), live: true, shadows: !lowPower });
-    let t0 = performance.now(), first = true, vis = true;
-    new IntersectionObserver(([en]) => vis = en.isIntersecting).observe(canvas);
-    document.addEventListener('visibilitychange', () => alive = !document.hidden);
-    const loop = now => { requestAnimationFrame(loop); if (!vis || !alive) return; studio.update(REDUCED ? 6 : (now - t0) / 1000 + 6); if (first) { first = false; canvas.classList.add('on'); } };
-    requestAnimationFrame(loop);
-    addEventListener('resize', () => studio.resize(canvas.clientWidth, canvas.clientHeight));
-    if (FINE) addEventListener('pointermove', e => studio.pointer(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1));
-    else if (window.DeviceOrientationEvent) addEventListener('deviceorientation', e => { if (e.gamma != null) studio.pointer(Math.max(-1, Math.min(1, e.gamma / 30)), Math.max(-1, Math.min(1, (e.beta - 45) / 40))); });
-    addEventListener('scroll', () => studio.scroll(Math.min(1, scrollY / innerHeight)), { passive: true });
-  } catch (err) { /* остаётся фото */ }
+  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false }); if (!gl) return;
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;
+  float cst(vec2 p){vec2 i=p;float c=1.;float k=.005;for(int n=0;n<4;n++){float tt=t*(1.-(3.5/float(n+1)));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));c+=1./length(vec2(p.x/(sin(i.x+tt)/k),p.y/(cos(i.y+tt)/k)));}c/=4.;c=1.17-pow(c,1.4);return pow(abs(c),8.);}
+  void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*vec2(r.x/r.y,1.);
+  vec2 p=mod(q*2.2+m*.18,6.28318)-250.;float v=cst(p);
+  float d=length((uv-vec2(.68,.62))*vec2(r.x/r.y,1.));
+  vec3 base=mix(vec3(.055,.04,.032),vec3(.2,.15,.115),smoothstep(1.1,.0,d));
+  vec3 col=base+vec3(.95,.76,.5)*v*(.55+.55*smoothstep(1.2,.1,d));
+  col*=1.-.35*smoothstep(.4,1.2,length(uv-.5));
+  gl_FragColor=vec4(col,1.);}`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uM = gl.getUniformLocation(pr, 'm');
+  const sc = Math.min(devicePixelRatio, 1.5) * (innerWidth < 760 ? .6 : .75);
+  const size = () => { canvas.width = canvas.clientWidth * sc | 0; canvas.height = canvas.clientHeight * sc | 0; gl.viewport(0, 0, canvas.width, canvas.height); };
+  size(); addEventListener('resize', size);
+  let mx = 0, my = 0, tx = 0, ty = 0, vis = true, t0 = performance.now(), first = true;
+  new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(canvas);
+  addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
+  if (!FINE) addEventListener('touchmove', e => { const p = e.touches[0]; tx = p.clientX / innerWidth - .5; ty = p.clientY / innerHeight - .5; }, { passive: true });
+  const loop = now => {
+    requestAnimationFrame(loop); if (!vis || document.hidden) return;
+    mx += (tx - mx) * .04; my += (ty - my) * .04;
+    gl.uniform2f(uR, canvas.width, canvas.height); gl.uniform1f(uT, REDUCED ? 20 : (now - t0) / 1000 * .22 + 20); gl.uniform2f(uM, mx, -my);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (first) { first = false; canvas.classList.add('on'); }
+  };
+  requestAnimationFrame(loop);
 }
 
 // ---------- анимации ----------
@@ -245,6 +262,8 @@ function splitWords(el) {
   walk(el); return $$('.w>span', el);
 }
 function animations() {
+  $$('.art').forEach(prepArt);
+  if (REDUCED) $$('.art').forEach(e => e.classList.add('drawn'));
   const G = window.gsap; if (!G || REDUCED) { $$('.rv').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; }); $$('.clip').forEach(e => e.style.clipPath = 'none'); $('#map').style.clipPath = 'none'; return; }
   G.registerPlugin(ScrollTrigger);
   // hero
@@ -262,9 +281,10 @@ function animations() {
   $$('.rv').filter(e => !e.closest('.hero')).forEach(e => io.observe(e));
   // фото: раскрытие + параллакс
   $$('.card .ph').forEach(ph => {
-    G.to(ph, { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'expo.inOut', scrollTrigger: { trigger: ph, start: 'top 85%' } });
-    G.fromTo(ph.querySelector('img'), { yPercent: -8 }, { yPercent: 2, ease: 'none', scrollTrigger: { trigger: ph, start: 'top bottom', end: 'bottom top', scrub: true } });
+    G.to(ph, { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'expo.inOut', scrollTrigger: { trigger: ph, start: 'top 85%', onEnter: () => setTimeout(() => ph.classList.add('drawn'), 500) } });
+    G.fromTo(ph.querySelector('svg'), { yPercent: 10 }, { yPercent: -6, ease: 'none', scrollTrigger: { trigger: ph, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
+  const vss = $$('.vs'); ScrollTrigger.create({ trigger: '#visit', start: 'top 70%', onEnter: () => vss.forEach((v, i) => setTimeout(() => v.classList.add('drawn'), i * 350)) });
   G.to('#map', { clipPath: 'inset(0% 0 0% 0)', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: '#map', start: 'top 80%' } });
   // сертификаты: веер при скролле
   const cards = $$('#stage .gc');
@@ -274,9 +294,8 @@ function animations() {
   G.to(cards[1], { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '#gift', start: 'top bottom', end: 'bottom top', scrub: true } });
   // галерея: горизонтальный скролл (только десктоп)
   if (innerWidth > 760) {
-    const gal = $('#gal');
-    G.to(gal, { x: () => -(gal.scrollWidth - innerWidth + 80), ease: 'none', scrollTrigger: { trigger: '#galw', start: 'center center', end: () => '+=' + (gal.scrollWidth - innerWidth), scrub: 1, pin: true, invalidateOnRefresh: true } });
-    $$('#gal img').forEach(im => G.to(im, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#galw', start: 'center center', end: () => '+=' + gal.scrollWidth, scrub: true } }));
+    const vis = $('#vis');
+    G.to(vis, { x: () => -(vis.scrollWidth - innerWidth + 40), ease: 'none', scrollTrigger: { trigger: '#visit', start: 'top top', end: () => '+=' + (vis.scrollWidth - innerWidth), scrub: 1, pin: true, invalidateOnRefresh: true } });
   }
   addEventListener('load', () => ScrollTrigger.refresh());
   setTimeout(() => ScrollTrigger.refresh(), 1500);
