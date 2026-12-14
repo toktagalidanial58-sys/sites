@@ -2,8 +2,8 @@
 <html lang="ru"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut">
-<title>IELTS Academy — подготовка к IELTS в Алматы</title>
-<meta name="description" content="Подготовка к IELTS в Алматы: бесплатный тест уровня, план до нужного балла, пробные экзамены каждые две недели.">
+<title>English Academy — курсы английского и IELTS в Алматы</title>
+<meta name="description" content="Курсы английского и подготовка к IELTS в Алматы: бесплатный тест уровня, разговорная практика, группы и индивидуально.">
 <meta name="theme-color" content="#0b0d14">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="fonts/unbounded-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,8 +23,8 @@
 @font-face{font-family:S;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 :root{--ink:#0b0d14;--ink2:#141826;--paper:#f3f0e9;--paper2:#e9e4d9;--tx:#0b0d14;--mu:#6b6f7c;--acc:#ff5b2e;--acc2:#ffb199;--line:rgba(11,13,20,.12);--lineD:rgba(243,240,233,.14);--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,5vw,72px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;overflow-x:hidden;scroll-behavior:smooth}
-body{font:400 16px/1.6 M,system-ui,sans-serif;color:var(--tx);background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
+body{font:400 16px/1.6 M,system-ui,sans-serif;color:var(--tx);background:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img,svg{display:block}
 ::selection{background:var(--acc);color:#fff}
@@ -241,13 +241,30 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
 .mq .flag{width:56px;border-radius:6px;box-shadow:none;margin-left:28px}
 .mq span:after{content:none}
 .dg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px;perspective:1200px}
-.ds{border-radius:28px;padding:22px 22px 26px;background:#fff;border:1px solid var(--line);transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
+.ds{border-radius:28px;padding:22px 22px 26px;background:#fff;border:1px solid var(--line);transition:box-shadow .8s var(--ease)}
 .ds:hover{box-shadow:0 40px 70px -35px rgba(11,13,20,.45)}
 .ds .flag{width:100%;border-radius:16px;box-shadow:0 22px 40px -18px rgba(11,13,20,.5)}
 .ds h3{font:700 21px/1.2 U;letter-spacing:-.02em;margin:22px 0 8px}
 .ds p{font-size:14.5px;color:var(--mu)}
 .ds small{display:inline-block;margin-top:14px;font:600 11px M;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
 @media (max-width:900px){.dg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ds{padding:14px 14px 18px;border-radius:22px}.ds h3{font-size:12.5px;hyphens:auto;-webkit-hyphens:auto}.ds p{font-size:13px}}
+
+/* 3D-орбита флагов */
+.orb{position:absolute;left:50%;top:56%;width:0;height:0;z-index:1;pointer-events:none}
+.orb .flag{position:absolute;width:clamp(54px,6vw,86px);left:0;top:0;margin:-.33em 0 0 -.5em;animation:wave 2.6s ease-in-out infinite;will-change:transform}
+.gz .gc{z-index:2}
+/* полёт флагов */
+#fly{height:260vh;position:relative;background:var(--ink);color:var(--paper)}
+#fly .st2{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:900px;display:grid;place-items:center}
+#fly .st2:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 50%,rgba(255,91,46,.18),transparent 70%)}
+#fly .fl3{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+#fly .fl3 .flag{animation:none;position:absolute;left:0;top:0;width:clamp(110px,14vw,220px);border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+#fly .tx{position:relative;z-index:5;text-align:center;padding:0 var(--pad)}
+#fly .tx h2{font:700 clamp(40px,8vw,130px)/.95 U;letter-spacing:-.05em}
+#fly .tx h2 em{font:italic 500 1.1em/1 S;color:var(--acc);letter-spacing:0}
+#fly .tx p{margin-top:22px;color:#a9adba;font-size:clamp(15px,1.4vw,19px)}
+#fly .hi{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+#fly .hi span{font:600 13px M;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;border:1px solid var(--lineD);border-radius:100px;background:rgba(20,24,38,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 /* reveal */
 .rv{opacity:0;transform:translateY(40px)}
 .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}.split .w>span{display:inline-block}
@@ -268,9 +285,9 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
 
 <header class="hero" id="top"><div class="wrap hg">
   <div>
-    <div class="eb rv">IELTS · Алматы</div>
-    <h1 class="h1" id="h1"><span class="ln"><span>Ваш балл</span></span><span class="ln"><span>IELTS — это</span></span><span class="ln"><span><em>план,</em> а не удача</span></span></h1>
-    <p class="lead rv">Бесплатно определим ваш уровень за 2 минуты и покажем, сколько недель нужно до вашего балла. Без воды — только то, что проверяют на экзамене.</p>
+    <div class="eb rv">Английский · IELTS · Алматы</div>
+    <h1 class="h1" id="h1"><span class="ln"><span>Английский,</span></span><span class="ln"><span>на котором вы</span></span><span class="ln"><span><em>заговорите</em></span></span></h1>
+    <p class="lead rv">С нуля, для работы, учёбы или IELTS. Бесплатно определим ваш уровень за 2 минуты и подберём группу под вашу цель.</p>
     <div class="hb rv"><a href="#test" class="btn p mg">Пройти тест уровня <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#contacts" class="btn g mg">Пробный урок</a></div>
     <div class="chip rv" id="rate" style="display:none"></div>
   </div>
@@ -279,8 +296,8 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
       <circle class="trk" cx="100" cy="100" r="84" fill="none" stroke-width="10" stroke-dasharray="395.8 527.8" stroke-linecap="round"/>
       <circle class="val" id="gv" cx="100" cy="100" r="84" fill="none" stroke-width="10" stroke-dasharray="0 527.8"/>
       <g id="tks"></g></svg>
-    <div class="gc"><div><small>Overall band</small><div class="n" id="gn">0.0</div><div class="t">ваша цель</div></div></div>
-    <div class="hf f1" data-f="uk">UK</div><div class="hf f2" data-f="us">USA</div><div class="hf f3" data-f="kz">Қазақстан</div>
+    <div class="gc"><div><small>Overall band</small><div class="n" id="gn">0.0</div><div class="t">цель на IELTS</div></div></div>
+    <div class="orb" id="orb"><i data-f="uk"></i><i data-f="us"></i><i data-f="kz"></i><i data-f="ca"></i><i data-f="au"></i><i data-f="kr"></i></div>
     <div class="md m1"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" stroke="rgba(243,240,233,.1)"/><circle class="mv" cx="50" cy="50" r="49" stroke-dasharray="0 308" data-v="8"/></svg><div><b>8.0</b><span>Listening</span></div></div>
     <div class="md m2"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" stroke="rgba(243,240,233,.1)"/><circle class="mv" cx="50" cy="50" r="49" stroke-dasharray="0 308" data-v="7.5"/></svg><div><b>7.5</b><span>Reading</span></div></div>
     <div class="md m3"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" stroke="rgba(243,240,233,.1)"/><circle class="mv" cx="50" cy="50" r="49" stroke-dasharray="0 308" data-v="7"/></svg><div><b>7.0</b><span>Writing</span></div></div>
@@ -288,15 +305,20 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
   </div>
 </div><div class="scroll">SCROLL</div></header>
 
-<div class="mq" aria-hidden="true"><div><span>Listening<i data-f="uk"></i></span><span>Reading<i data-f="us"></i></span><span>Writing<i data-f="ca"></i></span><span>Speaking<i data-f="kz"></i></span><span>Academic<i data-f="uk"></i></span><span>General<i data-f="us"></i></span><span>Mock-экзамены<i data-f="kz"></i></span><span>Listening<i data-f="uk"></i></span><span>Reading<i data-f="us"></i></span><span>Writing<i data-f="ca"></i></span><span>Speaking<i data-f="kz"></i></span><span>Academic<i data-f="uk"></i></span><span>General<i data-f="us"></i></span><span>Mock-экзамены<i data-f="kz"></i></span></div></div>
+<div class="mq" aria-hidden="true"><div><span>Listening<i data-f="uk"></i></span><span>Reading<i data-f="us"></i></span><span>Writing<i data-f="ca"></i></span><span>Speaking<i data-f="kz"></i></span><span>General English<i data-f="uk"></i></span><span>Speaking Club<i data-f="us"></i></span><span>Mock-экзамены<i data-f="kz"></i></span><span>Listening<i data-f="uk"></i></span><span>Reading<i data-f="us"></i></span><span>Writing<i data-f="ca"></i></span><span>Speaking<i data-f="kz"></i></span><span>General English<i data-f="uk"></i></span><span>Speaking Club<i data-f="us"></i></span><span>Mock-экзамены<i data-f="kz"></i></span></div></div>
+
+<section id="fly" aria-label="Английский открывает мир"><div class="st2">
+  <div class="fl3" id="fl3"></div>
+  <div class="tx"><h2 id="flyh">Английский<br>открывает <em>мир</em></h2><p>Учёба, работа, путешествия — один язык для всех стран.</p><div class="hi"><span>Hello</span><span>Сәлем</span><span>Привет</span><span>G'day</span><span>Bonjour</span></div></div>
+</div></section>
 
 <section class="sec" id="why"><div class="wrap">
   <div class="eb rv">Знакомо?</div>
-  <h2 class="h2 split">Почему балл <em>застревает</em> на месте</h2>
+  <h2 class="h2 split">Почему английский <em>не идёт</em></h2>
   <div class="pg">
-    <div class="pc rv"><div class="big">5.5<em> Writing</em></div><h3>Пишете эссе, а балл не растёт</h3><p>Ошибки одни и те же, потому что никто не разбирает ваши тексты по критериям экзаменатора.</p><div class="fix"><b>→</b>Проверяем каждое эссе по 4 критериям IELTS и показываем, что именно снижает балл.</div></div>
-    <div class="pc rv"><div class="big">2<em> минуты</em></div><h3>На Speaking теряетесь и молчите</h3><p>Знаете слова, но на экзамене волнение съедает речь — и балл вместе с ней.</p><div class="fix"><b>→</b>Тренируем Speaking в формате реального экзамена, пока это не станет привычным.</div></div>
-    <div class="pc rv"><div class="big">2<em>× оплата</em></div><h3>Боитесь сдать дважды</h3><p>Экзамен платный, а пересдача — это снова деньги, время и нервы.</p><div class="fix"><b>→</b>Пробный экзамен каждые 2 недели: идёте на настоящий, только когда готовы.</div></div>
+    <div class="pc rv"><div class="big">5.5<em> Writing</em></div><h3>IELTS: эссе пишете, а балл не растёт</h3><p>Ошибки одни и те же, потому что никто не разбирает ваши тексты по критериям экзаменатора.</p><div class="fix"><b>→</b>Проверяем каждое эссе по 4 критериям IELTS и показываем, что именно снижает балл.</div></div>
+    <div class="pc rv"><div class="big">5<em> лет учёбы</em></div><h3>Понимаете, но не можете заговорить</h3><p>Грамматику учили в школе годами, а в живом разговоре слова не складываются.</p><div class="fix"><b>→</b>Больше половины урока — разговор. Плюс Speaking Club каждую неделю.</div></div>
+    <div class="pc rv"><div class="big">0<em> прогресса</em></div><h3>Платите за курсы, а прогресса не видно</h3><p>Месяцы занятий, а вы не понимаете, стали ли говорить лучше. Деньги уходят, мотивация тоже.</p><div class="fix"><b>→</b>Тест каждые 2 недели: прогресс видно в цифрах, а для IELTS — пробный экзамен.</div></div>
   </div>
 </div></section>
 
@@ -304,7 +326,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
   <div>
     <div class="eb rv">Бесплатно · 2 минуты</div>
     <h2 class="h2 split">Узнайте свой <em>уровень</em> прямо сейчас</h2>
-    <p class="lead rv">8 вопросов от простого к сложному — как в начале нашей диагностики. В конце покажем примерный уровень и что делать дальше.</p>
+    <p class="lead rv">8 вопросов от простого к сложному. В конце покажем ваш уровень от A2 до C1, с какой группы начать и примерный балл IELTS.</p>
     <p class="tnote rv">Это экспресс-проверка грамматики. Точный уровень по всем 4 частям определим на бесплатной диагностике.</p>
   </div>
   <div class="tcard rv" id="tcard"></div>
@@ -326,36 +348,36 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
 </div></section>
 
 <section class="sec" id="where" style="padding-top:0"><div class="wrap">
-  <div class="eb rv">Куда ведёт IELTS</div>
-  <h2 class="h2 split">Ваш балл — это <em>билет</em></h2>
+  <div class="eb rv">Куда ведёт английский</div>
+  <h2 class="h2 split">Английский — это <em>билет</em></h2>
   <div class="dg">
-    <div class="ds rv"><i data-f="uk"></i><h3>Великобритания</h3><p>Бакалавриат и магистратура, языковые курсы.</p><small>Academic</small></div>
-    <div class="ds rv"><i data-f="us"></i><h3>США</h3><p>Университеты и колледжи, где принимают IELTS.</p><small>Academic</small></div>
-    <div class="ds rv"><i data-f="ca"></i><h3>Канада</h3><p>Учёба, работа и иммиграционные программы.</p><small>Academic · General</small></div>
-    <div class="ds rv"><i data-f="kz"></i><h3>Казахстан</h3><p>Магистратура, гранты и международные программы вузов.</p><small>Academic</small></div>
+    <div class="ds"><i data-f="uk"></i><h3>Великобритания</h3><p>Бакалавриат и магистратура, языковые курсы.</p><small>Academic</small></div>
+    <div class="ds"><i data-f="us"></i><h3>США</h3><p>Университеты и колледжи, где принимают IELTS.</p><small>Academic</small></div>
+    <div class="ds"><i data-f="ca"></i><h3>Канада</h3><p>Учёба, работа и иммиграционные программы.</p><small>Academic · General</small></div>
+    <div class="ds"><i data-f="kz"></i><h3>Казахстан</h3><p>Магистратура, гранты и международные программы вузов.</p><small>Academic</small></div>
   </div>
 </div></section>
 
 <section class="sec" id="programs" style="padding-top:0"><div class="wrap">
   <div class="eb rv">Программы</div>
-  <h2 class="h2 split">Выберите <em>свой темп</em></h2>
+  <h2 class="h2 split">Выберите <em>свою цель</em></h2>
   <div class="prg">
-    <div class="pr rv"><small>Группа до 6 человек</small><h3>Standard</h3><p class="d">3 месяца, 3 занятия в неделю</p><ul><li>Все 4 части экзамена</li><li>Проверка эссе каждую неделю</li><li>Mock-экзамен раз в 2 недели</li></ul><div class="pz">45 000 ₸ <span>/ месяц</span></div><a href="#contacts" class="btn g mg" data-p="Standard">Записаться</a></div>
-    <div class="pr hot rv"><span class="tag">Популярный</span><small>Мини-группа до 4</small><h3>Intensive</h3><p class="d">2 месяца, 5 занятий в неделю</p><ul><li>Всё из Standard</li><li>Speaking-клуб каждую неделю</li><li>Разбор Writing один на один</li><li>Чат с преподавателем</li></ul><div class="pz">70 000 ₸ <span>/ месяц</span></div><a href="#contacts" class="btn p mg" data-p="Intensive">Записаться</a></div>
-    <div class="pr rv"><small>Один на один</small><h3>Individual</h3><p class="d">График под вас, онлайн или офлайн</p><ul><li>План под ваш балл и дату экзамена</li><li>Упор на слабую часть</li><li>Можно начать с любой недели</li></ul><div class="pz">от 8 000 ₸ <span>/ урок</span></div><a href="#contacts" class="btn g mg" data-p="Individual">Записаться</a></div>
+    <div class="pr rv"><small>Группа до 8 человек</small><h3>General English</h3><p class="d">С нуля до Advanced, 3 занятия в неделю</p><ul><li>Разговорный английский с первого урока</li><li>Грамматика и словарь без зубрёжки</li><li>Speaking Club каждую неделю</li></ul><div class="pz">35 000 ₸ <span>/ месяц</span></div><a href="#contacts" class="btn g mg" data-p="General English">Записаться</a></div>
+    <div class="pr hot rv"><span class="tag">Популярный</span><small>Мини-группа до 6</small><h3>IELTS Intensive</h3><p class="d">2–3 месяца, 4 занятия в неделю</p><ul><li>Все 4 части экзамена</li><li>Проверка эссе каждую неделю</li><li>Mock IELTS раз в 2 недели</li><li>Чат с преподавателем</li></ul><div class="pz">55 000 ₸ <span>/ месяц</span></div><a href="#contacts" class="btn p mg" data-p="IELTS Intensive">Записаться</a></div>
+    <div class="pr rv"><small>Один на один</small><h3>Individual</h3><p class="d">График под вас, онлайн или офлайн</p><ul><li>Английский для работы, переезда или IELTS</li><li>Упор на вашу слабую сторону</li><li>Можно начать с любой недели</li></ul><div class="pz">от 8 000 ₸ <span>/ урок</span></div><a href="#contacts" class="btn g mg" data-p="Individual">Записаться</a></div>
   </div>
   <p class="pnote">Цены на сайте — пример. Поставим ваши настоящие программы и цены.</p>
 </div></section>
 
 <section class="sec dark" id="how" style="padding-left:0;padding-right:0"><div class="wrap">
-  <div class="eb rv">Как проходит подготовка</div>
-  <h2 class="h2 split">От диагностики до <em>экзамена</em></h2></div>
+  <div class="eb rv">Как проходит обучение</div>
+  <h2 class="h2 split">От первого урока до <em>результата</em></h2></div>
   <div class="stw" id="stw"><div class="st" id="st">
-    <div class="sp"><span class="wk">День 1</span><div class="no">01</div><h3>Диагностика</h3><p>Бесплатный тест по всем 4 частям. Видим, где вы сейчас и где теряете баллы.</p></div>
-    <div class="sp"><span class="wk">День 2</span><div class="no">02</div><h3>Личный план</h3><p>Считаем, сколько недель до вашего балла, и подбираем группу или индивидуальный формат.</p></div>
-    <div class="sp"><span class="wk">Каждую неделю</span><div class="no">03</div><h3>Уроки и эссе</h3><p>Занятия, домашние задания и проверка эссе с разбором по критериям экзаменатора.</p></div>
-    <div class="sp"><span class="wk">Раз в 2 недели</span><div class="no">04</div><h3>Mock-экзамен</h3><p>Пробный IELTS в реальном формате и с таймингом. Видно рост балла в цифрах.</p></div>
-    <div class="sp"><span class="wk">Финиш</span><div class="no">05</div><h3>Экзамен</h3><p>Поможем выбрать дату и регистрацию, когда пробные стабильно на вашем балле.</p></div>
+    <div class="sp"><span class="wk">День 1</span><div class="no">01</div><h3>Диагностика</h3><p>Бесплатный тест уровня и короткий разговор с преподавателем. Видим, где вы сейчас.</p></div>
+    <div class="sp"><span class="wk">День 2</span><div class="no">02</div><h3>Личный план</h3><p>Подбираем группу по уровню и цели: разговорный, для работы или IELTS.</p></div>
+    <div class="sp"><span class="wk">Каждую неделю</span><div class="no">03</div><h3>Уроки и практика</h3><p>Занятия, домашние задания и Speaking Club. Для IELTS — проверка эссе по критериям.</p></div>
+    <div class="sp"><span class="wk">Раз в 2 недели</span><div class="no">04</div><h3>Контроль прогресса</h3><p>Тест раз в 2 недели, для IELTS — пробный экзамен с таймингом. Рост видно в цифрах.</p></div>
+    <div class="sp"><span class="wk">Финиш</span><div class="no">05</div><h3>Результат</h3><p>Свободный разговор, новый уровень или нужный балл IELTS — то, ради чего пришли.</p></div>
   </div></div>
 </section>
 
@@ -363,8 +385,8 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
   <div class="eb rv">Результаты</div>
   <h2 class="h2 split">Цифры, а не <em>обещания</em></h2>
   <div class="rg">
-    <div class="rs rv"><div class="sc"><s>5.5</s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>7.0</b></div><q>Наконец поняла, за что снимают баллы в Writing.</q><div class="who"><i>А</i><div><b>Студентка, Intensive</b><span>2 месяца подготовки</span></div></div></div>
-    <div class="rs rv"><div class="sc"><s>6.0</s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>7.5</b></div><q>Mock-экзамены сняли весь страх перед настоящим.</q><div class="who"><i>Д</i><div><b>Студент, Standard</b><span>3 месяца подготовки</span></div></div></div>
+    <div class="rs rv"><div class="sc"><s>5.5</s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>7.0</b></div><q>Наконец поняла, за что снимают баллы в Writing.</q><div class="who"><i>А</i><div><b>Студентка, IELTS Intensive</b><span>2 месяца подготовки</span></div></div></div>
+    <div class="rs rv"><div class="sc"><s>A2</s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>B1</b></div><q>Впервые спокойно поговорил с иностранным коллегой.</q><div class="who"><i>Д</i><div><b>Студент, General English</b><span>4 месяца</span></div></div></div>
     <div class="rs rv"><div class="sc"><s>5.0</s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>6.5</b></div><q>Нужно было 6.5 для поступления — получилось с первого раза.</q><div class="who"><i>М</i><div><b>Студентка, Individual</b><span>10 недель</span></div></div></div>
   </div>
   <span class="demo">Пример блока · поставим настоящие результаты ваших студентов</span>
@@ -372,7 +394,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
 
 <section class="sec" id="team" style="padding-top:0"><div class="wrap">
   <div class="eb rv">Преподаватели</div>
-  <h2 class="h2 split">Те, кто <em>знает экзамен</em></h2>
+  <h2 class="h2 split">Те, кто <em>разговорит</em> вас</h2>
   <div class="tg">
     <div class="tm rv"><div class="av" style="--c1:#ff5b2e;--c2:#c2361a"><span>A</span><em>IELTS 8.5</em></div><h3>Имя преподавателя</h3><p>Writing и Speaking</p></div>
     <div class="tm rv"><div class="av" style="--c1:#1d2232;--c2:#3a4260"><span>D</span><em>CELTA</em></div><h3>Имя преподавателя</h3><p>Academic Reading</p></div>
@@ -404,7 +426,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
     <h3>Запись на пробный урок</h3><p>Перезвоним или напишем в течение 15 минут в рабочее время.</p>
     <div class="f"><input id="fn" placeholder=" " maxlength="40" autocomplete="name"><label for="fn">Ваше имя</label></div>
     <div class="f"><input id="fp" placeholder=" " inputmode="tel" maxlength="20" autocomplete="tel"><label for="fp">Телефон</label></div>
-    <div class="f"><select id="fg"><option>5.5</option><option>6.0</option><option selected>6.5</option><option>7.0</option><option>7.5+</option><option>Пока не знаю</option></select><label for="fg">Нужный балл</label></div>
+    <div class="f"><select id="fg"><option selected>Разговорный английский</option><option>Английский для работы</option><option>IELTS 6.0–6.5</option><option>IELTS 7.0+</option><option>Для школьника</option><option>Пока не знаю</option></select><label for="fg">Ваша цель</label></div>
     <div class="seg" id="seg"><button type="button" class="on">Офлайн</button><button type="button">Онлайн</button></div>
     <button class="btn p" type="submit">Записаться в WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     <div class="err" id="fe"></div>
@@ -413,7 +435,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
 </div></section>
 
 <footer><div class="wrap"><div class="big"><span id="fbig">IELTS Academy</span></div>
-<div class="row"><span>© 2026 <span id="fN">IELTS Academy</span>. Подготовка к IELTS в Алматы</span><span>IELTS — зарегистрированный товарный знак его владельцев.</span></div></div></footer>
+<div class="row"><span>© 2026 <span id="fN">IELTS Academy</span>. Курсы английского и IELTS в Алматы</span><span>IELTS — зарегистрированный товарный знак его владельцев.</span></div></div></footer>
 <a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></a>
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
