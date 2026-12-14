@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Рассылка: зуботехнические лаборатории, Алматы</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262b36;--tx:#e9ecf2;--mu:#8a93a6;--ac:#25d366;--ye:#ffd23f;--or:#ff6a1a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:22px 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.box b{color:var(--ye)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.95);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog{font-weight:700}.prog span{color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.c.done{opacity:.45}
+.nm{font-weight:700;font-size:16px}.tag{font-size:12px;color:var(--mu);margin-top:2px}
+.fl{display:inline-block;font-size:12px;background:#3a2f0b;color:var(--ye);border-radius:6px;padding:1px 6px;margin-top:4px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+a.b,button.b{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:13px;cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:center}
+.wa{background:var(--ac);color:#06210f}.o{background:var(--or);color:#1a0d04}.g{background:#232835;color:var(--tx)}
+input{width:100%;background:#11161a;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;margin:6px 0}
+label.ck{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);margin-top:8px}label.ck input{width:20px;height:20px;margin:0}
+pre{white-space:pre-wrap;background:#11161a;border-radius:10px;padding:10px;font:14px/1.45 -apple-system,system-ui,sans-serif;margin:6px 0}
+.chk{display:flex;gap:6px;margin-top:6px}.chk a{flex:1;text-align:center;font-size:12px;padding:7px 6px;border-radius:8px;background:#1d2230;color:var(--mu);text-decoration:none}
+.err{color:#ff7a6a;font-size:13px;min-height:18px}
+</style></head><body><div class="w">
+<h1>Рассылка: зуботехнические лаборатории, Алматы</h1>
+<div class="mu">2ГИС, 15.12.2026. По запросу «зуботехническая лаборатория» в 2ГИС 54 места. Убраны: клиники, сеть Stomatolog24 / Талант-К (есть сайт), Technic Dent Lab (сайт technicdent.kz), магазины материалов (Dentalmarket, Almagest), лаборатории за городом (Каскелен, Талгар, Алмалыбак) и 3 карточки без номера (Risu Dental Lab, Milling Lab, лаборатория на Толе би). M&amp;S Lab — только Instagram m.s.laboratory, пиши в директ. Осталось 28.</div>
+<div class="box"><b>Фишка демо:</b> светлый «клинический» сайт: на первом экране коронка фрезеруется лазером в 3D, ИХ название в логотипе, ИХ рейтинг из 2ГИС. Конструктор заказа: врач выбирает материал (цирконий, E.max, импланты…) и цвет по шкале VITA — коронка меняется на глазах, заказ уходит в ИХ WhatsApp. Отзывы в 3D-кольце, карта с курьером.<br><br><b>Главное возражение:</b> «у нас свои клиники, нам хватает». Давим на доверие: сайт показывает НОВОЙ клинике, что лаборатория серьёзная. Ссылка вместо 20 фото.<br><br><b>Перед отправкой:</b> нажми «Instagram» и глянь шапку профиля. Если там есть сайт (не Taplink), пропускай.<br><br><b>Как слать:</b> «WhatsApp» → отправь → галочка. 3 текста чередуются сами. Ответили «да» → «Ответ на ДА». Понравилось → «Цена».<br><br><b>Анти-бан:</b> по 8 сообщений, пауза 20–30 минут, до 25 новых чатов в день с одного номера.</div>
+<div class="bar"><div class="prog">Отправлено: <span id="pc">0</span> / <span id="pt"></span></div><button class="b g" style="flex:0 0 auto;padding:8px 12px" id="rs">Сбросить</button></div>
+<div id="list"></div>
+<h2>Добавить своё из 2ГИС</h2>
+<div class="box"><input id="nm" placeholder="Название лаборатории" maxlength="40" autocomplete="off"><input id="ph" placeholder="WhatsApp: 8 777 123 45 67" inputmode="tel" maxlength="20" autocomplete="off"><div class="err" id="er"></div><button class="b wa" style="width:100%" id="add">Добавить в список</button></div>
+<h2>Тексты</h2>
+<div class="box"><b>Вариант 1</b><pre id="t1"></pre></div>
+<div class="box"><b>Вариант 2</b><pre id="t2"></pre></div>
+<div class="box"><b>Вариант 3</b><pre id="t3"></pre></div>
+<div class="box"><b>KZ</b><pre id="tk"></pre></div>
+<div class="box"><b>Ответ на «да»</b><pre id="s2"></pre></div>
+<div class="box"><b>Цена (когда понравилось)</b><pre id="s3"></pre></div>
+</div>
+<script>
+const BASE=[[1, "Smart Lab", "Smart Lab", "77077377037", "", "inst: smartlab.almaty", "5", "19"], [2, "Dentoria", "Dentoria", "77051073701", "", "inst: dentorialabkz · 2 номера", "4.9", "21"], [3, "ID laboratory.almaty", "ID laboratory", "77752625264", "", "inst: id_laboratory_almaty", "", ""], [4, "Risus-Lab", "Risus-Lab", "77074142257", "", "", "4.3", "17"], [5, "Titan Pro Lab", "Titan Pro Lab", "77022991688", "", "WhatsApp отдельный от телефона", "4.1", "10"], [6, "Sayat Dental Lab", "Sayat Dental Lab", "77472766608", "", "inst: sayat.dental.lab · круглосуточно", "5", "3"], [7, "Arys dental atelier", "Arys Dental Atelier", "77788013888", "", "inst: arys_dental", "4.3", "19"], [8, "Odontis Lab", "Odontis Lab", "77473338977", "", "inst: odontis_lab", "5", "13"], [9, "Dental.lab (Алишер)", "Dental.lab", "77768377604", "", "inst: alisher.dt", "5", "10"], [10, "Aka_dental_laboratory", "Aka Dental Lab", "77075264113", "", "Цифровая лаборатория · inst: aka_dental_laboratory", "5", "8"], [11, "Tessara lab", "Tessara Lab", "77066404398", "", "inst: tessaralab", "", ""], [12, "EuroLab", "EuroLab", "77077766613", "", "inst: eurolabnv", "5", "9"], [13, "Arkan Lab", "Arkan Lab", "77475145276", "", "inst: Arkan_Lab · по звонку", "5", "5"], [14, "LiveSmile", "LiveSmile", "77076552861", "ЖК Шахристан, Навои, 208/1", "inst: _livesmile_", "5", "7"], [15, "Baza", "Baza", "77714660585", "Жамбыла, 166", "", "", ""], [16, "Dental lab (Аксай-1)", "Dental Lab", "77026616021", "Аксай-1, 11/9 (ЖК Адиет)", "inst: _dental__lab_", "5", "2"], [17, "Фианит", "Фианит", "77015729939", "Шагабутдинова, 126", "", "5", "3"], [18, "Лаборатория съёмных протезов", "", "77017231430", "ЖК Assem plaza, Ауэзова, 3а", "Делают съёмные протезы · inst: syemnye_protezy", "5", "2"], [19, "Dentallab_032", "Dentallab 032", "77752912161", "Ырысты, 46/13", "inst: dentallab_032", "5", "9"], [20, "Precision Lab", "Precision Lab", "77051157907", "Кожамкулова, 66а", "inst: precision_laboratory", "5", "7"], [21, "Axis lab", "Axis Lab", "77010983232", "Назарбаева, 51", "", "", ""], [22, "Лаборатория в БЦ Дарын", "", "77774937220", "БЦ Дарын, Муратбаева, 23, оф. 111", "Без названия — пиши «вашей лаборатории»", "", ""], [23, "IT Lab", "IT Lab", "77025798614", "Айбасова, 34", "inst: it_lab_", "3.8", "8"], [24, "Black & White", "Black & White", "77073829055", "Хмельницкого, 41а", "2 номера", "4.5", "8"], [25, "Rd-Dent", "Rd-Dent", "77017619550", "", "В 2ГИС только телефон, WhatsApp не указан — может не дойти", "", ""], [26, "Bs lab", "Bs Lab", "77474498733", "", "В 2ГИС только телефон, WhatsApp не указан", "", ""], [27, "Colibridentallab", "Colibri Dental Lab", "77071646555", "Таугуль-2, 37а", "inst: colibridentallab · WhatsApp не указан", "", ""], [28, "Art lab", "Art Lab", "77783333012", "", "Рейтинг 2.5 — пиши последним", "", ""]];
+const K='rassylka-lab-v1', GH='https://toktagalidanial58-sys.github.io/sites/lab/';
+const B=d=>d[2]?'*'+d[2]+'*':'вашей лаборатории';
+const T1=[
+ d=>'Здравствуйте! 🦷\n\nКогда врач выбирает новую лабораторию, он сначала смотрит, насколько она серьёзная: работы, материалы, сроки. У '+B(d)+' пока нет *сайта*, и всё это приходится показывать фотками в WhatsApp.\n\nЯ сделал для вас черновик *сайта*: ваши работы, прайс для клиник, цвета по VITA и кнопка «Отправить заказ» сразу в ваш WhatsApp. Лабораторию сфотографирую сам, запуск за 1 день.\n\nМожно показать?',
+ d=>'Добрый день! 🦷\n\nСтоматологи отдают работу тем лабораториям, которым доверяют. Ссылка на *сайт* с вашими работами, материалами и сроками сразу показывает новой клинике, что вы серьёзная лаборатория.\n\nЯ подготовил для '+B(d)+' черновик такого *сайта*: цирконий, E.max, работы на имплантах, прайс и заказ в WhatsApp.\n\nПосмотрите?',
+ d=>'Здравствуйте! Сделал для '+B(d)+' черновик *сайта* для врачей: ваши работы в 3D, прайс, сроки и заказ в WhatsApp одной кнопкой 🦷\n\nНовой клинике вы отправляете одну ссылку вместо 20 фото. Можно скинуть?'];
+const KZ=d=>'Сәлеметсіз бе! 🦷\n\nДәрігер жаңа зертхана таңдағанда алдымен оның қаншалықты сенімді екенін қарайды: жұмыстар, материалдар, мерзімдер. '+(d[2]?'*'+d[2]+'*':'Сіздің зертхананың')+' әзірге *сайты* жоқ, сондықтан мұның бәрін WhatsApp-та фотомен көрсетуге тура келеді.\n\nСіздер үшін *сайттың* жобасын жасадым: жұмыстарыңыз, клиникаларға арналған баға, VITA түстері және тапсырыс бірден WhatsApp-қа келеді. Зертхананы өзім түсіріп, 1 күнде іске қосамын.\n\nКөрсетуге бола ма?';
+const demo=d=>GH+'?n='+encodeURIComponent(d[2]||'Dental Lab')+'&wa='+d[3]+(d[6]?'&r='+d[6]+'&c='+d[7]:'')+(d[4]?'&a='+encodeURIComponent(d[4]):'');
+const S2=d=>'Вот черновик *сайта* для '+(d[2]||'вашей лаборатории')+', откройте с телефона 👇\n'+demo(d)+'\n\nНа первом экране коронка «фрезеруется» в 3D. Ниже конструктор: врач выбирает материал и цвет по VITA, считает заказ и отправляет его вам в WhatsApp. Есть отзывы, адрес с курьером и ответы на частые вопросы.\n\nВ *сайт* поставлю фото ваших работ, ваши цены и настоящие отзывы врачей. Как вам?';
+const S3=d=>'Под ключ *50 000 ₸* ~200 000 ₸~\n\n*Что входит:*\n✅ *Сайт* для врачей: ваши работы, прайс, сроки и заказ в WhatsApp\n✅ Конструктор заказа с цветами VITA\n✅ Сам приеду и сфотографирую лабораторию и работы\n✅ Добавлю *сайт* в Google, 2GIS и Instagram\n✅ Защита *сайта*\n✅ Готово за 1 день, без ежемесячных платежей\n\nОплата: 50% на старте, 50% после запуска, когда всё понравится.\n\nКогда вам удобно, чтобы я подъехал?';
+const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}};
+const set=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{let d=String(v).replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;return d.length===11&&d[0]==='7'?d:''};
+const clean=v=>String(v).replace(/[<>"'`*_~]/g,'').trim().slice(0,40);
+const all=()=>BASE.concat((get().extra||[]).map((x,i)=>[BASE.length+i+1,x[0],x[0],x[1],'добавлено вручную','','','']));
+const ex=[0,'','Название','77000000000','','','',''];
+['t1','t2','t3'].forEach((id,i)=>document.getElementById(id).textContent=T1[i](ex));
+document.getElementById('tk').textContent=KZ(ex);document.getElementById('s2').textContent=S2(ex);document.getElementById('s3').textContent=S3(ex);
+const gis=d=>'https://2gis.kz/almaty/search/'+encodeURIComponent(d[1]+' зуботехническая');
+const ig=d=>{const m=/inst: ([A-Za-z0-9_.]+)/.exec(d[5]);return m?'https://www.instagram.com/'+m[1]+'/':'https://www.google.com/search?q='+encodeURIComponent('instagram '+d[1]+' зуботехническая лаборатория Алматы')};
+function render(){const s=get(),sent=s.sent||{},D=all();let c=0;
+ document.getElementById('list').innerHTML=D.map((d,i)=>{const on=!!sent[d[3]];if(on)c++;
+  return '<div class="c'+(on?' done':'')+'"><div class="nm">'+d[0]+'. '+esc(d[1])+'</div><div class="tag">+'+d[3]+' · '+esc(d[4])+(d[6]?' · ★'+esc(d[6])+' ('+esc(d[7])+')':'')+' · текст '+(i%3+1)+'</div>'+(d[5]?'<div class="fl">'+esc(d[5])+'</div>':'')
+  +'<div class="chk"><a href="'+gis(d)+'" target="_blank" rel="noopener">2ГИС</a><a href="'+ig(d)+'" target="_blank" rel="noopener">Instagram</a></div>'
+  +'<div class="btns"><a class="b wa" data-s="'+d[3]+'" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(T1[i%3](d))+'" target="_blank" rel="noopener">WhatsApp</a><a class="b g" data-s="'+d[3]+'" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(KZ(d))+'" target="_blank" rel="noopener">KZ</a><a class="b o" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(S2(d))+'" target="_blank" rel="noopener">Ответ на ДА</a><a class="b g" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(S3(d))+'" target="_blank" rel="noopener">Цена</a></div>'
+  +'<label class="ck"><input type="checkbox" data-k="'+d[3]+'"'+(on?' checked':'')+'> Отправил</label></div>'}).join('');
+ document.getElementById('pc').textContent=c;document.getElementById('pt').textContent=D.length;}
+document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(a){const s=get();s.sent=s.sent||{};s.sent[a.dataset.s]=1;set(s);setTimeout(render,300);}});
+document.getElementById('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const s=get();s.sent=s.sent||{};if(e.target.checked)s.sent[k]=1;else delete s.sent[k];set(s);render();});
+document.getElementById('rs').onclick=()=>{if(confirm('Сбросить все галочки?')){const s=get();s.sent={};set(s);render();}};
+document.getElementById('add').onclick=()=>{const n=clean(document.getElementById('nm').value),w=num(document.getElementById('ph').value),er=document.getElementById('er');
+ if(!n){er.textContent='Впиши название';return} if(!w){er.textContent='Номер не похож на казахстанский';return}
+ if(all().some(d=>d[3]===w)){er.textContent='Этот номер уже в списке';return}
+ const s=get();s.extra=s.extra||[];s.extra.push([n,w]);set(s);er.textContent='';document.getElementById('nm').value='';document.getElementById('ph').value='';render();};
+render();
+</script></body></html>

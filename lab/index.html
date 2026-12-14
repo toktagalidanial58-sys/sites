@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Зуботехническая лаборатория — Алматы</title>
+<meta name="description" content="Цифровая зуботехническая лаборатория в Алматы: цирконий, E.max, виниры, работы на имплантах. Принимаем сканы STL, Exocad, 3Shape. Курьер по городу.">
+<meta name="theme-color" content="#F3F1EC">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/unbounded-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Unbounded";font-weight:300;font-display:swap;src:url(fonts/unbounded-cyrillic-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Unbounded";font-weight:300;font-display:swap;src:url(fonts/unbounded-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:"Unbounded";font-weight:400;font-display:swap;src:url(fonts/unbounded-cyrillic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Unbounded";font-weight:400;font-display:swap;src:url(fonts/unbounded-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:"Unbounded";font-weight:500;font-display:swap;src:url(fonts/unbounded-cyrillic-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Unbounded";font-weight:500;font-display:swap;src:url(fonts/unbounded-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:"Onest";font-weight:400;font-display:swap;src:url(fonts/onest-cyrillic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Onest";font-weight:400;font-display:swap;src:url(fonts/onest-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:"Onest";font-weight:500;font-display:swap;src:url(fonts/onest-cyrillic-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Onest";font-weight:500;font-display:swap;src:url(fonts/onest-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:"Onest";font-weight:600;font-display:swap;src:url(fonts/onest-cyrillic-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Onest";font-weight:600;font-display:swap;src:url(fonts/onest-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:"JBM";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JBM";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:"JBM";font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+
+:root{
+  --bg:#F3F1EC;--bg2:#EAE7E0;--paper:#FBFAF7;--ink:#0D1015;--ink2:#2A2F38;--mu:#6B717C;--line:rgba(13,16,21,.10);--line2:rgba(13,16,21,.18);
+  --ac:#2F5BFF;--ac2:#7FE3FF;--acs:rgba(47,91,255,.12);--ok:#1F9D6B;
+  --ease:cubic-bezier(.2,.8,.2,1);--r:22px;
+  --fd:"Unbounded",system-ui,sans-serif;--fb:"Onest",system-ui,-apple-system,sans-serif;--fm:"JBM",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg,canvas{display:block}
+::selection{background:var(--ac);color:#fff}
+.mono{font-family:var(--fm);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+
+/* grain + grid */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 10%,transparent 75%);opacity:.55}
+
+/* loader */
+.ld{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .8s var(--ease),visibility .8s}
+.ld.out{opacity:0;visibility:hidden}
+.ld-in{display:flex;flex-direction:column;align-items:center;gap:18px}
+.ld-tooth{width:64px;height:64px}
+.ld-tooth path{stroke:var(--ink);stroke-width:1.4;fill:none;stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.4s var(--ease) forwards}
+.ld-bar{width:160px;height:2px;background:var(--line);overflow:hidden;border-radius:2px}
+.ld-bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.top.sc{background:rgba(243,241,236,.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font:500 15px/1.1 var(--fd);letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font:400 10px/1.2 var(--fm);letter-spacing:.12em;color:var(--mu);text-transform:uppercase;margin-top:3px}
+.nav{display:flex;gap:26px;font-size:14px;color:var(--ink2)}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.tbtn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;font-size:14px;transition:transform .3s var(--ease),background .3s}
+.tbtn:hover{transform:translateY(-1px);background:var(--ac)}
+.burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);place-items:center}
+.burger i{display:block;width:16px;height:1.5px;background:var(--ink);position:relative}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--ink);transition:transform .3s}
+.burger i::before{top:-5px}.burger i::after{top:5px}
+.mm{position:fixed;inset:0;z-index:49;background:var(--bg);padding:100px 24px 30px;display:flex;flex-direction:column;gap:6px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.mm.on{opacity:1;visibility:visible}
+.mm a{font:400 30px/1.3 var(--fd);padding:8px 0;border-bottom:1px solid var(--line)}
+body.mo .burger i{background:transparent}body.mo .burger i::before{transform:translateY(5px) rotate(45deg)}body.mo .burger i::after{transform:translateY(-5px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.02fr 1fr;align-items:center;gap:20px;padding:110px 22px 60px;max-width:1240px;margin:0 auto;z-index:1}
+.hero-t{position:relative;z-index:2}
+.ov{display:inline-flex;align-items:center;gap:10px;color:var(--ink2);margin-bottom:26px}
+.ov i{width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 0 rgba(47,91,255,.5);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(47,91,255,.45)}80%,100%{box-shadow:0 0 0 12px rgba(47,91,255,0)}}
+h1{font:400 clamp(34px,4.9vw,68px)/1.03 var(--fd);letter-spacing:-.035em}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+h1 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease)}
+.in h1 .w>span{transform:none}
+h1 em{font-style:normal;color:var(--ac);position:relative}
+.lead{margin-top:26px;font-size:18px;line-height:1.55;color:var(--ink2);max-width:520px;opacity:0;transform:translateY(16px);transition:opacity 1s .5s,transform 1s .5s var(--ease)}
+.in .lead,.in .cta,.in .rate{opacity:1;transform:none}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;opacity:0;transform:translateY(16px);transition:opacity 1s .65s,transform 1s .65s var(--ease)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 26px;border-radius:99px;font-weight:500;font-size:16px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
+.btn svg{width:20px;height:20px}
+.btn.p{background:var(--ink);color:#fff;box-shadow:0 14px 34px -16px rgba(13,16,21,.6)}
+.btn.p::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(127,227,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease)}
+.btn.p:hover::before{transform:translateX(120%)}
+.btn.p:hover{transform:translateY(-2px);background:var(--ac)}
+.btn.s{border:1px solid var(--line2);background:rgba(251,250,247,.6)}
+.btn.s:hover{border-color:var(--ink);transform:translateY(-2px)}
+.rate{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:8px 14px 8px 8px;border-radius:99px;border:1px solid var(--line);background:rgba(251,250,247,.7);font-size:14px;opacity:0;transform:translateY(16px);transition:opacity 1s .8s,transform 1s .8s var(--ease)}
+.rate b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#20C463;color:#fff;font:600 11px var(--fb)}
+.rate[hidden]{display:none}
+
+.stage{position:relative;height:min(78vh,720px);z-index:1}
+.slot canvas{width:100%!important;height:100%!important;display:block;touch-action:pan-y}
+.hud{position:absolute;pointer-events:none;color:var(--ink2);display:flex;flex-direction:column;gap:3px}
+.hud b{font:500 13px var(--fm);color:var(--ink);letter-spacing:.02em}
+.hud::before{content:"";position:absolute;width:26px;height:1px;background:var(--ink2)}
+.h1p{top:16%;left:2%}.h1p::before{top:6px;left:-34px}
+.h2p{top:44%;right:0;text-align:right}.h2p::before{top:6px;right:-34px}
+.h3p{bottom:16%;left:6%}.h3p::before{top:6px;left:-34px}
+.scanbar{position:absolute;left:8%;right:8%;bottom:4%;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.scanbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.scrollhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--mu);z-index:2}
+.scrollhint i{width:1px;height:38px;background:linear-gradient(var(--ink),transparent);animation:sh 1.8s infinite}
+@keyframes sh{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* marquee */
+.mq{position:relative;z-index:1;border-block:1px solid var(--line);padding:18px 0;overflow:hidden;background:var(--paper)}
+.mq-t{display:flex;gap:46px;width:max-content;animation:mq 38s linear infinite;font:300 22px var(--fd);letter-spacing:-.01em;color:var(--ink2)}
+.mq-t span{display:inline-flex;align-items:center;gap:46px}
+.mq-t span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative;z-index:1}
+.sec{padding:120px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:54px;flex-wrap:wrap}
+.sh .mono{color:var(--ac);display:block;margin-bottom:16px}
+h2{font:400 clamp(30px,4vw,54px)/1.06 var(--fd);letter-spacing:-.03em;max-width:780px}
+.sh p{max-width:380px;color:var(--ink2)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.v{opacity:1;transform:none}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.num{padding:34px 22px 10px 0;border-right:1px solid var(--line)}
+.num:last-child{border-right:0}
+.num b{display:block;font:300 clamp(34px,4.2vw,56px)/1 var(--fd);letter-spacing:-.04em}
+.num b small{font-size:.45em;letter-spacing:0;margin-left:4px;color:var(--mu)}
+.num span{display:block;margin-top:12px;color:var(--ink2);font-size:14.5px;max-width:220px}
+
+/* configurator */
+.cfg{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:start}
+.viewer{position:sticky;top:90px;height:min(72vh,640px);border-radius:var(--r);background:radial-gradient(ellipse 70% 60% at 50% 40%,#fff 0%,var(--bg2) 75%);border:1px solid var(--line);overflow:hidden}
+.viewer .slot{position:absolute;inset:0}
+.viewer .vt{position:absolute;left:18px;top:16px;right:18px;display:flex;justify-content:space-between;pointer-events:none;color:var(--ink2)}
+.viewer .vb{position:absolute;left:18px;bottom:16px;right:18px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.viewer .vb b{font:400 22px/1.1 var(--fd);letter-spacing:-.02em}
+.viewer .vb span{color:var(--mu)}
+.drag{display:inline-flex;gap:6px;align-items:center}
+.drag svg{width:16px;height:16px}
+
+.panel{display:flex;flex-direction:column;gap:30px}
+.grp h3{font:500 14px var(--fb);margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}
+.grp h3 span{font:400 11px var(--fm);letter-spacing:.08em;color:var(--mu);text-transform:uppercase}
+.mats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mat{position:relative;text-align:left;padding:16px 16px 14px;border-radius:16px;border:1px solid var(--line);background:var(--paper);transition:border-color .3s,transform .3s var(--ease),box-shadow .3s}
+.mat:hover{transform:translateY(-2px)}
+.mat b{display:block;font:500 15px/1.2 var(--fb)}
+.mat small{display:block;margin-top:4px;font-size:12.5px;color:var(--mu);line-height:1.35}
+.mat em{display:block;margin-top:10px;font:500 12px var(--fm);font-style:normal;color:var(--ink2)}
+.mat.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink),0 18px 40px -24px rgba(13,16,21,.5)}
+.mat.on::after{content:"";position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.shades{display:grid;grid-template-columns:repeat(8,1fr);gap:30px 8px}
+.sd{aspect-ratio:3/4.2;border-radius:10px 10px 18px 18px;position:relative;border:1px solid var(--line);transition:transform .3s var(--ease);background:var(--c)}
+.sd::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.7),transparent 45%,rgba(0,0,0,.06))}
+.sd span{position:absolute;left:0;right:0;bottom:-20px;text-align:center;font:500 10.5px var(--fm);color:var(--mu)}
+.sd:hover{transform:translateY(-4px)}
+.sd.on{transform:translateY(-6px);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ac)}
+.sd.on span{color:var(--ac)}
+.shades-w{padding-bottom:24px}
+.qty{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.step{display:flex;align-items:center;border:1px solid var(--line2);border-radius:99px;height:50px;background:var(--paper)}
+.step button{width:50px;height:50px;font-size:22px;line-height:1}
+.step output{width:44px;text-align:center;font:400 20px var(--fd)}
+.tg{display:flex;padding:4px;border-radius:99px;border:1px solid var(--line2);background:var(--paper);height:50px}
+.tg button{padding:0 16px;border-radius:99px;font-size:14px;transition:background .3s,color .3s}
+.tg button.on{background:var(--ink);color:#fff}
+.inp{width:100%;height:54px;border-radius:14px;border:1px solid var(--line2);background:var(--paper);padding:0 16px;font:16px var(--fb);color:var(--ink);outline:none;transition:border-color .3s,box-shadow .3s}
+.inp:focus{border-color:var(--ac);box-shadow:0 0 0 4px var(--acs)}
+.sum{border-radius:var(--r);background:var(--ink);color:#fff;padding:24px;position:relative;overflow:hidden}
+.sum::after{content:"";position:absolute;inset:-40% -10% auto auto;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(47,91,255,.55),transparent 65%);pointer-events:none}
+.sum .row{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:rgba(255,255,255,.72);padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.sum .row b{color:#fff;font-weight:500;text-align:right}
+.sum .tot{display:flex;justify-content:space-between;align-items:flex-end;margin:18px 0 18px;gap:10px}
+.sum .tot b{font:300 38px/1 var(--fd);letter-spacing:-.03em}
+.sum .tot span{font-size:13px;color:rgba(255,255,255,.6)}
+.sum .btn{width:100%;background:#fff;color:var(--ink)}
+.sum .btn:hover{background:var(--ac2)}
+.consent{margin-top:12px;font-size:12px;line-height:1.45;color:rgba(255,255,255,.55)}
+.note{font-size:12.5px;color:var(--mu)}
+
+/* process */
+.proc{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.proc-line{position:absolute;left:0;right:0;top:34px;height:1px;background:var(--line2)}
+.proc-line i{display:block;height:100%;width:0;background:var(--ac);transition:width .2s linear}
+.pc{position:relative;padding-top:0}
+.pc .dot{position:relative;z-index:1;width:68px;height:68px;border-radius:50%;background:var(--paper);border:1px solid var(--line2);display:grid;place-items:center;margin-bottom:24px;transition:border-color .5s,background .5s}
+.pc.on .dot{border-color:var(--ac);background:#fff;box-shadow:0 0 0 6px var(--acs)}
+.pc .dot svg{width:30px;height:30px;stroke:var(--ink);stroke-width:1.4;fill:none}
+.pc.on .dot svg{stroke:var(--ac)}
+.pc .mono{color:var(--mu)}
+.pc h4{font:400 19px/1.2 var(--fd);letter-spacing:-.02em;margin:8px 0 10px}
+.pc p{font-size:14.5px;color:var(--ink2)}
+
+/* formats */
+.fmt{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fc{border-radius:var(--r);border:1px solid var(--line);background:var(--paper);padding:26px;display:flex;flex-direction:column;gap:14px;min-height:220px;position:relative;overflow:hidden;transition:transform .5s var(--ease),border-color .4s}
+.fc:hover{transform:translateY(-4px);border-color:var(--line2)}
+.fc .ic{width:48px;height:48px;border-radius:14px;background:var(--bg);display:grid;place-items:center}
+.fc .ic svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.5}
+.fc h4{font:400 20px/1.2 var(--fd);letter-spacing:-.02em}
+.fc p{color:var(--ink2);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chips span{font:500 11px var(--fm);padding:6px 10px;border-radius:99px;background:var(--bg);color:var(--ink2);letter-spacing:.04em}
+
+/* reviews ring */
+.rvw{background:var(--ink);color:#fff;overflow:hidden;border-radius:36px;margin:0 12px}
+.rvw .sh p{color:rgba(255,255,255,.66)}
+.rvw .sh .mono{color:var(--ac2)}
+.ring-w{position:relative;height:520px;perspective:1400px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.ring-w:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.rc{position:absolute;left:-160px;top:-190px;width:320px;height:380px;border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:16px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:opacity .4s}
+.rc .film{height:92px;border-radius:14px;background:repeating-linear-gradient(90deg,rgba(127,227,255,.08) 0 2px,transparent 2px 9px),radial-gradient(ellipse 60% 70% at 50% 60%,rgba(127,227,255,.35),transparent 70%);border:1px solid rgba(127,227,255,.2);position:relative;overflow:hidden}
+.rc .film svg{position:absolute;inset:0;margin:auto;height:76%;width:auto;stroke:rgba(200,245,255,.85);fill:none;stroke-width:1.2}
+.rc .film::after{content:"";position:absolute;left:0;right:0;height:30%;top:-30%;background:linear-gradient(transparent,rgba(127,227,255,.45),transparent);animation:sweep 3.2s infinite}
+@keyframes sweep{to{top:100%}}
+.rc .st{color:#FFD45C;letter-spacing:2px;font-size:14px}
+.rc p{font-size:15px;line-height:1.5;color:rgba(255,255,255,.88);flex:1}
+.rc .who{display:flex;align-items:center;gap:12px}
+.rc .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:500 14px var(--fd);background:linear-gradient(140deg,var(--ac),var(--ac2));color:#fff}
+.rc .who b{display:block;font-weight:500;font-size:14.5px}
+.rc .who small{color:rgba(255,255,255,.55);font-size:12.5px}
+.ring-nav{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.ring-nav button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;transition:background .3s}
+.ring-nav button:hover{background:rgba(255,255,255,.1)}
+.ring-nav svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.6}
+.rvnote{text-align:center;margin-top:18px;color:rgba(255,255,255,.45);font-size:12.5px}
+
+/* map */
+.mapw{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.map{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#E9E6DF;min-height:440px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .rd{stroke:#fff;stroke-linecap:round;fill:none}
+.map .route{stroke:var(--ac);stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:10 12;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+.pin{position:absolute;left:62%;top:40%;transition:opacity .3s;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin .tag{background:var(--ink);color:#fff;padding:10px 14px;border-radius:14px;font-size:13.5px;font-weight:500;white-space:nowrap;box-shadow:0 14px 30px -14px rgba(13,16,21,.6);max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.pin .tag small{display:block;font:400 10.5px var(--fm);letter-spacing:.06em;color:var(--ac2);text-transform:uppercase}
+.pin .stem{width:2px;height:18px;background:var(--ink)}
+.pin .pt{width:16px;height:16px;border-radius:50%;background:var(--ac);border:3px solid #fff;position:relative}
+.pin .pt::before,.pin .pt::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--ac);animation:rip 2.4s infinite}
+.pin .pt::after{animation-delay:1.2s}
+@keyframes rip{0%{transform:scale(1);opacity:.8}100%{transform:scale(5);opacity:0}}
+.clin{position:absolute;left:18%;top:70%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;background:var(--paper);padding:7px 11px;border-radius:99px;font-size:12.5px;border:1px solid var(--line);white-space:nowrap}
+.clin i{width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.side{display:flex;flex-direction:column;gap:14px}
+.card{border-radius:var(--r);border:1px solid var(--line);background:var(--paper);padding:26px}
+.card h4{font:400 22px/1.2 var(--fd);letter-spacing:-.02em;margin-bottom:10px}
+.card p{color:var(--ink2);font-size:15px}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:14px;font-size:14.5px}
+.hrs span{color:var(--mu)}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;font-weight:500}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:ping 2s infinite}
+.live.off i{background:#C9893B;animation:none}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btnrow .btn{height:50px;font-size:15px;flex:1 1 auto}
+
+/* faq */
+.faq{max-width:900px}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;text-align:left;font:400 clamp(17px,2vw,21px)/1.3 var(--fd);letter-spacing:-.015em}
+.qa .pl{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);position:relative;transition:background .3s,transform .5s var(--ease)}
+.qa .pl::before,.qa .pl::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.qa .pl::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
+.qa.on .pl{background:var(--ink);transform:rotate(180deg)}
+.qa.on .pl::before,.qa.on .pl::after{background:#fff}
+.qa.on .pl::after{transform:translate(-50%,-50%) rotate(0)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.qa.on .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 60px 26px 0;color:var(--ink2)}
+
+/* final */
+.fin{padding:140px 0 120px;text-align:center}
+.fin h2{margin:0 auto;max-width:900px}
+.fin p{max-width:520px;margin:24px auto 0;color:var(--ink2);font-size:17px}
+.fin .cta{justify-content:center;opacity:1;transform:none}
+.foot{border-top:1px solid var(--line);padding:30px 0 40px;font-size:13.5px;color:var(--mu);position:relative;z-index:1}
+.foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* fab */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(37,211,102,.7);transform:scale(0);transition:transform .5s var(--ease)}
+.fab.on{transform:scale(1)}
+.fab svg{width:30px;height:30px;fill:#fff}
+
+.cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--ac);pointer-events:none;z-index:90;mix-blend-mode:multiply;transition:width .3s,height .3s,margin .3s,opacity .3s;opacity:0}
+.cur.big{width:46px;height:46px;margin:-23px;background:rgba(47,91,255,.18)}
+
+@media (max-width:1000px){
+  .nav,.top .tbtn{display:none}.burger{display:grid}
+  .hero{grid-template-columns:1fr;padding:92px 20px 40px;gap:0;min-height:auto}
+  .stage{order:-1;height:52vh;margin:0 -20px}
+  .hud{display:none}
+  .lead{font-size:16.5px;margin-top:18px}
+  .cta{margin-top:24px}.cta .btn{flex:1 1 100%}
+  .scrollhint{display:none}
+  .sec{padding:84px 0}
+  .nums{grid-template-columns:1fr 1fr}.num:nth-child(2){border-right:0}.num{border-bottom:1px solid var(--line);padding:24px 14px 18px 0}
+  .cfg{grid-template-columns:1fr}
+  .viewer{position:sticky;top:68px;height:44vh;z-index:3;border-radius:18px}
+  .proc{grid-template-columns:1fr;gap:0}
+  .proc-line{left:33px;right:auto;top:0;bottom:0;width:1px;height:auto}
+  .proc-line i{width:100%!important;height:0;transition:height .2s linear}
+  .pc{display:grid;grid-template-columns:68px 1fr;gap:18px;padding-bottom:30px}
+  .pc .dot{margin:0}
+  .fmt{grid-template-columns:1fr}
+  .rvw{margin:0 8px;border-radius:28px}
+  .ring-w{height:470px}
+  .rc{width:260px;left:-130px;height:350px;top:-175px;padding:20px}
+  .rc p{font-size:14.5px}
+  .mapw{grid-template-columns:1fr}.map{min-height:340px}
+  .qa .ans p{padding-right:10px}
+  .cur{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .w>span{transform:none}.rv,.lead,.cta,.rate{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ld" id="ld"><div class="ld-in">
+  <svg class="ld-tooth" viewBox="0 0 64 64"><path d="M20 8c-7 0-12 6-11 15 1 8 4 12 5 20 1 7 3 14 7 14 4 0 4-9 6-14 1-3 2-4 5-4s4 1 5 4c2 5 2 14 6 14 4 0 6-7 7-14 1-8 4-12 5-20 1-9-4-15-11-15-5 0-8 3-12 3S25 8 20 8z"/></svg>
+  <div class="ld-bar"><i id="ldb"></i></div>
+  <div class="mono" style="color:var(--mu)">Калибровка сканера</div>
+</div></div>
+<div class="cur" id="cur"></div>
+
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="#hero" aria-label="На главную">
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 8c-7 0-12 6-11 15 1 8 4 12 5 20 1 7 3 14 7 14 4 0 4-9 6-14 1-3 2-4 5-4s4 1 5 4c2 5 2 14 6 14 4 0 6-7 7-14 1-8 4-12 5-20 1-9-4-15-11-15-5 0-8 3-12 3S25 8 20 8z"/><path d="M14 26h36" stroke="#2F5BFF"/></svg>
+    <span><span class="nm">Dental Lab</span><small>Зуботехническая лаборатория</small></span>
+  </a>
+  <nav class="nav"><a href="#cfg">Работы и цены</a><a href="#proc">Как работаем</a><a href="#rv">Отзывы</a><a href="#map">Адрес</a><a href="#faq">Вопросы</a></nav>
+  <a class="tbtn wa" href="#" target="_blank" rel="noopener">Отправить скан</a>
+  <button class="burger" id="bg" aria-label="Меню"><i></i></button>
+</div></header>
+<nav class="mm" id="mm"><a href="#cfg">Работы и цены</a><a href="#proc">Как работаем</a><a href="#rv">Отзывы</a><a href="#map">Адрес</a><a href="#faq">Вопросы</a><a class="wa" href="#" target="_blank" rel="noopener" style="color:var(--ac)">Написать в WhatsApp</a></nav>
+
+<section class="hero" id="hero">
+  <div class="hero-t">
+    <div class="ov mono"><i></i>Цифровая лаборатория · Алматы</div>
+    <h1 id="h1"><span class="w"><span>Коронки,</span></span> <span class="w"><span>которые</span></span> <span class="w"><span>врачу</span></span> <span class="w"><span>не&nbsp;придётся</span></span> <span class="w"><span><em>переделывать</em></span></span></h1>
+    <p class="lead"><span class="nm">Dental Lab</span> — цирконий, E.max, виниры и работы на имплантах для стоматологий. Принимаем сканы, фрезеруем, обжигаем и привозим в клинику.</p>
+    <div class="cta">
+      <a class="btn p wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg>Отправить скан в WhatsApp</a>
+      <a class="btn s" href="#cfg">Прайс для клиник</a>
+    </div>
+    <div class="rate" id="rate" hidden><b>2ГИС</b><span id="rateT"></span></div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="slot" id="slotHero" style="position:absolute;inset:0"></div>
+    <div class="hud h1p mono"><span>Точность фрезеровки</span><b>± 0.02 мм</b></div>
+    <div class="hud h2p mono"><span>Материал</span><b id="hudMat">ZrO₂ · Цирконий</b></div>
+    <div class="hud h3p mono"><span>Цвет по VITA</span><b id="hudSh">A2</b></div>
+    <div class="scanbar"><i id="scanbar"></i></div>
+  </div>
+  <div class="scrollhint mono"><i></i></div>
+</section>
+
+<div class="mq"><div class="mq-t"><span>Цирконий</span><span>E.max</span><span>Виниры</span><span>Работы на имплантах</span><span>Металлокерамика</span><span>Временные PMMA</span><span>Индивидуальные абатменты</span><span>Цирконий</span><span>E.max</span><span>Виниры</span><span>Работы на имплантах</span><span>Металлокерамика</span><span>Временные PMMA</span><span>Индивидуальные абатменты</span></div></div>
+
+<section class="sec"><div class="wrap">
+  <div class="nums rv">
+    <div class="num"><b data-n="0.02" data-d="2">0.02<small>мм</small></b><span>Точность фрезеровки на 5-осевом станке</span></div>
+    <div class="num"><b data-n="5">5<small>дней</small></b><span>Стандартный срок на одиночную коронку</span></div>
+    <div class="num"><b data-n="48">48<small>часов</small></b><span>Срочный заказ, когда пациент уже ждёт</span></div>
+    <div class="num"><b data-n="100" >100<small>%</small></b><span>Фото-контроль каждой работы перед отправкой врачу</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="cfg" style="padding-top:20px"><div class="wrap">
+  <div class="sh rv"><div><span class="mono">Конструктор заказа</span><h2>Выберите материал и&nbsp;цвет — коронка соберётся на&nbsp;глазах</h2></div><p>Покрутите работу пальцем. Посчитайте заказ для клиники и отправьте его нам в WhatsApp одной кнопкой.</p></div>
+  <div class="cfg">
+    <div class="viewer rv" id="viewer">
+      <div class="slot" id="slotCfg"></div>
+      <div class="vt mono"><span id="vtMat">Цирконий</span><span class="drag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 12h10M7 12l3-3M7 12l3 3M17 12l-3-3M17 12l-3 3"/></svg>Крутите</span></div>
+      <div class="vb"><b id="vbPrice">от 25 000 ₸</b><span class="mono" id="vbSh">VITA A2</span></div>
+    </div>
+    <div class="panel">
+      <div class="grp rv"><h3>Материал <span>шаг 1</span></h3><div class="mats" id="mats"></div></div>
+      <div class="grp rv shades-w"><h3>Цвет по шкале VITA <span>шаг 2</span></h3><div class="shades" id="shades"></div></div>
+      <div class="grp rv"><h3>Количество и срок <span>шаг 3</span></h3>
+        <div class="qty"><div class="step"><button id="qm" aria-label="Меньше">−</button><output id="qv">1</output><button id="qp" aria-label="Больше">+</button></div>
+        <div class="tg" id="urg"><button class="on" data-u="0">Обычный</button><button data-u="1">Срочно</button></div></div>
+      </div>
+      <div class="grp rv"><h3>Ваша клиника <span>шаг 4</span></h3><input class="inp" id="clinic" maxlength="40" placeholder="Название клиники или имя врача" autocomplete="organization"></div>
+      <div class="sum rv">
+        <div class="row"><span>Работа</span><b id="sMat">Цирконий</b></div>
+        <div class="row"><span>Цвет</span><b id="sSh">A2</b></div>
+        <div class="row"><span>Срок</span><b id="sDays">5–7 рабочих дней</b></div>
+        <div class="tot"><b id="sTot">25 000 ₸</b><span>предварительно</span></div>
+        <a class="btn wa" id="sendOrder" href="#" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a>
+        <p class="consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Цены указаны для примера — точную стоимость лаборатория назовёт после скана.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="proc"><div class="wrap">
+  <div class="sh rv"><div><span class="mono">Цифровой поток</span><h2>От скана до&nbsp;клиники — 5&nbsp;шагов без&nbsp;сюрпризов</h2></div><p>Врач всегда знает, на каком этапе работа. Фото готовой коронки приходит до отправки.</p></div>
+  <div class="proc" id="procEl">
+    <div class="proc-line"><i id="procLine"></i></div>
+    <div class="pc"><div class="dot"><svg viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="14" rx="3"/><path d="M5 16h22M16 9v14"/></svg></div><div><span class="mono">01</span><h4>Скан или слепок</h4><p>Пришлите STL из любого интраорального сканера или отдайте слепок курьеру.</p></div></div>
+    <div class="pc"><div class="dot"><svg viewBox="0 0 32 32"><path d="M6 24l8-16 4 8 3-5 5 13z"/><circle cx="22" cy="8" r="2"/></svg></div><div><span class="mono">02</span><h4>Моделирование</h4><p>Делаем дизайн в CAD и присылаем на согласование, если нужно.</p></div></div>
+    <div class="pc"><div class="dot"><svg viewBox="0 0 32 32"><path d="M16 4v10M12 14h8l-2 6h-4z"/><path d="M8 26h16"/><circle cx="16" cy="23" r="1.5"/></svg></div><div><span class="mono">03</span><h4>Фрезеровка</h4><p>Вытачиваем работу из блока на станке с точностью до сотых долей миллиметра.</p></div></div>
+    <div class="pc"><div class="dot"><svg viewBox="0 0 32 32"><path d="M16 5c3 4 6 7 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-8z"/></svg></div><div><span class="mono">04</span><h4>Обжиг и цвет</h4><p>Синтеринг, нанесение керамики и подбор цвета под шкалу VITA.</p></div></div>
+    <div class="pc"><div class="dot"><svg viewBox="0 0 32 32"><path d="M4 20h16V9H4zM20 13h5l3 4v3h-8"/><circle cx="9" cy="22" r="2.5"/><circle cx="24" cy="22" r="2.5"/></svg></div><div><span class="mono">05</span><h4>Контроль и доставка</h4><p>Проверяем посадку на модели, фотографируем и привозим в клинику.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:20px"><div class="wrap">
+  <div class="sh rv"><div><span class="mono">Как прислать работу</span><h2>Работаем так, как удобно вашей клинике</h2></div></div>
+  <div class="fmt">
+    <div class="fc rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></div><h4>Цифровой скан</h4><p>Отправьте файл в WhatsApp или Telegram — подтвердим получение в течение часа.</p><div class="chips"><span>STL</span><span>PLY</span><span>3Shape</span><span>Exocad</span><span>Medit</span><span>iTero</span></div></div>
+    <div class="fc rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 9c0-3 3-5 7-5s7 2 7 5v3c0 4-3 8-7 8s-7-4-7-8z"/><path d="M9 11h6"/></svg></div><h4>Обычный слепок</h4><p>Курьер заберёт слепок и модели прямо из клиники и вернёт готовую работу.</p><div class="chips"><span>Курьер по городу</span><span>Слепки</span><span>Модели</span></div></div>
+    <div class="fc rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h4>Срочные случаи</h4><p>Пациент уже в кресле или улетает? Скажите срок — скажем честно, успеем или нет.</p><div class="chips"><span>от 48 часов</span><span>Временные за 1 день</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec rvw" id="rv"><div class="wrap">
+  <div class="sh rv"><div><span class="mono">Отзывы врачей</span><h2>Врачи возвращаются, потому что не&nbsp;переделывают</h2></div><p>Листайте пальцем — карточки крутятся по кругу.</p></div>
+  <div class="ring-w" id="ringW"><div class="ring" id="ring"></div></div>
+  <div class="ring-nav"><button id="rPrev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="rNext" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <p class="rvnote">Примеры отзывов — на сайт поставим настоящие отзывы ваших врачей</p>
+</div></section>
+
+<section class="sec" id="map"><div class="wrap">
+  <div class="sh rv"><div><span class="mono">Адрес и курьер</span><h2>Привезём работу в&nbsp;вашу клинику</h2></div><p>Синяя линия — путь курьера от клиники до лаборатории. Заберём слепок и вернём готовую работу.</p></div>
+  <div class="mapw">
+    <div class="map rv" id="mapEl">
+      <svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="800" height="520" fill="#E9E6DF"/>
+        <path d="M0 420 C 160 380, 260 460, 420 400 S 700 360, 800 390 L800 520 L0 520Z" fill="#DCE7EC"/>
+        <g fill="#E1DDD4"><rect x="40" y="40" width="120" height="90" rx="8"/><rect x="200" y="40" width="160" height="90" rx="8"/><rect x="400" y="40" width="110" height="90" rx="8"/><rect x="550" y="40" width="200" height="90" rx="8"/><rect x="40" y="170" width="120" height="130" rx="8"/><rect x="200" y="170" width="70" height="130" rx="8"/><rect x="310" y="170" width="200" height="60" rx="8"/><rect x="550" y="170" width="90" height="130" rx="8"/><rect x="680" y="170" width="70" height="130" rx="8"/><rect x="310" y="260" width="200" height="40" rx="8"/></g>
+        <g fill="#D8E3CF"><rect x="200" y="170" width="70" height="130" rx="8"/><circle cx="600" cy="330" r="34"/></g>
+        <g class="rd"><path d="M0 150H800M0 320H800M180 0V520M380 0V520M530 0V520M660 0V520" stroke-width="16"/><path d="M0 150H800M0 320H800M180 0V520M380 0V520M530 0V520M660 0V520" stroke="#F7F5F0" stroke-width="12"/></g>
+        <path id="rt" class="route" d="M144 364 L180 364 L180 320 L380 320 L380 150 L496 150 L496 208"/>
+        <circle r="9" fill="#0D1015"><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#rt"/></animateMotion></circle>
+      </svg>
+      <div class="clin"><i></i>Ваша клиника</div>
+      <div class="pin"><div class="tag"><small>Лаборатория</small><span class="nm">Dental Lab</span></div><div class="stem"></div><div class="pt"></div></div>
+    </div>
+    <div class="side">
+      <div class="card rv"><h4 id="addr">Алматы</h4><p>Приём работ по предварительному звонку. Курьер по городу — по договорённости.</p>
+        <div class="hrs"><span>Пн–Пт</span><b>09:00 – 19:00</b><span>Сб</span><b>10:00 – 16:00</b><span>Вс</span><b>выходной</b></div>
+        <div class="live" id="live"><i></i><span>Сейчас открыто</span></div>
+      </div>
+      <div class="card rv"><h4>Вызвать курьера</h4><p>Напишите адрес клиники — подтвердим время, когда курьер заберёт работу.</p>
+        <div class="btnrow"><a class="btn p" id="courier" href="#" target="_blank" rel="noopener">Вызвать курьера</a><a class="btn s" id="gis" href="#" target="_blank" rel="noopener">Маршрут в 2ГИС</a></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <div class="sh rv"><div><span class="mono">Частые вопросы</span><h2>Что спрашивают врачи перед первым заказом</h2></div></div>
+  <div class="faq" id="faqEl"></div>
+</div></section>
+
+<section class="fin"><div class="wrap">
+  <h2 class="rv">Начнём с&nbsp;одной работы — оцените качество сами</h2>
+  <p class="rv">Пришлите скан или позовите курьера. Скажем срок и цену до начала работы.</p>
+  <div class="cta rv"><a class="btn p wa" href="#" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="btn s" href="#cfg">Посчитать заказ</a></div>
+</div></section>
+
+<footer class="foot"><div class="wrap"><span>© <span id="yr"></span> <span class="nm">Dental Lab</span> · Зуботехническая лаборатория, Алматы</span><span>Сайт для врачей и клиник</span></div></footer>
+
+<a class="fab wa" id="fab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></a>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
