@@ -30,12 +30,12 @@ $('#gis').href = 'https://2gis.kz/almaty/search/' + encodeURIComponent(NAME + (A
 
 /* ---------- данные ---------- */
 const MATS = [
-  { id: 'zr', name: 'Цирконий', sub: 'Прочный, для жевательных зубов', price: 25000, days: '5–7 рабочих дней', hud: 'ZrO₂ · Цирконий', rough: .34, cc: .45, ccr: .35, sheen: .5 },
-  { id: 'emax', name: 'E.max', sub: 'Прозрачность как у живого зуба', price: 30000, days: '5–7 рабочих дней', hud: 'Li₂Si₂O₅ · E.max', rough: .1, cc: 1, ccr: .04, sheen: .2 },
-  { id: 'ven', name: 'Виниры', sub: 'Тонкие, для улыбки', price: 35000, days: '7–10 рабочих дней', hud: 'Керамика · Винир', rough: .14, cc: 1, ccr: .06, sheen: .25 },
-  { id: 'imp', name: 'На имплантах', sub: 'Коронка + абатмент', price: 45000, days: '7–10 рабочих дней', hud: 'Ti · Абатмент', rough: .26, cc: .7, ccr: .2, sheen: .3 },
-  { id: 'mk', name: 'Металлокерамика', sub: 'Надёжно и доступно', price: 15000, days: '5–7 рабочих дней', hud: 'CoCr + керамика', rough: .24, cc: .8, ccr: .15, sheen: .3 },
-  { id: 'pmma', name: 'Временные', sub: 'PMMA на время лечения', price: 6000, days: '1–2 рабочих дня', hud: 'PMMA · Временная', rough: .55, cc: 0, ccr: .5, sheen: .1 },
+  { id: 'zr', name: 'Цирконий', sub: 'Прочный, для жевательных зубов', price: 11000, days: '5–7 рабочих дней', hud: 'ZrO₂ · Цирконий', rough: .34, cc: .45, ccr: .35, sheen: .5 },
+  { id: 'emax', name: 'E.max', sub: 'Прозрачность как у живого зуба', price: 14000, days: '5–7 рабочих дней', hud: 'Li₂Si₂O₅ · E.max', rough: .1, cc: 1, ccr: .04, sheen: .2 },
+  { id: 'ven', name: 'Виниры', sub: 'Тонкие, для улыбки', price: 14000, days: '7–10 рабочих дней', hud: 'Керамика · Винир', rough: .14, cc: 1, ccr: .06, sheen: .25 },
+  { id: 'imp', name: 'На имплантах', sub: 'Коронка + абатмент', price: 14500, days: '7–10 рабочих дней', hud: 'Ti · Абатмент', rough: .26, cc: .7, ccr: .2, sheen: .3 },
+  { id: 'mk', name: 'Металлокерамика', sub: 'Надёжно и доступно', price: 9000, days: '5–7 рабочих дней', hud: 'CoCr + керамика', rough: .24, cc: .8, ccr: .15, sheen: .3 },
+  { id: 'pmma', name: 'Временные', sub: 'PMMA на время лечения', price: 3000, days: '1–2 рабочих дня', hud: 'PMMA · Временная', rough: .55, cc: 0, ccr: .5, sheen: .1 },
 ];
 const SHADES = [['A1', '#F2EADA'], ['A2', '#EADFC6'], ['A3', '#E2D2B2'], ['A3.5', '#DAC7A1'], ['A4', '#CDB68C'], ['B1', '#F4EEDF'], ['B2', '#ECE2C9'], ['B3', '#E0CEA8'], ['B4', '#D7C399'], ['C1', '#E6DECB'], ['C2', '#DCD0B6'], ['C3', '#D1C3A6'], ['C4', '#C2B191'], ['D2', '#E5D9C4'], ['D3', '#DACDB3'], ['D4', '#D6C7A8']];
 const st = { mat: MATS[0], shade: SHADES[1], qty: 1, urg: 0 };
