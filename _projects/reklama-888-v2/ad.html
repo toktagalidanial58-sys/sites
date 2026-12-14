@@ -1,0 +1,387 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(mont.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#050506}
+body{font-family:M,sans-serif;color:#eef0f3;position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 40%,#1e2026 0%,#0b0c0e 55%,#050506 100%)}
+#glow{position:absolute;left:140px;top:560px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(200,215,235,.10),transparent 65%);opacity:.8}
+#beam{position:absolute;left:-40%;top:-20%;width:46%;height:150%;background:linear-gradient(90deg,transparent,rgba(210,220,235,.07) 45%,rgba(240,245,255,.13) 50%,rgba(210,220,235,.07) 55%,transparent);transform:rotate(22deg);filter:blur(18px)}
+#grid{position:absolute;left:-400px;right:-400px;top:1180px;height:1400px;transform:perspective(900px) rotateX(72deg);transform-origin:50% 0;background-image:linear-gradient(rgba(220,228,240,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(220,228,240,.10) 2px,transparent 2px);background-size:120px 120px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 60%,transparent);opacity:.55}
+#dust{position:absolute;inset:0}
+.br{position:absolute;width:44px;height:44px;border-color:rgba(220,225,232,.32);border-style:solid;border-width:0}
+.br.a{left:56px;top:280px;border-left-width:2px;border-top-width:2px}.br.b{right:56px;top:280px;border-right-width:2px;border-top-width:2px}
+.br.c{left:56px;bottom:400px;border-left-width:2px;border-bottom-width:2px}.br.d{right:56px;bottom:400px;border-right-width:2px;border-bottom-width:2px}
+#grain{position:absolute;inset:-100px;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:screen;pointer-events:none}
+#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%);opacity:0;mix-blend-mode:screen}
+#world{position:absolute;inset:0}
+.sc{position:absolute;inset:0;opacity:0;perspective:1800px}
+.eb{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:30px;letter-spacing:.42em;color:#b9bec6;text-transform:uppercase;white-space:nowrap}
+.eb:before,.eb:after{content:"";display:inline-block;width:56px;height:2px;background:#8e939b;vertical-align:middle;margin:0 22px 6px}
+.h{position:absolute;left:50px;right:50px;text-align:center;font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01em}
+.w{display:inline-block;background:linear-gradient(180deg,#ffffff 0%,#e9ecf0 38%,#9aa0a8 52%,#d8dce2 66%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.sub{position:absolute;left:80px;right:80px;text-align:center;font-weight:600;font-size:44px;color:#c9cdd3;line-height:1.25}
+.red{color:#ff5b55}.ok{color:#5fdc8a}
+.card{background:linear-gradient(180deg,rgba(40,42,48,.94),rgba(18,19,22,.94));border:1.5px solid rgba(220,225,232,.18);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.phone{position:absolute;width:470px;height:960px;border-radius:66px;background:#0d0e10;border:3px solid #6f747c;box-shadow:0 0 0 10px #17181b,0 0 0 12px #50545b,0 60px 120px rgba(0,0,0,.8),0 0 120px rgba(200,210,225,.08);overflow:hidden}
+.phone .scr{position:absolute;inset:14px;border-radius:52px;overflow:hidden;background:#000}
+.phone .scr img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.phone .isl{position:absolute;top:26px;left:50%;width:130px;height:38px;margin-left:-65px;background:#000;border-radius:20px;z-index:5}
+.chip{position:absolute;padding:22px 34px;font-weight:700;font-size:36px;color:#f1f3f6;display:flex;align-items:center;gap:18px;white-space:nowrap}
+.wa{background:#25d366;color:#fff}
+.stamp{position:absolute;left:0;right:0;text-align:center}
+.stamp span{display:inline-block;font-weight:900;font-size:110px;color:#0b0c0e;background:linear-gradient(180deg,#fff,#cfd4da 55%,#f4f6f8);border-radius:26px;padding:18px 48px 26px;box-shadow:0 30px 90px rgba(0,0,0,.8),0 0 80px rgba(255,255,255,.25);letter-spacing:-.01em}
+.coin{position:absolute;left:470px;top:880px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#c9ced5 35%,#7c828b 70%,#c3c8cf);box-shadow:inset 0 0 0 7px rgba(255,255,255,.35),inset 0 0 0 12px rgba(0,0,0,.18),0 20px 40px rgba(0,0,0,.6);display:grid;place-items:center;font-weight:900;font-size:62px;color:#2a2d33}
+.q{position:absolute;padding:18px 28px;font-size:30px;font-weight:600;color:#dfe3e8;display:flex;gap:14px;align-items:center;white-space:nowrap;border-radius:40px}
+.q svg{width:30px;height:30px}
+.res{display:flex;justify-content:space-between;align-items:center;padding:24px 18px;border-bottom:1px solid rgba(255,255,255,.08);font-size:36px;font-weight:600}
+.box3d{position:absolute;left:330px;top:900px;width:420px;height:420px;transform-style:preserve-3d}
+.face{position:absolute;width:420px;height:420px;background:linear-gradient(160deg,#2b2e34,#121316);border:2px solid rgba(220,225,232,.35);backface-visibility:hidden}
+.face:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:60px;margin-left:-30px;background:linear-gradient(90deg,#9aa0a8,#ffffff 50%,#9aa0a8)}
+.lid{position:absolute;left:-20px;top:-20px;width:460px;height:460px;transform-style:preserve-3d}
+.lf{position:absolute;background:linear-gradient(160deg,#3a3d44,#16171a);border:2px solid rgba(220,225,232,.4)}
+.lf:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:64px;margin-left:-32px;background:linear-gradient(90deg,#9aa0a8,#ffffff 50%,#9aa0a8)}
+#ring{position:absolute;left:540px;top:900px;width:0;height:0;transform-style:preserve-3d}
+.rp{position:absolute;left:-180px;top:-370px;width:360px;height:740px;border-radius:52px;border-width:3px}
+.rp .scr{inset:11px;border-radius:42px}
+.lab{position:absolute;left:0;right:0;top:1330px;text-align:center;font-weight:800;font-size:58px;text-transform:uppercase;opacity:0}
+.bub{position:absolute;padding:22px 30px;border-radius:30px;font-size:36px;font-weight:600;max-width:640px}
+.sparkle{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 20px 6px rgba(255,255,255,.7)}
+.snow{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.7}
+</style></head><body>
+<div id="bg"></div><div id="glow"></div><div id="grid"></div><div id="beam"></div><canvas id="dust" width="1080" height="1920"></canvas>
+<div class="br a"></div><div class="br b"></div><div class="br c"></div><div class="br d"></div>
+<div id="world">
+
+<!-- A hook -->
+<div class="sc" id="sA">
+  <div class="h" style="top:330px;font-size:104px"><span class="w">Сделаем</span> <span class="w">вам</span> <span class="w">сайт</span></div>
+  <div class="phone" id="phA" style="left:305px;top:740px;transform-origin:50% 0"><div class="scr"><img src="ayala_0.png"></div><div class="isl"></div></div>
+  <div class="stamp" id="freeA" style="top:560px"><span style="font-size:132px">БЕСПЛАТНО</span></div>
+</div>
+<!-- B no jokes -->
+<div class="sc" id="sB">
+  <div class="h" id="bj" style="top:560px;font-size:170px;position:absolute"><span class="w">Без</span><br><span class="w">шуток</span></div>
+  <div class="h" id="bjr" style="top:560px;font-size:170px;color:rgba(255,60,60,.55);mix-blend-mode:screen">Без<br>шуток</div>
+  <div class="h" id="bjc" style="top:560px;font-size:170px;color:rgba(60,200,255,.5);mix-blend-mode:screen">Без<br>шуток</div>
+  <div class="card" id="rcpt" style="position:absolute;left:200px;right:200px;top:1000px;padding:34px 44px;font-size:40px;font-weight:700">
+    <div style="display:flex;justify-content:space-between"><span style="color:#aeb3ba">Сайт</span><span id="zero">0 ₸</span></div></div>
+</div>
+<!-- C/D google -->
+<div class="sc" id="sC">
+  <div class="eb" id="ebC" style="top:330px">Каждый день</div>
+  <div class="h" id="tC1" style="top:395px;font-size:92px"><span class="w">Вас ищут</span><br><span class="w">в Google</span></div>
+  <div class="h" id="tC2" style="top:395px;font-size:88px;opacity:0"><span class="w">И звонят</span><br><span class="w">конкурентам</span></div>
+  <div class="card" id="gcard" style="position:absolute;left:100px;right:100px;top:660px;padding:30px">
+    <div style="font-size:46px;font-weight:800;margin:0 0 20px 10px;letter-spacing:-.01em"><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></div>
+    <div style="display:flex;align-items:center;gap:20px;background:#0c0d0f;border-radius:60px;padding:24px 32px;border:1.5px solid rgba(255,255,255,.12)">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#aeb3ba" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <span id="typed" style="font-size:38px;font-weight:600;color:#e7eaee"></span><span id="caret" style="width:3px;height:42px;background:#e7eaee"></span></div>
+    <div class="res r1" style="margin-top:22px"><span>Конкурент №1</span><span class="ok">● сайт</span></div>
+    <div class="res r1" id="comp1"><span>Конкурент №2</span><span class="ok">● сайт</span></div>
+    <div class="res r1" id="you" style="font-weight:800;background:rgba(255,91,85,.09);border-radius:16px;margin-top:8px;border-bottom:0"><span>Ваш бизнес</span><span class="red">✕ сайта нет</span></div>
+  </div>
+  <div class="q card" id="q1" style="left:70px;top:1260px">🔎 детский сад рядом</div>
+  <div class="q card" id="q2" style="right:70px;top:1360px">🔎 ремонт часов Алматы</div>
+  <div class="q card" id="q3" style="left:150px;top:1460px">🔎 вывески на заказ</div>
+  <div class="card" id="call" style="position:absolute;left:250px;right:250px;top:1290px;padding:26px 30px;display:flex;gap:22px;align-items:center;border-radius:40px">
+    <div style="width:84px;height:84px;border-radius:50%;background:#2fbf5b;display:grid;place-items:center;flex:0 0 auto" id="callic"><svg width="44" height="44" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
+    <div><div style="font-size:24px;color:#9aa0a8;font-weight:600">Звонок клиента</div><div style="font-size:34px;font-weight:800">→ Конкурент №1</div></div></div>
+</div>
+<!-- E money -->
+<div class="sc" id="sE">
+  <div class="eb" style="top:360px">Это ваши деньги</div>
+  <div class="h" style="top:430px;font-size:112px"><span class="w">Уходят</span><br><span class="w">мимо вас</span></div>
+  <div id="coins"></div>
+  <div class="card" id="loss" style="position:absolute;left:200px;right:200px;top:1290px;padding:30px 38px"><div style="display:flex;justify-content:space-between;font-size:30px;font-weight:700;letter-spacing:.12em;color:#aeb3ba"><span>ВАША ВЫРУЧКА</span><span class="red">↓</span></div><div style="margin-top:20px;height:24px;border-radius:12px;background:#1b1c20;overflow:hidden;border:1px solid rgba(255,255,255,.1)"><div id="lb" style="height:100%;width:100%;border-radius:12px;background:linear-gradient(90deg,#ff5b55,#ffb0a8)"></div></div></div>
+</div>
+<!-- F logo -->
+<div class="sc" id="sF">
+  <div id="lg" style="position:absolute;left:115px;width:850px;top:470px"><img src="logo_t.png" style="width:100%;display:block"><div id="sweep" style="position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.6) 50%,transparent 60%);mix-blend-mode:overlay;background-size:250% 100%"></div></div>
+  <div class="h" style="top:1060px;font-size:104px"><span class="w">Мы это</span> <span class="w">исправим</span></div>
+</div>
+<!-- G ads -->
+<div class="sc" id="sG">
+  <div class="eb" style="top:330px">Закажите у нас</div>
+  <div class="h" style="top:395px;font-size:84px"><span class="w">Настройку</span><br><span class="w">рекламы</span> <span class="w">в Google</span></div>
+  <div class="card" id="ads" style="position:absolute;left:110px;right:110px;top:720px;padding:36px 40px">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:36px;font-weight:700">
+      <span>Реклама в Google</span>
+      <span id="tog" style="position:relative;width:120px;height:64px;border-radius:40px;background:#3a3d44;display:inline-block"><span id="knob" style="position:absolute;left:6px;top:6px;width:52px;height:52px;border-radius:50%;background:#fff"></span></span></div>
+    <div id="st" style="margin-top:14px;font-size:28px;font-weight:600;color:#8a8f97">выключена</div>
+    <div style="display:flex;align-items:flex-end;gap:22px;height:300px;margin-top:34px;padding:0 6px;border-bottom:2px solid rgba(255,255,255,.12)">
+      <div class="bar" style="flex:1;height:18%"></div><div class="bar" style="flex:1;height:30%"></div><div class="bar" style="flex:1;height:44%"></div><div class="bar" style="flex:1;height:58%"></div><div class="bar" style="flex:1;height:76%"></div><div class="bar" style="flex:1;height:96%"></div></div>
+    <div style="display:flex;justify-content:space-between;margin-top:22px;font-size:30px;font-weight:700"><span style="color:#aeb3ba">Заявки</span><span class="ok">↑ растут</span></div>
+  </div>
+</div>
+<!-- H gift -->
+<div class="sc" id="sH">
+  <div class="eb" style="top:330px">А сайт</div>
+  <div class="h" style="top:395px;font-size:120px"><span class="w">В подарок</span></div>
+  <div id="giftwrap" style="position:absolute;inset:0;perspective:1600px;perspective-origin:50% 700px">
+  <div class="phone" id="phH" style="left:355px;top:740px;width:370px;height:760px;border-radius:52px"><div class="scr" style="inset:11px;border-radius:42px"><img src="raihotel_0.png"></div><div class="isl" style="width:100px;margin-left:-50px;height:30px"></div></div>
+  <div class="box3d" id="box">
+    <div class="face" style="transform:translateZ(210px)"></div>
+    <div class="face" style="transform:rotateY(90deg) translateZ(210px)"></div>
+    <div class="face" style="transform:rotateY(180deg) translateZ(210px)"></div>
+    <div class="face" style="transform:rotateY(-90deg) translateZ(210px)"></div>
+    <div class="lid" id="lid">
+      <div class="lf" style="width:460px;height:460px;transform:rotateX(90deg) translateZ(230px)"></div>
+      <div class="lf" style="width:460px;height:90px;transform:translateZ(230px)"></div>
+      <div class="lf" style="width:460px;height:90px;transform:rotateY(90deg) translateZ(230px)"></div>
+      <div class="lf" style="width:460px;height:90px;transform:rotateY(180deg) translateZ(230px)"></div>
+      <div class="lf" style="width:460px;height:90px;transform:rotateY(-90deg) translateZ(230px)"></div>
+    </div>
+  </div></div>
+  <div id="sparks"></div>
+</div>
+<!-- I showcase -->
+<div class="sc" id="sI">
+  <div class="phone" id="phI" style="left:305px;top:640px"><div class="scr"><img id="i1" src="raihotel_0.png"><img id="i2" src="raihotel_2.png"><img id="i3" src="raihotel_5.png"></div><div class="isl"></div></div>
+  <div class="h cap" id="cI1" style="top:340px;font-size:84px"><span class="w">Красивый,</span><br><span class="w">современный</span></div>
+  <div class="h cap" id="cI2" style="top:340px;font-size:78px"><span class="w">Правим, пока</span><br><span class="w">не понравится</span></div>
+  <div class="chip card f" id="fI1" style="left:40px;top:760px">✨ Дизайн</div>
+  <div class="chip card f" id="fI2" style="right:40px;top:1000px">📱 С телефона</div>
+  <div class="chip card f" id="fI3" style="left:40px;top:1240px">⚡ Быстрый</div>
+  <div class="chip card rv" id="r1" style="right:40px;top:760px"><span class="ok">✓</span>Правка 1</div>
+  <div class="chip card rv" id="r2" style="left:40px;top:1000px"><span class="ok">✓</span>Правка 2</div>
+  <div class="chip card rv" id="r3" style="right:40px;top:1240px"><span class="ok">✓</span>Правка 3</div>
+</div>
+<!-- J google + shield -->
+<div class="sc" id="sJ">
+  <div class="eb" style="top:330px">Плюс</div>
+  <div class="card" id="jg" style="position:absolute;left:90px;width:430px;top:470px;height:560px;padding:40px 30px;text-align:center">
+    <div style="font-size:64px;font-weight:800;letter-spacing:-.01em"><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></div>
+    <div style="margin:50px auto 0;width:200px;height:200px;border-radius:50%;border:6px solid #5fdc8a;display:grid;place-items:center;font-size:120px;color:#5fdc8a;font-weight:900" id="jgc">✓</div>
+    <div style="margin-top:44px;font-size:40px;font-weight:800;line-height:1.15">Добавим<br>в Google</div></div>
+  <div class="card" id="js" style="position:absolute;right:90px;width:430px;top:470px;height:560px;padding:40px 30px;text-align:center">
+    <svg id="shield" viewBox="0 0 200 230" style="width:230px;margin-top:10px" fill="none" stroke="#e8ebef" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path class="dw" d="M100 10l80 30v60c0 60-36 100-80 120C56 200 20 160 20 100V40z"/>
+      <path class="dw" d="M62 112l26 26 52-56" stroke="#5fdc8a" stroke-width="12"/></svg>
+    <div style="margin-top:30px;font-size:40px;font-weight:800;line-height:1.15">Защита<br>от взлома</div></div>
+  <div class="stamp" id="freeJ" style="top:1130px"><span style="font-size:120px">БЕСПЛАТНО</span></div>
+</div>
+<!-- K years -->
+<div class="sc" id="sK">
+  <svg viewBox="0 0 600 600" style="position:absolute;left:240px;top:420px;width:600px;height:600px;transform:rotate(-90deg)"><circle cx="300" cy="300" r="280" stroke="rgba(255,255,255,.08)" stroke-width="10" fill="none"/><circle id="arc" cx="300" cy="300" r="280" stroke="url(#cg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="1760" stroke-dashoffset="1760"/><defs><linearGradient id="cg"><stop offset="0" stop-color="#9aa0a8"/><stop offset="1" stop-color="#fff"/></linearGradient></defs></svg>
+  <div class="h" style="top:470px;font-size:380px;line-height:1"><span class="w" id="yr">0</span></div>
+  <div class="h" style="top:1080px;font-size:110px"><span class="w">года</span></div>
+  <div class="sub" style="top:1220px;font-size:50px">в продвижении</div>
+</div>
+<!-- L carousel -->
+<div class="sc" id="sL" style="perspective:1700px;perspective-origin:540px 900px">
+  <div class="eb" style="top:330px">Мы делали сайты</div>
+  <div id="ring">
+    <div class="phone rp"><div class="scr"><img src="ayala_0.png"></div></div>
+    <div class="phone rp"><div class="scr"><img src="raihotel_0.png"></div></div>
+    <div class="phone rp"><div class="scr"><img src="talyat_0.png"></div></div>
+    <div class="phone rp"><div class="scr"><img src="mabdulkz_0.png"></div></div>
+    <div class="phone rp"><div class="scr"><img src="tri-a_0.png"></div></div>
+  </div>
+  <div class="lab" id="l0"><span class="w">Детские сады</span></div>
+  <div class="lab" id="l1"><span class="w">Отели</span></div>
+  <div class="lab" id="l2"><span class="w">Ювелирные мастерские</span></div>
+  <div class="lab" id="l3"><span class="w">Производства</span></div>
+</div>
+<!-- M whatsapp -->
+<div class="sc" id="sM">
+  <div class="h" id="tM1" style="top:330px;font-size:92px"><span class="w">Напишите</span><br><span class="w">«САЙТ»</span></div>
+  <div class="h" id="tM2" style="top:330px;font-size:86px;opacity:0"><span class="w">Покажем</span><br><span class="w">бесплатно</span></div>
+  <div class="card" id="chat" style="position:absolute;left:110px;right:110px;top:640px;height:840px;padding:0;overflow:hidden;background:#0d1418">
+    <div style="display:flex;align-items:center;gap:20px;padding:26px 30px;background:#1f2c33">
+      <div style="width:70px;height:70px;border-radius:50%;background:#000;display:grid;place-items:center;overflow:hidden"><img src="logo_t.png" style="width:64px"></div>
+      <div><div style="font-size:32px;font-weight:700">888 · Сайты</div><div style="font-size:24px;color:#8fa3ad" id="online">в сети</div></div></div>
+    <div class="bub" id="bm" style="right:26px;top:150px;background:#005c4b;font-weight:800;font-size:44px">САЙТ <span style="font-size:24px;color:#53bdeb;font-weight:600">12:00 ✓✓</span></div>
+    <div class="bub" id="bt" style="left:26px;top:270px;background:#1f2c33;color:#8fa3ad;font-size:34px">печатает…</div>
+    <div class="bub" id="br" style="left:26px;top:270px;background:#1f2c33;font-size:32px;line-height:1.3;max-width:600px">Вот так будет выглядеть ваш сайт 👇
+      <div style="margin-top:18px;width:300px;height:420px;border-radius:22px;overflow:hidden;border:2px solid rgba(255,255,255,.15)"><img src="talyat_0.png" style="width:100%"></div></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;padding:20px 24px;background:#1f2c33;display:flex;gap:18px;align-items:center">
+      <div style="flex:1;background:#2a3942;border-radius:40px;padding:20px 30px;font-size:34px;font-weight:700;height:80px"><span id="wtyped"></span><span id="wcar" style="display:inline-block;width:3px;height:36px;background:#25d366;vertical-align:middle"></span></div>
+      <div id="send" class="wa" style="width:80px;height:80px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></div></div>
+  </div>
+  <div class="stamp" id="beforePay" style="top:1220px"><span style="font-size:84px">ДО ОПЛАТЫ</span></div>
+</div>
+<!-- O promo -->
+<div class="sc" id="sO">
+  <div id="snow"></div>
+  <div class="eb" style="top:400px">Акция</div>
+  <div class="h" style="top:470px;font-size:120px"><span class="w">до Нового</span><br><span class="w">года</span></div>
+  <div class="card" id="cal" style="position:absolute;left:390px;width:300px;top:800px;height:330px;overflow:hidden;text-align:center">
+    <div style="background:#ff5b55;color:#fff;font-weight:800;font-size:40px;padding:18px 0;letter-spacing:.12em">ДЕК</div>
+    <div style="font-size:170px;font-weight:900;line-height:1.3"><span class="w">31</span></div></div>
+</div>
+<!-- P final -->
+<div class="sc" id="sP">
+  <div class="h" id="tP1" style="top:560px;font-size:96px"><span class="w">Потом сайт</span><br><span class="w">снова</span> <span class="w" style="background:linear-gradient(180deg,#ff8a85,#ff4b45);-webkit-background-clip:text;background-clip:text">платный</span></div>
+  <div id="fin" style="position:absolute;inset:0;opacity:0">
+    <img src="logo_t.png" id="flogo" style="position:absolute;left:265px;width:550px;top:330px">
+    <div class="h" style="top:690px;font-size:84px;white-space:nowrap"><span class="w">Сайт</span> <span class="w">бесплатно</span></div>
+    <div class="sub" style="top:810px;font-size:40px">при настройке рекламы в Google</div>
+    <div id="btn" class="wa" style="position:absolute;left:150px;right:150px;top:960px;border-radius:80px;padding:38px 0;text-align:center;font-weight:800;font-size:48px;box-shadow:0 20px 60px rgba(37,211,102,.35)">Написать «САЙТ» →</div>
+    <div class="sub" style="top:1150px;font-size:36px;color:#9aa0a8">акция до 31 декабря</div>
+  </div>
+</div>
+</div>
+<div id="flash"></div>
+<div id="grain"></div>
+
+<script src="gsap.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const tl=gsap.timeline({paused:true});const E='expo.out';const END=44.6;
+function wordsIn(sel,t,st=.09){tl.fromTo($$(sel+' .w'),{yPercent:60,opacity:0,filter:'blur(18px)'},{yPercent:0,opacity:1,filter:'blur(0px)',duration:.7,ease:E,stagger:st},t);}
+function sin(id,t){tl.fromTo(id,{opacity:0},{opacity:1,duration:.2},t);
+  const eb=$$(id+' .eb');if(eb.length)tl.fromTo(eb,{opacity:0,letterSpacing:'.8em'},{opacity:1,letterSpacing:'.42em',duration:.8,ease:E},t);}
+function sout(id,t){tl.to(id,{opacity:0,scale:1.07,filter:'blur(16px)',duration:.24,ease:'power2.in'},t-.22);}
+function flash(t,a=.55){tl.fromTo('#flash',{opacity:a},{opacity:0,duration:.5,ease:'power2.out'},t);}
+function shake(t,amp=14){tl.fromTo('#world',{x:0,y:0},{keyframes:[{x:amp,y:-amp*.6},{x:-amp*.8,y:amp*.5},{x:amp*.5,y:amp*.3},{x:-amp*.3,y:-amp*.2},{x:0,y:0}],duration:.32,ease:'none'},t);}
+function slam(id,t){tl.fromTo(id,{opacity:0,scale:2.6,rotate:-8,filter:'blur(20px)'},{opacity:1,scale:1,rotate:-4,filter:'blur(0px)',duration:.3,ease:'power4.in'},t-.3);flash(t,.5);shake(t);}
+
+// A 0-2.45
+tl.set('#sA',{opacity:1},0);
+tl.fromTo('#sA .w',{yPercent:70,opacity:0,filter:'blur(20px)'},{yPercent:0,opacity:1,filter:'blur(0px)',duration:.55,ease:E,stagger:.22},0);
+tl.fromTo('#phA',{z:-900,rotateY:-55,rotateX:18,y:300,opacity:0,scale:.8},{z:0,rotateY:-14,rotateX:6,y:0,opacity:1,scale:.8,duration:1.3,ease:E},.05);
+tl.to('#phA',{rotateY:12,rotateX:2,duration:1.2,ease:'sine.inOut'},1.35);
+slam('#freeA',1.18);
+sout('#sA',2.48);
+// B 2.5-3.72
+sin('#sB',2.48);
+tl.fromTo('#bj',{scale:1.5,filter:'blur(20px)'},{scale:1,filter:'blur(0px)',duration:.35,ease:'power3.out'},2.48);
+tl.fromTo('#bjr',{x:-30,opacity:.9},{x:0,opacity:0,duration:.5,ease:'power2.out'},2.5);
+tl.fromTo('#bjc',{x:30,opacity:.9},{x:0,opacity:0,duration:.5,ease:'power2.out'},2.5);
+tl.fromTo('#bjr',{x:0,opacity:0},{keyframes:[{x:-24,opacity:.8},{x:16,opacity:.5},{x:0,opacity:0}],duration:.18},3.0);
+tl.fromTo('#bjc',{x:0,opacity:0},{keyframes:[{x:24,opacity:.8},{x:-16,opacity:.5},{x:0,opacity:0}],duration:.18},3.0);
+tl.fromTo('#rcpt',{y:60,opacity:0,rotateX:40},{y:0,opacity:1,rotateX:0,duration:.6,ease:E},2.75);
+sout('#sB',3.74);
+// C/D 3.74-9.45
+sin('#sC',3.72);
+wordsIn('#tC1',3.74);
+tl.fromTo('#gcard',{y:120,opacity:0,rotateX:35},{y:0,opacity:1,rotateX:0,duration:.8,ease:E},3.85);
+const qq='ваша услуга Алматы',ty={n:0};tl.fromTo(ty,{n:0},{n:qq.length,duration:1.1,ease:'none',onUpdate:()=>$('#typed').textContent=qq.slice(0,Math.round(ty.n))},4.3);
+tl.set('.r1',{opacity:0},0);
+['#q1','#q2','#q3'].forEach((id,i)=>{tl.fromTo(id,{opacity:0,scale:.6,y:40},{opacity:1,scale:1,y:0,duration:.5,ease:'back.out(2)'},4.5+i*.45);tl.to(id,{y:-30,duration:2,ease:'sine.inOut'},5+i*.45);});
+tl.to('#q1,#q2,#q3',{opacity:0,y:-60,duration:.3},6.7);
+tl.to('#tC1',{opacity:0,y:-30,filter:'blur(10px)',duration:.25},6.62);
+tl.fromTo('#tC2',{opacity:0},{opacity:1,duration:.01},6.84);wordsIn('#tC2',6.84);
+tl.fromTo('.r1',{opacity:0,x:-50},{opacity:1,x:0,duration:.45,stagger:.28,ease:E},6.95);
+tl.fromTo('#you',{x:0},{x:14,duration:.05,yoyo:true,repeat:7,ease:'none'},7.75);
+tl.fromTo('#call',{opacity:0,y:80,scale:.8},{opacity:1,y:0,scale:1,duration:.5,ease:'back.out(1.6)'},8.1);
+tl.fromTo('#callic',{rotate:0},{rotate:14,duration:.06,yoyo:true,repeat:11,ease:'none'},8.3);
+tl.fromTo('#comp1',{backgroundColor:'rgba(95,220,138,0)'},{backgroundColor:'rgba(95,220,138,.16)',duration:.3},8.5);
+sout('#sC',9.47);
+// E 9.49-12.4
+sin('#sE',9.45);wordsIn('#sE .h',9.55);
+const coins=$('#coins');const cs=[];
+for(let i=0;i<26;i++){const c=document.createElement('div');c.className='coin';c.textContent='₸';coins.appendChild(c);cs.push(c);}
+cs.forEach((c,i)=>{const a=(-50+Math.random()*100)*Math.PI/180,d=650+Math.random()*450,t0=9.7+i*.085;
+  tl.fromTo(c,{x:0,y:120,opacity:0,scale:.2,rotateY:0,z:300},{keyframes:[{x:Math.cos(a)*120,y:120+Math.sin(a)*120,opacity:1,scale:1.1,rotateY:200,z:200,duration:.35,ease:'power2.out'},{x:Math.cos(a)*d+200,y:120+Math.sin(a)*d*.7,opacity:.9,scale:.6,rotateY:900,z:-300,duration:1.2,ease:'power2.in'}]},t0);
+  tl.to(c,{opacity:0,duration:.2},t0+1.35);});
+tl.fromTo('#loss',{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:E},9.9);
+tl.fromTo('#lb',{width:'100%'},{width:'14%',duration:2.1,ease:'power2.inOut'},10.1);
+sout('#sE',12.46);
+// F 12.44-13.75
+tl.fromTo('#sF',{opacity:0},{opacity:1,duration:.15},12.44);flash(12.44,.7);
+tl.fromTo('#lg',{scale:.6,opacity:0,filter:'blur(30px)',rotateY:-40},{scale:1,opacity:1,filter:'blur(0px)',rotateY:0,duration:.9,ease:E},12.44);
+tl.fromTo('#sweep',{backgroundPosition:'150% 0'},{backgroundPosition:'-60% 0',duration:1,ease:'power2.inOut'},12.6);
+wordsIn('#sF .h',12.6,.12);
+sout('#sF',13.8);
+// G 13.78-16.3
+sin('#sG',13.76);wordsIn('#sG .h',13.8,.1);
+tl.fromTo('#ads',{y:140,opacity:0,rotateX:40,rotateY:-12},{y:0,opacity:1,rotateX:8,rotateY:-6,duration:.9,ease:E},14.0);
+tl.to('#ads',{rotateX:0,rotateY:6,duration:1.6,ease:'sine.inOut'},14.9);
+tl.set('.bar',{background:'linear-gradient(180deg,#e9ecf0,#6d727a)',borderRadius:'12px 12px 0 0',scaleY:0,transformOrigin:'50% 100%'},0);
+tl.to('#knob',{left:62,duration:.3,ease:'back.out(2)'},14.85);tl.to('#tog',{backgroundColor:'#34a853',duration:.3},14.85);
+tl.call(()=>{},null,14.85);
+tl.fromTo('#st',{color:'#8a8f97'},{color:'#5fdc8a',duration:.2,onUpdate:function(){$('#st').textContent=this.progress()>.5?'включена · работает':'выключена'}},14.9);
+tl.to('.bar',{scaleY:1,duration:.7,stagger:.12,ease:'back.out(1.6)'},15.1);
+sout('#sG',16.35);
+// H 16.33-18.85
+sin('#sH',16.31);wordsIn('#sH .h',17.45);
+tl.fromTo('#box',{y:400,rotateY:-35,rotateX:-14,opacity:0},{y:0,rotateY:-25,rotateX:-14,opacity:1,duration:.8,ease:E},16.35);
+tl.to('#box',{rotateY:25,duration:1.6,ease:'sine.inOut'},16.9);
+tl.fromTo('#lid',{y:0,rotateZ:0,opacity:1},{y:-520,rotateZ:-28,x:-260,opacity:0,duration:.7,ease:'power2.out'},17.5);
+tl.fromTo('#phH',{y:420,opacity:0,scale:.6,rotateY:0},{y:-60,opacity:1,scale:1,duration:.9,ease:'back.out(1.4)'},17.6);
+tl.to('#box',{y:500,opacity:0,duration:.6,ease:'power2.in'},18.0);
+flash(17.55,.45);
+const sp=$('#sparks');for(let i=0;i<18;i++){const s=document.createElement('div');s.className='sparkle';sp.appendChild(s);const a=Math.random()*Math.PI*2,d=200+Math.random()*350;
+  tl.fromTo(s,{left:540,top:1000,opacity:0,scale:.3},{left:540+Math.cos(a)*d,top:1000+Math.sin(a)*d*.8,opacity:1,scale:1,duration:.7,ease:'power3.out'},17.55+Math.random()*.1);tl.to(s,{opacity:0,duration:.5},18.2+Math.random()*.3);}
+sout('#sH',18.9);
+// I 18.89-22.82
+sin('#sI',18.87);
+tl.set('.cap .w,.rv,.f,#i2,#i3',{opacity:0},0);
+tl.fromTo('#phI',{y:500,rotateX:30,rotateY:-20,scale:.85},{y:0,rotateX:0,rotateY:-8,scale:1,duration:1,ease:E},18.89);
+tl.to('#phI',{rotateY:8,duration:3.8,ease:'sine.inOut'},19.8);
+wordsIn('#cI1',18.95,.12);
+[['#fI1',19.3],['#fI2',19.65],['#fI3',20.0]].forEach(([id,t])=>tl.fromTo(id,{opacity:0,scale:.6,y:30},{opacity:1,scale:1,y:0,duration:.5,ease:'back.out(2)'},t));
+tl.to('.f',{opacity:0,duration:.2},20.75);tl.to('#cI1 .w',{opacity:0,y:-30,duration:.22},20.75);
+const sw=(a,b,t)=>{tl.fromTo(b,{opacity:1,yPercent:100},{yPercent:0,duration:.6,ease:'power3.inOut'},t);tl.to(a,{yPercent:-30,duration:.6,ease:'power3.inOut'},t);};
+sw('#i1','#i2',20.0);sw('#i2','#i3',21.6);
+wordsIn('#cI2',21.0,.12);
+[['#r1',21.4],['#r2',21.8],['#r3',22.2]].forEach(([id,t])=>tl.fromTo(id,{opacity:0,scale:.6},{opacity:1,scale:1,duration:.4,ease:'back.out(2)'},t));
+sout('#sI',22.87);
+// J 22.85-26.55
+sin('#sJ',22.83);
+tl.fromTo('#jg',{opacity:0,rotateY:-70,x:-120},{opacity:1,rotateY:0,x:0,duration:.8,ease:E},22.9);
+tl.fromTo('#jgc',{scale:0},{scale:1,duration:.5,ease:'back.out(2.5)'},23.6);
+tl.fromTo('#js',{opacity:0,rotateY:70,x:120},{opacity:1,rotateY:0,x:0,duration:.8,ease:E},24.05);
+tl.set('.dw',{strokeDasharray:700,strokeDashoffset:700},0);
+tl.to('.dw',{strokeDashoffset:0,duration:.7,stagger:.35,ease:'power2.inOut'},24.3);
+slam('#freeJ',25.5);
+tl.to('#jg,#js',{y:-20,duration:1,ease:'sine.inOut'},25.5);
+sout('#sJ',26.6);
+// K 26.59-28.4
+sin('#sK',26.57);
+const yr={v:0};tl.fromTo(yr,{v:0},{v:4,duration:.9,ease:'power2.out',onUpdate:()=>$('#yr').textContent=Math.round(yr.v)},26.6);
+tl.fromTo('#yr',{scale:1.6,filter:'blur(20px)'},{scale:1,filter:'blur(0px)',duration:.6,ease:E},26.6);
+tl.to('#arc',{strokeDashoffset:0,duration:1.1,ease:'power2.inOut'},26.6);
+tl.fromTo('#sK .h:nth-of-type(2) .w, #sK .sub',{opacity:0,y:30},{opacity:1,y:0,duration:.5,stagger:.15,ease:E},26.9);
+sout('#sK',28.4);
+// L 28.38-33.25
+sin('#sL',28.36);
+const ring={a:30,o:0};tl.fromTo(ring,{a:60,o:0},{a:0,o:1,duration:1,ease:E},28.38);
+[[29.55,0],[30.45,-72],[31.05,-144],[32.15,-216]].forEach(([t,a],i)=>{tl.to(ring,{a,duration:.55,ease:'power3.inOut'},t-.2);
+  tl.fromTo('#l'+i,{opacity:0,y:40,filter:'blur(12px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.4,ease:E},t);if(i<3)tl.to('#l'+i,{opacity:0,y:-30,duration:.2},[30.45,31.05,32.15][i]-.2);});
+tl.to(ring,{a:-260,duration:1.2,ease:'sine.inOut'},32.5);
+sout('#sL',33.3);
+// M/N 33.3-39.5
+sin('#sM',33.28);wordsIn('#tM1',33.3,.12);
+tl.set('#bm,#bt,#br',{opacity:0},0);
+tl.fromTo('#chat',{y:160,opacity:0,rotateX:30},{y:0,opacity:1,rotateX:0,duration:.8,ease:E},33.4);
+const wt={n:0},ws='САЙТ';tl.fromTo(wt,{n:0},{n:4,duration:.5,ease:'none',onUpdate:()=>$('#wtyped').textContent=ws.slice(0,Math.round(wt.n))},33.9);
+tl.fromTo('#send',{scale:1},{scale:.82,duration:.08,yoyo:true,repeat:1},34.55);
+tl.call(()=>{},null,34.6);tl.set('#wtyped',{textContent:''},34.62);
+tl.fromTo('#bm',{opacity:0,y:40,scale:.8},{opacity:1,y:0,scale:1,duration:.35,ease:'back.out(2)'},34.62);
+tl.to('#tM1',{opacity:0,y:-30,filter:'blur(10px)',duration:.25},35.0);
+tl.fromTo('#tM2',{opacity:0},{opacity:1,duration:.01},35.23);wordsIn('#tM2',35.23,.12);
+tl.fromTo('#bt',{opacity:0},{opacity:1,duration:.2},35.3);tl.to('#bt',{opacity:0,duration:.1},36.3);
+tl.fromTo('#br',{opacity:0,y:40,scale:.85},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(1.8)'},36.35);
+slam('#beforePay',38.35);
+sout('#sM',39.55);
+// O 39.56-41.45
+sin('#sO',39.54);wordsIn('#sO .h',39.6,.12);flash(39.56,.35);
+tl.fromTo('#cal',{opacity:0,rotateX:-90,y:-40},{opacity:1,rotateX:0,y:0,duration:.7,ease:'back.out(1.4)'},40.0);
+sout('#sO',41.5);
+// P 41.49-END
+sin('#sP',41.47);wordsIn('#tP1',41.5,.1);
+tl.to('#tP1',{opacity:0,scale:.9,filter:'blur(14px)',duration:.25},42.95);
+tl.fromTo('#fin',{opacity:0},{opacity:1,duration:.2},43.15);flash(43.15,.4);
+tl.fromTo('#flogo',{scale:.6,opacity:0,filter:'blur(24px)'},{scale:1,opacity:1,filter:'blur(0px)',duration:.7,ease:E},43.15);
+tl.fromTo('#fin .h .w',{yPercent:60,opacity:0},{yPercent:0,opacity:1,duration:.6,stagger:.1,ease:E},43.25);
+tl.fromTo('#fin .sub',{opacity:0},{opacity:1,duration:.4,stagger:.2},43.45);
+tl.fromTo('#btn',{y:60,opacity:0},{y:0,opacity:1,duration:.5,ease:E},43.5);
+tl.to('#btn',{scale:1.06,duration:.35,yoyo:true,repeat:1,ease:'sine.inOut'},44.0);
+tl.to({},{duration:.01},END);
+// snow
+const sn=$('#snow');const flakes=[...Array(40)].map(()=>{const d=document.createElement('div');d.className='snow';sn.appendChild(d);return{d,x:Math.random()*1080,y:Math.random()*1920,s:60+Math.random()*120,r:2+Math.random()*6}});
+const dust=[...Array(70)].map(()=>({x:Math.random()*1080,y:Math.random()*1920,r:Math.random()*2.2+.4,s:Math.random()*18+6,a:Math.random()*.5+.15,p:Math.random()*6}));
+const cx=$('#dust').getContext('2d');const rps=$$('.rp');
+window.render=t=>{tl.seek(t,false);
+  $('#beam').style.left=(-45+((t*4.5)%140))+'%';
+  $('#grid').style.backgroundPosition=`0 ${(t*60)%120}px`;
+  cx.clearRect(0,0,1080,1920);
+  dust.forEach(d=>{const y=(d.y-t*d.s+1920*5)%1920,x=d.x+Math.sin(t*.6+d.p)*20;cx.globalAlpha=d.a*(.6+.4*Math.sin(t*2+d.p));cx.fillStyle='#e8ecf2';cx.beginPath();cx.arc(x,y,d.r,0,7);cx.fill();});
+  rps.forEach((p,i)=>{const a=i*72+ring.a,r=a*Math.PI/180,c=Math.cos(r);p.style.transform=`translateZ(-430px) rotateY(${a}deg) translateZ(520px)`;p.style.filter=`brightness(${(.35+.65*Math.max(0,c)).toFixed(3)})`;p.style.opacity=ring.o;});
+  flakes.forEach(f=>{f.d.style.transform=`translate(${f.x+Math.sin(t+f.x)*30}px,${(f.y+t*f.s)%1920}px)`;f.d.style.width=f.d.style.height=f.r+'px'});
+  $('#grain').style.transform=`translate(${(t*997%100)|0}px,${(t*613%100)|0}px)`;};
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{window.ready=true;render(0)});
+</script></body></html>
