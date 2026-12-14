@@ -541,8 +541,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   #hero.scrub .hero-cta{margin-top:20px}
   #hero.scrub .hero-cta .btn.ghost{display:none}
 }
+.mus{position:fixed;left:20px;bottom:20px;z-index:60;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(12,8,5,.72);border:1px solid rgba(226,180,94,.45);color:#e2b45e;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;opacity:0;transform:scale(.6);transition:opacity .5s,transform .5s var(--ease)}
+.mus.show{opacity:1;transform:none}.mus svg{width:22px;height:22px}.mus .off{display:none}.mus.muted .on{display:none}.mus.muted .off{display:block}
+.mus .eq{position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(226,180,94,.35);animation:musp 2.4s ease-out infinite}.mus.muted .eq{display:none}
+@keyframes musp{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.45);opacity:0}}
 </style>
-<meta name="robots" content="noindex">
 <style>
 .hero-mono{display:none!important}
 #hero.scrub{display:block;height:auto;min-height:0;padding:0}
@@ -1112,5 +1115,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 </script>
 <script src="js/box.js?v=20261210-2022" defer></script>
 <script type="module" src="js/showcase.js"></script>
+<audio id="bgm" src="audio/bach.mp3" loop preload="none"></audio>
+<button class="mus" id="musBtn" type="button" aria-label="Выключить музыку"><span class="eq"></span><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg></button>
+<script>
+(() => {
+  // фоновая музыка: браузеры не дают звук до касания, поэтому стартуем с первого действия человека
+  const a = document.getElementById('bgm'), b = document.getElementById('musBtn'), film = document.getElementById('filmV');
+  const MAX = .35, EV = ['pointerdown','pointerup','touchend','click','keydown','scroll','wheel'];
+  let ctx = null, gain = null, playing = false, userOff = false, filmOn = false;
+  try { userOff = localStorage.getItem('maestroMusic') === 'off'; } catch (e) {}
+  const graph = () => { if (ctx) return; try { const C = window.AudioContext || window.webkitAudioContext; ctx = new C(); gain = ctx.createGain(); gain.gain.value = 0; ctx.createMediaElementSource(a).connect(gain).connect(ctx.destination); } catch (e) { ctx = null; } };
+  const level = (v, t) => { if (ctx) { const n = ctx.currentTime; gain.gain.cancelScheduledValues(n); gain.gain.setValueAtTime(gain.gain.value, n); gain.gain.linearRampToValueAtTime(v, n + t); } else { try { a.volume = v; } catch (e) {} } };
+  const ui = () => { b.classList.toggle('muted', !playing); b.setAttribute('aria-label', playing ? 'Выключить музыку' : 'Включить музыку'); };
+  const on = () => { graph(); if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); const p = a.play(); return (p || Promise.resolve()).then(() => { playing = true; level(MAX, 2.5); ui(); unbind(); }); };
+  const off = () => { playing = false; level(0, .6); setTimeout(() => { if (!playing) a.pause(); }, 700); ui(); };
+  const tryStart = () => { if (playing || userOff || filmOn) return; on().catch(() => {}); };
+  const unbind = () => EV.forEach(e => removeEventListener(e, tryStart, true));
+  EV.forEach(e => addEventListener(e, tryStart, { capture: true, passive: true }));
+  b.addEventListener('click', e => { e.stopPropagation(); userOff = playing; try { localStorage.setItem('maestroMusic', userOff ? 'off' : 'on'); } catch (x) {} if (userOff) off(); else on().catch(() => {}); });
+  if (film) film.addEventListener('volumechange', () => { filmOn = !film.muted; if (filmOn && playing) { off(); } else if (!filmOn && !userOff && !playing) tryStart(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) a.pause(); } else if (playing) { if (ctx) ctx.resume().catch(() => {}); a.play().catch(() => {}); } });
+  ui(); setTimeout(() => b.classList.add('show'), 2200);
+})();
+</script>
 </body>
 </html>
