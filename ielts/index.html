@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut">
+<title>IELTS Academy — подготовка к IELTS в Алматы</title>
+<meta name="description" content="Подготовка к IELTS в Алматы: бесплатный тест уровня, план до нужного балла, пробные экзамены каждые две недели.">
+<meta name="theme-color" content="#0b0d14">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="fonts/unbounded-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:U;src:url(fonts/unbounded-cyrillic-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0400-04FF}
+@font-face{font-family:U;src:url(fonts/unbounded-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
+@font-face{font-family:U;src:url(fonts/unbounded-cyrillic-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0400-04FF}
+@font-face{font-family:U;src:url(fonts/unbounded-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
+@font-face{font-family:M;src:url(fonts/manrope-cyrillic-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0400-04FF}
+@font-face{font-family:M;src:url(fonts/manrope-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
+@font-face{font-family:M;src:url(fonts/manrope-cyrillic-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0400-04FF}
+@font-face{font-family:M;src:url(fonts/manrope-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
+@font-face{font-family:M;src:url(fonts/manrope-cyrillic-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0400-04FF}
+@font-face{font-family:M;src:url(fonts/manrope-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
+@font-face{font-family:S;src:url(fonts/cormorant-garamond-cyrillic-500-italic.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap;unicode-range:U+0400-04FF}
+@font-face{font-family:S;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--ink:#0b0d14;--ink2:#141826;--paper:#f3f0e9;--paper2:#e9e4d9;--tx:#0b0d14;--mu:#6b6f7c;--acc:#ff5b2e;--acc2:#ffb199;--line:rgba(11,13,20,.12);--lineD:rgba(243,240,233,.14);--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden;scroll-behavior:smooth}
+body{font:400 16px/1.6 M,system-ui,sans-serif;color:var(--tx);background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg{display:block}
+::selection{background:var(--acc);color:#fff}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.eb{font:600 12px/1 M;letter-spacing:.26em;text-transform:uppercase;display:flex;align-items:center;gap:14px;color:var(--acc)}
+.eb:before{content:"";width:28px;height:1.5px;background:currentColor}
+.h2{font:700 clamp(32px,5.2vw,78px)/1.02 U;letter-spacing:-.03em;margin-top:22px}
+.h2 em,.h1 em{font:italic 500 1.12em/1 S;letter-spacing:0;color:var(--acc)}
+.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:560px;margin-top:22px}
+.dark{background:var(--ink);color:var(--paper)}.dark .lead{color:#a9adba}
+.sec{padding:clamp(80px,11vw,160px) 0;position:relative}
+.btn{display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 30px;border-radius:100px;font:600 15px M;letter-spacing:.01em;transition:transform .5s var(--ease),background .3s,color .3s;will-change:transform;white-space:nowrap}
+.btn.p{background:var(--acc);color:#fff}.btn.p:hover{background:#ff6f47}
+.btn.g{border:1.5px solid currentColor}
+.btn.w{background:var(--paper);color:var(--ink)}
+.btn svg{width:18px;height:18px;transition:transform .5s var(--ease)}.btn:hover svg{transform:translateX(4px)}
+/* grain */
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}}
+/* nav */
+#prog{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0);z-index:60}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:transform .6s var(--ease),background .4s,color .4s}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+nav.s{background:rgba(243,240,233,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+nav.up{transform:translateY(-100%)}
+.logo{display:flex;align-items:center;gap:12px;font:700 17px U;letter-spacing:-.02em;color:var(--paper)}
+nav.s .logo{color:var(--ink)}
+.logo i{width:38px;height:38px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font:700 15px U;color:#fff;font-style:normal}
+.nl{display:flex;gap:34px;font:500 14px M;color:#c9ccd6}nav.s .nl{color:var(--ink)}
+.nl a{position:relative}.nl a:after{content:"";position:absolute;left:0;bottom:-6px;height:1.5px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}.nl a:hover:after{transform:scaleX(1);transform-origin:left}
+nav .btn{height:46px;padding:0 22px;font-size:14px}
+.burg{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid currentColor;color:var(--paper);place-items:center}nav.s .burg{color:var(--ink)}
+.burg span{display:block;width:16px;height:1.5px;background:currentColor;box-shadow:0 5px 0 currentColor;transform:translateY(-2.5px)}
+@media (max-width:960px){.nl,nav .btn{display:none}.burg{display:grid}}
+#mm{position:fixed;inset:0;z-index:70;background:var(--ink);color:var(--paper);padding:110px var(--pad) 40px;display:flex;flex-direction:column;gap:6px;clip-path:circle(0% at calc(100% - 44px) 40px);transition:clip-path .8s var(--ease)}
+#mm.o{clip-path:circle(150% at calc(100% - 44px) 40px)}
+#mm a{font:700 34px/1.3 U;letter-spacing:-.02em}#mm .x{position:absolute;top:18px;right:var(--pad);width:46px;height:46px;border-radius:50%;border:1.5px solid var(--paper);font-size:22px}
+#mm .btn{margin-top:30px;align-self:flex-start;font-size:15px}
+/* hero */
+.hero{min-height:100svh;background:var(--ink);color:var(--paper);position:relative;overflow:hidden;display:flex;align-items:center;padding:120px 0 70px}
+.hero:before{content:"";position:absolute;width:70vw;height:70vw;right:-20vw;top:-25vw;border-radius:50%;background:radial-gradient(circle,rgba(255,91,46,.22),transparent 62%);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--lineD) 1px,transparent 1px),linear-gradient(90deg,var(--lineD) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(70% 70% at 70% 40%,#000,transparent);-webkit-mask-image:radial-gradient(70% 70% at 70% 40%,#000,transparent);opacity:.35;pointer-events:none}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center;position:relative;z-index:2}
+.h1{font:700 clamp(40px,5.8vw,90px)/.98 U;letter-spacing:-.04em;margin-top:26px}
+.h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}.h1 .ln>span{display:inline-block}
+.hero .lead{color:#a9adba;max-width:520px}
+.hb{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+.chip{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font:500 13px M;color:#c9ccd6;padding:10px 16px;border:1px solid var(--lineD);border-radius:100px}
+.chip b{color:var(--acc);font-weight:600}
+/* gauge */
+.gz{position:relative;aspect-ratio:1;width:100%;max-width:520px;margin-left:auto}
+.gz svg.ring{width:100%;height:100%;transform:rotate(135deg)}
+.gz .trk{stroke:rgba(243,240,233,.1)}
+.gz .val{stroke:url(#gg);stroke-linecap:round}
+.gz .tk{stroke:rgba(243,240,233,.35)}
+.gc{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.gc small{display:block;font:600 11px M;letter-spacing:.3em;text-transform:uppercase;color:#a9adba}
+.gc .n{font:700 clamp(84px,11vw,168px)/1 U;letter-spacing:-.05em;margin:8px 0 4px}
+.gc .t{font:italic 500 22px S;color:var(--acc2)}
+.md{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;background:rgba(20,24,38,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--lineD);display:grid;place-items:center;text-align:center;animation:fl 7s ease-in-out infinite}
+.md b{display:block;font:700 clamp(18px,2vw,26px)/1 U}.md span{font:500 11px M;letter-spacing:.14em;text-transform:uppercase;color:#a9adba;display:block;margin-top:6px}
+.md svg{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);transform:rotate(-90deg)}
+.md circle{fill:none;stroke-width:2}.md .mv{stroke:var(--acc);stroke-linecap:round}
+.md.m1{left:-2%;top:6%}.md.m2{right:-6%;top:-6%;animation-delay:-2s}.md.m3{right:-10%;bottom:6%;animation-delay:-4s}.md.m4{left:-4%;bottom:-6%;animation-delay:-5.5s}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font:600 10px M;letter-spacing:.3em;color:#7d8191;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll:after{content:"";width:1px;height:44px;background:linear-gradient(var(--acc),transparent);animation:sd 2s var(--ease) infinite}
+@keyframes sd{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:900px){.hg{grid-template-columns:1fr}.gz{max-width:330px;margin:20px auto 0;order:-1}.hero{padding-top:100px}.scroll{display:none}.h1{margin-top:20px}}
+/* marquee */
+.mq{background:var(--acc);color:#fff;overflow:hidden;padding:22px 0;transform:rotate(-1.5deg);margin:-20px -20px 0;position:relative;z-index:5}
+.mq div{display:flex;width:max-content;animation:mq 30s linear infinite}
+.mq span{font:700 clamp(22px,3vw,40px)/1 U;letter-spacing:-.02em;padding:0 34px;display:flex;align-items:center;gap:68px}
+.mq span:after{content:"✦";font-size:.6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* pains */
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
+.pc{background:#fff;border-radius:28px;padding:34px 30px 32px;position:relative;overflow:hidden;border:1px solid var(--line);transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.pc:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(11,13,20,.35)}
+.pc .big{font:700 clamp(56px,6vw,86px)/1 U;letter-spacing:-.05em;color:var(--ink)}
+.pc .big em{font:italic 500 .5em S;color:var(--acc);letter-spacing:0}
+.pc h3{font:700 19px/1.25 U;letter-spacing:-.01em;margin:22px 0 10px}
+.pc p{color:var(--mu);font-size:15px}
+.pc .fix{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);font-size:14.5px;display:flex;gap:10px}
+.pc .fix b{color:var(--acc)}
+@media (max-width:900px){.pg{grid-template-columns:1fr}}
+/* test */
+.tw{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.tcard{background:var(--ink2);border:1px solid var(--lineD);border-radius:32px;padding:clamp(24px,3.5vw,44px);position:relative;overflow:hidden;min-height:470px}
+.tbar{height:4px;border-radius:4px;background:rgba(243,240,233,.1);overflow:hidden}.tbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .6s var(--ease)}
+.tmeta{display:flex;justify-content:space-between;font:600 12px M;letter-spacing:.16em;text-transform:uppercase;color:#a9adba;margin:18px 0 26px}
+.tq{font:700 clamp(20px,2.2vw,28px)/1.3 U;letter-spacing:-.01em}
+.tq u{text-decoration:none;display:inline-block;min-width:70px;border-bottom:2px solid var(--acc)}
+.to{display:grid;gap:12px;margin-top:28px}
+.to button{text-align:left;padding:18px 22px;border-radius:18px;border:1.5px solid var(--lineD);font:500 16px M;transition:background .3s,border-color .3s,transform .4s var(--ease);display:flex;justify-content:space-between;align-items:center}
+.to button:hover{border-color:var(--acc);transform:translateX(6px)}
+.to button kbd{font:600 12px M;color:#7d8191;border:1px solid var(--lineD);border-radius:8px;padding:3px 8px}
+.to button.ok{background:rgba(70,200,120,.16);border-color:#46c878}.to button.no{background:rgba(255,91,46,.14);border-color:var(--acc)}
+.tres{text-align:center;padding-top:10px}
+.tres .lv{font:700 clamp(80px,10vw,130px)/1 U;letter-spacing:-.05em;color:var(--acc)}
+.tres h3{font:700 22px/1.3 U;margin:10px 0 12px}.tres p{color:#a9adba;max-width:420px;margin:0 auto}
+.tres .btn{margin-top:28px}
+.tres .again{display:block;margin:16px auto 0;font-size:14px;color:#a9adba;text-decoration:underline}
+.tnote{font-size:13px;color:#7d8191;margin-top:18px}
+@media (max-width:900px){.tw{grid-template-columns:1fr}}
+/* calc */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.cs{display:grid;gap:22px}
+.cs label{display:grid;grid-template-columns:120px 1fr 54px;align-items:center;gap:16px;font:600 14px M}
+.cs output{font:700 18px U;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:var(--paper2);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--acc);border:4px solid #fff;box-shadow:0 4px 14px rgba(255,91,46,.45);cursor:grab}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--acc);border:4px solid #fff}
+.cr{background:var(--ink);color:var(--paper);border-radius:32px;padding:44px;text-align:center;position:relative;overflow:hidden}
+.cr:before{content:"";position:absolute;inset:auto -30% -60% -30%;height:100%;background:radial-gradient(circle,rgba(255,91,46,.35),transparent 60%)}
+.cr small{font:600 12px M;letter-spacing:.28em;text-transform:uppercase;color:#a9adba;position:relative}
+.cr .n{font:700 clamp(90px,12vw,160px)/1 U;letter-spacing:-.05em;margin:10px 0;position:relative}
+.cr p{color:#a9adba;position:relative;font-size:15px}
+@media (max-width:900px){.cg{grid-template-columns:1fr}.cs label{grid-template-columns:96px 1fr 44px}}
+/* programs */
+.prg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
+.pr{border-radius:30px;padding:36px 32px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;transition:transform .7s var(--ease)}
+.pr:hover{transform:translateY(-8px)}
+.pr.hot{background:var(--ink);color:var(--paper);border-color:var(--ink);position:relative}
+.pr.hot .tag{position:absolute;top:24px;right:24px;background:var(--acc);color:#fff;font:600 11px M;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;border-radius:100px}
+.pr small{font:600 12px M;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+.pr h3{font:700 26px/1.15 U;letter-spacing:-.02em;margin:16px 0 6px}
+.pr .d{color:var(--mu);font-size:15px}.pr.hot .d{color:#a9adba}
+.pr ul{list-style:none;margin:26px 0;display:grid;gap:12px;font-size:15px}
+.pr li{display:flex;gap:12px}.pr li:before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+.pr .pz{margin-top:auto;font:700 30px U;letter-spacing:-.03em}.pr .pz span{font:500 14px M;color:var(--mu);letter-spacing:0}.pr.hot .pz span{color:#a9adba}
+.pr .btn{margin-top:22px;justify-content:center}
+.pnote{margin-top:22px;font-size:13px;color:var(--mu)}
+@media (max-width:900px){.prg{grid-template-columns:1fr}}
+/* steps */
+.stw{overflow:hidden}
+.st{display:flex;gap:20px;width:max-content;padding:0 var(--pad);margin-top:60px}
+.sp{width:clamp(280px,30vw,420px);border:1px solid var(--lineD);border-radius:30px;padding:34px 30px 36px;position:relative;flex:0 0 auto}
+.sp .no{font:700 92px/1 U;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(243,240,233,.3)}
+.sp h3{font:700 24px/1.2 U;letter-spacing:-.02em;margin:26px 0 12px}.sp p{color:#a9adba;font-size:15px}
+.sp .wk{position:absolute;top:30px;right:28px;font:600 12px M;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+@media (max-width:760px){.stw{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.stw::-webkit-scrollbar{display:none}.sp{width:82vw;scroll-snap-align:start}}
+/* results */
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+.rs{background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px}
+.rs .sc{display:flex;align-items:center;gap:16px;font:700 44px/1 U;letter-spacing:-.04em}
+.rs .sc s{color:#b5b8c2;text-decoration:none;font-size:.7em}
+.rs .sc svg{width:30px;height:30px;color:var(--acc)}
+.rs .sc b{color:var(--ink)}
+.rs .who{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.rs .who i{width:42px;height:42px;border-radius:50%;background:var(--paper2);display:grid;place-items:center;font:700 14px U;font-style:normal}
+.rs .who span{font-size:14px;color:var(--mu)}.rs .who b{display:block;font-size:15px;color:var(--ink)}
+.rs q{display:block;margin-top:16px;font:italic 500 21px/1.35 S;color:var(--ink);quotes:none}
+.demo{display:inline-block;margin-top:24px;font:600 11px M;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border:1px dashed currentColor;border-radius:100px;color:var(--mu)}
+@media (max-width:900px){.rg{grid-template-columns:1fr}}
+/* team */
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px}
+.tm .av{aspect-ratio:4/5;border-radius:26px;background:linear-gradient(160deg,var(--c1),var(--c2));display:grid;place-items:center;overflow:hidden;position:relative}
+.tm .av span{font:700 clamp(70px,8vw,120px)/1 U;color:rgba(255,255,255,.92);letter-spacing:-.05em;transition:transform 1s var(--ease)}
+.tm:hover .av span{transform:scale(1.1) rotate(-4deg)}
+.tm .av em{position:absolute;bottom:16px;left:16px;font:600 12px M;font-style:normal;background:rgba(255,255,255,.9);color:var(--ink);padding:7px 12px;border-radius:100px}
+.tm h3{font:700 18px U;margin-top:16px}.tm p{font-size:14px;color:var(--mu)}
+@media (max-width:900px){.tg{grid-template-columns:1fr 1fr}.tm h3{font-size:14px}.tm p{font-size:13px}}
+@media (max-width:900px){.md.m1{left:2%}.md.m4{left:4%}.md.m3{right:0}.md.m2{right:2%}}
+/* faq */
+.fq{margin-top:50px;border-top:1px solid var(--line)}
+.fi{border-bottom:1px solid var(--line)}
+.fi button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;text-align:left;font:700 clamp(16px,1.6vw,21px)/1.35 U;letter-spacing:-.01em}
+.fi button i{flex:0 0 40px;height:40px;border-radius:50%;border:1.5px solid var(--line);position:relative;transition:transform .5s var(--ease),background .3s}
+.fi button i:before,.fi button i:after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.fi button i:after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .5s var(--ease)}
+.fi.o button i{background:var(--acc);border-color:var(--acc);color:#fff}.fi.o button i:after{transform:translate(-50%,-50%) rotate(0)}
+.fa{height:0;overflow:hidden;transition:height .6s var(--ease)}.fa p{padding:0 60px 26px 0;color:var(--mu)}
+/* contact */
+.cw{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}
+.ci{display:grid;gap:4px;margin-top:40px}
+.ci div{padding:20px 0;border-bottom:1px solid var(--lineD);display:grid;grid-template-columns:130px 1fr;gap:14px}
+.ci small{font:600 11px M;letter-spacing:.2em;text-transform:uppercase;color:#7d8191;padding-top:4px}
+.ci a,.ci span{font:500 18px M}.ci a:hover{color:var(--acc)}
+form{background:var(--ink2);border:1px solid var(--lineD);border-radius:32px;padding:clamp(26px,3.5vw,44px)}
+form h3{font:700 26px/1.2 U;letter-spacing:-.02em}form>p{color:#a9adba;margin:8px 0 24px;font-size:15px}
+.f{position:relative;margin-bottom:14px}
+.f input,.f select{width:100%;height:60px;border-radius:16px;border:1.5px solid var(--lineD);background:transparent;padding:22px 18px 6px;font:500 16px M;color:var(--paper);outline:none;transition:border-color .3s;-webkit-appearance:none;appearance:none}
+.f select option{color:var(--ink)}
+.f label{position:absolute;left:19px;top:20px;font-size:15px;color:#7d8191;pointer-events:none;transition:all .3s var(--ease)}
+.f input:focus,.f select:focus{border-color:var(--acc)}
+.f input:focus+label,.f input:not(:placeholder-shown)+label,.f select+label{top:9px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.seg{display:flex;gap:8px;margin:4px 0 18px}.seg button{flex:1;height:48px;border-radius:14px;border:1.5px solid var(--lineD);font:600 14px M;transition:all .3s}.seg button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+form .btn{width:100%;justify-content:center;height:62px}
+.cons{font-size:12px;color:#7d8191;margin-top:14px;text-align:center}
+.err{color:var(--acc2);font-size:13px;min-height:18px;margin-top:6px}
+.map{margin-top:30px;border-radius:24px;overflow:hidden;height:240px;border:1px solid var(--lineD);filter:grayscale(1) invert(.92) contrast(.9)}
+.map iframe{width:100%;height:100%;border:0}
+@media (max-width:900px){.cw{grid-template-columns:1fr}.ci div{grid-template-columns:100px 1fr}}
+footer{background:var(--ink);color:#7d8191;padding:0 0 40px;font-size:13px}
+footer .big{font:700 clamp(54px,14vw,220px)/.9 U;letter-spacing:-.06em;color:var(--paper);padding:60px 0 30px;border-top:1px solid var(--lineD);overflow:hidden;white-space:nowrap}
+footer .big span{display:inline-block}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px rgba(37,211,102,.4);transform:scale(0);transition:transform .6s var(--ease)}
+.fab.on{transform:scale(1)}.fab svg{width:30px;height:30px;fill:#fff}
+.fab:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:pl 2.4s ease-out infinite}
+@keyframes pl{to{transform:scale(1.6);opacity:0}}
+
+/* флаги */
+.flag{display:block;font-style:normal;flex:0 0 auto;position:relative;aspect-ratio:3/2;border-radius:6px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.35);transform-origin:left center;animation:wave 3.4s ease-in-out infinite}
+.flag svg{width:100%;height:100%}
+.flag:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,0,0,.18) 0%,transparent 18%,rgba(255,255,255,.35) 32%,transparent 46%,rgba(0,0,0,.2) 62%,transparent 78%,rgba(255,255,255,.25) 92%);background-size:220% 100%;animation:sheen 3.4s linear infinite;mix-blend-mode:soft-light}
+@keyframes wave{0%,100%{transform:perspective(500px) rotateY(-14deg) skewY(2deg)}50%{transform:perspective(500px) rotateY(10deg) skewY(-2deg)}}
+@keyframes sheen{to{background-position:-220% 0}}
+.hf{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:100px;background:rgba(20,24,38,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--lineD);font:600 12px M;letter-spacing:.06em;color:var(--paper);animation:fl 6s ease-in-out infinite}
+.hf .flag{width:44px;border-radius:5px}
+.hf.f1{left:30%;top:-9%;animation-delay:-1s}.hf.f2{right:-14%;top:44%;animation-delay:-3s}.hf.f3{left:28%;bottom:-11%;animation-delay:-4.5s}
+@media (max-width:900px){.hf{font-size:10px;padding:5px 10px 5px 5px}.hf .flag{width:30px}.hf.f1{left:34%;top:-12%}.hf.f2{right:-4%;top:52%}.hf.f3{left:30%;bottom:-14%}}
+.mq .flag{width:56px;border-radius:6px;box-shadow:none;margin-left:28px}
+.mq span:after{content:none}
+.dg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px;perspective:1200px}
+.ds{border-radius:28px;padding:22px 22px 26px;background:#fff;border:1px solid var(--line);transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
+.ds:hover{box-shadow:0 40px 70px -35px rgba(11,13,20,.45)}
+.ds .flag{width:100%;border-radius:16px;box-shadow:0 22px 40px -18px rgba(11,13,20,.5)}
+.ds h3{font:700 21px/1.2 U;letter-spacing:-.02em;margin:22px 0 8px}
+.ds p{font-size:14.5px;color:var(--mu)}
+.ds small{display:inline-block;margin-top:14px;font:600 11px M;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+@media (max-width:900px){.dg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ds{padding:14px 14px 18px;border-radius:22px}.ds h3{font-size:12.5px;hyphens:auto;-webkit-hyphens:auto}.ds p{font-size:13px}}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}.split .w>span{display:inline-block}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{animation:none!important;transition:none!important}}
+.no-js .rv{opacity:1;transform:none}
+</style>
+</head>
+<body class="no-js">
+<div class="grain" aria-hidden="true"></div>
+<div id="prog"></div>
+<nav id="nav"><div class="wrap">
+  <a href="#top" class="logo"><i id="lgI">I</i><span id="lgN">IELTS Academy</span></a>
+  <div class="nl"><a href="#test">Тест уровня</a><a href="#calc">Калькулятор</a><a href="#programs">Программы</a><a href="#results">Результаты</a><a href="#contacts">Контакты</a></div>
+  <a href="#contacts" class="btn p mg">Пробный урок</a>
+  <button class="burg" id="burg" aria-label="Меню"><span></span></button>
+</div></nav>
+<div id="mm"><button class="x" id="mmx" aria-label="Закрыть">×</button><a href="#test">Тест уровня</a><a href="#calc">Калькулятор</a><a href="#programs">Программы</a><a href="#results">Результаты</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a><a href="#contacts" class="btn p">Записаться на пробный</a></div>
+
+<header class="hero" id="top"><div class="wrap hg">
+  <div>
+    <div class="eb rv">IELTS · Алматы</div>
+    <h1 class="h1" id="h1"><span class="ln"><span>Ваш балл</span></span><span class="ln"><span>IELTS — это</span></span><span class="ln"><span><em>план,</em> а не удача</span></span></h1>
+    <p class="lead rv">Бесплатно определим ваш уровень за 2 минуты и покажем, сколько недель нужно до вашего балла. Без воды — только то, что проверяют на экзамене.</p>
+    <div class="hb rv"><a href="#test" class="btn p mg">Пройти тест уровня <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#contacts" class="btn g mg">Пробный урок</a></div>
+    <div class="chip rv" id="rate" style="display:none"></div>
+  </div>
+  <div class="gz rv" id="gz">
+    <svg class="ring" viewBox="0 0 200 200"><defs><linearGradient id="gg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffb199"/><stop offset="1" stop-color="#ff5b2e"/></linearGradient></defs>
+      <circle class="trk" cx="100" cy="100" r="84" fill="none" stroke-width="10" stroke-dasharray="395.8 527.8" stroke-linecap="round"/>
+      <circle class="val" id="gv" cx="100" cy="100" r="84" fill="none" stroke-width="10" stroke-dasharray="0 527.8"/>
+      <g id="tks"></g></svg>
+    <div class="gc"><div><small>Overall band</small><div class="n" id="gn">0.0</div><div class="t">ваша цель</div></div></div>
+    <div class="hf f1" data-f="uk">UK</div><div class="hf f2" data-f="us">USA</div><div class="hf f3" data-f="kz">Қазақстан</div>
+    <div class="md m1"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" stroke="rgba(243,240,233,.1)"/><circle class="mv" cx="50" cy="50" r="49" stroke-dasharray="0 308" data-v="8"/></svg><div><b>8.0</b><span>Listening</span></div></div>
+    <div class="md m2"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" stroke="rgba(243,240,233,.1)"/><circle class="mv" cx="50" cy="50" r="49" stroke-dasharray="0 308" data-v="7.5"/></svg><div><b>7.5</b><span>Reading</span></div></div>
+    <div class="md m3"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" stroke="rgba(243,240,233,.1)"/><circle class="mv" cx="50" cy="50" r="49" stroke-dasharray="0 308" data-v="7"/></svg><div><b>7.0</b><span>Writing</span></div></div>
+    <div class="md m4"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" stroke="rgba(243,240,233,.1)"/><circle class="mv" cx="50" cy="50" r="49" stroke-dasharray="0 308" data-v="7"/></svg><div><b>7.0</b><span>Speaking</span></div></div>
+  </div>
+</div><div class="scroll">SCROLL</div></header>
+
+<div class="mq" aria-hidden="true"><div><span>Listening<i data-f="uk"></i></span><span>Reading<i data-f="us"></i></span><span>Writing<i data-f="ca"></i></span><span>Speaking<i data-f="kz"></i></span><span>Academic<i data-f="uk"></i></span><span>General<i data-f="us"></i></span><span>Mock-экзамены<i data-f="kz"></i></span><span>Listening<i data-f="uk"></i></span><span>Reading<i data-f="us"></i></span><span>Writing<i data-f="ca"></i></span><span>Speaking<i data-f="kz"></i></span><span>Academic<i data-f="uk"></i></span><span>General<i data-f="us"></i></span><span>Mock-экзамены<i data-f="kz"></i></span></div></div>
+
+<section class="sec" id="why"><div class="wrap">
+  <div class="eb rv">Знакомо?</div>
+  <h2 class="h2 split">Почему балл <em>застревает</em> на месте</h2>
+  <div class="pg">
+    <div class="pc rv"><div class="big">5.5<em> Writing</em></div><h3>Пишете эссе, а балл не растёт</h3><p>Ошибки одни и те же, потому что никто не разбирает ваши тексты по критериям экзаменатора.</p><div class="fix"><b>→</b>Проверяем каждое эссе по 4 критериям IELTS и показываем, что именно снижает балл.</div></div>
+    <div class="pc rv"><div class="big">2<em> минуты</em></div><h3>На Speaking теряетесь и молчите</h3><p>Знаете слова, но на экзамене волнение съедает речь — и балл вместе с ней.</p><div class="fix"><b>→</b>Тренируем Speaking в формате реального экзамена, пока это не станет привычным.</div></div>
+    <div class="pc rv"><div class="big">2<em>× оплата</em></div><h3>Боитесь сдать дважды</h3><p>Экзамен платный, а пересдача — это снова деньги, время и нервы.</p><div class="fix"><b>→</b>Пробный экзамен каждые 2 недели: идёте на настоящий, только когда готовы.</div></div>
+  </div>
+</div></section>
+
+<section class="sec dark" id="test"><div class="wrap tw">
+  <div>
+    <div class="eb rv">Бесплатно · 2 минуты</div>
+    <h2 class="h2 split">Узнайте свой <em>уровень</em> прямо сейчас</h2>
+    <p class="lead rv">8 вопросов от простого к сложному — как в начале нашей диагностики. В конце покажем примерный уровень и что делать дальше.</p>
+    <p class="tnote rv">Это экспресс-проверка грамматики. Точный уровень по всем 4 частям определим на бесплатной диагностике.</p>
+  </div>
+  <div class="tcard rv" id="tcard"></div>
+</div></section>
+
+<section class="sec" id="calc"><div class="wrap cg">
+  <div>
+    <div class="eb rv">Калькулятор</div>
+    <h2 class="h2 split">Посчитайте свой <em>overall</em></h2>
+    <p class="lead rv">Подвигайте баллы по частям — увидите итог по официальному правилу округления IELTS.</p>
+    <div class="cs rv" style="margin-top:40px">
+      <label>Listening<input type="range" min="0" max="9" step=".5" value="6.5" data-m><output>6.5</output></label>
+      <label>Reading<input type="range" min="0" max="9" step=".5" value="6.5" data-m><output>6.5</output></label>
+      <label>Writing<input type="range" min="0" max="9" step=".5" value="6" data-m><output>6.0</output></label>
+      <label>Speaking<input type="range" min="0" max="9" step=".5" value="6" data-m><output>6.0</output></label>
+    </div>
+  </div>
+  <div class="cr rv"><small>Overall band</small><div class="n" id="ov">6.5</div><p id="ovt">Средний балл 6.25 округляется до 6.5</p></div>
+</div></section>
+
+<section class="sec" id="where" style="padding-top:0"><div class="wrap">
+  <div class="eb rv">Куда ведёт IELTS</div>
+  <h2 class="h2 split">Ваш балл — это <em>билет</em></h2>
+  <div class="dg">
+    <div class="ds rv"><i data-f="uk"></i><h3>Великобритания</h3><p>Бакалавриат и магистратура, языковые курсы.</p><small>Academic</small></div>
+    <div class="ds rv"><i data-f="us"></i><h3>США</h3><p>Университеты и колледжи, где принимают IELTS.</p><small>Academic</small></div>
+    <div class="ds rv"><i data-f="ca"></i><h3>Канада</h3><p>Учёба, работа и иммиграционные программы.</p><small>Academic · General</small></div>
+    <div class="ds rv"><i data-f="kz"></i><h3>Казахстан</h3><p>Магистратура, гранты и международные программы вузов.</p><small>Academic</small></div>
+  </div>
+</div></section>
+
+<section class="sec" id="programs" style="padding-top:0"><div class="wrap">
+  <div class="eb rv">Программы</div>
+  <h2 class="h2 split">Выберите <em>свой темп</em></h2>
+  <div class="prg">
+    <div class="pr rv"><small>Группа до 6 человек</small><h3>Standard</h3><p class="d">3 месяца, 3 занятия в неделю</p><ul><li>Все 4 части экзамена</li><li>Проверка эссе каждую неделю</li><li>Mock-экзамен раз в 2 недели</li></ul><div class="pz">45 000 ₸ <span>/ месяц</span></div><a href="#contacts" class="btn g mg" data-p="Standard">Записаться</a></div>
+    <div class="pr hot rv"><span class="tag">Популярный</span><small>Мини-группа до 4</small><h3>Intensive</h3><p class="d">2 месяца, 5 занятий в неделю</p><ul><li>Всё из Standard</li><li>Speaking-клуб каждую неделю</li><li>Разбор Writing один на один</li><li>Чат с преподавателем</li></ul><div class="pz">70 000 ₸ <span>/ месяц</span></div><a href="#contacts" class="btn p mg" data-p="Intensive">Записаться</a></div>
+    <div class="pr rv"><small>Один на один</small><h3>Individual</h3><p class="d">График под вас, онлайн или офлайн</p><ul><li>План под ваш балл и дату экзамена</li><li>Упор на слабую часть</li><li>Можно начать с любой недели</li></ul><div class="pz">от 8 000 ₸ <span>/ урок</span></div><a href="#contacts" class="btn g mg" data-p="Individual">Записаться</a></div>
+  </div>
+  <p class="pnote">Цены на сайте — пример. Поставим ваши настоящие программы и цены.</p>
+</div></section>
+
+<section class="sec dark" id="how" style="padding-left:0;padding-right:0"><div class="wrap">
+  <div class="eb rv">Как проходит подготовка</div>
+  <h2 class="h2 split">От диагностики до <em>экзамена</em></h2></div>
+  <div class="stw" id="stw"><div class="st" id="st">
+    <div class="sp"><span class="wk">День 1</span><div class="no">01</div><h3>Диагностика</h3><p>Бесплатный тест по всем 4 частям. Видим, где вы сейчас и где теряете баллы.</p></div>
+    <div class="sp"><span class="wk">День 2</span><div class="no">02</div><h3>Личный план</h3><p>Считаем, сколько недель до вашего балла, и подбираем группу или индивидуальный формат.</p></div>
+    <div class="sp"><span class="wk">Каждую неделю</span><div class="no">03</div><h3>Уроки и эссе</h3><p>Занятия, домашние задания и проверка эссе с разбором по критериям экзаменатора.</p></div>
+    <div class="sp"><span class="wk">Раз в 2 недели</span><div class="no">04</div><h3>Mock-экзамен</h3><p>Пробный IELTS в реальном формате и с таймингом. Видно рост балла в цифрах.</p></div>
+    <div class="sp"><span class="wk">Финиш</span><div class="no">05</div><h3>Экзамен</h3><p>Поможем выбрать дату и регистрацию, когда пробные стабильно на вашем балле.</p></div>
+  </div></div>
+</section>
+
+<section class="sec" id="results"><div class="wrap">
+  <div class="eb rv">Результаты</div>
+  <h2 class="h2 split">Цифры, а не <em>обещания</em></h2>
+  <div class="rg">
+    <div class="rs rv"><div class="sc"><s>5.5</s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>7.0</b></div><q>Наконец поняла, за что снимают баллы в Writing.</q><div class="who"><i>А</i><div><b>Студентка, Intensive</b><span>2 месяца подготовки</span></div></div></div>
+    <div class="rs rv"><div class="sc"><s>6.0</s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>7.5</b></div><q>Mock-экзамены сняли весь страх перед настоящим.</q><div class="who"><i>Д</i><div><b>Студент, Standard</b><span>3 месяца подготовки</span></div></div></div>
+    <div class="rs rv"><div class="sc"><s>5.0</s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>6.5</b></div><q>Нужно было 6.5 для поступления — получилось с первого раза.</q><div class="who"><i>М</i><div><b>Студентка, Individual</b><span>10 недель</span></div></div></div>
+  </div>
+  <span class="demo">Пример блока · поставим настоящие результаты ваших студентов</span>
+</div></section>
+
+<section class="sec" id="team" style="padding-top:0"><div class="wrap">
+  <div class="eb rv">Преподаватели</div>
+  <h2 class="h2 split">Те, кто <em>знает экзамен</em></h2>
+  <div class="tg">
+    <div class="tm rv"><div class="av" style="--c1:#ff5b2e;--c2:#c2361a"><span>A</span><em>IELTS 8.5</em></div><h3>Имя преподавателя</h3><p>Writing и Speaking</p></div>
+    <div class="tm rv"><div class="av" style="--c1:#1d2232;--c2:#3a4260"><span>D</span><em>CELTA</em></div><h3>Имя преподавателя</h3><p>Academic Reading</p></div>
+    <div class="tm rv"><div class="av" style="--c1:#c8c0ae;--c2:#8f8675"><span>K</span><em>IELTS 8.0</em></div><h3>Имя преподавателя</h3><p>Listening и General</p></div>
+    <div class="tm rv"><div class="av" style="--c1:#ffb199;--c2:#ff7a52"><span>S</span><em>Speaking-клуб</em></div><h3>Имя преподавателя</h3><p>Разговорная практика</p></div>
+  </div>
+  <span class="demo">Пример блока · здесь будут фото и баллы ваших преподавателей</span>
+</div></section>
+
+<section class="sec" id="faq" style="padding-top:0"><div class="wrap">
+  <div class="eb rv">Вопросы</div>
+  <h2 class="h2 split">Перед первым <em>занятием</em></h2>
+  <div class="fq" id="fq"></div>
+</div></section>
+
+<section class="sec dark" id="contacts"><div class="wrap cw">
+  <div>
+    <div class="eb rv">Контакты</div>
+    <h2 class="h2 split">Начните с <em>бесплатной</em> диагностики</h2>
+    <div class="ci rv">
+      <div><small>Адрес</small><span id="adr">Алматы</span></div>
+      <div><small>WhatsApp</small><a href="#" id="waL" target="_blank" rel="noopener">Написать</a></div>
+      <div><small>Формат</small><span>Офлайн и онлайн</span></div>
+      <div><small>Время</small><span>Пн–Сб 9:00–21:00</span></div>
+    </div>
+    <div class="map rv"><iframe id="map" title="Карта" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+  <form id="fm" class="rv" novalidate>
+    <h3>Запись на пробный урок</h3><p>Перезвоним или напишем в течение 15 минут в рабочее время.</p>
+    <div class="f"><input id="fn" placeholder=" " maxlength="40" autocomplete="name"><label for="fn">Ваше имя</label></div>
+    <div class="f"><input id="fp" placeholder=" " inputmode="tel" maxlength="20" autocomplete="tel"><label for="fp">Телефон</label></div>
+    <div class="f"><select id="fg"><option>5.5</option><option>6.0</option><option selected>6.5</option><option>7.0</option><option>7.5+</option><option>Пока не знаю</option></select><label for="fg">Нужный балл</label></div>
+    <div class="seg" id="seg"><button type="button" class="on">Офлайн</button><button type="button">Онлайн</button></div>
+    <button class="btn p" type="submit">Записаться в WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div class="err" id="fe"></div>
+    <p class="cons">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><div class="big"><span id="fbig">IELTS Academy</span></div>
+<div class="row"><span>© 2026 <span id="fN">IELTS Academy</span>. Подготовка к IELTS в Алматы</span><span>IELTS — зарегистрированный товарный знак его владельцев.</span></div></div></footer>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></a>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/flags.js"></script>
+<script src="js/app.js"></script>
+</body></html>
