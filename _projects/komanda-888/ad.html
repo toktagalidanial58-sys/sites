@@ -153,6 +153,21 @@ body{font-family:M,sans-serif;color:#eef0f3;position:relative}
   <div class="h" style="top:1180px;font-size:150px"><span class="ln" id="t11a"><span class="w">Время</span></span><span class="ln" id="t11b"><span class="w">газовать</span></span></div>
 </div>
 
+<!-- S12 эпичная концовка -->
+<div class="sc" id="s12">
+  <div class="eb" style="top:430px" id="eb12">Собираю команду</div>
+  <div class="sw1" id="sw1" style="position:absolute;left:290px;top:710px;width:500px;height:500px;border-radius:50%;border:4px solid rgba(255,255,255,.9);box-shadow:0 0 80px rgba(230,238,250,.6)"></div>
+  <div class="sw1" id="sw2" style="position:absolute;left:290px;top:710px;width:500px;height:500px;border-radius:50%;border:2px solid rgba(255,255,255,.7)"></div>
+  <div id="lg3" style="position:absolute;left:60px;top:700px;width:960px;height:494px">
+    <img src="logo_t.png" style="position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 40px 80px rgba(0,0,0,.8)) drop-shadow(0 0 60px rgba(220,230,245,.35))">
+    <div id="shine" style="position:absolute;inset:0;-webkit-mask-image:url(logo_t.png);-webkit-mask-size:100% 100%;mask-image:url(logo_t.png);mask-size:100% 100%;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.95) 48%,rgba(255,255,255,1) 50%,rgba(255,255,255,.95) 52%,transparent 65%);background-size:300% 100%;background-position:120% 0"></div>
+  </div>
+  <div class="h" style="top:1250px;font-size:120px"><span class="ln" id="nick2"></span></div>
+  <div id="tg2" style="position:absolute;left:220px;right:220px;top:1440px;height:120px;border-radius:70px;background:linear-gradient(180deg,#39b7f2,#1d93d2);display:flex;align-items:center;justify-content:center;gap:20px;box-shadow:0 30px 80px rgba(29,147,210,.45),inset 0 2px 0 rgba(255,255,255,.4);opacity:0">
+    <svg width="58" height="58" viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#fff"/><path d="M22 47l46-18c3-1 5 1 4 4l-8 36c-1 3-4 4-6 2L46 62l-7 7c-1 1-3 0-3-1l1-11 23-21-29 18-10-3c-3-1-3-3 1-4z" fill="#1d93d2"/></svg>
+    <span style="font-weight:900;font-size:40px;color:#fff">ПИШИ В TELEGRAM</span></div>
+</div>
+
 </div>
 <div class="br a"></div><div class="br b"></div><div class="br c"></div><div class="br d"></div>
 <div id="dim"></div><div id="flash"></div><div id="grain"></div>
@@ -160,9 +175,9 @@ body{font-family:M,sans-serif;color:#eef0f3;position:relative}
 <script src="gsap.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const END=33.6, E='expo.out';
+const END=37.6, E='expo.out';
 // --- ник по буквам
-$('#nick').innerHTML=[...'@TDM888X'].map(c=>`<span class="w">${c}</span>`).join('');
+$('#nick').innerHTML=[...'@TDM888X'].map(c=>`<span class="w">${c}</span>`).join('');$('#nick2').innerHTML=$('#nick').innerHTML;
 // --- код на фоне
 const CODE=['const team = []','team.push(you)','await ai.build(site)','deploy({ fast: true })','if (goal > 1500) {','  scale(x10)','}','fn grow() => up','npm run hustle','ai.prompt("bot")','return profit','git push origin main','while(true) build()','// 888'];
 $('#code').innerHTML=Array.from({length:7},(_,c)=>`<div>${Array.from({length:60},(_,i)=>CODE[(i*3+c*5)%CODE.length]).join('\n')}</div>`).join('');
@@ -246,7 +261,19 @@ tl.fromTo('#logo2',{scale:.5,opacity:0,rotationY:-120,transformPerspective:1200}
 tl.fromTo('#nick .w',{y:80,opacity:0,scale:.6},{y:0,opacity:1,scale:1,duration:.4,ease:'back.out(2.5)',stagger:.05},30.42);
 tl.to('#tagl',{opacity:1,duration:.5},30.9);
 slam('#t11a .w',31.4); slam('#t11b .w',31.6); flash(31.42,.9);
-tl.to('#world',{opacity:0,duration:.35},END-.35);
+tl.to('#s11',{opacity:0,scale:1.25,filter:'blur(16px)',duration:.3,ease:'power2.in'},32.62);
+tl.set('#s12',{opacity:1},32.9);
+tl.fromTo('#lg3',{scale:3.2,opacity:0,rotationY:-70,filter:'blur(24px)',transformPerspective:1400},{scale:1,opacity:1,rotationY:0,filter:'blur(0px)',duration:.7,ease:'power4.out'},32.92);
+flash(32.95,1);
+tl.fromTo('#sw1',{scale:.5,opacity:1},{scale:4,opacity:0,duration:1.2,ease:'power2.out'},32.97);
+tl.fromTo('#sw2',{scale:.5,opacity:.9},{scale:2.6,opacity:0,duration:1.5,ease:'power2.out'},33.12);
+tl.fromTo('#shine',{backgroundPosition:'120% 0'},{backgroundPosition:'-20% 0',duration:1,ease:'power2.inOut'},33.55);
+tl.fromTo('#shine',{backgroundPosition:'120% 0'},{backgroundPosition:'-20% 0',duration:1,ease:'power2.inOut',immediateRender:false},35.6);
+tl.to('#lg3',{scale:1.05,duration:3.6,ease:'none'},33.62);
+tl.fromTo('#nick2 .w',{y:90,opacity:0,scale:.5,filter:'blur(10px)'},{y:0,opacity:1,scale:1,filter:'blur(0px)',duration:.45,ease:'back.out(2.4)',stagger:.06},33.85);
+tl.fromTo('#eb12',{opacity:0,letterSpacing:'.9em'},{opacity:1,letterSpacing:'.42em',duration:.8,ease:E},34.2);
+tl.fromTo('#tg2',{y:60,opacity:0,scale:.8},{y:0,opacity:1,scale:1,duration:.55,ease:'back.out(2)'},34.5);
+tl.to('#world',{opacity:0,duration:.5},END-.5);
 tl.set({},{},END);
 }
 
@@ -254,13 +281,16 @@ tl.set({},{},END);
 const cv=$('#dust').getContext('2d');
 let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
 const P=Array.from({length:150},()=>({x:rnd()*1080,y:rnd()*1920,v:12+rnd()*40,r:.8+rnd()*2.6,p:rnd()*6.28,d:rnd()}));
-const HITS=[1.75,6.15,7.9,19.85,27.08,31.4];
+const HITS=[1.75,6.15,7.9,19.85,27.08,31.4,32.95];
+const BU=Array.from({length:240},()=>({a:rnd()*6.283,v:300+rnd()*1500,r:1.5+rnd()*4,l:.7+rnd()*1.3}));
 window.render=t=>{
   tl.seek(t,false);
   cv.clearRect(0,0,1080,1920);
   const fast=(t>7.9&&t<14.3)||(t>27.08&&t<28.1)||t>31.4?2.2:1;
   for(const q of P){const y=((q.y-t*q.v*fast)%1920+1920)%1920,x=q.x+Math.sin(t*.5+q.p)*30,a=(.35+.65*Math.abs(Math.sin(t*1.3+q.p)))*(.25+q.d*.6);
     const g=cv.createRadialGradient(x,y,0,x,y,q.r*4);g.addColorStop(0,`rgba(240,244,250,${a})`);g.addColorStop(1,'rgba(240,244,250,0)');cv.fillStyle=g;cv.fillRect(x-q.r*4,y-q.r*4,q.r*8,q.r*8);}
+  if(t>32.95){const d=t-32.95;for(const q of BU){if(d>q.l)continue;const k=1-d/q.l,dist=q.v*(1-Math.pow(1-Math.min(1,d/q.l),3))*.9,x=540+Math.cos(q.a)*dist,y=950+Math.sin(q.a)*dist,rr=q.r*(1+k);
+    const g=cv.createRadialGradient(x,y,0,x,y,rr*4);g.addColorStop(0,`rgba(255,255,255,${k})`);g.addColorStop(1,'rgba(255,255,255,0)');cv.fillStyle=g;cv.fillRect(x-rr*4,y-rr*4,rr*8,rr*8);}}
   let sx=0,sy=0;for(const h of HITS){const d=t-h;if(d>=0&&d<.45){const k=Math.pow(1-d/.45,2)*22;sx+=Math.sin(d*90)*k;sy+=Math.cos(d*77)*k;}}
   const z=1+.03*Math.sin(t*.35)+ (t%6)/6*.012;
   $('#world').style.transform=`translate(${sx}px,${sy}px) scale(${z})`;
