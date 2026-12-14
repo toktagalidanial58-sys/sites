@@ -1,0 +1,307 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(montserrat-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0400-04FF}
+@font-face{font-family:M;src:url(montserrat-latin-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+2013-2026,U+00D7,U+20B8,U+2192}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#040405}
+body{font-family:M,sans-serif;color:#eef0f3;position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(70% 42% at 50% 42%,#1c1e24 0%,#0a0b0d 55%,#040405 100%)}
+#glow{position:absolute;left:90px;top:560px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(205,218,238,.12),transparent 65%)}
+#beam{position:absolute;left:-40%;top:-20%;width:46%;height:150%;background:linear-gradient(90deg,transparent,rgba(210,220,235,.06) 45%,rgba(240,245,255,.12) 50%,rgba(210,220,235,.06) 55%,transparent);transform:rotate(22deg);filter:blur(18px)}
+#grid{position:absolute;left:-400px;right:-400px;top:1260px;height:1400px;transform:perspective(900px) rotateX(74deg);transform-origin:50% 0;background-image:linear-gradient(rgba(220,228,240,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(220,228,240,.10) 2px,transparent 2px);background-size:120px 120px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 25%,#000 60%,transparent);opacity:.8}
+#code{position:absolute;inset:0;display:flex;justify-content:space-between;padding:0 30px;opacity:0;-webkit-mask-image:radial-gradient(70% 55% at 50% 50%,transparent 20%,#000 75%)}
+#code div{font:500 22px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#8f97a3;white-space:pre;opacity:.5}
+#dust{position:absolute;inset:0}
+#grain{position:absolute;inset:-100px;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:screen}
+#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);opacity:0;mix-blend-mode:screen}
+#dim{position:absolute;inset:0;background:#000;opacity:0}
+.br{position:absolute;width:44px;height:44px;border-color:rgba(220,225,232,.3);border-style:solid;border-width:0}
+.br.a{left:56px;top:250px;border-left-width:2px;border-top-width:2px}.br.b{right:56px;top:250px;border-right-width:2px;border-top-width:2px}
+.br.c{left:56px;bottom:330px;border-left-width:2px;border-bottom-width:2px}.br.d{right:56px;bottom:330px;border-right-width:2px;border-bottom-width:2px}
+#world{position:absolute;inset:0}
+#safe{position:absolute;inset:0;transform:scale(.8);transform-origin:50% 41%}
+.sc{position:absolute;inset:0;opacity:0;perspective:1600px}
+.h{position:absolute;left:50px;right:50px;text-align:center;font-weight:900;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em;perspective:1200px}
+.ln{display:block;white-space:nowrap}
+.w{display:inline-block;background:linear-gradient(180deg,#ffffff 0%,#eceff3 36%,#9aa0a8 52%,#d8dce2 66%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .05em;filter:drop-shadow(0 12px 30px rgba(0,0,0,.7));transform-origin:50% 100%}
+.gr .w{background:none;color:#7e848c;filter:none}
+.eb{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:30px;letter-spacing:.42em;color:#b9bec6;text-transform:uppercase;white-space:nowrap}
+.eb:before,.eb:after{content:"";display:inline-block;width:56px;height:2px;background:#8e939b;vertical-align:middle;margin:0 22px 6px}
+.card{background:linear-gradient(180deg,rgba(42,44,50,.95),rgba(16,17,20,.95));border:1.5px solid rgba(220,225,232,.2);border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.12)}
+.ico{stroke:#e8ebef;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ok{color:#62e08f}
+</style></head><body>
+<div id="bg"></div><div id="glow"></div><div id="beam"></div><div id="grid"></div>
+<div id="code"></div>
+<canvas id="dust" width="1080" height="1920"></canvas>
+<div id="safe"><div id="world">
+
+<!-- S1 -->
+<div class="sc" id="s1">
+  <svg id="chart" viewBox="0 0 1080 700" style="position:absolute;left:0;top:1040px;width:1080px;height:700px">
+    <defs><linearGradient id="cg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#cfd5dd" stop-opacity="0"/><stop offset="1" stop-color="#cfd5dd" stop-opacity=".22"/></linearGradient></defs>
+    <path id="carea" d="M60 640 L180 590 L290 615 L400 520 L510 545 L620 420 L730 450 L840 280 L1000 90 L1000 700 L60 700Z" fill="url(#cg)" opacity="0"/>
+    <path id="cline" d="M60 640 L180 590 L290 615 L400 520 L510 545 L620 420 L730 450 L840 280 L1000 90" fill="none" stroke="#f2f4f7" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle id="cdot" cx="1000" cy="90" r="18" fill="#fff" opacity="0"/>
+  </svg>
+  <div class="h" style="top:430px;font-size:84px"><span class="ln" id="t1a"><span class="w">Знаешь,</span> <span class="w">что</span> <span class="w">общего</span></span><span class="ln" id="t1b"><span class="w">у</span> <span class="w">всех,</span> <span class="w">кто</span></span></div>
+  <div class="h" style="top:640px;font-size:180px"><span class="ln" id="t1c"><span class="w">поднялся?</span></span></div>
+</div>
+
+<!-- S2 -->
+<div class="sc" id="s2">
+  <div class="h" style="top:330px;font-size:70px"><span class="ln" id="t2a"><span class="w">Рядом</span> <span class="w">с</span> <span class="w">ними</span> <span class="w">были</span></span></div>
+  <div class="h" style="top:430px;font-size:140px"><span class="ln" id="t2b"><span class="w">правильные</span></span><span class="ln" id="t2c"><span class="w">люди</span></span></div>
+  <div id="net" style="position:absolute;left:0;top:760px;width:1080px;height:900px;transform-origin:540px 420px">
+    <svg viewBox="0 0 1080 900" style="position:absolute;inset:0;width:100%;height:100%"><g id="nl" stroke="rgba(230,234,240,.55)" stroke-width="3"></g></svg>
+    <div id="nn"></div>
+  </div>
+</div>
+
+<!-- S3 -->
+<div class="sc" id="s3">
+  <div class="h" style="top:330px;font-size:120px"><span class="ln" id="t3a"><span class="w">Я</span> <span class="w">собираю</span></span></div>
+  <div id="ring" style="position:absolute;left:190px;top:610px;width:700px;height:700px;border-radius:50%;border:3px solid rgba(240,244,250,.7);box-shadow:0 0 60px rgba(220,230,245,.35),inset 0 0 60px rgba(220,230,245,.25);opacity:0"></div>
+  <img id="logo" src="logo_t.png" style="position:absolute;left:140px;top:700px;width:800px;filter:drop-shadow(0 30px 60px rgba(0,0,0,.7)) drop-shadow(0 0 40px rgba(220,230,245,.25))">
+  <div class="h" style="top:1360px;font-size:120px"><span class="ln" id="t3b"><span class="w">таких</span> <span class="w">людей</span></span></div>
+</div>
+
+<!-- S4/S5 -->
+<div class="sc" id="s4">
+  <div id="vibe" class="h" style="top:770px;font-size:122px"><span class="ln"><span class="w" id="vw">Вайбкодеров</span></span></div>
+  <div id="ai" class="card" style="position:absolute;left:290px;top:560px;width:500px;height:110px;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:800;font-size:44px;opacity:0;border-radius:60px">
+    <svg width="46" height="46" viewBox="0 0 48 48"><path class="ico" d="M24 4l4 13 13 4-13 4-4 13-4-13-13-4 13-4z" fill="#e8ebef"/></svg><span>С ПОМОЩЬЮ ИИ</span></div>
+  <div id="cards" style="position:absolute;left:60px;right:60px;top:760px;height:420px;display:flex;gap:30px;justify-content:center;perspective:1400px">
+    <div class="card cd" style="width:300px;height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px">
+      <svg width="150" height="130" viewBox="0 0 150 130"><rect class="ico" x="6" y="6" width="138" height="108" rx="12"/><path class="ico" d="M6 32h138"/><circle cx="24" cy="19" r="4" fill="#e8ebef"/><circle cx="38" cy="19" r="4" fill="#e8ebef"/><path class="ico" d="M28 58h60M28 76h90M28 94h44"/></svg>
+      <b style="font-size:46px;font-weight:900">САЙТЫ</b></div>
+    <div class="card cd" style="width:300px;height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px">
+      <svg width="150" height="130" viewBox="0 0 150 130"><rect class="ico" x="22" y="30" width="106" height="78" rx="22"/><path class="ico" d="M75 30V12"/><circle cx="75" cy="10" r="6" fill="#e8ebef"/><circle cx="55" cy="66" r="9" fill="#e8ebef"/><circle cx="95" cy="66" r="9" fill="#e8ebef"/><path class="ico" d="M58 90h34M8 58v20M142 58v20"/></svg>
+      <b style="font-size:46px;font-weight:900">БОТЫ</b></div>
+    <div class="card cd" style="width:300px;height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px">
+      <svg width="150" height="130" viewBox="0 0 150 130"><rect class="ico" x="44" y="4" width="62" height="122" rx="14"/><path class="ico" d="M66 14h18"/><rect x="56" y="34" width="16" height="16" rx="4" fill="#e8ebef"/><rect x="78" y="34" width="16" height="16" rx="4" fill="#e8ebef"/><rect x="56" y="56" width="16" height="16" rx="4" fill="#e8ebef"/><rect x="78" y="56" width="16" height="16" rx="4" fill="#e8ebef"/></svg>
+      <b style="font-size:40px;font-weight:900">ПРИЛОЖЕНИЯ</b></div>
+  </div>
+  <div class="h" style="top:1290px;font-size:84px"><span class="ln" id="t5a"><span class="w">и</span> <span class="w">зарабатывают</span></span><span class="ln" id="t5b"><span class="w">на</span> <span class="w">этом</span></span></div>
+</div>
+
+<!-- S6 -->
+<div class="sc" id="s6">
+  <div class="h" style="top:420px;font-size:100px"><span class="ln" id="t6a"><span class="w">Условие</span> <span class="w">одно</span></span></div>
+  <svg id="pr" viewBox="0 0 800 800" style="position:absolute;left:140px;top:620px;width:800px;height:800px;transform:rotate(-90deg)">
+    <circle cx="400" cy="400" r="360" fill="none" stroke="rgba(230,234,240,.1)" stroke-width="10"/>
+    <circle id="prc" cx="400" cy="400" r="360" fill="none" stroke="#f0f3f6" stroke-width="10" stroke-linecap="round" stroke-dasharray="2262" stroke-dashoffset="2262"/>
+  </svg>
+  <div class="h" style="top:850px;font-size:230px"><span class="ln"><span class="w" id="num">$0</span></span></div>
+  <div class="h" style="top:1110px;font-size:62px"><span class="ln" id="t6b"><span class="w">в</span> <span class="w">месяц</span></span></div>
+  <div id="have" style="position:absolute;left:0;right:0;top:1480px;text-align:center;opacity:0"><span class="card" style="display:inline-flex;align-items:center;gap:22px;padding:26px 46px;border-radius:60px;font-weight:800;font-size:52px"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#62e08f"/><path d="M16 29l8 8 16-17" stroke="#0b0c0e" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>УЖЕ ЕСТЬ</span></div>
+</div>
+
+<!-- S7 -->
+<div class="sc" id="s7">
+  <svg id="up" viewBox="0 0 1080 1100" style="position:absolute;left:0;top:700px;width:1080px;height:1100px">
+    <path id="upl" d="M40 1060 C380 1000 620 860 780 520 S960 120 1040 40" fill="none" stroke="#f2f4f7" stroke-width="9" stroke-linecap="round"/>
+  </svg>
+  <div class="h" style="top:420px;font-size:110px"><span class="ln" id="t7a"><span class="w">И</span> <span class="w">ты</span> <span class="w">хочешь</span></span></div>
+  <div class="h" style="top:600px;font-size:430px;line-height:1"><span class="ln"><span class="w" id="x10">×10</span></span></div>
+  <div class="h" style="top:1110px;font-size:120px"><span class="ln" id="t7b"><span class="w">больше</span></span></div>
+</div>
+
+<!-- S8 -->
+<div class="sc" id="s8">
+  <div class="eb" style="top:420px" id="eb8">Что делаем</div>
+  <div id="rows" style="position:absolute;left:80px;right:80px;top:560px;display:flex;flex-direction:column;gap:34px;perspective:1400px">
+    <div class="card rw" style="height:250px;display:flex;align-items:center;gap:40px;padding:0 50px">
+      <svg width="120" height="120" viewBox="0 0 120 120"><path class="ico" d="M60 12a32 32 0 0 0-20 57v13h40V69a32 32 0 0 0-20-57zM44 96h32M50 108h20"/><path class="ico" d="M60 40v14M53 47h14"/></svg>
+      <div style="font-weight:900;font-size:66px;line-height:1.02">ДЕЛИМСЯ<br>ЗНАНИЯМИ</div></div>
+    <div class="card rw" style="height:250px;display:flex;align-items:center;gap:40px;padding:0 50px">
+      <svg width="120" height="120" viewBox="0 0 120 120"><rect class="ico" x="14" y="36" width="92" height="66" rx="10"/><path class="ico" d="M42 36V24a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v12M14 62h92"/><rect x="52" y="56" width="16" height="14" rx="3" fill="#e8ebef"/></svg>
+      <div style="font-weight:900;font-size:66px;line-height:1.02">БЕРЁМ ПРОЕКТЫ<br>ВМЕСТЕ</div></div>
+    <div class="card rw" style="height:250px;display:flex;align-items:center;gap:40px;padding:0 50px">
+      <svg width="120" height="120" viewBox="0 0 120 120"><path class="ico" d="M14 98l30-30 20 18 40-46"/><path class="ico" d="M80 40h24v24"/></svg>
+      <div style="font-weight:900;font-size:66px;line-height:1.02">РАСТЁМ<br>ВМЕСТЕ</div></div>
+  </div>
+</div>
+
+<!-- S9 -->
+<div class="sc" id="s9">
+  <svg id="clk" viewBox="0 0 400 400" style="position:absolute;left:340px;top:420px;width:400px;height:400px">
+    <circle cx="200" cy="200" r="180" fill="none" stroke="#5c6168" stroke-width="6"/>
+    <g stroke="#5c6168" stroke-width="6" stroke-linecap="round"><path d="M200 34v24M200 342v24M34 200h24M342 200h24"/></g>
+    <path id="hm" d="M200 200V70" stroke="#8a9098" stroke-width="8" stroke-linecap="round"/>
+    <path id="hh" d="M200 200h80" stroke="#8a9098" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="200" cy="200" r="12" fill="#8a9098"/>
+  </svg>
+  <div class="h gr" style="top:900px;font-size:96px"><span class="ln" id="t9a"><span class="w">Пока</span> <span class="w">другие</span></span><span class="ln" id="t9b"><span class="w">сидят</span> <span class="w">и</span> <span class="w">ждут</span></span></div>
+  <div class="h" style="top:760px;font-size:200px"><span class="ln" id="t9c"><span class="w">мы</span></span><span class="ln" id="t9d"><span class="w">делаем</span></span></div>
+</div>
+
+<!-- S10 -->
+<div class="sc" id="s10">
+  <div class="h" style="top:440px;font-size:120px"><span class="ln" id="t10a"><span class="w">Хочешь</span></span><span class="ln" id="t10b"><span class="w">в</span> <span class="w">команду?</span></span></div>
+  <div id="tg" style="position:absolute;left:90px;right:90px;top:1010px;height:220px;border-radius:120px;background:linear-gradient(180deg,#39b7f2,#1d93d2);display:flex;align-items:center;justify-content:center;gap:34px;box-shadow:0 40px 100px rgba(29,147,210,.45),inset 0 2px 0 rgba(255,255,255,.4);opacity:0">
+    <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#fff"/><path d="M22 47l46-18c3-1 5 1 4 4l-8 36c-1 3-4 4-6 2L46 62l-7 7c-1 1-3 0-3-1l1-11 23-21-29 18-10-3c-3-1-3-3 1-4z" fill="#1d93d2"/></svg>
+    <span style="font-weight:900;font-size:62px;color:#fff">ПИШИ В TELEGRAM</span></div>
+  <div id="rip" style="position:absolute;left:910px;top:1100px;width:60px;height:60px;border-radius:50%;border:4px solid #fff;opacity:0"></div>
+  <svg id="cur" width="90" height="110" viewBox="0 0 90 110" style="position:absolute;left:900px;top:1400px;opacity:0"><path d="M10 6l66 50-30 4 18 36-14 6-17-36-23 20z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg>
+</div>
+
+<!-- S11 -->
+<div class="sc" id="s11">
+  <img id="logo2" src="logo_t.png" style="position:absolute;left:290px;top:330px;width:500px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.7))">
+  <div class="h" style="top:700px;font-size:140px"><span class="ln" id="nick"></span></div>
+  <div id="tagl" style="position:absolute;left:0;right:0;top:900px;text-align:center;font-weight:700;font-size:40px;color:#c9cdd3;line-height:1.35;opacity:0">Собираю окружение вайбкодеров<br>от 1500$ чистыми в месяц</div>
+  <div class="h" style="top:1180px;font-size:150px"><span class="ln" id="t11a"><span class="w">Время</span></span><span class="ln" id="t11b"><span class="w">газовать</span></span></div>
+</div>
+
+<!-- S12 эпичная концовка -->
+<div class="sc" id="s12">
+  <div class="eb" style="top:430px" id="eb12">Собираю команду</div>
+  <div class="sw1" id="sw1" style="position:absolute;left:290px;top:710px;width:500px;height:500px;border-radius:50%;border:4px solid rgba(255,255,255,.9);box-shadow:0 0 80px rgba(230,238,250,.6)"></div>
+  <div class="sw1" id="sw2" style="position:absolute;left:290px;top:710px;width:500px;height:500px;border-radius:50%;border:2px solid rgba(255,255,255,.7)"></div>
+  <div id="lg3" style="position:absolute;left:60px;top:700px;width:960px;height:494px">
+    <img src="logo_t.png" style="position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 40px 80px rgba(0,0,0,.8)) drop-shadow(0 0 60px rgba(220,230,245,.35))">
+    <div id="shine" style="position:absolute;inset:0;-webkit-mask-image:url(logo_t.png);-webkit-mask-size:100% 100%;mask-image:url(logo_t.png);mask-size:100% 100%;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.95) 48%,rgba(255,255,255,1) 50%,rgba(255,255,255,.95) 52%,transparent 65%);background-size:300% 100%;background-position:120% 0"></div>
+  </div>
+  <div class="h" style="top:1250px;font-size:120px"><span class="ln" id="nick2"></span></div>
+  <div id="tg2" style="position:absolute;left:220px;right:220px;top:1440px;height:120px;border-radius:70px;background:linear-gradient(180deg,#39b7f2,#1d93d2);display:flex;align-items:center;justify-content:center;gap:20px;box-shadow:0 30px 80px rgba(29,147,210,.45),inset 0 2px 0 rgba(255,255,255,.4);opacity:0">
+    <svg width="58" height="58" viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#fff"/><path d="M22 47l46-18c3-1 5 1 4 4l-8 36c-1 3-4 4-6 2L46 62l-7 7c-1 1-3 0-3-1l1-11 23-21-29 18-10-3c-3-1-3-3 1-4z" fill="#1d93d2"/></svg>
+    <span style="font-weight:900;font-size:40px;color:#fff">ПИШИ В TELEGRAM</span></div>
+</div>
+
+</div>
+</div><div class="br a"></div><div class="br b"></div><div class="br c"></div><div class="br d"></div>
+<div id="dim"></div><div id="flash"></div><div id="grain"></div>
+
+<script src="gsap.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const END=37.6, E='expo.out';
+// --- ник по буквам
+$('#nick').innerHTML=[...'@TDM888X'].map(c=>`<span class="w">${c}</span>`).join('');$('#nick2').innerHTML=$('#nick').innerHTML;
+// --- код на фоне
+const CODE=['const team = []','team.push(you)','await ai.build(site)','deploy({ fast: true })','if (goal > 1500) {','  scale(x10)','}','fn grow() => up','npm run hustle','ai.prompt("bot")','return profit','git push origin main','while(true) build()','// 888'];
+$('#code').innerHTML=Array.from({length:7},(_,c)=>`<div>${Array.from({length:60},(_,i)=>CODE[(i*3+c*5)%CODE.length]).join('\n')}</div>`).join('');
+// --- сеть людей
+const NODES=[[540,140],[250,300],[830,290],[150,600],[930,590],[400,720],[690,740]];
+const person='<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="22" r="11" fill="#e8ebef"/><path d="M12 56c2-13 10-19 20-19s18 6 20 19z" fill="#e8ebef"/></svg>';
+$('#nn').innerHTML=NODES.map(([x,y])=>`<div class="nd card" style="position:absolute;left:${x-70}px;top:${y-70}px;width:140px;height:140px;border-radius:50%;display:grid;place-items:center">${person}</div>`).join('');
+const LINKS=[[0,1],[0,2],[1,3],[2,4],[1,5],[2,6],[5,6],[3,5],[4,6],[0,5],[0,6]];
+$('#nl').innerHTML=LINKS.map(([a,b])=>{const [x1,y1]=NODES[a],[x2,y2]=NODES[b],L=Math.hypot(x2-x1,y2-y1);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-dasharray="${L}" stroke-dashoffset="${L}"/>`}).join('');
+
+let tl;const FL=[];
+function build(){
+tl=gsap.timeline({paused:true});
+const IN={y:110,rotationX:-75,opacity:0,filter:'blur(14px)'}, ON={y:0,rotationX:0,opacity:1,filter:'blur(0px)',duration:.6,ease:E};
+const rv=(sel,t,st=.08)=>tl.fromTo(sel+' .w',IN,{...ON,stagger:st},t);
+const slam=(sel,t)=>tl.fromTo(sel,{scale:2.4,opacity:0,filter:'blur(20px)'},{scale:1,opacity:1,filter:'blur(0px)',duration:.45,ease:'power4.out'},t);
+const show=(s,a,b)=>{tl.set(s,{opacity:1},a);tl.to(s,{opacity:0,scale:1.06,filter:'blur(12px)',duration:.3,ease:'power2.in'},b-.3);tl.set(s,{scale:1,filter:'blur(0px)'},b+.01)};
+const flash=(t,a=.8)=>FL.push([t,a]);
+
+// S1 0.12–3.72
+show('#s1',0,3.72);
+rv('#t1a',.12,.12); rv('#t1b',1.05,.12);
+slam('#t1c .w',1.75); flash(1.8,.55);
+tl.fromTo('#cline',{strokeDasharray:1400,strokeDashoffset:1400},{strokeDashoffset:0,duration:2.2,ease:'power2.inOut'},.3);
+tl.to('#carea',{opacity:1,duration:1},1.6); tl.fromTo('#cdot',{opacity:0,scale:0,transformOrigin:'1000px 90px'},{opacity:1,scale:1,duration:.4,ease:'back.out(3)'},2.45);
+// S2 3.72–6.10
+show('#s2',3.72,6.1);
+rv('#t2a',3.75,.1); rv('#t2b',4.45); rv('#t2c',4.95);
+tl.fromTo('.nd',{scale:0,opacity:0},{scale:1,opacity:1,duration:.5,ease:'back.out(2.2)',stagger:.12},3.85);
+tl.to('#nl line',{strokeDashoffset:0,duration:.5,stagger:.08,ease:'power2.out'},4.1);
+tl.to('#net',{scale:.15,opacity:0,y:-40,duration:.45,ease:'power3.in'},5.7);
+// S3 6.10–7.89
+show('#s3',6.1,7.89);
+rv('#t3a',6.12,.1);
+tl.fromTo('#logo',{scale:.3,rotationY:-160,opacity:0,transformPerspective:1400},{scale:1,rotationY:0,opacity:1,duration:1,ease:E},6.15);
+tl.fromTo('#ring',{scale:.4,opacity:1},{scale:1.25,opacity:0,duration:1.1,ease:'power2.out'},6.2); flash(6.18,.6);
+rv('#t3b',6.85,.12);
+// S4/S5 7.89–14.30
+show('#s4',7.89,14.3);
+tl.to('#code',{opacity:1,duration:.3},7.9); tl.to('#code',{opacity:0,duration:.4},13.9);
+tl.fromTo('#vw',{scale:1.9,opacity:0,letterSpacing:'.4em',filter:'blur(18px)'},{scale:1,opacity:1,letterSpacing:'-.01em',filter:'blur(0px)',duration:.5,ease:'power4.out'},7.9); flash(7.92,.5);
+tl.to('#vibe',{y:-460,scale:.62,duration:.7,ease:'power3.inOut'},8.95);
+tl.fromTo('#ai',{y:40,opacity:0,scale:.8},{y:0,opacity:1,scale:1,duration:.5,ease:'back.out(2)'},9.7);
+tl.fromTo('.cd',{rotationY:-95,opacity:0,y:60,transformOrigin:'50% 50%'},{rotationY:0,opacity:1,y:0,duration:.75,ease:E,stagger:.6},10.75);
+rv('#t5a',12.85,.14); rv('#t5b',13.45,.12);
+// S6 14.58–18.70
+show('#s6',14.55,18.75);
+rv('#t6a',14.6,.15);
+tl.fromTo('#num',{opacity:0,scale:.6},{opacity:1,scale:1,duration:.4,ease:'back.out(2)'},15.85);
+tl.to('#prc',{strokeDashoffset:0,duration:1.4,ease:'power2.inOut'},15.9);
+const cnt={v:0}; tl.to(cnt,{v:1500,duration:1.3,ease:'power2.out',onUpdate:()=>{$('#num').textContent='$'+Math.round(cnt.v).toLocaleString('ru-RU').replace(/\s/g,' ')+(cnt.v>1499?'+':'')}},15.9);
+rv('#t6b',16.95,.1);
+tl.fromTo('#have',{opacity:0,y:50,scale:.8},{opacity:1,y:0,scale:1,duration:.5,ease:'back.out(2.2)'},17.75);
+// S7 18.97–21.05
+show('#s7',18.95,21.05);
+rv('#t7a',19.0,.12);
+tl.fromTo('#upl',{strokeDasharray:1800,strokeDashoffset:1800},{strokeDashoffset:0,duration:1,ease:'power3.inOut'},19.6);
+slam('#x10',19.85); flash(19.88,.85);
+rv('#t7b',20.3);
+// S8 21.20–25.30
+show('#s8',21.15,25.3);
+tl.fromTo('#eb8',{opacity:0,y:20},{opacity:1,y:0,duration:.4},21.2);
+const rws=$$('.rw');[21.2,22.52,24.02].forEach((t,i)=>{tl.fromTo(rws[i],{rotationY:70,x:300,opacity:0,transformOrigin:'0% 50%'},{rotationY:0,x:0,opacity:1,duration:.7,ease:E},t);tl.fromTo(rws[i],{borderColor:'rgba(255,255,255,.9)'},{borderColor:'rgba(220,225,232,.2)',duration:.9},t+.2);});
+// S9 25.37–28.10
+show('#s9',25.3,28.1);
+tl.to('#dim',{opacity:.45,duration:.5},25.3); tl.to('#dim',{opacity:0,duration:.15},27.05);
+rv('#t9a',25.4,.14); rv('#t9b',26.1,.14);
+tl.to('#t9a,#t9b',{opacity:0,y:-60,duration:.15},27.0);
+tl.to('#clk',{opacity:0,scale:.7,duration:.15},27.0);
+slam('#t9c .w',27.08); slam('#t9d .w',27.25); flash(27.1,.95);
+// S10 28.19–30.36
+show('#s10',28.15,30.36);
+rv('#t10a',28.2,.1); rv('#t10b',28.55,.12);
+tl.fromTo('#tg',{y:120,opacity:0,scale:.85},{y:0,opacity:1,scale:1,duration:.6,ease:'back.out(1.8)'},29.2);
+tl.fromTo('#cur',{opacity:0,x:140,y:200},{opacity:1,x:30,y:-270,duration:.45,ease:'power3.out'},29.4);
+tl.to('#tg',{scale:.95,duration:.08},29.85); tl.to('#tg',{scale:1,duration:.25,ease:'back.out(3)'},29.93);
+tl.fromTo('#rip',{scale:.3,opacity:.9},{scale:5,opacity:0,duration:.6,ease:'power2.out'},29.86);
+// S11 30.36–END
+tl.set('#s11',{opacity:1},30.36);
+tl.fromTo('#logo2',{scale:.5,opacity:0,rotationY:-120,transformPerspective:1200},{scale:1,opacity:1,rotationY:0,duration:.8,ease:E},30.38);
+tl.fromTo('#nick .w',{y:80,opacity:0,scale:.6},{y:0,opacity:1,scale:1,duration:.4,ease:'back.out(2.5)',stagger:.05},30.42);
+tl.to('#tagl',{opacity:1,duration:.5},30.9);
+slam('#t11a .w',31.4); slam('#t11b .w',31.6); flash(31.42,.9);
+tl.to('#s11',{opacity:0,scale:1.25,filter:'blur(16px)',duration:.3,ease:'power2.in'},32.62);
+tl.set('#s12',{opacity:1},32.9);
+tl.fromTo('#lg3',{scale:3.2,opacity:0,rotationY:-70,filter:'blur(24px)',transformPerspective:1400},{scale:1,opacity:1,rotationY:0,filter:'blur(0px)',duration:.7,ease:'power4.out'},32.92);
+flash(32.95,1);
+tl.fromTo('#sw1',{scale:.5,opacity:1},{scale:4,opacity:0,duration:1.2,ease:'power2.out'},32.97);
+tl.fromTo('#sw2',{scale:.5,opacity:.9},{scale:2.6,opacity:0,duration:1.5,ease:'power2.out'},33.12);
+tl.fromTo('#shine',{backgroundPosition:'120% 0'},{backgroundPosition:'-20% 0',duration:1,ease:'power2.inOut'},33.55);
+tl.fromTo('#shine',{backgroundPosition:'120% 0'},{backgroundPosition:'-20% 0',duration:1,ease:'power2.inOut',immediateRender:false},35.6);
+tl.to('#lg3',{scale:1.05,duration:3.6,ease:'none'},33.62);
+tl.fromTo('#nick2 .w',{y:90,opacity:0,scale:.5,filter:'blur(10px)'},{y:0,opacity:1,scale:1,filter:'blur(0px)',duration:.45,ease:'back.out(2.4)',stagger:.06},33.85);
+tl.fromTo('#eb12',{opacity:0,letterSpacing:'.9em'},{opacity:1,letterSpacing:'.42em',duration:.8,ease:E},34.2);
+tl.fromTo('#tg2',{y:60,opacity:0,scale:.8},{y:0,opacity:1,scale:1,duration:.55,ease:'back.out(2)'},34.5);
+tl.to('#world',{opacity:0,duration:.5},END-.5);
+tl.set({},{},END);
+}
+
+// --- деterministic частицы, тряска и код
+const cv=$('#dust').getContext('2d');
+let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const P=Array.from({length:150},()=>({x:rnd()*1080,y:rnd()*1920,v:12+rnd()*40,r:.8+rnd()*2.6,p:rnd()*6.28,d:rnd()}));
+const HITS=[1.75,6.15,7.9,19.85,27.08,31.4,32.95];
+const BU=Array.from({length:240},()=>({a:rnd()*6.283,v:300+rnd()*1500,r:1.5+rnd()*4,l:.7+rnd()*1.3}));
+window.render=t=>{
+  tl.seek(t,false);
+  cv.clearRect(0,0,1080,1920);
+  const fast=(t>7.9&&t<14.3)||(t>27.08&&t<28.1)||t>31.4?2.2:1;
+  for(const q of P){const y=((q.y-t*q.v*fast)%1920+1920)%1920,x=q.x+Math.sin(t*.5+q.p)*30,a=(.35+.65*Math.abs(Math.sin(t*1.3+q.p)))*(.25+q.d*.6);
+    const g=cv.createRadialGradient(x,y,0,x,y,q.r*4);g.addColorStop(0,`rgba(240,244,250,${a})`);g.addColorStop(1,'rgba(240,244,250,0)');cv.fillStyle=g;cv.fillRect(x-q.r*4,y-q.r*4,q.r*8,q.r*8);}
+  if(t>32.95){const d=t-32.95;for(const q of BU){if(d>q.l)continue;const k=1-d/q.l,dist=q.v*(1-Math.pow(1-Math.min(1,d/q.l),3))*.9,x=540+Math.cos(q.a)*dist,y=950+Math.sin(q.a)*dist,rr=q.r*(1+k);
+    const g=cv.createRadialGradient(x,y,0,x,y,rr*4);g.addColorStop(0,`rgba(255,255,255,${k})`);g.addColorStop(1,'rgba(255,255,255,0)');cv.fillStyle=g;cv.fillRect(x-rr*4,y-rr*4,rr*8,rr*8);}}
+  let sx=0,sy=0;for(const h of HITS){const d=t-h;if(d>=0&&d<.45){const k=Math.pow(1-d/.45,2)*22;sx+=Math.sin(d*90)*k;sy+=Math.cos(d*77)*k;}}
+  const z=1+.03*Math.sin(t*.35)+ (t%6)/6*.012;
+  $('#world').style.transform=`translate(${sx}px,${sy}px) scale(${z})`;
+  let fo=0;for(const [h,a] of FL){const d=t-h;if(d>=0&&d<.6)fo=Math.max(fo,a*Math.pow(1-d/.6,2));} $('#flash').style.opacity=fo;
+  $('#code').style.transform=`translateY(${-(t*60)%700}px)`;
+  $('#beam').style.transform=`translateX(${(t*55)%2100}px) rotate(22deg)`;
+  $('#grid').style.backgroundPosition=`0 ${t*90}px`;
+  const ang=t*40; $('#hm').setAttribute('transform',`rotate(${ang*6} 200 200)`); $('#hh').setAttribute('transform',`rotate(${ang/2} 200 200)`);
+};
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{
+  $$('.ln').forEach(l=>{const h=l.closest('.h');let fs=parseFloat(getComputedStyle(h).fontSize);l.style.fontSize=fs+'px';l.style.display='inline-block';while(l.getBoundingClientRect().width>980&&fs>30){fs-=2;l.style.fontSize=fs+'px';}l.style.display='block';});
+  build();window.ready=true;render(0)});
+</script></body></html>
