@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Рассылка: установка ГБО, Алматы</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262b36;--tx:#e9ecf2;--mu:#8a93a6;--ac:#25d366;--ye:#ffd23f;--or:#ff6a1a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:22px 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.box b{color:var(--ye)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.95);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog{font-weight:700}.prog span{color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.c.done{opacity:.45}
+.nm{font-weight:700;font-size:16px}.tag{font-size:12px;color:var(--mu);margin-top:2px}
+.fl{display:inline-block;font-size:12px;background:#3a2f0b;color:var(--ye);border-radius:6px;padding:1px 6px;margin-top:4px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+a.b,button.b{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:13px;cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:center}
+.wa{background:var(--ac);color:#06210f}.o{background:var(--or);color:#1a0d04}.g{background:#232835;color:var(--tx)}
+input{width:100%;background:#11161a;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;margin:6px 0}
+label.ck{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);margin-top:8px}label.ck input{width:20px;height:20px;margin:0}
+pre{white-space:pre-wrap;background:#11161a;border-radius:10px;padding:10px;font:14px/1.45 -apple-system,system-ui,sans-serif;margin:6px 0}
+.chk{display:flex;gap:6px;margin-top:6px}.chk a{flex:1;text-align:center;font-size:12px;padding:7px 6px;border-radius:8px;background:#1d2230;color:var(--mu);text-decoration:none}
+.err{color:#ff7a6a;font-size:13px;min-height:18px}
+</style></head><body><div class="w">
+<h1>Рассылка: установка ГБО, Алматы</h1>
+<div class="mu">Данные из Google Карт, 17.12.2026: четыре круга поиска по районам, улицам и формулировкам (просмотрено ~115 мест). В список попали только ГБО-точки Алматы, у которых в карточке нет своего сайта (соцсети и каталоги сайтом не считаются). Убраны те, у кого сайт есть: Delta Autogas, ЭКО-ЭКСПЕРТ, lpgaz, Gas Point, Avtogaz Kazakhstan, Atiker Asia, gasenergy, mastergas, Green Auto Service, GFI.</div>
+<div class="box"><b>Честно:</b> ниша маленькая: 13 точек без сайта, из них 10 с мобильным номером. Instagram-шапку и поле «сайт» в 2ГИС я не видел (из моей среды они не открываются), поэтому у кого-то сайт может быть только там. Нажми «Проверить в 2ГИС» за 10 секунд до отправки. Писали ли им уже другие, проверить нельзя. Один раз написал и всё, без дожимов.</div>
+<div class="box"><b>Боль клиента:</b> человек гуглит «ГБО Алматы цена», сравнивает 3-4 места и звонит туда, где сразу видны цены и как проходит установка. Без сайта вас в этом сравнении нет. <b>Фишка демо:</b> тёмный 3D-сайт: светящаяся машина с баллоном, магистралью и форсунками, калькулятор экономии на газе (клиент двигает ползунки, расчёт улетает им в WhatsApp) и запись одной кнопкой. Название, адрес и отзывы подставляются из ссылки.</div>
+<div class="box"><b>Антибан:</b> пачками по 8 сообщений, между пачками 20-30 минут, не больше 25 новых чатов в день с одного номера. Ссылку на демо в первое сообщение не вставляй: только если ответят «покажите».</div>
+<div class="bar"><div class="prog">Отправлено: <span id="pc">0</span> / <span id="pt"></span></div><button class="b g" style="flex:0 0 auto;padding:8px 12px" id="rs">Сбросить</button></div>
+<div id="list"></div>
+<h2>Нужен номер из 2ГИС</h2>
+<div id="nowa"></div>
+<h2>Добавить своё из 2ГИС</h2>
+<div class="box"><input id="nm" placeholder="Название установщика ГБО" maxlength="40" autocomplete="off"><input id="ph" placeholder="WhatsApp: 8 777 123 45 67" inputmode="tel" maxlength="20" autocomplete="off"><div class="err" id="er"></div><button class="b wa" style="width:100%" id="add">Добавить в список</button></div>
+<h2>Тексты</h2>
+<div class="box"><b>Вариант 1</b><pre id="t1"></pre></div>
+<div class="box"><b>Вариант 2</b><pre id="t2"></pre></div>
+<div class="box"><b>Вариант 3 (с отзывами, если они есть)</b><pre id="t3"></pre></div>
+<div class="box"><b>KZ</b><pre id="tk"></pre></div>
+</div>
+<script>
+const BASE=[[1, "Autogas centre", "Autogas centre", "77073002222", "Гёте, 278", "Больше всех отзывов среди тех, у кого нет сайта", "4.4", "69"], [2, "RosKazAutoGaz", "RosKazAutoGaz", "77719939990", "Райымбека, 540", "", "4.9", "24"], [3, "ГБО GazAvto Service", "GazAvto Service", "77074713768", "Агайынды Кожыковтар, 1Б", "", "4.8", "18"], [4, "Destro Auto Gas", "Destro Auto Gas", "77076664036", "Райымбека, 486А", "рядом с Delta Autogas (у них сайт есть)", "4.5", "8"], [5, "Sfera Gaza", "Sfera Gaza", "77052121747", "Шарипова, 110", "", "5", "6"], [6, "DAULETGAS", "DAULETGAS", "77075343466", "Ташкент жолы, 14/1", "", "5", "2"], [7, "ТЦ Бақорда, Автогаз 330", "", "77027011166", "Рыскулова, 103/21Б, ТЦ Бақорда", "Бокс в торговом центре, без названия бренда", "5", "1"], [8, "AUTOGAS ALMATY", "Autogas Almaty", "77754435353", "Райымбека, 227", "", "5", "1"], [9, "Установка ГБО в Алматы", "", "77072001035", "Рыскулова, 51а", "Без названия, карточка без отзывов", "", ""], [10, "Favorite Gas Motors", "Favorite Gas Motors", "77474588406", "Северное кольцо, 59Б", "Карточка без отзывов, проверь, работает ли", "", ""]];
+const NOWA=[["Asia Avto Gaz", "Коперника, 2В", "118 отзывов, ★4.4. В Google номера нет: открой карточку в 2ГИС, там может быть WhatsApp"], ["Avtogaz", "Ангарская, 87", "11 отзывов, ★4.4. Номера в Google нет: смотри 2ГИС"], ["Almaty Gaz", "Байзакова, 125", "Городской +7 727 244 55 33 (в WhatsApp не придёт). ★2.3 из 188 отзывов: ищи мобильный в 2ГИС, иначе пропусти"]];
+const K='rassylka-gbo-v1', GH='https://toktagalidanial58-sys.github.io/sites/gbo/';
+const B=d=>d[2]?'*'+d[2]+'*':'вашей компании';
+const rich=d=>+d[7]>=10&&+d[6]>=4.5;
+const T1=[
+ d=>'Здравствуйте! 🚗\n\nКто хочет поставить газ на авто, обычно сначала гуглит «ГБО Алматы цена», сравнивает несколько мест и звонит туда, где сразу видно цены и как проходит установка. Если у '+B(d)+' нет *сайта*, часть этих людей до вас просто не доходит.\n\nЯ делаю *сайты* для установщиков ГБО: комплекты и цены, калькулятор экономии на газе и запись сразу в WhatsApp.\n\nМожно показать, как это выглядело бы у вас?',
+ d=>'Добрый день! 🚗\n\nНаверное, вам часто задают одни и те же вопросы: сколько стоит газ на мою машину и сколько я буду экономить. На *сайте* человек сам считает экономию в калькуляторе, смотрит комплекты и пишет вам уже в WhatsApp, понимая, чего хочет.\n\nЯ подготовил черновик *сайта* для '+(d[2]?'*'+d[2]+'*':'вашей точки')+'. Показать?',
+ d=>'Здравствуйте! 🚗\n\n'+(rich(d)?'У '+B(d)+' хорошие отзывы на картах ('+d[6]+', '+d[7]+' отзывов), но *сайта* нет, поэтому те, кто ищет установку ГБО в Google, вас могут не увидеть.':'Люди ищут установку ГБО в Google и выбирают из тех, у кого есть *сайт* с ценами. Без него '+B(d)+' в этом выборе не участвует.')+'\n\nЯ делаю *сайты* для установщиков газа с калькулятором экономии и заявкой в WhatsApp. Можно показать пример?'];
+const KZ=d=>'Сәлеметсіз бе! 🚗\n\nМашинаға газ қойғысы келетін адам алдымен Google-да «ГБО Алматы баға» деп іздейді, бірнеше жерді салыстырып, бағасы мен орнату тәртібі бірден көрінетін жерге қоңырау шалады. '+(d[2]?'*'+d[2]+'*':'Сізде')+' *сайт* болмаса, осындай адамдардың бір бөлігі сізге жетпей қалады.\n\nМен ГБО орнатушыларына *сайт* жасаймын: жиынтықтар мен бағалар, газбен үнемдеуді есептейтін калькулятор және өтінім бірден WhatsApp-қа келеді.\n\nСізде қалай көрінетінін көрсетейін бе?';
+const demo=d=>GH+'?n='+encodeURIComponent(d[2]||'Автогаз')+'&wa='+d[3]+(d[6]?'&r='+d[6]+'&c='+d[7]:'')+(d[4]?'&a='+encodeURIComponent(d[4]):'');
+const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}};
+const set=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{let d=String(v).replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;return d.length===11&&d[0]==='7'?d:''};
+const clean=v=>String(v).replace(/[<>"'`*_~]/g,'').trim().slice(0,40);
+const all=()=>BASE.concat((get().extra||[]).map((x,i)=>[BASE.length+i+1,x[0],x[0],x[1],'добавлено вручную','','','']));
+const ex=[0,'','Название','77000000000','','','4.8','18'];
+['t1','t2','t3'].forEach((id,i)=>document.getElementById(id).textContent=T1[i](ex));
+document.getElementById('tk').textContent=KZ(ex);
+const gis=d=>'https://2gis.kz/almaty/search/'+encodeURIComponent((d[1]||'установка ГБО')+' '+(d[4]||'Алматы'));
+document.getElementById('nowa').innerHTML=NOWA.map(x=>'<div class="c"><div class="nm">'+esc(x[0])+'</div><div class="tag">'+esc(x[1])+'</div><div class="fl">'+esc(x[2])+'</div><div class="chk"><a href="https://2gis.kz/almaty/search/'+encodeURIComponent(x[0]+' '+x[1])+'" target="_blank" rel="noopener">Найти в 2ГИС</a></div></div>').join('');
+function render(){const s=get(),sent=s.sent||{},D=all();let c=0;
+ document.getElementById('list').innerHTML=D.map((d,i)=>{const on=!!sent[d[3]];if(on)c++;
+  return '<div class="c'+(on?' done':'')+'"><div class="nm">'+d[0]+'. '+esc(d[1])+'</div><div class="tag">+'+d[3]+' · '+esc(d[4])+(d[6]?' · ★'+esc(d[6])+' ('+esc(d[7])+')':'')+' · текст '+(i%3+1)+'</div>'+(d[5]?'<div class="fl">'+esc(d[5])+'</div>':'')
+  +'<div class="chk"><a href="'+gis(d)+'" target="_blank" rel="noopener">Проверить в 2ГИС</a></div>'
+  +'<div class="btns"><a class="b wa" data-s="'+d[3]+'" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(T1[i%3](d))+'" target="_blank" rel="noopener">WhatsApp</a><a class="b g" data-s="'+d[3]+'" href="https://wa.me/'+d[3]+'?text='+encodeURIComponent(KZ(d))+'" target="_blank" rel="noopener">KZ</a><a class="b o" href="'+demo(d)+'" target="_blank" rel="noopener">Демо</a></div>'
+  +'<label class="ck"><input type="checkbox" data-k="'+d[3]+'"'+(on?' checked':'')+'> Отправил</label></div>'}).join('');
+ document.getElementById('pc').textContent=c;document.getElementById('pt').textContent=D.length;}
+document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(a){const s=get();s.sent=s.sent||{};s.sent[a.dataset.s]=1;set(s);setTimeout(render,300);}});
+document.getElementById('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const s=get();s.sent=s.sent||{};if(e.target.checked)s.sent[k]=1;else delete s.sent[k];set(s);render();});
+document.getElementById('rs').onclick=()=>{if(confirm('Сбросить все галочки?')){const s=get();s.sent={};set(s);render();}};
+document.getElementById('add').onclick=()=>{const n=clean(document.getElementById('nm').value),w=num(document.getElementById('ph').value),er=document.getElementById('er');
+ if(!n){er.textContent='Впиши название';return} if(!w){er.textContent='Номер не похож на казахстанский';return}
+ if(all().some(d=>d[3]===w)){er.textContent='Этот номер уже в списке';return}
+ const s=get();s.extra=s.extra||[];s.extra.push([n,w]);set(s);er.textContent='';document.getElementById('nm').value='';document.getElementById('ph').value='';render();};
+render();
+</script></body></html>

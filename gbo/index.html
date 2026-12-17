@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Установка ГБО в Алматы</title>
+<meta name="description" content="Установка газа на авто в Алматы: подбор комплекта, монтаж и настройка под двигатель. Калькулятор экономии и запись в WhatsApp.">
+<meta name="theme-color" content="#05080B">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/unbounded-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Unb";font-weight:400;font-display:swap;src:url(fonts/unbounded-cyrillic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Unb";font-weight:400;font-display:swap;src:url(fonts/unbounded-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+20B8}
+@font-face{font-family:"Unb";font-weight:700;font-display:swap;src:url(fonts/unbounded-cyrillic-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Unb";font-weight:700;font-display:swap;src:url(fonts/unbounded-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+20B8}
+@font-face{font-family:"Man";font-weight:400;font-display:swap;src:url(fonts/manrope-cyrillic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Man";font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+20B8}
+@font-face{font-family:"Man";font-weight:500;font-display:swap;src:url(fonts/manrope-cyrillic-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Man";font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+20B8}
+@font-face{font-family:"Man";font-weight:600;font-display:swap;src:url(fonts/manrope-cyrillic-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Man";font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+20B8}
+@font-face{font-family:"JBM";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JBM";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+20B8}
+@font-face{font-family:"JBM";font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-500-normal.woff2) format("woff2")}
+@font-face{font-family:"JBM";font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+20B8}
+
+:root{
+  --bg:#05080B;--bg2:#091017;--panel:rgba(9,15,21,.72);--line:rgba(110,214,255,.16);--line2:rgba(255,255,255,.07);
+  --cy:#4FD8FF;--ice:#D6F6FF;--lime:#C6FF5A;--amber:#FFB44D;--tx:#EAF4F8;--mu:#8CA2AE;
+  --disp:"Unb","Arial Black",system-ui,sans-serif;--sans:"Man",system-ui,sans-serif;--mono:"JBM",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.1,1);--r:22px
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+::selection{background:var(--cy);color:#02141a}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .9s var(--ease)}
+body[data-dim="1"] #gl{opacity:.18}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 78% 40%,transparent 30%,rgba(5,8,11,.55) 100%),linear-gradient(180deg,rgba(5,8,11,.0) 60%,rgba(5,8,11,.65))}
+.noise{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+main,header,footer{position:relative;z-index:2}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.mono{font:500 11px/1.2 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--cy)}
+.h2{font:700 clamp(26px,4.2vw,52px)/1.08 var(--disp);letter-spacing:-.02em}
+.h2 em{font-style:normal;color:var(--cy)}
+.lead{color:var(--mu);font-size:clamp(15px,1.5vw,18px);max-width:540px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .35s var(--ease),box-shadow .35s,background .3s,border-color .3s;white-space:nowrap}
+.btn-cy{background:linear-gradient(120deg,#8BE8FF,var(--cy) 55%,#2BB3E6);color:#02141a;box-shadow:0 12px 44px -12px rgba(79,216,255,.7),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-cy:hover{transform:translateY(-2px);box-shadow:0 20px 56px -14px rgba(79,216,255,.9)}
+.btn-gh{border:1px solid var(--line);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+.btn-gh:hover{border-color:var(--cy);background:rgba(79,216,255,.07)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* header */
+.top{position:fixed;top:0;left:0;right:0;z-index:40;padding:14px 0;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.top.s{background:rgba(5,8,11,.72);backdrop-filter:blur(16px);border-color:var(--line2)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;font:700 15px/1 var(--disp);letter-spacing:-.01em;min-width:0}
+.logo i{flex:none;width:34px;height:34px;border-radius:11px;background:conic-gradient(from 210deg,var(--cy),#2B7DFF,var(--cy));display:grid;place-items:center;box-shadow:0 0 28px rgba(79,216,255,.45)}
+.logo i::after{content:"";width:12px;height:16px;background:#031018;clip-path:polygon(50% 0,100% 62%,78% 100%,22% 100%,0 62%)}
+.logo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:36vw}
+.nav{display:flex;gap:28px;font-size:14px;color:var(--mu)}
+.nav a{transition:color .3s}.nav a:hover{color:var(--ice)}
+.draft{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(255,180,77,.35);padding:6px 9px;border-radius:99px;white-space:nowrap}
+.top .btn{height:44px;padding:0 20px;font-size:14px}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 70px}
+.hero .box{max-width:560px}
+.hero h1{font:700 clamp(30px,4.6vw,64px)/1.04 var(--disp);letter-spacing:-.035em;margin:18px 0 22px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#fff,var(--cy) 55%,#2B7DFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{font:500 12px/1 var(--mono);color:var(--ice);border:1px solid var(--line);background:rgba(8,16,22,.55);backdrop-filter:blur(8px);border-radius:99px;padding:9px 13px}
+.chip b{color:var(--lime);font-weight:500}
+.scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:500 10px/1 var(--mono);letter-spacing:.3em;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll::after{content:"";width:1px;height:34px;background:linear-gradient(var(--cy),transparent);animation:ln 2s infinite}
+@keyframes ln{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* stage sections */
+.stage{min-height:110vh;display:flex;align-items:center;padding:80px 0}
+.stage.right .card{margin-left:auto}
+.card{max-width:480px;background:var(--panel);backdrop-filter:blur(18px) saturate(1.2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,34px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.card .h2{margin:14px 0 14px;font-size:clamp(24px,3.2vw,40px)}
+.steps{list-style:none;display:grid;gap:14px;margin-top:20px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.steps b{font:500 12px/44px var(--mono);color:var(--cy);border:1px solid var(--line);border-radius:12px;text-align:center;height:44px;background:rgba(79,216,255,.05)}
+.steps strong{display:block;font-weight:600;margin-bottom:2px}
+.steps span{color:var(--mu);font-size:14px;line-height:1.5}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.fact{border:1px solid var(--line2);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02)}
+.fact b{display:block;font:700 18px/1.1 var(--disp);color:var(--ice)}
+.fact span{font-size:12px;color:var(--mu)}
+
+/* hotspot tags */
+.tags{position:fixed;inset:0;z-index:3;pointer-events:none}
+.tag{position:absolute;left:0;top:0;opacity:0;transition:opacity .5s;will-change:transform;display:flex;align-items:center;gap:8px;font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--ice);white-space:nowrap}
+.tag.on{opacity:1}
+.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 4px rgba(79,216,255,.2),0 0 18px var(--cy)}
+.tag span{background:rgba(5,10,14,.78);border:1px solid var(--line);border-radius:8px;padding:6px 9px;backdrop-filter:blur(6px)}
+
+/* blocks */
+.block{padding:clamp(70px,10vw,130px) 0}
+.panel{background:var(--panel);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,48px)}
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,4vw,56px);align-items:stretch;margin-top:30px}
+.fld{margin-bottom:20px}
+.fld label{display:flex;justify-content:space-between;font-size:13px;color:var(--mu);margin-bottom:8px}
+.fld label b{font:500 14px/1 var(--mono);color:var(--ice)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--cy) var(--p,40%),rgba(255,255,255,.12) var(--p,40%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--cy);box-shadow:0 0 0 6px rgba(79,216,255,.18);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:5px solid var(--cy);cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.inp{width:100%;height:50px;background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:14px;padding:0 14px;font-size:16px;outline:none;transition:border-color .3s}
+.inp:focus{border-color:var(--cy)}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--cy) 50%),linear-gradient(135deg,var(--cy) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+select.inp option{background:#0b141b}
+.res{border-radius:22px;padding:clamp(22px,3vw,32px);background:linear-gradient(160deg,rgba(79,216,255,.14),rgba(43,125,255,.05) 55%,rgba(198,255,90,.05));border:1px solid rgba(79,216,255,.28);display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+.res .big{font:700 clamp(34px,5vw,60px)/1 var(--disp);letter-spacing:-.03em;color:var(--lime);text-shadow:0 0 40px rgba(198,255,90,.25)}
+.res .big small{font-size:.4em;color:var(--ice);letter-spacing:0;margin-left:6px}
+.rows{display:grid;gap:10px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mu);border-bottom:1px dashed var(--line2);padding-bottom:10px}
+.row b{color:var(--ice);font-weight:600;font-family:var(--mono);font-size:14px}
+.note{font-size:12px;color:var(--mu);line-height:1.5}
+
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.plan{position:relative;border:1px solid var(--line2);border-radius:24px;padding:28px 24px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));transition:transform .5s var(--ease),border-color .4s}
+.plan:hover{transform:translateY(-6px);border-color:var(--line)}
+.plan.hit{border-color:rgba(79,216,255,.5);background:linear-gradient(180deg,rgba(79,216,255,.12),rgba(79,216,255,.02))}
+.plan .tg{position:absolute;top:-11px;left:24px;background:var(--cy);color:#02141a;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:99px}
+.plan h3{font:700 19px/1.2 var(--disp);margin-bottom:6px}
+.plan .sub{font-size:13px;color:var(--mu);min-height:40px}
+.plan .pr{font:700 30px/1 var(--disp);margin:20px 0;letter-spacing:-.02em}
+.plan .pr small{font:500 12px var(--mono);color:var(--mu);margin-right:6px}
+.plan ul{list-style:none;display:grid;gap:9px;font-size:14px;color:#c7d7de}
+.plan li{display:flex;gap:10px}.plan li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+
+.faq{margin-top:30px;display:grid;gap:10px;max-width:860px}
+details{border:1px solid var(--line2);border-radius:18px;padding:0 22px;background:rgba(255,255,255,.02);transition:border-color .3s}
+details[open]{border-color:var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 24px/1 var(--mono);color:var(--cy);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--mu);max-width:700px}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,56px);margin-top:30px}
+.contact form{display:grid;gap:12px}
+.cons{font-size:12px;color:var(--mu);line-height:1.5;margin-top:2px}
+.info{display:grid;gap:14px;align-content:start}
+.info .it{border-bottom:1px solid var(--line2);padding-bottom:14px}
+.info .it small{display:block;font:500 10px/1 var(--mono);letter-spacing:.18em;color:var(--cy);text-transform:uppercase;margin-bottom:6px}
+.info .it span{font-size:17px}
+footer{padding:36px 0 110px;color:var(--mu);font-size:13px;border-top:1px solid var(--line2);background:linear-gradient(180deg,rgba(5,8,11,.0),rgba(5,8,11,.9))}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.fab{display:none}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .nav{display:none}.draft{display:none}
+  .calc,.contact{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+  .hero{align-items:flex-end;padding:100px 0 90px}
+  .stage{align-items:flex-end;min-height:100vh;padding:60px 0 40px}
+  .stage.right .card{margin-left:0}
+  .veil{background:linear-gradient(180deg,rgba(5,8,11,.0) 25%,rgba(5,8,11,.82) 78%)}
+  .fab{position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:45;display:flex}
+  .fab .btn{width:100%;height:56px;box-shadow:0 14px 50px -8px rgba(79,216,255,.7)}
+  .scroll{display:none}
+  .card{padding:20px}.steps{gap:10px;margin-top:14px}.steps span{font-size:13px}.steps li{grid-template-columns:38px 1fr;gap:12px}.steps b{height:38px;line-height:38px}
+  .hero h1{font-size:clamp(28px,8vw,40px)}
+  .chips .chip:nth-child(n+3){display:none}
+  .top .btn{display:none}
+  .logo span{max-width:60vw}
+}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.scroll::after{animation:none}}
+</style>
+</head>
+<body data-stage="hero">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="veil"></div>
+<div class="noise"></div>
+<div class="tags" id="tags" aria-hidden="true">
+  <div class="tag" data-a="tank"><span>01 · БАЛЛОН</span></div>
+  <div class="tag" data-a="valve"><span>02 · МУЛЬТИКЛАПАН</span></div>
+  <div class="tag" data-a="line"><span>03 · ГАЗОВАЯ МАГИСТРАЛЬ</span></div>
+  <div class="tag" data-a="reducer"><span>04 · РЕДУКТОР</span></div>
+  <div class="tag" data-a="inj"><span>05 · ГАЗОВЫЕ ФОРСУНКИ</span></div>
+  <div class="tag" data-a="ecu"><span>06 · БЛОК УПРАВЛЕНИЯ</span></div>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#hero" class="logo"><i></i><span data-name>Autogas Almaty</span></a>
+    <nav class="nav"><a href="#how">Как работает</a><a href="#calc">Калькулятор</a><a href="#price">Комплекты</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav>
+    <span class="draft">Черновик сайта</span>
+    <a class="btn btn-cy" data-wa="Здравствуйте! Хочу узнать про установку ГБО." target="_blank" rel="noopener">Записаться</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero" data-stage="hero">
+  <div class="wrap">
+    <div class="box">
+      <span class="mono">Установка ГБО · Алматы</span>
+      <h1>Ездите на газе. Платите <em>меньше</em> за каждый километр</h1>
+      <p class="lead">Подбор комплекта, монтаж и настройка под ваш двигатель. Бензин остаётся запасным топливом, запись в WhatsApp за минуту.</p>
+      <div class="cta">
+        <a class="btn btn-cy" href="#calc">Рассчитать экономию</a>
+        <a class="btn btn-gh" data-wa="Здравствуйте! Хочу записаться на установку ГБО." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.5-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.2.300-.9.900-.9 2.200s.9 2.500 1 2.700c.1.200 1.800 2.800 4.400 3.900 1.600.7 2.300.8 3.100.6.500-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200c-.1-.1-.3-.2-.5-.3Z"/></svg>Написать в WhatsApp</a>
+      </div>
+      <div class="chips" id="chips">
+        <span class="chip"><b>◆</b> Установка в течение дня</span>
+        <span class="chip"><b>◆</b> Настройка на компьютере</span>
+        <span class="chip"><b>◆</b> Баллон с ограничителем 80 %</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll">SCROLL</div>
+</section>
+
+<section class="stage" id="how" data-stage="how">
+  <div class="wrap">
+    <div class="card rv">
+      <span class="mono">Как это работает</span>
+      <h2 class="h2">Четыре шага от записи до <em>первой заправки</em></h2>
+      <ol class="steps">
+        <li><b>01</b><div><strong>Диагностика авто</strong><span>Смотрим двигатель и систему питания: подходит ли машина под газ и какой комплект нужен.</span></div></li>
+        <li><b>02</b><div><strong>Подбор комплекта</strong><span>Карбюратор, инжектор или прямой впрыск: берём то, что подходит именно вашему мотору.</span></div></li>
+        <li><b>03</b><div><strong>Монтаж</strong><span>Баллон, магистраль, редуктор и форсунки. Обычно всё делается в течение одного дня.</span></div></li>
+        <li><b>04</b><div><strong>Настройка и проверка</strong><span>Калибруем электронику на компьютере и проверяем герметичность. Вы выезжаете на газе.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="stage right" id="tank" data-stage="tank">
+  <div class="wrap">
+    <div class="card rv">
+      <span class="mono">Баллон</span>
+      <h2 class="h2">Багажник остаётся <em>вашим</em></h2>
+      <p class="lead" style="margin-top:6px">Тороидальный баллон встаёт на место запасного колеса. Мультиклапан и ограничитель наполнения не дают заправить больше 80 %, чтобы у газа оставался запас на расширение.</p>
+      <div class="facts">
+        <div class="fact"><b>80 %</b><span>максимальное наполнение</span></div>
+        <div class="fact"><b>1 день</b><span>обычно на установку</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="engine" data-stage="engine">
+  <div class="wrap">
+    <div class="card rv">
+      <span class="mono">Двигатель</span>
+      <h2 class="h2">Газ в форсунки. <em>Без рывков</em></h2>
+      <p class="lead" style="margin-top:6px">Редуктор подготавливает газ, газовые форсунки подают его во впускной коллектор, а блок управления подстраивается под ваш мотор. Старт идёт на бензине, дальше система переключается сама. Вернуться на бензин можно кнопкой.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="calc" data-stage="dim">
+  <div class="wrap">
+    <span class="mono">Калькулятор</span>
+    <h2 class="h2" style="margin-top:14px">Сколько вы <em>сэкономите</em></h2>
+    <div class="panel rv" style="margin-top:28px">
+      <div class="calc">
+        <div>
+          <div class="fld"><label>Пробег в месяц <b id="vKm">2 500 км</b></label><input type="range" id="km" min="300" max="8000" step="100" value="2500"></div>
+          <div class="fld"><label>Расход на бензине <b id="vCons">10 л/100 км</b></label><input type="range" id="cons" min="5" max="20" step="0.5" value="10"></div>
+          <div class="two">
+            <div class="fld"><label>Бензин, ₸/л</label><input class="inp" id="pP" type="number" inputmode="decimal" value="240" min="1"></div>
+            <div class="fld"><label>Газ, ₸/л</label><input class="inp" id="pG" type="number" inputmode="decimal" value="110" min="1"></div>
+          </div>
+          <div class="fld"><label>Стоимость установки, ₸</label><input class="inp" id="cost" type="number" inputmode="numeric" value="220000" min="0"></div>
+          <p class="note">Цены в полях примерные: подставьте актуальные. Газ расходуется примерно на 15–25 % больше по объёму, в расчёте взято 20 %.</p>
+        </div>
+        <div class="res">
+          <div>
+            <span class="mono" style="color:var(--ice)">Экономия в месяц</span>
+            <div class="big" style="margin-top:12px"><span id="oSave">0</span><small>₸</small></div>
+          </div>
+          <div class="rows">
+            <div class="row"><span>Бензин в месяц</span><b id="oP">0 ₸</b></div>
+            <div class="row"><span>Газ в месяц</span><b id="oG">0 ₸</b></div>
+            <div class="row"><span>Экономия за год</span><b id="oY">0 ₸</b></div>
+            <div class="row"><span>Установка окупится</span><b id="oPay">—</b></div>
+          </div>
+          <a class="btn btn-cy" id="calcWa" target="_blank" rel="noopener">Отправить расчёт в WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="price" data-stage="dim">
+  <div class="wrap">
+    <span class="mono">Комплекты</span>
+    <h2 class="h2" style="margin-top:14px">Подберём под <em>ваш двигатель</em></h2>
+    <div class="plans">
+      <article class="plan rv"><h3>Карбюратор<br>и моновпрыск</h3><p class="sub">Для старых авто и простых систем питания.</p><div class="pr"><small>от</small>150 000 ₸</div><ul><li>Баллон и мультиклапан</li><li>Редуктор</li><li>Настройка и проверка</li></ul></article>
+      <article class="plan hit rv"><span class="tg">чаще всего</span><h3>Инжектор<br>4 поколение</h3><p class="sub">Большинство бензиновых авто с распределённым впрыском.</p><div class="pr"><small>от</small>220 000 ₸</div><ul><li>Газовые форсунки и блок управления</li><li>Тороидальный баллон на выбор</li><li>Настройка на компьютере</li><li>Гарантия на работы</li></ul></article>
+      <article class="plan rv"><h3>Прямой впрыск<br>5 поколение</h3><p class="sub">Для моторов с прямым впрыском топлива.</p><div class="pr"><small>от</small>380 000 ₸</div><ul><li>Комплект под прямой впрыск</li><li>Индивидуальная настройка</li><li>Проверка после обкатки</li></ul></article>
+    </div>
+    <p class="note" style="margin-top:16px">Цены в черновике условные. В готовом сайте здесь будут ваши реальные комплекты и стоимость.</p>
+  </div>
+</section>
+
+<section class="block" id="faq" data-stage="dim">
+  <div class="wrap">
+    <span class="mono">Вопросы</span>
+    <h2 class="h2" style="margin-top:14px">Что обычно <em>спрашивают</em></h2>
+    <div class="faq">
+      <details><summary>Это безопасно?</summary><p>При правильной установке да. Баллон ставится с мультиклапаном и ограничителем наполнения 80 %, а герметичность системы проверяется после монтажа. Такую проверку нужно повторять по графику обслуживания.</p></details>
+      <details><summary>Можно ли ездить на бензине?</summary><p>Да. Бензин остаётся в баке, старт обычно идёт на нём, а переключатель на панели позволяет вернуться на бензин в любой момент.</p></details>
+      <details><summary>Сколько занимает установка?</summary><p>Обычно в течение дня. Точное время зависит от автомобиля и выбранного комплекта, мы скажем его при записи.</p></details>
+      <details><summary>Подойдёт ли газ моей машине?</summary><p>Подходит большинство бензиновых авто. Пришлите в WhatsApp марку, год и объём двигателя, и мы подскажем, какой комплект нужен.</p></details>
+      <details><summary>Какие документы и проверки нужны?</summary><p>Расскажем при записи, что нужно именно для вашего автомобиля, и поможем пройти все этапы.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact" data-stage="dim">
+  <div class="wrap">
+    <span class="mono">Запись</span>
+    <h2 class="h2" style="margin-top:14px">Напишите, <em>мы ответим</em></h2>
+    <div class="contact">
+      <form id="form" class="panel rv" autocomplete="off">
+        <input class="inp" id="fName" placeholder="Ваше имя" maxlength="40">
+        <input class="inp" id="fCar" placeholder="Марка, модель и год авто" maxlength="60">
+        <select class="inp" id="fType"><option value="">Тип двигателя</option><option>Бензин, карбюратор</option><option>Бензин, инжектор</option><option>Прямой впрыск</option><option>Не знаю</option></select>
+        <button class="btn btn-cy" type="submit">Отправить в WhatsApp</button>
+        <p class="cons">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Заявка откроется в вашем WhatsApp, мы ничего не сохраняем на сайте.</p>
+      </form>
+      <div class="info rv">
+        <div class="it"><small>Компания</small><span data-name>Autogas Almaty</span></div>
+        <div class="it" id="itAddr" hidden><small>Адрес</small><span id="addr"></span></div>
+        <div class="it"><small>WhatsApp</small><span id="waTxt"></span></div>
+        <div class="it" id="itRate" hidden><small>Отзывы</small><span id="rate"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span data-name>Autogas Almaty</span>, Алматы</span><span>Черновик сайта</span></div></footer>
+<div class="fab"><a class="btn btn-cy" data-wa="Здравствуйте! Хочу записаться на установку ГБО." target="_blank" rel="noopener">Записаться в WhatsApp</a></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
