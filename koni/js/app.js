@@ -438,7 +438,8 @@ function initHero() {
   const envMap = pm.fromScene(envS, .02).texture;
   hScene.environment = envMap;
   const hRoot = new THREE.Group(); hScene.add(hRoot);
-  let mixer = null, hMesh = null, wire = null, hLen = 8, hReady = 0;
+  let mixer = null, hMesh = null, wire = null, hLen = 8, hReady = 0, refl = null, mGeo = null;
+  const uT = { value: 0 };
   // тень и свечение земли
   const gTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const g = x.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, 'rgba(0,0,0,.75)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: gTex, transparent: true, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; hRoot.add(shadow);
@@ -463,6 +464,43 @@ function initHero() {
   for (let i = 0; i < SN; i++) sSeed.push([Math.random(), Math.random(), Math.random()]);
   sG.setAttribute('position', new THREE.BufferAttribute(sP, 3));
   const speed = new THREE.LineSegments(sG, new THREE.LineBasicMaterial({ color: 0xffd39a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); speed.frustumCulled = false; hRoot.add(speed);
+  // лучи солнца за конём
+  const rayTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); x.translate(256, 256);
+    for (let i = 0; i < 46; i++) { const a = i / 46 * Math.PI * 2 + Math.random() * .08, w = .012 + Math.random() * .03, L = 160 + Math.random() * 96;
+      const g = x.createLinearGradient(0, 0, Math.cos(a) * L, Math.sin(a) * L); g.addColorStop(0, 'rgba(255,214,150,.55)'); g.addColorStop(1, 'rgba(255,170,90,0)');
+      x.fillStyle = g; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, L, a - w, a + w); x.closePath(); x.fill(); }
+    const g2 = x.createRadialGradient(0, 0, 0, 0, 0, 256); g2.addColorStop(0, 'rgba(255,230,180,.9)'); g2.addColorStop(.15, 'rgba(255,190,110,.35)'); g2.addColorStop(1, 'rgba(255,150,60,0)'); x.fillStyle = g2; x.fillRect(-256, -256, 512, 512);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const rays = new THREE.Sprite(new THREE.SpriteMaterial({ map: rayTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
+  rays.scale.set(26, 26, 1); rays.renderOrder = -1; hScene.add(rays);
+  // золотая пыль, срывающаяся с коня
+  const TN = mobile ? 700 : 1400, tPos = new Float32Array(TN * 3), tVel = new Float32Array(TN * 3), tLife = new Float32Array(TN), tSize = new Float32Array(TN);
+  for (let i = 0; i < TN; i++) { tLife[i] = 0; tSize[i] = Math.random(); }
+  const tGeo = new THREE.BufferGeometry(); tGeo.setAttribute('position', new THREE.BufferAttribute(tPos, 3)); tGeo.setAttribute('life', new THREE.BufferAttribute(tLife, 1)); tGeo.setAttribute('sz', new THREE.BufferAttribute(tSize, 1));
+  const tPts = new THREE.Points(tGeo, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { pr: { value: renderer.getPixelRatio() } },
+    vertexShader: 'attribute float life,sz;uniform float pr;varying float vL;void main(){vL=life;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=(1.6+sz*3.4)*pr*(26./-mv.z)*(.5+life);gl_Position=projectionMatrix*mv;}',
+    fragmentShader: 'varying float vL;void main(){float d=length(gl_PointCoord-.5);if(vL<=0.)discard;gl_FragColor=vec4(mix(vec3(1.,.55,.2),vec3(1.,.92,.7),vL),vL*smoothstep(.5,0.,d));}' }));
+  tPts.frustumCulled = false; hScene.add(tPts);
+  let tHead = 0; const mv = new THREE.Vector3(), mtv = new THREE.Vector3();
+  function emitTrail(dt, e) {
+    if (!mGeo || reduced) return;
+    const base = mGeo.attributes.position, mts = mGeo.morphAttributes.position, inf = hMesh.morphTargetInfluences, n = base.count;
+    const per = Math.floor((mobile ? 14 : 26) * e);
+    for (let k = 0; k < per; k++) {
+      const i = (Math.random() * n) | 0; mv.fromBufferAttribute(base, i);
+      for (let t = 0; t < inf.length; t++) if (inf[t] > .001) { mtv.fromBufferAttribute(mts[t], i); mv.addScaledVector(mtv, inf[t]); }
+      mv.applyMatrix4(hMesh.matrixWorld);
+      // больше пыли с задней части (хвост, круп) и с верха (грива)
+      if (mv.x > hLen * .1 && Math.random() < .7) continue;
+      const p = tHead; tHead = (tHead + 1) % TN;
+      tPos[p * 3] = mv.x; tPos[p * 3 + 1] = mv.y; tPos[p * 3 + 2] = mv.z;
+      tVel[p * 3] = -(2.2 + Math.random() * 3.5); tVel[p * 3 + 1] = (Math.random() - .3) * .9; tVel[p * 3 + 2] = (Math.random() - .5) * 1.2;
+      tLife[p] = 1;
+    }
+    for (let p = 0; p < TN; p++) { if (tLife[p] <= 0) continue; tLife[p] -= dt * (.45 + tSize[p] * .35);
+      tPos[p * 3] += tVel[p * 3] * dt; tPos[p * 3 + 1] += tVel[p * 3 + 1] * dt; tPos[p * 3 + 2] += tVel[p * 3 + 2] * dt; tVel[p * 3 + 1] += .25 * dt; }
+    tGeo.attributes.position.needsUpdate = true; tGeo.attributes.life.needsUpdate = true;
+  }
   new GLTFLoader().load('models/horse.glb', gl => {
     const m = gl.scene.getObjectByProperty('type', 'Mesh');
     const geo = m.geometry;
@@ -476,16 +514,25 @@ function initHero() {
     const mat = new THREE.MeshStandardMaterial({ color: 0x2b1b10, metalness: .82, roughness: .3, flatShading: true, envMapIntensity: 1.25 });
     mat.onBeforeCompile = sh => {
       sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
-        float fr=pow(1.-clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.),2.6);
-        gl_FragColor.rgb+=vec3(1.,.66,.32)*fr*1.15;`);
+        vec3 nn=normalize(normal);float fr=pow(1.-clamp(dot(nn,normalize(vViewPosition)),0.,1.),2.4);
+        gl_FragColor.rgb+=vec3(1.,.66,.32)*fr*1.35;
+        float gid=fract(sin(dot(floor(nn*40.),vec3(12.9,78.2,37.7)))*43758.5);
+        float tw=pow(max(0.,sin(uT*1.7+gid*40.)),40.);
+        gl_FragColor.rgb+=vec3(1.,.85,.55)*tw*step(.82,gid)*1.4;`);
+      sh.uniforms.uT = uT; sh.fragmentShader = 'uniform float uT;\n' + sh.fragmentShader;
     };
     m.material = mat; hMesh = m;
-    wire = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xffcf8a, wireframe: true, transparent: true, opacity: .07, blending: THREE.AdditiveBlending, depthWrite: false }));
+    wire = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xffcf8a, wireframe: true, transparent: true, opacity: .11, blending: THREE.AdditiveBlending, depthWrite: false }));
     wire.morphTargetInfluences = m.morphTargetInfluences; wire.morphTargetDictionary = m.morphTargetDictionary; m.add(wire);
     const c = new THREE.Vector3(); bb.getCenter(c);
     const holder = new THREE.Group(); holder.add(gl.scene);
     gl.scene.scale.setScalar(s); gl.scene.position.set(-c.x * s, -bb.min.y * s, -c.z * s);
     const turn = new THREE.Group(); turn.add(holder); hRoot.add(turn);
+    mGeo = geo;
+    // отражение на глянцевой земле
+    const rm = new THREE.MeshStandardMaterial({ color: 0x2b1b10, metalness: .9, roughness: .4, flatShading: true, transparent: true, opacity: .16, side: THREE.DoubleSide, depthWrite: false });
+    refl = new THREE.Mesh(geo, rm); refl.morphTargetInfluences = m.morphTargetInfluences; refl.morphTargetDictionary = m.morphTargetDictionary;
+    const rg = new THREE.Group(); rg.scale.y = -1; const rh = new THREE.Group(); rh.scale.copy(gl.scene.scale); rh.position.copy(gl.scene.position); rh.add(refl); rg.add(rh);
     if (sz.z > sz.x) turn.rotation.y = Math.PI / 2;   // длинная ось → x
     turn.updateMatrixWorld(true);
     const pa = geo.attributes.position, v = new THREE.Vector3(); let hiX = 0, cnt = 0;
@@ -509,7 +556,10 @@ function initHero() {
     if (!hMesh) return;
     const k = Math.min(1, (performance.now() - hReady) / 2200), e = 1 - Math.pow(1 - k, 3);
     const dt = Math.min(.05, (tm - (hero3d.last || tm))); hero3d.last = tm;
-    mixer.update(dt);
+    mixer.update(dt); uT.value = tm;
+    hMesh.updateMatrixWorld(); emitTrail(dt, e);
+    // лучи всегда за конём, напротив камеры
+    rays.position.set(-hCam.position.x * .35 + 1, 3.2, -hCam.position.z * .35); rays.material.opacity = (portrait ? .42 : .55) * e; rays.material.rotation = tm * .03;
     // камера облетает коня: медленно сама + от прокрутки
     const yaw = -.55 + Math.sin(tm * .18) * .12 + scrollK * 1.1 + sx * .25, R = portrait ? 31 : 28;
     hCam.position.set(Math.sin(yaw) * R, 3.4 + sy * -1 + scrollK * 2 - (1 - e) * 1.5, Math.cos(yaw) * R + (1 - e) * 8);
