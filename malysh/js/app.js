@@ -1,5 +1,5 @@
-import { createWater } from './water.js';
-import { initMore } from './more.js';
+import { createWater } from './water.js?v=3';
+import { initMore } from './more.js?v=3';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const q = new URLSearchParams(location.search);
 const clean = (v, n) => String(v || '').replace(/[<>"'`*_~\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -186,18 +186,18 @@ function tick(now) {
   if (tvis && tw) drawTank(calm ? 0 : t, dt);
   if (!W || !vis || document.hidden) return;
   if (!(calm && fr > 3)) { if (!calm) { drip -= dt; if (drip < 0) { drip = 2.6 + Math.random() * 2.4; W.drop((Math.random() * 1.6 - .8), (Math.random() * 2.4 - 1.4), .05, -.012); } } pose(prog); W.step(dt); W.render(); }
-  fr++; if (fr > 20 && W.scale > .5) { slow = slow * .95 + (dt > .026 ? 1 : 0) * .05; if (slow > .6) { slow = 0; fr = 0; W.resize(Math.max(.5, W.scale * .8)); } }
+  fr++; if (fr > 8 && W.scale > .45) { slow = slow * .9 + (dt > .024 ? .1 : 0); if (slow > .5) { slow = 0; fr = 0; W.resize(Math.max(.45, W.scale * .78)); } }
 }
 paint(); tankSize(); scroll();
 (async () => {
   try { await Promise.race([document.fonts.load('700 100px Geologica', NAME.toUpperCase() + 'A'), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
   try { W = createWater(cv, NAME); } catch (e) { console.warn(e); }
   if (W) {
-    W.resize(innerWidth < 700 ? .8 : .85);
+    W.resize(1);
     for (let i = 0; i < 60; i++) { if (i === 10) W.drop(-.5, -.6, .1, .04); if (i === 34) W.drop(.55, -.1, .08, .03); W.step(1 / 60); }
     /* кадр воды для окошек тренеров */
     const w = cv.width, h = cv.height; cv.width = cv.height = 420; Object.assign(W.cam, { eye: [-.35, .75, -.75], look: [-.35, 0, -.86], fov: .5, fade: 0 }); W.render(); portImg = cv.toDataURL('image/jpeg', .82); cv.width = w; cv.height = h; more.setWater(portImg); paint();
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); W = null; });
-  } else { stage.style.background = 'linear-gradient(180deg,#0b5966,#2bb0ba)'; }
+  } else { cv.style.display = 'none'; stage.classList.add('nogl'); const r = el('i', null, 'buoy big-b'); stage.insertBefore(r, stage.children[1]); }
   window.__w = W; window.__ready = true; requestAnimationFrame(tick);
 })();

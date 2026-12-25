@@ -1,17 +1,17 @@
 /* Бассейн: симуляция волн + каустика + трассировка лучей. Чистый WebGL2, без библиотек. */
 const EX = 1.0, EZ = 2.1, DEP = 0.95;            // полуразмеры чаши и глубина
-const SW = 192, SH = 404;                         // сетка волн
-const CW = 512, CH = 1076;                         // карта бликов
+const SW = 144, SH = 302;                         // сетка волн
+const CW = 384, CH = 806;                         // карта бликов
 
 const QUAD = `#version 300 es
 in vec2 a; out vec2 uv; void main(){uv=a*.5+.5;gl_Position=vec4(a,0.,1.);}`;
 
 const DROP = `#version 300 es
-precision highp float; in vec2 uv; out vec4 o; uniform sampler2D t; uniform vec4 d; uniform vec2 ext;
+precision highp float; precision highp sampler2D; in vec2 uv; out vec4 o; uniform sampler2D t; uniform vec4 d; uniform vec2 ext;
 void main(){vec4 s=texture(t,uv);vec2 p=(uv*2.-1.)*ext;float k=max(0.,1.-length(p-d.xy)/d.z);k=.5-cos(k*3.14159)*.5;s.r+=k*d.w;o=s;}`;
 
 const STEP = `#version 300 es
-precision highp float; in vec2 uv; out vec4 o; uniform sampler2D t; uniform vec2 px; uniform vec4 ring; uniform vec2 rv; uniform vec2 ext;
+precision highp float; precision highp sampler2D; in vec2 uv; out vec4 o; uniform sampler2D t; uniform vec2 px; uniform vec4 ring; uniform vec2 rv; uniform vec2 ext;
 void main(){vec4 s=texture(t,uv);
  float av=(texture(t,uv-vec2(px.x,0.)).r+texture(t,uv+vec2(px.x,0.)).r+texture(t,uv-vec2(0.,px.y)).r+texture(t,uv+vec2(0.,px.y)).r)*.25;
  s.g+=(av-s.r)*1.9; s.g*=.991; s.r+=s.g; s.r*=.9985;
@@ -21,7 +21,7 @@ void main(){vec4 s=texture(t,uv);
  o=s;}`;
 
 const NORM = `#version 300 es
-precision highp float; in vec2 uv; out vec4 o; uniform sampler2D t; uniform vec2 px; uniform vec2 ext; uniform float time;
+precision highp float; precision highp sampler2D; in vec2 uv; out vec4 o; uniform sampler2D t; uniform vec2 px; uniform vec2 ext; uniform float time;
 float amb(vec2 p){return .0042*sin(p.x*5.1+p.y*2.3+time*.9)+.0036*sin(p.y*6.7-p.x*3.1-time*1.13)+.0024*sin(p.x*11.3+p.y*9.1+time*1.7)+.0016*sin(p.y*17.-p.x*13.+time*2.1)+.0011*sin(p.x*23.+p.y*19.-time*2.6);}
 void main(){vec2 p=(uv*2.-1.)*ext;vec4 s=texture(t,uv);vec2 e=px*2.*ext;
  float h=s.r+amb(p);
@@ -30,13 +30,13 @@ void main(){vec2 p=(uv*2.-1.)*ext;vec4 s=texture(t,uv);vec2 e=px*2.*ext;
  o=vec4(h,-hx/(2.*e.x),-hz/(2.*e.y),1.);}`;
 
 const CAU_V = `#version 300 es
-precision highp float; in vec2 a; out vec2 op,np; uniform sampler2D n; uniform vec2 ext; uniform float dep; uniform vec3 L;
+precision highp float; precision highp sampler2D; in vec2 a; out vec2 op,np; uniform sampler2D n; uniform vec2 ext; uniform float dep; uniform vec3 L;
 void main(){vec4 s=texture(n,a*.5+.5);vec3 N=normalize(vec3(s.g,1.,s.b));
  vec3 r0=refract(-L,vec3(0.,1.,0.),.75),r1=refract(-L,N,.75);vec2 p=a*ext;
  op=p+r0.xz*(dep/-r0.y); np=p+r1.xz*((dep+s.r)/-r1.y);
  gl_Position=vec4((np+r0.xz/r0.y*dep)/ext*.86,0.,1.);}`;
 const CAU_F = `#version 300 es
-precision highp float; in vec2 op,np; out vec4 o; uniform vec4 ring; uniform vec3 L; uniform float dep;
+precision highp float; precision highp sampler2D; in vec2 op,np; out vec4 o; uniform vec4 ring; uniform vec3 L; uniform float dep;
 void main(){float a=length(dFdx(op))*length(dFdy(op)),b=length(dFdx(np))*length(dFdy(np));
  float c=a/max(b,1e-7)*.22;
  vec3 r0=refract(-L,vec3(0.,1.,0.),.75);vec2 s=np+r0.xz/r0.y*dep;
@@ -44,7 +44,7 @@ void main(){float a=length(dFdx(op))*length(dFdy(op)),b=length(dFdx(np))*length(
  o=vec4(min(c,1.),sh,0.,1.);}`;
 
 const MAIN = `#version 300 es
-precision highp float; in vec2 uv; out vec4 o;
+precision highp float; precision highp sampler2D; in vec2 uv; out vec4 o;
 uniform sampler2D n,cau,txt; uniform vec2 ext; uniform float dep,time,aspect,fov,fade; uniform vec3 eye,look,L; uniform vec4 ring; uniform vec3 tilt; uniform float spin;
 #define PI 3.14159265
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -62,8 +62,9 @@ vec3 env(vec3 d){
 float torus(vec3 p){p-=vec3(ring.x,tilt.z,ring.y);p.y-=p.x*tilt.x+p.z*tilt.y;return length(vec2(length(p.xz)-ring.z,p.y))-ring.w;}
 bool hitRing(vec3 ro,vec3 rd,float tmax,out float t){
   vec3 c=ro-vec3(ring.x,tilt.z,ring.y);float R=ring.z+ring.w+.03;float b=dot(c,rd),q=dot(c,c)-R*R,D=b*b-q;
-  t=0.; if(D<0.)return false; float s=sqrt(D); t=max(-b-s,0.); float te=min(-b+s,tmax); if(te<t)return false;
-  for(int i=0;i<44;i++){float d=torus(ro+rd*t);if(d<.0009)return true;t+=d*.93;if(t>te)return false;}
+  t=0.; if(D<0.)return false; float s=sqrt(D); t=max(-b-s,0.); float te=min(-b+s,tmax);
+  float iy=1./(abs(rd.y)<1e-4?1e-4:rd.y),h=ring.w+.05,ta=(-h-c.y)*iy,tb=(h-c.y)*iy; t=max(t,min(ta,tb)); te=min(te,max(ta,tb)); if(te<t)return false;
+  for(int i=0;i<26;i++){float d=torus(ro+rd*t);if(d<.0016)return true;t+=d*.96;if(t>te)return false;}
   return false;}
 vec3 ringCol(vec3 p,vec3 rd,bool under){
   vec2 e=vec2(.0015,0.);
@@ -132,7 +133,7 @@ void main(){
         vec3 N=normalize(vec3(h.g,1.,h.b));vec3 R=reflect(rd,N),F=refract(rd,N,.75);
         vec3 a=inside(vec3(p.x,-.001,p.z),F,T);a=absorb(a,T);
         vec3 b=env(vec3(R.x,abs(R.y),R.z));float t2;
-        if(hitRing(p+vec3(0.,.004,0.),R,2.,t2))b=ringCol(p+R*t2,R,false);
+        if(length(p.xz-ring.xy)<ring.z+ring.w+.5&&hitRing(p+vec3(0.,.004,0.),R,.9,t2))b=ringCol(p+R*t2,R,false);
         float fr=mix(.045,1.,pow(1.-max(dot(N,-rd),0.),4.2));
         float d=abs(length(p.xz-ring.xy)-ring.z)-ring.w;a*=mix(.62,1.,smoothstep(-.02,.09,d));
         col=mix(a,b,min(fr,.72));col+=pow(max(dot(R,L),0.),700.)*1.6;
@@ -145,8 +146,8 @@ void main(){
       col=b;T=tp;}
     col=absorb(col,T*.95);
     /* лучи света в толще */
-    float a=0.;vec3 r0=refract(-L,vec3(0.,1.,0.),.75);for(int i=1;i<6;i++){vec3 p=ro+rd*min(T,2.6)*(float(i)/6.);vec2 q=(p.xz-r0.xz/r0.y*p.y)/ext*.43+.5;a+=texture(cau,q).r;}
-    col+=vec3(.55,.95,.92)*pow(a/5.*3.2,2.)*.10;
+    float a=0.;vec3 r0=refract(-L,vec3(0.,1.,0.),.75);for(int i=1;i<4;i++){vec3 p=ro+rd*min(T,2.6)*(float(i)/4.);vec2 q=(p.xz-r0.xz/r0.y*p.y)/ext*.43+.5;a+=texture(cau,q).r;}
+    col+=vec3(.55,.95,.92)*pow(a/3.*3.2,2.)*.10;
   }
   col=col*(1.+col*.12)/(1.+col*.22);col=pow(max(col,0.),vec3(.96));
   col=mix(col,vec3(.945,.98,.978),fade);
@@ -173,6 +174,7 @@ export function createWater(canvas, name) {
     return { p, u };
   };
   let P;
+  gl.hint && gl.disable(gl.DITHER);
   try { P = { drop: prog(QUAD, DROP), step: prog(QUAD, STEP), norm: prog(QUAD, NORM), cau: prog(CAU_V, CAU_F), main: prog(QUAD, MAIN) }; }
   catch (e) { console.warn('water shader', e.message); return null; }
 
@@ -192,7 +194,7 @@ export function createWater(canvas, name) {
 
   const qb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qb);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const gx = 130, gz = 273, gv = [], gi = [];
+  const gx = 96, gz = 202, gv = [], gi = [];
   for (let j = 0; j <= gz; j++) for (let i = 0; i <= gx; i++) gv.push(i / gx * 2 - 1, j / gz * 2 - 1);
   for (let j = 0; j < gz; j++) for (let i = 0; i < gx; i++) { const k = j * (gx + 1) + i; gi.push(k, k + 1, k + gx + 1, k + 1, k + gx + 2, k + gx + 1); }
   const gb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, gb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(gv), gl.STATIC_DRAW);
@@ -229,7 +231,7 @@ export function createWater(canvas, name) {
   const push = (x, z, k) => { const dx = ring.x - x, dz = ring.z - z, d = Math.hypot(dx, dz) || 1; if (d < 0.95) { const f = k * (1 - d / 0.95); ring.vx += dx / d * f; ring.vz += dz / d * f; ring.vs += (dx * 0.6 - dz * 0.3) * f; } };
 
   function resize(q) {
-    if (q) scale = q; const d = Math.min(window.devicePixelRatio || 1, 2) * scale;
+    if (q) scale = q; const px = canvas.clientWidth * canvas.clientHeight, cap = canvas.clientWidth < 700 ? 620000 : 1500000; const d = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(cap / Math.max(1, px))) * scale;
     const w = Math.max(2, Math.round(canvas.clientWidth * d)), h = Math.max(2, Math.round(canvas.clientHeight * d));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   }
@@ -244,7 +246,7 @@ export function createWater(canvas, name) {
     while (drops.length) { const d = drops.shift(); gl.useProgram(P.drop.p); to(B); bind(P.drop.u.t, A.t, 0); gl.uniform4f(P.drop.u.d, ...d); gl.uniform2f(P.drop.u.ext, EX, EZ); quad(); [A, B] = [B, A]; }
     gl.useProgram(P.step.p); gl.uniform2f(P.step.u.px, 1 / SW, 1 / SH); gl.uniform2f(P.step.u.ext, EX, EZ);
     gl.uniform4f(P.step.u.ring, ring.x, ring.z, ring.R, ring.r); gl.uniform2f(P.step.u.rv, ring.vx * 0.5, ring.vz * 0.5 + Math.cos(time * 1.3) * 0.004);
-    const it = Math.max(1, Math.min(4, Math.round(dt * 120)));
+    const it = Math.max(1, Math.min(3, Math.round(dt * 90)));
     for (let i = 0; i < it; i++) { to(B); bind(P.step.u.t, A.t, 0); quad(); [A, B] = [B, A]; }
   }
   function render() {
