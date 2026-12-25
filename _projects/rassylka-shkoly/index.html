@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Рассылка: бьюти-школы, Алматы</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262b36;--tx:#e9ecf2;--mu:#8a93a6;--ac:#25d366;--ye:#ffd23f;--or:#ff6a1a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:22px 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.box b{color:var(--ye)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.95);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog{font-weight:700}.prog span{color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.c.done{opacity:.45}
+.nm{font-weight:700;font-size:16px}.tag{font-size:12px;color:var(--mu);margin-top:2px}
+.fl{display:inline-block;font-size:12px;background:#3a2f0b;color:var(--ye);border-radius:6px;padding:1px 6px;margin-top:4px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+a.b,button.b{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:13px;cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:center}
+.wa{background:var(--ac);color:#06210f}.o{background:var(--or);color:#1a0d04}.g{background:#232835;color:var(--tx)}
+input{width:100%;background:#11161a;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;margin:6px 0}
+label.ck{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);margin-top:8px}label.ck input{width:20px;height:20px;margin:0}
+pre{white-space:pre-wrap;background:#11161a;border-radius:10px;padding:10px;font:14px/1.45 -apple-system,system-ui,sans-serif;margin:6px 0}
+.chk{display:flex;gap:6px;margin-top:6px}.chk a{flex:1;text-align:center;font-size:12px;padding:7px 6px;border-radius:8px;background:#1d2230;color:var(--mu);text-decoration:none}
+.err{color:#ff7a6a;font-size:13px;min-height:18px}
+button.cp{background:#232835;color:var(--tx);border:0;border-radius:10px;padding:10px 14px;font-weight:700;min-height:42px;cursor:pointer}</style></head><body><div class="w">
+<h1>Рассылка: бьюти-школы, Алматы</h1>
+<div class="mu">2ГИС, 26.12.2026. Здесь 15 школ, у которых в карточке нет своего сайта. Салоны убрал. У кого сайт есть, тоже убрал: KLOCH, Эколь, HAIR PROFI, NikaEva, Tiffany, MakeuProf, Парижанка, Aravia, Академия 21, PMU LAB, E.Mi, Progress, MIA PRO LASHES.</div>
+<div class="box"><b>Как слать:</b> «WhatsApp» → отправь → школа станет серой. 3 текста чередуются сами. В первом сообщении нет ссылки и цены.<br><br><b>Ответили «да»:</b> жми «Ответ на да», там уже ссылка на сайт с их названием. <b>Спросили цену:</b> жми «Цена».<br><br><b>Перед отправкой</b> открой Instagram: если в шапке настоящий сайт (не Taplink), пропускай.<br><br><b>Против бана:</b> по 5–7 сообщений, пауза 2–3 минуты между ними, потом перерыв 20–30 минут.<br><br><b>Не открылся WhatsApp?</b> Номера взяты из 2ГИС, WhatsApp я не проверял. Просто пропусти эту школу.</div>
+<div class="bar"><div class="prog">Отправлено: <span id="pc">0</span> / <span id="pt"></span></div><button class="b g" style="flex:0 0 auto;padding:8px 12px" id="rs">Сбросить</button></div>
+<div id="list"></div>
+<h2>Если возражают</h2><div id="obj"></div>
+<h2>Тексты</h2><div id="txt"></div>
+</div>
+<script>
+const BASE=[[1, "Академия Стиля", "Академия Стиля", "77051288676", "пр. Абая 202/1", "", "5", "13", "Парикмахеры, учат на живых моделях", "hair"], [2, "Учебный центр Success", "Success", "77073359720", "ул. Валиханова", "", "5", "9", "", "hair"], [3, "Narimanlash", "Narimanlash", "77015755293", "ул. Хусаинова 225", "narimanlash", "5", "18", "Ресницы", "lash"], [4, "Dana Nails, курсы", "Dana Nails", "77089848490", "ул. Васнецова 6", "", "4.6", "11", "Наращивание ногтей и маникюр", "nail"], [5, "Two Brothers Barber Academy", "Two Brothers", "77769312345", "ул. Радостовца 270 к4", "two_brothers_barber_academy", "", "", "Учат барберов", "barb"], [6, "Fifochka School", "Fifochka School", "77015830506", "ул. Кекилбайулы 264", "fifochka_school", "", "", "Маникюр, стоит Taplink", "nail"], [7, "Школа-студия Aureliya", "Aureliya", "77771804546", "пр. Сейфуллина 404", "", "", "", "Ресницы", "lash"], [8, "Империя Красоты", "Империя Красоты", "77760515496", "мкр Жетысу-2, 2а", "", "", "", "Волосы, ногти, шугаринг. Стоит Taplink", "hair"], [9, "Творческое пространство Александра Цоя", "Александр Цой", "77777188702", "ул. Луганского 34", "", "", "", "Парикмахеры", "hair"], [10, "Beauty Avenue школа-студия", "Beauty Avenue", "77012020205", "ул. Бухар Жырау 26/1", "", "", "", "Перманент", "pmu"], [11, "Beauty-School", "Beauty-School", "77773779505", "ул. Маркова 39", "", "", "", "Косметология", "face"], [12, "Академия Красоты", "Академия Красоты", "77058303015", "мкр Аксай-3, 26", "", "", "", "Маникюр", "nail"], [13, "Курсы наращивания ногтей", "", "77718467373", "ул. Фурманова 42а", "", "", "", "Без названия, поэтому в тексте «ваша школа»", "nail"], [14, "Курсы парикмахеров, нейл-стилистов, визажистов", "", "77013757037", "пр. Райымбека, ТК «Мерей»", "", "", "", "Без названия, поэтому в тексте «ваша школа»", "hair"], [15, "INFINITY школа-студия перманента", "Infinity", "77772727744", "пр. Достык 2", "molly_tatuazh", "4.5", "78", "Ещё и принимают клиентов как студия, поэтому пиши последней", "pmu"]];
+const K='rassylka-shkoly-v1', GH='https://toktagalidanial58-sys.github.io/sites/shkola/';
+const own=d=>!d[2], B=d=>own(d)?'вашей школы':'*'+d[2]+'*', E=d=>({nail:'💅',barb:'✂️',hair:'✂️'}[d[9]]||'🌸');
+const T1=[
+ d=>'Здравствуйте! '+E(d)+'\n\nЧеловек готов заплатить за курс, но не видит программу и цену. Он пишет в несколько школ и идёт туда, где всё понятно сразу.\n\nЯ делаю *сайты* для бьюти-школ: курсы, цены, работы учеников и запись прямо в ваш WhatsApp.\n\nДля '+B(d)+' уже собрал черновик *сайта*. Можно показать?',
+ d=>'Добрый день! '+E(d)+'\n\nПока вы ведёте занятие, вам пишут одно и то же: сколько стоит, сколько длится, можно ли с нуля, дадут ли сертификат. Не ответили сразу, и человек записался к другим.\n\nНа *сайте* он сам всё прочитает, выберет курс и оставит заявку вам в WhatsApp.\n\nЯ сделал черновик такого *сайта* для '+B(d)+'. Показать?',
+ d=>'Здравствуйте! '+E(d)+'\n\nКурс стоит недёшево, поэтому сначала школу проверяют в Google: кто учит, какие работы у учеников, что пишут в отзывах.\n\nСвоего *сайта* у '+B(d)+' я не нашёл, и проверить негде.\n\nЯ делаю *сайты* для бьюти-школ, заявки с них приходят вам в WhatsApp. Показать, как выглядел бы ваш?'];
+const KZ=d=>'Сәлеметсіз бе! '+E(d)+'\n\nАдам курсқа ақша төлеуге дайын, бірақ бағдарламасы мен бағасын көре алмайды. Бірнеше мектепке жазып, бәрі бірден түсінікті жерге барады.\n\nМен бьюти-мектептерге *сайт* жасаймын: курстар, бағалар, шәкірттердің жұмыстары және WhatsApp-қа жазылу.\n\n'+(own(d)?'Сіздің мектебіңізге':B(d)+' мектебіне')+' *сайттың* үлгісін дайындап қойдым. Көрсетейін бе?';
+const demo=d=>GH+'?n='+encodeURIComponent(own(d)?(d[9]==='nail'?'Nail Курсы':'Бьюти Курсы'):d[2])+'&wa='+d[3]+(d[6]&&d[7]?'&r='+d[6]+'&c='+d[7]:'')+(d[4]?'&a='+encodeURIComponent(d[4]):'')+(['hair','barb'].includes(d[9])?'':'&k='+d[9]);
+const PLAY=d=>({nail:'Лак на ногтях меняет цвет, а блик идёт за пальцем',lash:'На ресницы можно посмотреть через лупу, а макияж собрать самому',pmu:'Помаду и тени можно менять прямо на лице',face:'Помаду и тени можно менять прямо на лице'}[d[9]]||'Волосы можно перекрасить пальцем, а макияж собрать самому');
+const YES=d=>'Вот черновик *сайта* для '+B(d)+', откройте с телефона 👇\n'+demo(d)+'\n\n'+(own(d)?'Название школы стоит на обложке, как в журнале.':'*'+d[2]+'* стоит на обложке, как в журнале.')+' Листайте вниз. '+PLAY(d)+' 😊\n\nУченик сам выбирает курс, видит цену и отправляет заявку вам в WhatsApp.\n\nФото, цены и отзывы пока для примера, поставим ваши и работы ваших учеников. Как вам?';
+const PRICE=d=>'*Сайт* под ключ: ~200 000 ₸~ *50 000 ₸*, без ежемесячных платежей.\n\n✅ Ваши курсы, цены и даты групп\n✅ Работы учеников и отзывы\n✅ Заявки в ваш WhatsApp\n✅ На русском и казахском\n✅ Сам приеду и сниму занятие и работы\n✅ Добавлю *сайт* в Google, 2ГИС и Instagram\n✅ Защита *сайта*\n✅ Правки до запуска, пока вам не понравится\n\nОтдельно только адрес *сайта* (название.com), он оплачивается раз в год.\n\nОплата: 50% на старте, 50% после запуска. Готово за 1 день.\n\nКогда вам удобно, чтобы я приехал на съёмку?';
+const OBJ=[['«Набираем через Instagram»','Instagram и правда нужен 👍 Но цену и программу там ищут по сторис и закрепам, и многие не доходят до вопроса.\n\nНа *сайте* всё в одном месте: курсы, цены, даты, работы. Ссылку поставим в шапку Instagram, и заявки будут приходить уже с выбранным курсом.'],
+['«У нас есть Taplink»','Taplink хорошо собирает ссылки, но школу по нему в Google не находят.\n\n*Сайт* показывает курсы, цены и работы и приводит людей из поиска. Кнопки из Taplink перенесём туда же.'],
+['«Группы и так полные»','Значит, учите хорошо 👍 Тогда *сайт* поможет набирать заранее: люди видят даты и записываются на следующую группу, а вы не отвечаете каждый день на одни и те же вопросы.'],
+['«Дорого / подумаем»','Конечно, подумайте 🙏 *50 000 ₸* платите один раз. Вторую половину только после запуска, когда всё понравится.\n\nЧто хотелось бы увидеть на *сайте*, чтобы он точно был вам полезен?']];
+const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}},set=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa=(d,t)=>'https://wa.me/'+d[3]+'?text='+encodeURIComponent(t);
+const first=(d,i)=>T1[i%3](d);
+function render(){const s=get(),sent=s.sent||{};let c=0;
+ document.getElementById('list').innerHTML=BASE.map((d,i)=>{const on=!!sent[d[3]];if(on)c++;
+ return '<div class="c'+(on?' done':'')+'"><div class="nm">'+d[0]+'. '+esc(d[1])+'</div><div class="tag">+'+d[3]+(d[4]?' · '+esc(d[4]):'')+(d[6]?' · ★'+d[6]+' ('+d[7]+')':'')+'</div>'+(d[8]?'<div class="fl">'+esc(d[8])+'</div>':'')
+ +'<div class="chk"><a href="https://2gis.kz/almaty/search/'+encodeURIComponent(d[1])+'" target="_blank" rel="noopener">2ГИС</a>'+(d[5]?'<a href="https://www.instagram.com/'+d[5]+'/" target="_blank" rel="noopener">Instagram</a>':'')+'<a href="'+esc(demo(d))+'" target="_blank" rel="noopener">Их демо</a></div>'
+ +'<div class="btns"><a class="b wa" data-s="'+d[3]+'" href="'+wa(d,first(d,i))+'" target="_blank" rel="noopener">WhatsApp</a><a class="b g" data-s="'+d[3]+'" href="'+wa(d,KZ(d))+'" target="_blank" rel="noopener">KZ</a><a class="b o" href="'+wa(d,YES(d))+'" target="_blank" rel="noopener">Ответ на да</a><a class="b g" href="'+wa(d,PRICE(d))+'" target="_blank" rel="noopener">Цена</a></div>'
+ +'<label class="ck"><input type="checkbox" data-k="'+d[3]+'"'+(on?' checked':'')+'> Отправил</label></div>'}).join('');
+ document.getElementById('pc').textContent=c;document.getElementById('pt').textContent=BASE.length;}
+const mark=(k,v)=>{const s=get();s.sent=s.sent||{};if(v)s.sent[k]=1;else delete s.sent[k];set(s)};
+document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(a){mark(a.dataset.s,1);setTimeout(render,300)}});
+document.getElementById('list').addEventListener('change',e=>{if(e.target.dataset.k){mark(e.target.dataset.k,e.target.checked);render()}});
+document.getElementById('rs').onclick=()=>{if(confirm('Сбросить все галочки?')){set({});render()}};
+const ex=[0,'','Название','77000000000','','','','','','hair'];
+const card=(h,t)=>{const b=document.createElement('div');b.className='box';const x=document.createElement('b');x.textContent=h;const p=document.createElement('pre');p.textContent=t;const c=document.createElement('button');c.className='cp';c.textContent='Скопировать';c.onclick=()=>navigator.clipboard.writeText(t).then(()=>{c.textContent='Скопировано ✓';setTimeout(()=>c.textContent='Скопировать',1500)}).catch(()=>{c.textContent='Выдели текст и скопируй'});b.append(x,p,c);return b};
+document.getElementById('obj').append(...OBJ.map(o=>card(o[0],o[1])));
+document.getElementById('txt').append(...T1.map((f,i)=>card('Вариант '+(i+1),f(ex))),card('KZ',KZ(ex)),card('Цена',PRICE(ex)));
+render();
+</script></body></html>
