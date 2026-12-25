@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Утепление домов и фасадов в Алматы</title>
+<meta name="description" content="Утепление стен, крыш и фасадов в Алматы: расчёт цены, выбор отделки и вызов замерщика в WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#080d20">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080d20'/%3E%3Cpath d='M5 17 16 7l11 10v9H5z' fill='%23ff7a1a'/%3E%3Cpath d='M13 26v-7h6v7z' fill='%23fff3c4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/roboto-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/engine.js?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M3 17 16 5l13 12v11H3z" fill="#ff7a1a"/><path d="M12.500 28v-8h7v8z" fill="#fff3c4"/></svg><span data-n></span></a>
+  <nav aria-label="Меню"><a href="#try" data-t="nTry"></a><a href="#calc" data-t="nCalc"></a><a href="#where" data-t="nWhere"></a><a href="#book" data-t="nBook"></a></nav>
+  <div class="lang" role="group" aria-label="Язык"><button data-l="ru">RU</button><button data-l="kz">KZ</button></div>
+</div></header>
+<main id="top">
+
+<section class="story" id="story"><div class="stage">
+  <canvas id="A" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
+  <div class="cap" data-c="0"><h1 data-t="h1"></h1><p data-t="sub"></p><div class="cta"><a class="btn" href="#book" data-t="call"></a><span class="rate" id="rate" hidden></span></div></div>
+  <div class="cap" data-c="1"><h2 data-t="c1h"></h2><p data-t="c1p"></p></div>
+  <div class="cap" data-c="2"><h2 data-t="c2h"></h2><p data-t="c2p"></p></div>
+  <div class="cap" data-c="3"><h2 data-t="c3h"></h2><p data-t="c3p"></p></div>
+  <div class="cap" data-c="4"><h2 data-t="c4h"></h2><p data-t="c4p"></p><div class="cta"><a class="btn" href="#calc" data-t="toCalc"></a></div></div>
+  <div class="tags" id="tagsA" aria-hidden="true"></div>
+  <div class="scale" id="scale" aria-hidden="true"><span data-t="hot"></span><i></i><span data-t="cold"></span></div>
+  <p class="tip" id="tip" data-t="tip"></p>
+</div></section>
+
+<section class="full try" id="try">
+  <div class="host" id="hostTry"></div>
+  <div class="over"><div><h2 data-t="tryH"></h2><p data-t="tryP"></p></div>
+  <div class="panel"><div class="loss"><span data-t="lossL"></span><b><i id="lossN">100</i>%</b><div class="bar"><i id="lossB"></i></div></div><p id="tryMsg" aria-live="polite"></p>
+    <div class="acts"><button class="btn" id="fill" type="button" data-t="fill"></button><button class="gh" id="turn" type="button" data-t="turn"></button><button class="gh" id="again" type="button" data-t="again"></button></div></div></div>
+</section>
+
+<section class="wallsec"><div class="wrap">
+  <h2 class="big" data-t="wallH"></h2><p class="lead" data-t="wallP"></p>
+  <div class="wall-g"><canvas id="wall" aria-hidden="true"></canvas>
+  <div class="ctl">
+    <div class="chips" id="wtype" role="radiogroup"></div>
+    <label class="rg"><span><em data-t="frost"></em><output id="oFrost"></output></span><input type="range" id="iFrost" min="-30" max="0" step="1" value="-20"></label>
+    <label class="rg"><span><em data-t="thick"></em><output id="oThick"></output></span><input type="range" id="iThick" min="0" max="120" step="10" value="0"></label>
+    <div class="verd" id="verd" aria-live="polite"><b id="vT"></b><p id="vP"></p></div>
+    <p class="note" data-t="wallN"></p>
+  </div></div>
+</div></section>
+
+<section class="full look" id="look">
+  <div class="host" id="hostLook"></div>
+  <div class="over"><div><h2 data-t="lookH"></h2><p data-t="lookP"></p></div><div class="sw" id="sw" role="radiogroup"></div></div>
+</section>
+
+<section class="calc" id="calc"><div class="wrap calc-g">
+  <div><h2 class="big" data-t="calcH"></h2><p class="lead" data-t="calcP"></p>
+    <div class="chips" id="ctype" role="radiogroup"></div>
+    <label class="rg"><span><em data-t="area"></em><output id="oArea"></output></span><input type="range" id="iArea" min="20" max="500" step="10" value="150"></label>
+    <label class="rg"><span><em data-t="thick"></em><output id="oCt"></output></span><input type="range" id="iCt" min="30" max="120" step="10" value="50"></label></div>
+  <div class="bill"><small data-t="total"></small><strong id="sum"></strong><p id="per"></p><button class="btn wide" id="sendCalc" type="button" data-t="sendCalc"></button><p class="note" data-t="calcN"></p></div>
+</div></section>
+
+<section class="steps"><div class="wrap"><h2 class="big" data-t="stepH"></h2><ol id="steps"></ol></div></section>
+
+<section class="qa"><div class="wrap qa-g"><h2 class="big" data-t="qaH"></h2><div id="qa"></div></div></section>
+
+<section class="says"><div class="wrap says-g">
+  <div class="says-l"><h2 class="big" data-t="revH"></h2><div class="rbig" id="rbig" hidden><b id="rnum"></b><span id="rcnt"></span></div><a class="lnk" id="rall" target="_blank" rel="noopener" data-t="revA"></a></div>
+  <div class="house"><div class="bwin" id="bwin"><div class="inside"><p id="rtext" aria-live="polite"></p><small data-t="revTag"></small></div><i class="sh l"></i><i class="sh r"></i></div><div class="mini" id="mini"></div></div>
+</div></section>
+
+<section class="full where" id="where">
+  <div class="host" id="hostWhere"></div>
+  <div class="over"><div><h2 data-t="whereH"></h2><p data-t="whereP"></p></div><div class="panel"><dl id="wl"></dl><a class="btn wide" id="wgo" target="_blank" rel="noopener" data-t="go"></a></div></div>
+  <div class="pin" id="pin" aria-hidden="true"><span data-n></span></div>
+</section>
+
+<section class="book" id="book"><div class="wrap book-g">
+  <div><h2 class="big" data-t="bookH"></h2><p class="lead" data-t="bookP"></p><div class="bubble"><small data-t="msgT"></small><p id="msg"></p></div></div>
+  <form id="form" novalidate>
+    <fieldset><legend data-t="fWhat"></legend><div class="chips" id="fwhat"></div></fieldset>
+    <fieldset><legend data-t="fWhen"></legend><div class="chips" id="fwhen"></div></fieldset>
+    <label class="fld"><span data-t="fPlace"></span><input id="fPlace" maxlength="60" autocomplete="address-level3"></label>
+    <label class="fld"><span data-t="fName"></span><input id="fName" maxlength="40" autocomplete="given-name"></label>
+    <button class="btn wide" type="submit" data-t="send"></button><p class="note" data-t="consent"></p>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap"><strong data-n></strong><span id="faddr"></span><a id="fwa" target="_blank" rel="noopener">WhatsApp</a><p data-t="demo"></p></div></footer>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
