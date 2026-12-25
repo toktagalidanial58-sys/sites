@@ -69,6 +69,7 @@ function masthead() {
 }
 const load = (src, co) => new Promise((ok, no) => { const i = new Image(); if (co) i.crossOrigin = 'anonymous'; i.decoding = 'async'; i.onload = () => (i.decode ? i.decode() : Promise.resolve()).then(() => ok(i), () => ok(i)); i.onerror = no; i.src = src; });
 const need = {}, bring = k => need[k] || (need[k] = (async () => { const big = phone() ? 1 : 1.25, w = Math.round({ hair: 1400, face: 1600, lash: 2200, nail: 1300 }[k] * big); const [i, m] = await Promise.all([load(url(k, w), 1).catch(() => load(url(k, 1080) + '&fm=jpg', 1)), k === 'lash' ? null : load(`img/m-${k}.webp?v=1`)]); S.photo(k, i, m); })().catch(() => { need[k] = null; }));
+function plain() { if (stick.classList.contains('nogl')) return; stick.classList.add('nogl'); cv.style.display = 'none'; const i = el('img', null, 'flat'); i.crossOrigin = 'anonymous'; i.alt = ''; i.onerror = () => { i.onerror = null; i.removeAttribute('crossorigin'); i.src = url(view.cover().k, 1200) + '&fm=jpg'; }; i.src = url(view.cover().k, 1400); stick.prepend(i); pgs.forEach((e, k) => e.classList.toggle('on', !k)); showEl.style.height = '100svh'; st.flat = 1; }
 let introT = 0, last = 0, seen = true, slow = 0, frames = 0, sv = 0, py0 = scrollY;
 function pos() { const h = stick.clientHeight, y = cl(-showEl.getBoundingClientRect().top / h, 0, total); let i = 0; while (i < ORDER.length - 1 && y >= starts[i + 1]) i++; const e = y - starts[i] - HOLD(i); return [i, i < ORDER.length - 1 && e > 0 ? cl(e / TR) : 0]; }
 function auto(id, T, dt) {
@@ -76,7 +77,7 @@ function auto(id, T, dt) {
   if (id === 'cover' && KIND === 'nail' && !calm) { const c = T / 3.6, n = Math.floor(c); if (n !== st.nn) { st.nn = n; st.nA = st.nB; st.nB = (st.nB + 1) % NC.length; st.np = 0; } st.np = Math.min(1, st.np + dt * .9); }
 }
 function tick(ms) {
-  requestAnimationFrame(tick); const T = ms / 1000, dt = Math.min(.05, T - last); last = T; const y = scrollY; sv = lerp(sv, (y - py0) / Math.max(dt, .008) / 1600, .2); py0 = y; if (!seen || !S || S.lost || document.hidden) return;
+  requestAnimationFrame(tick); const T = ms / 1000, dt = Math.min(.05, T - last); last = T; const y = scrollY; sv = lerp(sv, (y - py0) / Math.max(dt, .008) / 1600, .2); py0 = y; if (!seen || !S || S.lost || st.flat || document.hidden) return;
   if (S.size()) masthead(); const [i, p] = pos(); const cur = p > .5 && i < ORDER.length - 1 ? i + 1 : i, act = p > .06 && p < .9 ? -1 : cur; if (act !== st.act) { st.act = act; pgs.forEach((e, k) => e.classList.toggle('on', k === act)); if (act >= 0) enter(ORDER[act], T); $('#tip').classList.toggle('off', act !== 0); $('#nav').classList.toggle('nm', act !== 0); }
   ORDER.slice(i, i + 3).forEach(k => bring(view[k]().k)); const id = ORDER[i], nx = ORDER[i + 1];
   if (S.ready(view.cover().k) && !introT) { introT = T; $('#load').classList.add('off'); } const intro = calm ? 1 : introT ? cl((T - introT) / 2.4) : 0;
@@ -140,5 +141,6 @@ $('#form').onsubmit = e => { e.preventDefault(); if (!WA) { $('#err').textConten
 { let y0 = scrollY; addEventListener('scroll', () => { const y = scrollY, n = $('#nav'), end = showEl.offsetTop + showEl.offsetHeight - innerHeight + 24; n.classList.toggle('solid', y > end); n.classList.toggle('hide', y > y0 + 4 && y > end + 60 ? true : y < y0 - 4 ? false : n.classList.contains('hide') && y > end); y0 = y; }, { passive: true }); }
 fetch('img/city.json?v=1').then(r => r.json()).then(j => { Object.assign(CITY, j); const d = 'M' + j.p.map(p => p.join(' ')).join('L'); for (const p of [$('#rt'), $('#rtB')]) { p.setAttribute('d', d); CITY.len = p.getTotalLength(); p.style.strokeDasharray = CITY.len; p.style.strokeDashoffset = CITY.len; } }).catch(() => { });
 build(); $('#cutImg').src = url('cut', 1080); requestAnimationFrame(side);
-if (S) { const go = () => { S.size(); masthead(); requestAnimationFrame(tick); }; bring(view.cover().k).then?.(() => masthead()); (document.fonts ? Promise.race([document.fonts.load('700 extra-condensed 100px Dis', NAME), new Promise(r => setTimeout(r, 1800))]) : Promise.resolve()).then(go, go); S.paint(PC); } else { $('#cv').remove(); $('#stick').classList.add('nogl'); pgs.forEach((e, i) => e.classList.toggle('on', !i)); showEl.style.height = '100svh'; }
+if (S) { const go = () => { S.size(); masthead(); requestAnimationFrame(tick); }; bring(view.cover().k).then?.(() => masthead()); (document.fonts ? Promise.race([document.fonts.load('700 extra-condensed 100px Dis', NAME), new Promise(r => setTimeout(r, 1800))]) : Promise.resolve()).then(go, go); S.paint(PC); } else plain();
+setTimeout(() => { if (S && !S.ready(view.cover().k)) plain(); }, 14000);
 addEventListener('resize', () => setTimeout(masthead, 60)); window.__st = st; window.__S = S;
