@@ -3,14 +3,16 @@ const H = `#version 300 es
 precision highp float;`;
 const VS = `${H}
 void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0.,1.);}`;
-const LIB = `uniform vec2 res,img,foc,ptr;uniform float zoom,T,shade,lift;uniform sampler2D tI,tM;
+const LIB = `uniform vec2 res,img,foc,ptr;uniform float zoom,T,shade,lift;uniform sampler2D tI,tM,tW;uniform float scan,build;uniform vec3 fin2;
 float h1(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
 vec2 csz(){float a=res.x/res.y,b=img.x/img.y;return vec2(min(1.,a/b),min(1.,b/a))/zoom;}
 vec2 cov(vec2 u){vec2 s=csz();vec2 o=clamp(foc-s*.5,vec2(0.),max(1.-s,vec2(0.)));return o+u*s-vec2(0.,lift);}
 vec2 scr(){return vec2(gl_FragCoord.x/res.x,1.-gl_FragCoord.y/res.y);}
 float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
-const vec3 DEEP=vec3(.066,.118,.149);
+const vec3 DEEP=vec3(.066,.118,.149),ICE=vec3(.80,.95,1.);
+/* 3D-сетка лица: бежит полосой, собирает фото и просыпается под пальцем */
+vec3 mesh(vec3 c,vec2 v,vec2 u,float a){float w=texture(tW,v).r;float d=scan-v.y;float k=exp(-d*d*260.)*1.+smoothstep(.30,.0,d)*step(0.,d)*.62;vec2 q=(u-fin2.xy)*vec2(res.x/res.y,1.);k=max(k,exp(-dot(q,q)*52.)*fin2.z);k*=a;c=mix(c,c*.52,k*.75);c+=ICE*w*k*1.05;float ln=exp(-abs(d)*210.)*a;return c+ICE*ln*.35;}
 vec3 fin(vec3 c,vec2 u){float e=min(1.,(1.+lift)/csz().y),g=smoothstep(e-.46,e-.015,u.y);c=mix(c,DEEP,mix(g*g*.55,g,smoothstep(.6,1.,g))*shade);c=mix(c,DEEP,smoothstep(.22,0.,u.y)*.42*step(.5,shade));vec2 q=u-.5;c*=1.-dot(q,q)*.32;return c+(h1(gl_FragCoord.xy+fract(T)*61.)-.5)*.022;}`;
 /* волосы: краска ложится по яркости пряди, поэтому блики и тени остаются живыми */
 const F_HAIR = `${H}
@@ -23,6 +25,8 @@ void main(){vec2 u=scr(),v=cov(u);float D=textureLod(tM,v,5.).g;vec2 par=ptr*vec
  float fr=smoothstep(-.10,.10,prog*1.55-.28-(v.y-.10)*1.12+(st-.5)*.24);vec3 hA=cA.a>0.?dye(L,cA):c,hB=cB.a>0.?dye(L,cB):c;vec3 h=mix(hA,hB,fr);h+=hB*exp(-pow((fr-.5)*3.2,2.))*step(.01,fr)*step(fr,.99)*.35;
  if(paint>.5){vec4 p=texture(tP,v+vec2((st-.5)*.022,(vn(v*vec2(40.,9.))-.5)*.02));vec3 q=p.rgb/max(p.a,.003);float w=lum(q);h=mix(c,dye(L,vec4(q,mix(1.25,1.42,smoothstep(.35,.75,w)))),smoothstep(.04,.75,p.a));}
  float bd=v.y+.18*v.x-(ptr.y*.10+.36+.10*sin(T*.35));h+=h*exp(-bd*bd*42.)*smoothstep(.10,.5,L)*1.5*shine;c=mix(c,h,md);
+ c=mesh(c,v,u,m.g);
+ if(build<1.){float w=texture(tW,v).r,b=build*1.5-.18-v.y+(st-.5)*.10*md;vec3 pre=DEEP*(.75+.5*(1.-u.y))+ICE*(w*.85+md*smoothstep(.13,.36,L)*.55*smoothstep(1.05,.35,v.y))+DEEP*D*.35;c=mix(pre,c,smoothstep(-.02,.06,b));c+=ICE*exp(-b*b*900.)*.55*(.25+m.g);}
  if(mast>.001){vec2 tu=u-ptr*vec2(.010,.006);float a=texture(tN,tu).r*mast;float sh=textureLod(tM,v+vec2(.012,-.014),3.).g;vec3 tc=mix(ink,ink*vec3(.30,.40,.48),sh*.75);c=mix(c,tc,a*(1.-smoothstep(.12,.80,m.g)));}
  o=vec4(fin(c,u),1.);}`;
 /* макияж */
@@ -35,7 +39,7 @@ void main(){vec2 u=scr(),v=cov(u);vec2 e=(v-vec2(.44,.52))*vec2(1.,1.25);float D
  vec3 c=texture(tI,v).rgb,m=texture(tM,v).rgb;float l=lum(c),V=max(c.r,max(c.g,c.b));
  float wl=smoothstep(-.05,.05,pl*1.2-.1-(v.x-.32)/.20+(vn(v*vec2(60.,200.))-.5)*.12);vec3 L=mix(lA.r<0.?c:lipc(l,lA),lB.r<0.?c:lipc(l,lB),wl);c=mix(c,L,m.r*.93*on);
  float dx=abs(v.x-.425)/.24;float ws=smoothstep(-.08,.08,ps*1.25-.1-dx+(vn(v*vec2(120.,120.))-.5)*.2);vec3 S=mix(sA.r<0.?c:shc(l,V,sA),sB.r<0.?c:shc(l,V,sB),ws);float sp=step(.985,h1(floor(v*img*.5)))*pow(.5+.5*sin(T*3.+h1(floor(v*img*.5)+7.)*40.),6.);S+=sp*.7*S;c=mix(c,S,m.g*on);
- float gl=exp(-pow((v.x-v.y*.35-(.27+ptr.x*.10+.05*sin(T*.5)))*7.,2.));c+=c*gl*smoothstep(.42,.85,l)*.42;o=vec4(fin(c,u),1.);}`;
+ float gl=exp(-pow((v.x-v.y*.35-(.27+ptr.x*.10+.05*sin(T*.5)))*7.,2.));c+=c*gl*smoothstep(.42,.85,l)*.42;c=mesh(c,v,u,1.);o=vec4(fin(c,u),1.);}`;
 /* лупа над ресницами */
 const F_LASH = `${H}
 ${LIB}
@@ -78,12 +82,12 @@ export function createShow(cv, { budget = 2.3e6 } = {}) {
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; }); cv.addEventListener('webglcontextrestored', () => location.reload());
   const set = (p, k, v) => { const a = p.u[k]; if (!a) return; const l = a[0]; typeof v === 'number' ? gl.uniform1f(l, v) : v.length === 2 ? gl.uniform2fv(l, v) : v.length === 3 ? gl.uniform3fv(l, v) : gl.uniform4fv(l, v); };
   const bind = (p, k, unit, t) => { const a = p.u[k]; if (!a) return; gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t || blank); gl.uniform1i(a[0], unit); };
-  const page = s => { const p = P[s.type], t = tx[s.photo] || {}; gl.useProgram(p.p); bind(p, 'tI', 0, t.i); bind(p, 'tM', 1, t.m); bind(p, 'tN', 2, nameT); bind(p, 'tP', 3, paintT); set(p, 'res', [cv.width, cv.height]); set(p, 'img', t.size || [2, 3]); for (const k in s.u) set(p, k, s.u[k]); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  const page = s => { const p = P[s.type], t = tx[s.photo] || {}; gl.useProgram(p.p); bind(p, 'tI', 0, t.i); bind(p, 'tM', 1, t.m); bind(p, 'tN', 2, nameT); bind(p, 'tW', 4, t.w); bind(p, 'tP', 3, paintT); set(p, 'res', [cv.width, cv.height]); set(p, 'img', t.size || [2, 3]); for (const k in s.u) set(p, k, s.u[k]); gl.drawArrays(gl.TRIANGLES, 0, 3); };
   const target = i => { let r = RT[i]; if (!r || r.w !== cv.width || r.h !== cv.height) { if (r) { gl.deleteTexture(r.t); gl.deleteFramebuffer(r.f); } const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, cv.width, cv.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); r = RT[i] = { t, f, w: cv.width, h: cv.height }; } gl.bindFramebuffer(gl.FRAMEBUFFER, r.f); return r; };
   return {
     get q() { return Q; }, set q(v) { Q = Math.min(1, Math.max(.5, v)); }, get lost() { return lost; },
     size() { const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2.4, Math.sqrt(budget / Math.max(1, w * h))) * Q, a = Math.max(2, Math.round(w * d)), b = Math.max(2, Math.round(h * d)); if (cv.width !== a || cv.height !== b) { cv.width = a; cv.height = b; return true; } return false; },
-    photo(k, i, m) { gl.activeTexture(gl.TEXTURE0); tx[k] = { i: mk(i), m: m ? mk(m) : null, size: [i.naturalWidth || i.width, i.naturalHeight || i.height] }; }, ready: k => !!tx[k],
+    photo(k, i, m, w) { gl.activeTexture(gl.TEXTURE0); tx[k] = { i: mk(i), m: m ? mk(m) : null, w: w ? mk(w) : null, size: [i.naturalWidth || i.width, i.naturalHeight || i.height] }; }, ready: k => !!tx[k],
     name(c) { gl.activeTexture(gl.TEXTURE2); if (nameT) gl.deleteTexture(nameT); nameT = mk(c); }, paint(c) { gl.activeTexture(gl.TEXTURE3); if (paintT) { gl.bindTexture(gl.TEXTURE_2D, paintT); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); } else paintT = mk(c, false); },
     draw(a, b, p) { if (lost) return; gl.viewport(0, 0, cv.width, cv.height); if (!b || p <= .001) { gl.bindFramebuffer(gl.FRAMEBUFFER, null); page(a); return; } const x = target(0); page(a); const y = target(1); page(b); gl.bindFramebuffer(gl.FRAMEBUFFER, null); const c = P.curl; gl.useProgram(c.p); bind(c, 'tA', 0, x.t); bind(c, 'tB', 1, y.t); set(c, 'res', [cv.width, cv.height]); set(c, 'p', p); gl.drawArrays(gl.TRIANGLES, 0, 3); },
     map(k, x, y, zoom, foc, lift = 0) { const s = (tx[k] || {}).size || [2, 3], a = cv.clientWidth / cv.clientHeight, b = s[0] / s[1], sx = Math.min(1, a / b) / zoom, sy = Math.min(1, b / a) / zoom, ox = Math.min(Math.max(0, 1 - sx), Math.max(0, foc[0] - sx / 2)), oy = Math.min(Math.max(0, 1 - sy), Math.max(0, foc[1] - sy / 2)); return [ox + x / cv.clientWidth * sx, oy - lift + y / cv.clientHeight * sy, sx, sy]; }
