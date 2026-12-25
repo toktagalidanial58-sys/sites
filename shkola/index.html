@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1a2b34">
+<title>Бьюти-школа в Алматы</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8142f'/%3E%3Cpath d='M12 25V14l8-7v18z' fill='%23fff'/%3E%3Cpath d='M10 19h12v8H10z' fill='%2314242c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preload" href="fonts/nsd-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#show" id="logo"></a>
+  <nav><a href="#courses" data-t="nCourses"></a><a href="#where" data-t="nWhere"></a></nav>
+  <button class="lang" id="lang" type="button" aria-label="Қазақша / Русский"></button>
+  <a class="btn sm" href="#book" data-t="nBook"></a>
+</header>
+<main>
+  <section id="show"><div class="stick" id="stick">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="load" id="load"><b id="loadN"></b></div>
+    <div class="pg on" data-s="cover"><div class="tx"><p class="iss" data-t="iss"></p><h1 id="h1"></h1><p class="sub" id="sub"></p><div class="act"><a class="btn" href="#book" data-t="call"></a><a class="lnk" href="#courses" data-t="price"></a></div><p class="rate" id="rate"></p></div></div>
+    <div class="pg" data-s="dye"><div class="tx"><h2 data-t="dyeH"></h2><p data-t="dyeP"></p><div class="sw" id="dyeS" role="group"></div><div class="row"><button class="btn sm" id="dyeAll" type="button" data-t="dyeAll"></button><button class="lnk" id="dyeW" type="button" data-t="dyeW"></button></div></div></div>
+    <div class="pg" data-s="face"><div class="tx"><h2 data-t="faceH"></h2><p data-t="faceP"></p><div class="ln"><span data-t="lip"></span><div class="sw" id="lipS" role="group"></div></div><div class="ln"><span data-t="shd"></span><div class="sw" id="shdS" role="group"></div></div></div></div>
+    <div class="pg" data-s="lash"><div class="tx"><h2 data-t="lashH"></h2><p data-t="lashP"></p></div></div>
+    <div class="pg" data-s="nail"><div class="tx"><h2 data-t="nailH"></h2><p data-t="nailP"></p><div class="sw" id="nailS" role="group"></div></div></div>
+    <div class="ghost" id="ghost" aria-hidden="true"></div>
+    <p class="tip" id="tip" data-t="tip"></p>
+  </div></section>
+
+  <section id="courses" class="pap"><canvas class="ob" data-o="li" width="340" height="340" aria-hidden="true"></canvas><div class="wrap">
+    <h2 data-t="couH"></h2>
+    <div class="cou" id="couL"></div><p class="note" data-t="couN"></p>
+  </div></section>
+
+  <section id="pay" class="red"><canvas class="ob" data-o="bo" width="340" height="340" aria-hidden="true"></canvas><div class="wrap">
+    <h2 data-t="payH"></h2>
+    <div class="pgrid"><div><label class="rng"><span data-t="payC"></span><output id="pcO"></output><input id="pc" type="range" min="3000" max="20000" step="500" value="7000"></label>
+      <label class="rng"><span data-t="payN"></span><output id="pnO"></output><input id="pn" type="range" min="2" max="25" step="1" value="8"></label></div>
+      <div class="res"><p id="payK"></p><strong id="payR"></strong><small data-t="payS"></small></div></div>
+  </div></section>
+
+  <section id="how" class="pap"><canvas class="ob" data-o="sc" width="340" height="340" aria-hidden="true"></canvas><div class="wrap two">
+    <figure class="ph" id="cutPh"><img id="cutImg" alt="" loading="lazy" width="1080" height="1620"></figure>
+    <div><h2 data-t="qaH"></h2><div class="qa" id="qa"></div></div>
+  </div></section>
+
+  <section id="rev" class="dk"><div class="wrap"><h2 data-t="revH"></h2></div>
+    <div class="ring" id="ring"><div class="cyl" id="cyl"></div></div>
+    <div class="mnav"><button type="button" id="rP" class="rb" aria-label="Назад">←</button><button type="button" id="rN" class="rb" aria-label="Дальше">→</button></div>
+    <a class="lnk" id="revA" target="_blank" rel="noopener" data-t="revA"></a>
+  </section>
+
+  <section id="where" class="dk"><div class="wrap two wh">
+    <div class="city" id="city"><div class="ct" id="ct"><img src="img/city.webp?v=1" alt="" width="900" height="1000" loading="lazy"><svg viewBox="0 0 900 1000" aria-hidden="true"><path id="rtB"/><path id="rt"/></svg></div><div class="pin" id="pin"><b id="pinN"></b></div></div>
+    <div><h2 data-t="whH"></h2><p data-t="whP"></p><dl id="adr"></dl><a class="btn" id="gis" target="_blank" rel="noopener" data-t="go"></a></div>
+  </div></section>
+
+  <section id="book" class="pap"><div class="wrap two">
+    <div><h2 data-t="bkH"></h2><p data-t="bkP"></p><div class="bub"><small data-t="bkM"></small><p id="prev"></p></div></div>
+    <form id="form"><fieldset><legend data-t="fC"></legend><div class="chips" id="fC"></div></fieldset><fieldset><legend data-t="fE"></legend><div class="chips" id="fE"></div></fieldset><fieldset><legend data-t="fT"></legend><div class="chips" id="fT"></div></fieldset>
+      <label class="inp"><span data-t="fN"></span><input id="fN" type="text" maxlength="40" autocomplete="given-name"></label>
+      <button class="btn big" type="submit" data-t="send"></button><p class="cons" data-t="cons"></p><p class="err" id="err" role="status"></p></form>
+  </div></section>
+</main>
+<footer><p data-t="demo"></p><p id="cr"></p></footer>
+<noscript><p style="padding:90px 20px;position:relative">Включите JavaScript, чтобы посмотреть сайт.</p></noscript>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
