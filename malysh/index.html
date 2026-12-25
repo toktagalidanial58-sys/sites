@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Детский бассейн — плавание для малышей в Алматы</title>
+<meta name="description" content="Грудничковое и детское плавание в Алматы: программы по возрасту, расписание, цены и запись на пробное занятие в WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b5966">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f2452b' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fff' stroke-width='8' stroke-dasharray='5 10.7'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#top"><i class="buoy" aria-hidden="true"></i><span data-n></span></a>
+  <nav aria-label="Меню"><a href="#age" data-t="nAge"></a><a href="#ask" data-t="nAsk"></a><a href="#price" data-t="nPrice"></a><a href="#book" data-t="nBook"></a></nav>
+  <div class="lang" role="group" aria-label="Язык"><button data-l="ru">RU</button><button data-l="kz">KZ</button></div>
+</div></header>
+
+<main id="top">
+<section class="dive" id="dive">
+  <div class="stage">
+    <canvas id="water" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="cap c0" data-cap="0"><div class="wrap">
+      <h1 data-t="h1"></h1>
+      <p data-t="sub"></p>
+      <div class="cta"><a class="btn" href="#book" data-t="try"></a><span class="rate" id="rate" hidden></span></div>
+    </div></div>
+    <div class="cap c1" data-cap="1"><div class="wrap"><h2 data-t="d1h"></h2><p data-t="d1p"></p></div></div>
+    <div class="cap c2" data-cap="2"><div class="wrap"><h2 data-t="d2h"></h2><p data-t="d2p"></p></div></div>
+    <div class="gauge" aria-hidden="true"><span id="gv">0,0</span><i id="gi"></i></div>
+    <p class="tip" id="tip" data-t="tip"></p>
+  </div>
+</section>
+
+<section class="age" id="age"><div class="wrap">
+  <h2 class="big" data-t="ageH"></h2>
+  <div class="age-grid">
+    <div class="tank"><canvas id="tank" aria-hidden="true"></canvas><div class="ruler" id="ruler" aria-hidden="true"></div><div class="lvl" id="lvl"></div></div>
+    <div class="age-r">
+      <div class="pick"><output id="ageOut" for="ageIn"></output>
+        <input type="range" id="ageIn" min="0" max="4" step="1" value="1">
+        <div class="ticks" id="ticks" aria-hidden="true"></div></div>
+      <div class="prog" id="prog" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="ask" id="ask"><div class="wrap">
+  <h2 class="big" data-t="askH"></h2>
+  <div class="qa" id="qa"></div>
+</div></section>
+
+<section class="crew"><div class="wrap">
+  <div class="crew-h"><h2 class="big" data-t="crewH"></h2><p data-t="crewP"></p></div>
+  <div class="ports" id="ports"></div>
+</div></section>
+
+<section class="price" id="price"><div class="wrap">
+  <h2 class="big" data-t="priceH"></h2>
+  <div class="rows" id="rows"></div>
+  <p class="note" data-t="priceN"></p>
+</div></section>
+
+<section class="says"><div class="wrap"><h2 class="big" data-t="revH"></h2><div class="rev" id="rev"></div></div></section>
+
+<section class="book" id="book"><div class="wrap book-g">
+  <div><h2 class="big" data-t="bookH"></h2><p class="lead" data-t="bookP"></p>
+    <div class="bubble" aria-live="polite"><small data-t="msgT"></small><p id="msg"></p></div></div>
+  <form id="form" novalidate>
+    <fieldset><legend data-t="fDay"></legend><div class="chips days" id="days"></div></fieldset>
+    <fieldset><legend data-t="fTime"></legend><div class="chips" id="times"></div></fieldset>
+    <label class="fld"><span data-t="fAge"></span><select id="fAge"></select></label>
+    <label class="fld"><span data-t="fName"></span><input id="fName" maxlength="40" autocomplete="given-name"></label>
+    <button class="btn full" type="submit" data-t="send"></button>
+    <p class="ok" data-t="consent"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="f1"><i class="buoy" aria-hidden="true"></i><strong data-n></strong></div>
+  <div class="f2"><span id="addr"></span><a id="map" target="_blank" rel="noopener" data-t="map"></a><a id="fwa" target="_blank" rel="noopener">WhatsApp</a></div>
+  <p class="demo" data-t="demo"></p>
+</div></footer>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></a>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

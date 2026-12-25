@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Рассылка: бассейны для малышей, Алматы</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262b36;--tx:#e9ecf2;--mu:#8a93a6;--ac:#25d366;--ye:#ffd23f;--or:#ff6a1a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:22px 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.box b{color:var(--ye)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.95);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog{font-weight:700}.prog span{color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.c.done{opacity:.45}
+.nm{font-weight:700;font-size:16px}.tag{font-size:12px;color:var(--mu);margin-top:2px}
+.fl{display:inline-block;font-size:12px;background:#3a2f0b;color:var(--ye);border-radius:6px;padding:1px 6px;margin-top:4px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+a.b,button.b{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:13px;cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:center}
+.wa{background:var(--ac);color:#06210f}.o{background:var(--or);color:#1a0d04}.g{background:#232835;color:var(--tx)}
+input{width:100%;background:#11161a;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;margin:6px 0}
+label.ck{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);margin-top:8px}label.ck input{width:20px;height:20px;margin:0}
+pre{white-space:pre-wrap;background:#11161a;border-radius:10px;padding:10px;font:14px/1.45 -apple-system,system-ui,sans-serif;margin:6px 0}
+.chk{display:flex;gap:6px;margin-top:6px}.chk a{flex:1;text-align:center;font-size:12px;padding:7px 6px;border-radius:8px;background:#1d2230;color:var(--mu);text-decoration:none}
+.err{color:#ff7a6a;font-size:13px;min-height:18px}
+button.cp{background:#232835;color:var(--tx);border:0;border-radius:10px;padding:10px 14px;font-weight:700;min-height:42px;cursor:pointer}</style></head><body><div class="w">
+<h1>Рассылка: бассейны для малышей, Алматы</h1>
+<div class="mu">2ГИС, 25.12.2026. Открыл карточки всех клубов из выдачи. Ниже 14 клубов, у которых в карточке нет своего сайта. Убрал: с сайтом (Aquababy, KinderSwim, Аква Дети, AquaPooz, Бала Су, Alpha Swim), вторые точки Baby Pool и «Мама и Малыш», спа в Каскелене, клубы в Конаеве и Талдыкоргане.</div>
+<div class="box"><b>Как слать:</b> «WhatsApp» → отправь → клуб станет серым. 3 текста чередуются сами. В первом сообщении нет ссылки и цены.<br><br><b>Ответили «да»:</b> жми «Ответ на да», там уже ссылка на сайт с их названием на круге. <b>Спросили цену:</b> жми «Цена».<br><br><b>Перед отправкой</b> открой Instagram: если в шапке настоящий сайт (не Taplink), пропускай.<br><br><b>Против бана:</b> по 5–7 сообщений, пауза 2–3 минуты между ними, потом перерыв 20–30 минут.</div>
+<div class="bar"><div class="prog">Отправлено: <span id="pc">0</span> / <span id="pt"></span></div><button class="b g" style="flex:0 0 auto;padding:8px 12px" id="rs">Сбросить</button></div>
+<div id="list"></div>
+<h2>Если возражают</h2><div id="obj"></div>
+<h2>Тексты</h2><div id="txt"></div>
+</div>
+<script>
+const BASE=[[1, "Дельфинчик", "Дельфинчик", "77023705066", "ул. Карибжанова 50в", "delfbaby", "5", "26", "В 2ГИС стоит открытие в январе 2027. Для них отдельный текст, пиши первым", "open"], [2, "SpaKids", "SpaKids", "77715230373", "", "spakids.kz", "5", "325", "", ""], [3, "My Pool", "My Pool", "77716244727", "", "mypoolalmaty.kz", "5", "285", "", ""], [4, "Мама и Малыш", "Мама и Малыш", "77071510385", "", "mama_i_malysh_almaty", "4.9", "245", "У бренда 2 точки: пиши один раз", ""], [5, "Baby Pool", "Baby Pool", "77025270338", "", "babypool.kz", "4.9", "165", "У бренда 2 точки: пиши один раз", ""], [6, "Немо", "Немо", "77477000305", "", "nemoclub.kz", "4.8", "129", "", ""], [7, "Aquahouse", "Aquahouse", "77750387051", "ул. Кунаева 1а, мкр Таусамалы", "aquahouse.almaty", "4.9", "124", "", ""], [8, "Aquagarden", "Aquagarden", "77066962488", "ул. Кенесары хана 143Б", "aquagarden_almaty", "4.9", "58", "", ""], [9, "Baby Shark", "Baby Shark", "77760097701", "ул. Жандосова 204", "babysharkalmaty", "4.6", "51", "", ""], [10, "Нептун", "Нептун", "77072235760", "мкр Айнабулак-3, 129", "neptun_swim_", "4.9", "38", "", ""], [11, "Тәй Тәй", "Тәй Тәй", "77029658580", "ул. Катаева 176", "tai_tai0707", "5", "21", "", ""], [12, "Aqua Space", "Aqua Space", "77017852285", "мкр Хан-Тенгри 67в", "aqua.space.kz", "4.6", "23", "WhatsApp в 2ГИС не указан: если не откроется, пропусти", ""], [13, "Octopus Baby", "Octopus Baby", "77778204939", "ул. Гоголя 114 к8", "octopusbaby.kz", "5", "6", "", ""], [14, "Крепыши", "Крепыши", "77052909093", "мкр Мамыр-4, 5", "krepyshi", "3.9", "9", "Рейтинг 3.9: пиши последним", ""]];
+const K='rassylka-basseiny-v1', GH='https://toktagalidanial58-sys.github.io/sites/malysh/';
+const B=d=>'*'+d[2]+'*', good=d=>+d[6]>=4.8&&+d[7]>=100;
+const T1=[
+ d=>'Здравствуйте! 👶\n\nПеред первым занятием мама переживает и спрашивает одно и то же: тёплая ли вода, кто тренер, что если малыш заплачет, нужна ли справка. Пока ждёт ответа, она пишет и в другие бассейны.\n\nЯ делаю *сайты* для детских бассейнов: там все ответы, тренеры, цены и запись на пробное сразу в ваш WhatsApp.\n\nПоказать, как выглядел бы *сайт* '+B(d)+'?',
+ d=>'Добрый день! 👶\n\nМамы ищут в Google «бассейн для грудничков Алматы» и сравнивают клубы. '+(good(d)?'У '+B(d)+' отличные оценки в 2ГИС, но своего *сайта* я не нашёл':'Своего *сайта* у '+B(d)+' я не нашёл')+', поэтому мама видит там тех, у кого он есть.\n\nЯ сделал черновик *сайта* с вашим названием: программы по возрасту, тренеры, цены и запись в WhatsApp.\n\nПоказать?',
+ d=>'Здравствуйте! 👶\n\nМама отдаёт тренеру в руки самое дорогое. Поэтому сначала она хочет увидеть, кто он, какая вода и как проходит занятие. В Instagram это приходится искать по сторис.\n\nНа *сайте* всё видно за минуту, и мама сразу записывается на пробное к вам в WhatsApp. Я делаю такие *сайты* для детских бассейнов.\n\nМожно показать пример для '+B(d)+'?'];
+const TO=d=>'Здравствуйте! 👶\n\nУвидел в 2ГИС, что '+B(d)+' откроется в январе.\n\nДо первого занятия маме важно знать: кто тренер, какая вода, сколько стоит. Если ответа нет, она ведёт малыша туда, где всё понятно. *Сайт* отвечает на это сам и собирает записи на пробное ещё до открытия.\n\nЯ сделал черновик *сайта* с вашим названием. Показать?';
+const KZ=d=>'Сәлеметсіз бе! 👶\n\nАлғашқы сабақ алдында ана уайымдап, бір сұрақтарды қояды: су жылы ма, жаттықтырушы кім, бала жыласа не болады. Жауап күткенше басқа бассейндерге де жазады.\n\nМен балалар бассейндеріне *сайт* жасаймын: онда барлық жауап, жаттықтырушылар, бағалар бар, ал сынақ сабаққа жазылу бірден сіздің WhatsApp-қа келеді.\n\n'+B(d)+' үшін *сайт* қалай көрінетінін көрсетейін бе?';
+const demo=d=>GH+'?n='+encodeURIComponent(d[2])+'&wa='+d[3]+(d[6]?'&r='+d[6]+'&c='+d[7]:'')+(d[4]?'&a='+encodeURIComponent(d[4]):'');
+const YES=d=>'Вот черновик *сайта* для '+B(d)+', откройте с телефона 👇\n'+demo(d)+'\n\nКоснитесь воды, она живая 😊 Листайте вниз, и камера нырнёт в бассейн.\n\nМама выбирает возраст малыша, видит программу и цену и записывается на пробное сразу к вам в WhatsApp.\n\nЦены, тренеры и отзывы пока для примера, поставим ваши. Как вам?';
+const PRICE=d=>'*Сайт* под ключ: *50 000 ₸*, без ежемесячных платежей.\n\n✅ Программы по возрасту, тренеры, цены\n✅ Запись на пробное в ваш WhatsApp\n✅ На русском и казахском\n✅ Сам приеду и сфотографирую бассейн и тренеров\n✅ Добавлю *сайт* в Google, 2ГИС и Instagram\n✅ Правки до запуска, пока вам не понравится\n\nОтдельно только адрес *сайта* (название.com), он оплачивается раз в год.\n\nОплата: 50% на старте, 50% после запуска.\n\nКогда вам удобно, чтобы я приехал на съёмку?';
+const OBJ=[['«Нам хватает Instagram»','Понимаю 🙏 Instagram хорошо показывает атмосферу. Но мама, которая вас ещё не знает, ищет в Google, и ей нужны ответы сразу: какая вода, кто тренер, сколько стоит.\n\n*Сайт* не заменяет Instagram, а собирает тех, кто до него не дошёл. Поставим его ссылкой в шапку профиля.'],
+['«У нас и так полная запись»','Отлично, значит, вас любят 👍 Тогда *сайт* сэкономит время: мамы сами прочитают про воду, справки, цены и расписание, и администратору не придётся каждый день писать одно и то же.'],
+['«Дорого / подумаем»','Конечно, подумайте 🙏 *50 000 ₸* платите один раз, без ежемесячных платежей. Вторую половину только после запуска, когда всё понравится.\n\nЧто хотелось бы увидеть на *сайте*, чтобы он точно был вам полезен?']];
+const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}},set=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa=(d,t)=>'https://wa.me/'+d[3]+'?text='+encodeURIComponent(t);
+const first=(d,i)=>d[9]==='open'?TO(d):T1[i%3](d);
+function render(){const s=get(),sent=s.sent||{};let c=0;
+ document.getElementById('list').innerHTML=BASE.map((d,i)=>{const on=!!sent[d[3]];if(on)c++;
+ return '<div class="c'+(on?' done':'')+'"><div class="nm">'+d[0]+'. '+esc(d[1])+'</div><div class="tag">+'+d[3]+(d[4]?' · '+esc(d[4]):'')+' · ★'+d[6]+' ('+d[7]+') · '+(d[9]==='open'?'свой текст':'текст '+(i%3+1))+'</div>'+(d[8]?'<div class="fl">'+esc(d[8])+'</div>':'')
+ +'<div class="chk"><a href="https://2gis.kz/almaty/search/'+encodeURIComponent(d[1]+' бассейн')+'" target="_blank" rel="noopener">2ГИС</a><a href="https://www.instagram.com/'+d[5]+'/" target="_blank" rel="noopener">Instagram</a><a href="'+esc(demo(d))+'" target="_blank" rel="noopener">Их демо</a></div>'
+ +'<div class="btns"><a class="b wa" data-s="'+d[3]+'" href="'+wa(d,first(d,i))+'" target="_blank" rel="noopener">WhatsApp</a><a class="b g" data-s="'+d[3]+'" href="'+wa(d,KZ(d))+'" target="_blank" rel="noopener">KZ</a><a class="b o" href="'+wa(d,YES(d))+'" target="_blank" rel="noopener">Ответ на да</a><a class="b g" href="'+wa(d,PRICE(d))+'" target="_blank" rel="noopener">Цена</a></div>'
+ +'<label class="ck"><input type="checkbox" data-k="'+d[3]+'"'+(on?' checked':'')+'> Отправил</label></div>'}).join('');
+ document.getElementById('pc').textContent=c;document.getElementById('pt').textContent=BASE.length;}
+const mark=(k,v)=>{const s=get();s.sent=s.sent||{};if(v)s.sent[k]=1;else delete s.sent[k];set(s)};
+document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(a){mark(a.dataset.s,1);setTimeout(render,300)}});
+document.getElementById('list').addEventListener('change',e=>{if(e.target.dataset.k){mark(e.target.dataset.k,e.target.checked);render()}});
+document.getElementById('rs').onclick=()=>{if(confirm('Сбросить все галочки?')){set({});render()}};
+const ex=[0,'','Название','77000000000','','','','','',''];
+const card=(h,t)=>{const b=document.createElement('div');b.className='box';const x=document.createElement('b');x.textContent=h;const p=document.createElement('pre');p.textContent=t;const c=document.createElement('button');c.className='cp';c.textContent='Скопировать';c.onclick=()=>navigator.clipboard.writeText(t).then(()=>{c.textContent='Скопировано ✓';setTimeout(()=>c.textContent='Скопировать',1500)}).catch(()=>{c.textContent='Выдели текст и скопируй'});b.append(x,p,c);return b};
+document.getElementById('obj').append(...OBJ.map(o=>card(o[0],o[1])));
+document.getElementById('txt').append(...T1.map((f,i)=>card('Вариант '+(i+1),f(ex))),card('Для Дельфинчика',TO(BASE[0])),card('KZ',KZ(ex)),card('Цена',PRICE(ex)));
+render();
+</script></body></html>
