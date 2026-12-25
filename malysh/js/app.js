@@ -1,4 +1,5 @@
 import { createWater } from './water.js';
+import { initMore } from './more.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const q = new URLSearchParams(location.search);
 const clean = (v, n) => String(v || '').replace(/[<>"'`*_~\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -39,7 +40,7 @@ const T = {
     fDay: 'День', fTime: 'Время', fAge: 'Возраст малыша', fName: 'Ваше имя', send: 'Отправить в WhatsApp', consent: 'Нажимая кнопку, вы соглашаетесь на обработку персональных данных.',
     times: ['Утро, 9–12', 'День, 12–16', 'Вечер, 16–20'], wd: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
     msg: (d, t, a, n) => `Здравствуйте! Хочу записать малыша на пробное занятие.\n\nКлуб: ${NAME}\nВозраст: ${a}\nКогда: ${d}, ${t.toLowerCase()}${n ? `\nМеня зовут ${n}` : ''}`,
-    map: 'Открыть в 2ГИС', demo: 'Это черновик сайта. Цены, программы, тренеры и отзывы стоят для примера, на готовом сайте будут данные клуба.', noAddr: 'Адрес клуба', noWa: 'Это демо: номер клуба ещё не подключён', title: 'детский бассейн в Алматы'
+    map: 'Открыть в 2ГИС', demo: 'Это черновик сайта. Цены, программы, часы работы, карта, тренеры и отзывы стоят для примера, на готовом сайте будут данные клуба.', noAddr: 'Адрес клуба', noWa: 'Это демо: номер клуба ещё не подключён', title: 'детский бассейн в Алматы'
   },
   kz: {
     nAge: 'Жасына қарай', nAsk: 'Аналар сұрағы', nPrice: 'Бағалар', nBook: 'Жазылу',
@@ -70,7 +71,7 @@ const T = {
     fDay: 'Күні', fTime: 'Уақыты', fAge: 'Баланың жасы', fName: 'Атыңыз', send: 'WhatsApp-қа жіберу', consent: 'Батырманы басу арқылы сіз жеке деректерді өңдеуге келісім бересіз.',
     times: ['Таңертең, 9–12', 'Түсте, 12–16', 'Кешке, 16–20'], wd: ['Жс', 'Дс', 'Сс', 'Ср', 'Бс', 'Жм', 'Сб'],
     msg: (d, t, a, n) => `Сәлеметсіз бе! Баламды сынақ сабаққа жазғым келеді.\n\nКлуб: ${NAME}\nЖасы: ${a}\nҚашан: ${d}, ${t.toLowerCase()}${n ? `\nМенің атым ${n}` : ''}`,
-    map: '2GIS-те ашу', demo: 'Бұл сайттың үлгісі. Бағалар, бағдарламалар, жаттықтырушылар мен пікірлер мысал үшін берілген, дайын сайтта клубтың өз деректері болады.', noAddr: 'Клуб мекенжайы', noWa: 'Бұл демо: клуб нөмірі әлі қосылмаған', title: 'Алматыдағы балалар бассейні'
+    map: '2GIS-те ашу', demo: 'Бұл сайттың үлгісі. Бағалар, бағдарламалар, жұмыс уақыты, карта, жаттықтырушылар мен пікірлер мысал үшін берілген, дайын сайтта клубтың өз деректері болады.', noAddr: 'Клуб мекенжайы', noWa: 'Бұл демо: клуб нөмірі әлі қосылмаған', title: 'Алматыдағы балалар бассейні'
   }
 };
 let lang = 'ru'; try { lang = localStorage.getItem('malysh-lang') || 'ru'; } catch (e) {} if (!T[lang]) lang = 'ru';
@@ -92,11 +93,10 @@ function paint() {
   $('#qa').replaceChildren(...t.qa.map(([a, b], i) => { const d = el('details'); if (i === 0) d.open = true; d.append(el('summary', a), el('p', b)); return d; }));
   $('#ports').replaceChildren(...t.crew.map(([a, b]) => { const d = el('div', null, 'port'), w = el('div', null, 'win'); w.append(el('span', t.ph)); if (portImg) w.style.backgroundImage = `url(${portImg})`; d.append(w, el('h3', a), el('p', b)); return d; }));
   $('#rows').replaceChildren(...t.rows.map(([a, b, c]) => { const d = el('div', null, 'row'); d.append(el('h3', a), el('p', b), el('b', c)); return d; }));
-  $('#rev').replaceChildren(...t.rev.map(x => { const d = el('blockquote', x); d.append(el('footer', t.revA)); return d; }));
   $('#fAge').replaceChildren(...t.ages.map((x, i) => { const o = el('option', x[0]); o.value = i; return o; }));
   $('#addr').textContent = ADDR || t.noAddr; $('#map').href = 'https://2gis.kz/almaty/search/' + encodeURIComponent(NAME + ' бассейн');
   const w = wlink(message()); for (const a of [$('#fwa'), $('#fab')]) { if (w) a.href = w; else a.removeAttribute('href'); a.style.display = w ? '' : 'none'; }
-  pickAge(age); picks();
+  pickAge(age); picks(); more.paint(lang);
 }
 function picks() {
   const t = L(), mk = (n, on, f) => { const b = n; b.type = 'button'; b.setAttribute('aria-pressed', on); b.onclick = f; return b; };
@@ -104,6 +104,7 @@ function picks() {
   $('#times').replaceChildren(...t.times.map((x, i) => mk(el('button', x), i === time, () => { time = i; picks(); })));
   $('#msg').textContent = message(); const w = wlink(message()); if (w) { $('#fwa').href = w; $('#fab').href = w; }
 }
+const more = initMore({ name: NAME, addr: ADDR, rate: RATE && CNT >= 5 && parseFloat(RATE.replace(',', '.')) >= 4.5 ? RATE : '', cnt: CNT, clean, link: wlink, noWa: () => L().noWa, gis: 'https://2gis.kz/almaty/search/' + encodeURIComponent(NAME + ' бассейн') });
 let level = 90, target = 90;
 function pickAge(i) {
   age = i; const t = L(), a = t.ages[i]; $('#ageIn').value = i; $('#ageIn').setAttribute('aria-label', t.ageH); $('#ageIn').setAttribute('aria-valuetext', a[0]); $('#ageOut').textContent = a[0]; $('#fAge').value = i; target = a[7];
@@ -195,7 +196,7 @@ paint(); tankSize(); scroll();
     W.resize(innerWidth < 700 ? .8 : .85);
     for (let i = 0; i < 60; i++) { if (i === 10) W.drop(-.5, -.6, .1, .04); if (i === 34) W.drop(.55, -.1, .08, .03); W.step(1 / 60); }
     /* кадр воды для окошек тренеров */
-    const w = cv.width, h = cv.height; cv.width = cv.height = 420; Object.assign(W.cam, { eye: [-.35, .75, -.75], look: [-.35, 0, -.86], fov: .5, fade: 0 }); W.render(); portImg = cv.toDataURL('image/jpeg', .82); cv.width = w; cv.height = h; paint();
+    const w = cv.width, h = cv.height; cv.width = cv.height = 420; Object.assign(W.cam, { eye: [-.35, .75, -.75], look: [-.35, 0, -.86], fov: .5, fade: 0 }); W.render(); portImg = cv.toDataURL('image/jpeg', .82); cv.width = w; cv.height = h; more.setWater(portImg); paint();
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); W = null; });
   } else { stage.style.background = 'linear-gradient(180deg,#0b5966,#2bb0ba)'; }
   window.__w = W; window.__ready = true; requestAnimationFrame(tick);

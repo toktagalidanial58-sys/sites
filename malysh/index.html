@@ -15,7 +15,7 @@
 <body>
 <header class="nav" id="nav"><div class="wrap">
   <a class="logo" href="#top"><i class="buoy" aria-hidden="true"></i><span data-n></span></a>
-  <nav aria-label="Меню"><a href="#age" data-t="nAge"></a><a href="#ask" data-t="nAsk"></a><a href="#price" data-t="nPrice"></a><a href="#book" data-t="nBook"></a></nav>
+  <nav aria-label="Меню"><a href="#age" data-t="nAge"></a><a href="#ask" data-t="nAsk"></a><a href="#price" data-t="nPrice"></a><a href="#where" data-m="nWhere"></a><a href="#book" data-t="nBook"></a></nav>
   <div class="lang" role="group" aria-label="Язык"><button data-l="ru">RU</button><button data-l="kz">KZ</button></div>
 </div></header>
 
@@ -49,6 +49,10 @@
   </div>
 </div></section>
 
+<section class="first" id="first"><div class="fst"><canvas id="fwave" aria-hidden="true"></canvas><div class="wrap">
+  <h2 data-m="firstH"></h2><div class="clock" aria-hidden="true"><b id="fmin">0</b><span data-m="min"></span></div><ol id="fsteps"></ol>
+</div></div></section>
+
 <section class="ask" id="ask"><div class="wrap">
   <h2 class="big" data-t="askH"></h2>
   <div class="qa" id="qa"></div>
@@ -65,7 +69,21 @@
   <p class="note" data-t="priceN"></p>
 </div></section>
 
-<section class="says"><div class="wrap"><h2 class="big" data-t="revH"></h2><div class="rev" id="rev"></div></div></section>
+<section class="gift"><div class="wrap gift-g">
+  <div><h2 class="big" data-m="giftH"></h2><p class="lead" data-m="giftP"></p>
+    <label class="fld"><span data-m="giftL"></span><input id="gin" maxlength="18" autocomplete="off"></label><button class="btn" id="gbtn" type="button" data-m="giftB"></button></div>
+  <div class="gwrap" id="gwrap"><div class="gcard" id="gcard"><div class="gbg"></div><div class="gl l1"><i class="buoy"></i><b data-n></b></div><div class="gl l2"><small data-m="giftT"></small><strong data-m="giftS"></strong></div><div class="gl l3"><small data-m="giftF"></small><em id="gname"></em></div><div class="gsh"></div></div></div>
+</div></section>
+
+<section class="says"><div class="wrap says-h"><h2 class="big" data-m="revH"></h2><div class="rbig" id="rbig" hidden><b id="rnum"></b><span id="rcnt"></span></div></div>
+  <div class="cstage" id="cstage"><div class="car" id="car"></div></div>
+  <div class="wrap cnav"><button id="cprev" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button><button id="cnext" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></button><a id="rall" target="_blank" rel="noopener" data-m="all"></a></div>
+</section>
+
+<section class="where" id="where"><div class="wrap where-g">
+  <div><h2 class="big" data-m="whereH"></h2><ul id="wlist"></ul><a class="btn" id="wgo" target="_blank" rel="noopener" data-m="go"></a></div>
+  <figure><canvas id="map3" aria-hidden="true"></canvas><figcaption data-m="map"></figcaption></figure>
+</div></section>
 
 <section class="book" id="book"><div class="wrap book-g">
   <div><h2 class="big" data-t="bookH"></h2><p class="lead" data-t="bookP"></p>
