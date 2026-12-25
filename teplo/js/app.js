@@ -3,8 +3,12 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, sm = t => (t = cl(t), t * t * (3 - 2 * t)), st = (a, b, x) => sm((x - a) / (b - a));
 const q = new URLSearchParams(location.search), clean = (v, n) => String(v || '').replace(/[<>"'`*_~\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+// город из ссылки: ?g=astana
+const AST = q.get('g') === 'astana';
+const toAst = s => s.replace(/Алматыдағы/g, 'Астанадағы').replace(/Алматыда/g, 'Астанада').replace(/в Алматы/g, 'в Астане').replace(/Алматы/g, 'Астана');
+const swapCity = o => { for (const k in o) { if (typeof o[k] === 'string') o[k] = toAst(o[k]); else if (o[k] && typeof o[k] === 'object') swapCity(o[k]); } };
 const NAME = clean(q.get('n'), 26) || 'Жылу Үй', WA = /^7\d{10}$/.test(q.get('wa') || '') ? q.get('wa') : '', RATE = /^[1-5]([.,]\d)?$/.test(q.get('r') || '') ? q.get('r').replace('.', ',') : '', CNT = /^\d{1,5}$/.test(q.get('c') || '') ? +q.get('c') : 0, ADDR = clean(q.get('a'), 70);
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, GIS = 'https://2gis.kz/almaty/search/' + encodeURIComponent(NAME);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, GIS = 'https://2gis.kz/' + (AST ? 'astana' : 'almaty') + '/search/' + encodeURIComponent(NAME);
 const T = {
   ru: {
     nTry: 'Попробовать', nCalc: 'Цена', nWhere: 'Адрес', nBook: 'Вызвать замерщика', title: 'утепление домов и фасадов в Алматы',
@@ -45,6 +49,7 @@ const T = {
     noWa: 'Нөмір әлі қосылмаған', demo: 'Бұл сайттың үлгісі. Бағалар, жұмыс уақыты, карта мен пікірлер мысал үшін, дайын сайтта компанияңыздың деректері мен нысандарыңыздың фотосы болады.', addr0: 'Алматы'
   }
 };
+if (AST) swapCity(T);
 let L = q.get('l') === 'kz' ? 'kz' : 'ru'; try { if (!q.get('l')) L = localStorage.getItem('teplo-l') === 'kz' ? 'kz' : 'ru'; } catch (e) { }
 let t = T[L];
 const link = m => WA ? `https://wa.me/${WA}?text=${encodeURIComponent(m)}` : '';

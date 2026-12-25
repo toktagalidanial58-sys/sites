@@ -3,6 +3,10 @@ import { initMore } from './more.js?v=3';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const q = new URLSearchParams(location.search);
 const clean = (v, n) => String(v || '').replace(/[<>"'`*_~\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+// город из ссылки: ?g=astana
+const AST = q.get('g') === 'astana';
+const toAst = s => s.replace(/Алматыдағы/g, 'Астанадағы').replace(/Алматыда/g, 'Астанада').replace(/в Алматы/g, 'в Астане').replace(/Алматы/g, 'Астана');
+const swapCity = o => { for (const k in o) { if (typeof o[k] === 'string') o[k] = toAst(o[k]); else if (o[k] && typeof o[k] === 'object') swapCity(o[k]); } };
 const NAME = clean(q.get('n'), 26) || 'Тамшы';
 const WA = /^7\d{10}$/.test(q.get('wa') || '') ? q.get('wa') : '';
 const RATE = /^[1-5]([.,]\d)?$/.test(q.get('r') || '') ? q.get('r').replace('.', ',') : '';
@@ -74,6 +78,7 @@ const T = {
     map: '2GIS-те ашу', demo: 'Бұл сайттың үлгісі. Бағалар, бағдарламалар, жұмыс уақыты, карта, жаттықтырушылар мен пікірлер мысал үшін берілген, дайын сайтта клубтың өз деректері болады.', noAddr: 'Клуб мекенжайы', noWa: 'Бұл демо: клуб нөмірі әлі қосылмаған', title: 'Алматыдағы балалар бассейні'
   }
 };
+if (AST) swapCity(T);
 let lang = 'ru'; try { lang = localStorage.getItem('malysh-lang') || 'ru'; } catch (e) {} if (!T[lang]) lang = 'ru';
 let age = 1, day = 1, time = 0; const L = () => T[lang];
 const el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = String(x).replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2'); if (c) e.className = c; return e; };
@@ -94,7 +99,7 @@ function paint() {
   $('#ports').replaceChildren(...t.crew.map(([a, b]) => { const d = el('div', null, 'port'), w = el('div', null, 'win'); w.append(el('span', t.ph)); if (portImg) w.style.backgroundImage = `url(${portImg})`; d.append(w, el('h3', a), el('p', b)); return d; }));
   $('#rows').replaceChildren(...t.rows.map(([a, b, c]) => { const d = el('div', null, 'row'); d.append(el('h3', a), el('p', b), el('b', c)); return d; }));
   $('#fAge').replaceChildren(...t.ages.map((x, i) => { const o = el('option', x[0]); o.value = i; return o; }));
-  $('#addr').textContent = ADDR || t.noAddr; $('#map').href = 'https://2gis.kz/almaty/search/' + encodeURIComponent(NAME + ' бассейн');
+  $('#addr').textContent = ADDR || t.noAddr; $('#map').href = 'https://2gis.kz/' + (AST ? 'astana' : 'almaty') + '/search/' + encodeURIComponent(NAME + ' бассейн');
   const w = wlink(message()); for (const a of [$('#fwa'), $('#fab')]) { if (w) a.href = w; else a.removeAttribute('href'); a.style.display = w ? '' : 'none'; }
   pickAge(age); picks(); more.paint(lang);
 }
@@ -104,7 +109,7 @@ function picks() {
   $('#times').replaceChildren(...t.times.map((x, i) => mk(el('button', x), i === time, () => { time = i; picks(); })));
   $('#msg').textContent = message(); const w = wlink(message()); if (w) { $('#fwa').href = w; $('#fab').href = w; }
 }
-const more = initMore({ name: NAME, addr: ADDR, rate: RATE && CNT >= 5 && parseFloat(RATE.replace(',', '.')) >= 4.5 ? RATE : '', cnt: CNT, clean, link: wlink, noWa: () => L().noWa, gis: 'https://2gis.kz/almaty/search/' + encodeURIComponent(NAME + ' бассейн') });
+const more = initMore({ name: NAME, addr: ADDR, rate: RATE && CNT >= 5 && parseFloat(RATE.replace(',', '.')) >= 4.5 ? RATE : '', cnt: CNT, clean, link: wlink, noWa: () => L().noWa, gis: 'https://2gis.kz/' + (AST ? 'astana' : 'almaty') + '/search/' + encodeURIComponent(NAME + ' бассейн') });
 let level = 90, target = 90;
 function pickAge(i) {
   age = i; const t = L(), a = t.ages[i]; $('#ageIn').value = i; $('#ageIn').setAttribute('aria-label', t.ageH); $('#ageIn').setAttribute('aria-valuetext', a[0]); $('#ageOut').textContent = a[0]; $('#fAge').value = i; target = a[7];

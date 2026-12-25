@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Рассылка: Астана, бассейны и утепление</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262b36;--tx:#e9ecf2;--mu:#8a93a6;--ac:#25d366;--ye:#ffd23f;--or:#ff6a1a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:22px 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.box b{color:var(--ye)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.95);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog{font-weight:700}.prog span{color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.c.done{opacity:.45}
+.nm{font-weight:700;font-size:16px}.tag{font-size:12px;color:var(--mu);margin-top:2px}
+.fl{display:inline-block;font-size:12px;background:#3a2f0b;color:var(--ye);border-radius:6px;padding:1px 6px;margin-top:4px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+a.b,button.b{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:13px;cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:center}
+.wa{background:var(--ac);color:#06210f}.o{background:var(--or);color:#1a0d04}.g{background:#232835;color:var(--tx)}
+input{width:100%;background:#11161a;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;margin:6px 0}
+label.ck{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);margin-top:8px}label.ck input{width:20px;height:20px;margin:0}
+pre{white-space:pre-wrap;background:#11161a;border-radius:10px;padding:10px;font:14px/1.45 -apple-system,system-ui,sans-serif;margin:6px 0}
+.chk{display:flex;gap:6px;margin-top:6px}.chk a{flex:1;text-align:center;font-size:12px;padding:7px 6px;border-radius:8px;background:#1d2230;color:var(--mu);text-decoration:none}
+.err{color:#ff7a6a;font-size:13px;min-height:18px}
+button.cp{background:#232835;color:var(--tx);border:0;border-radius:10px;padding:10px 14px;font-weight:700;min-height:42px;cursor:pointer}</style></head><body><div class="w">
+<h1>Рассылка: Астана</h1>
+<div class="mu">26.12.2026. Бассейны для малышей: 4. Утепление и фасады: 9. Своего сайта ни у кого не нашёл. Убрал тех, у кого он есть: Ocean Baby, Stone Expert, Polynor, Annc, Peno.Corp, Alpim, VDS, Fasade Expert.</div>
+<div class="box"><b>Как слать:</b> «WhatsApp» → отправь → карточка станет серой. Тексты чередуются сами, ссылки и цены в первом сообщении нет.<br><br><b>Ответили «да»:</b> жми «Ответ на да», там демка с их названием и Астаной. <b>Спросили цену:</b> жми «Цена». Выезд на съёмку не обещаем, просим их фото.<br><br><b>Перед отправкой</b> открой Instagram: если в шапке настоящий сайт (не Taplink), пропускай.<br><br><b>Против бана:</b> по 5–7 сообщений, пауза 2–3 минуты, потом перерыв 20–30 минут.</div>
+<div class="bar"><div class="prog">Отправлено: <span id="pc">0</span> / <span id="pt"></span></div><button class="b g" style="flex:0 0 auto;padding:8px 12px" id="rs">Сбросить</button></div>
+<div id="list"></div>
+<h2>Возражают: бассейны</h2><div id="ob"></div>
+<h2>Возражают: утепление</h2><div id="ou"></div>
+</div>
+<script>
+const BASE=[[1, "BabyShark", "BabyShark", "77780822810", "ул. Бектурова 1а", "babyshark.kz", "4.9", "535", "", "b", "бассейн"], [2, "Bope Pool", "Bope Pool", "77079709057", "пр. Улы Дала 69", "grudnichkovoeplavanieastana", "5", "222", "Номер из Google Карт. Второй их профиль: «Грудничковое плавание», это они же", "b", "грудничковое плавание"], [3, "Ocean Child", "Ocean Child", "77756605599", "пр. Кабанбай батыра 56а", "oceanchild.astana", "5", "301", "2 точки, пиши один раз", "b", "детский бассейн"], [4, "Swim Feels Astana", "Swim Feels", "77478037031", "ул. Ильяса Омарова 12", "swim_feels_astana", "4.8", "469", "Плавание для детей любого возраста, 3 точки. Пиши последним", "b", "школа плавания"], [5, "Vertical Line", "Vertical Line", "77075512726", "пр. Абылай хана 23", "", "5", "5", "Высотники: утепляют стены квартир. Номер из Google Карт, сайта нет, только Taplink", "u", "утепление стен"], [6, "Sm Terra", "Sm Terra", "77057570877", "ул. Талапкерская 26а", "smterra.kz", "4.9", "28", "Термопанели и жидкий травертин", "f", "фасады"], [7, "Capital Building Trade", "Capital Building Trade", "77012421563", "пр. Магжана Жумабаева 31/1", "taskhan_travertin", "4.5", "16", "", "f", "фасады"], [8, "Ideal Fasad", "Ideal Fasad", "77079096066", "ул. Серкебаева 4/1", "ideal_fasad_astana", "4.6", "14", "Второй номер: 77070452565", "f", "фасады"], [9, "Сарыарқа-ҚҚ", "Сарыарқа-ҚҚ", "77008901777", "пр. Мангилик Ел 51/5", "", "5", "7", "", "f", "фасады"], [10, "Fasad Stone", "Fasad Stone", "77078457373", "ул. 85, 17/2", "", "5", "3", "Делают фасадные панели. Номер из Google Карт", "f", "фасады"], [11, "DecoStone", "DecoStone", "77756007474", "пр. Богенбай батыра 6/5", "", "", "", "Штукатурка и жидкий травертин. Номер из Google Карт", "f", "фасады"], [12, "Dankin", "Dankin", "77003999733", "ул. Кенена Азербаева 47", "", "", "", "Сэндвич-панели и ангары. Номер из Google Карт", "f", "фасады"], [13, "M Stroy", "M Stroy", "77072182316", "ул. Розы Баглановой 1", "mstroy2316", "4.8", "133", "Ещё и продают стройматериалы, пиши последним", "f", "фасады"]];
+const K='rassylka-astana-v1', S='https://toktagalidanial58-sys.github.io/sites/';
+const B=d=>'*'+d[2]+'*', own=()=>false, good=d=>+d[6]>=4.8&&+d[7]>=100;
+const demo=d=>S+(d[9]==='b'?'malysh':'teplo')+'/?n='+encodeURIComponent(d[2])+'&g=astana&wa='+d[3]+(d[6]&&d[7]?'&r='+d[6]+'&c='+d[7]:'')+(d[4]?'&a='+encodeURIComponent(d[4]):'');
+const P=(()=>{const T1=[
+ d=>'Здравствуйте! 👶\n\nПеред первым занятием мама переживает и спрашивает одно и то же: тёплая ли вода, кто тренер, что если малыш заплачет, нужна ли справка. Пока ждёт ответа, она пишет и в другие бассейны.\n\nЯ делаю *сайты* для детских бассейнов: там все ответы, тренеры, цены и запись на пробное сразу в ваш WhatsApp.\n\nПоказать, как выглядел бы *сайт* '+B(d)+'?',
+ d=>'Добрый день! 👶\n\nМамы ищут в Google «бассейн для грудничков Астана» и сравнивают клубы. '+(good(d)?'У '+B(d)+' отличные оценки в 2ГИС, но своего *сайта* я не нашёл':'Своего *сайта* у '+B(d)+' я не нашёл')+', поэтому мама видит там тех, у кого он есть.\n\nЯ сделал черновик *сайта* с вашим названием: программы по возрасту, тренеры, цены и запись в WhatsApp.\n\nПоказать?',
+ d=>'Здравствуйте! 👶\n\nМама отдаёт тренеру в руки самое дорогое. Поэтому сначала она хочет увидеть, кто он, какая вода и как проходит занятие. В Instagram это приходится искать по сторис.\n\nНа *сайте* всё видно за минуту, и мама сразу записывается на пробное к вам в WhatsApp. Я делаю такие *сайты* для детских бассейнов.\n\nМожно показать пример для '+B(d)+'?'];
+const KZ=d=>'Сәлеметсіз бе! 👶\n\nАлғашқы сабақ алдында ана уайымдап, бір сұрақтарды қояды: су жылы ма, жаттықтырушы кім, бала жыласа не болады. Жауап күткенше басқа бассейндерге де жазады.\n\nМен балалар бассейндеріне *сайт* жасаймын: онда барлық жауап, жаттықтырушылар, бағалар бар, ал сынақ сабаққа жазылу бірден сіздің WhatsApp-қа келеді.\n\n'+B(d)+' үшін *сайт* қалай көрінетінін көрсетейін бе?';
+const YES=d=>'Вот черновик *сайта* для '+B(d)+', откройте с телефона 👇\n'+demo(d)+'\n\nКоснитесь воды, она живая 😊 Листайте вниз, и камера нырнёт в бассейн.\n\nМама выбирает возраст малыша, видит программу и цену и записывается на пробное сразу к вам в WhatsApp.\n\nЦены, тренеры и отзывы пока для примера, поставим ваши. Как вам?';
+const PRICE=d=>'*Сайт* под ключ: *50 000 ₸*, без ежемесячных платежей.\n\n✅ Программы по возрасту, тренеры, цены\n✅ Запись на пробное в ваш WhatsApp\n✅ На русском и казахском\n✅ Фото возьму у вас: достаточно снять на телефон, я обработаю\n✅ Добавлю *сайт* в Google, 2ГИС и Instagram\n✅ Правки до запуска, пока вам не понравится\n\nОтдельно только адрес *сайта* (название.com), он оплачивается раз в год.\n\nОплата: 50% на старте, 50% после запуска.\n\nСкинете сегодня 5–10 фото и логотип? Начну сразу.';
+const OBJ=[['«Нам хватает Instagram»','Понимаю 🙏 Instagram хорошо показывает атмосферу. Но мама, которая вас ещё не знает, ищет в Google, и ей нужны ответы сразу: какая вода, кто тренер, сколько стоит.\n\n*Сайт* не заменяет Instagram, а собирает тех, кто до него не дошёл. Поставим его ссылкой в шапку профиля.'],
+['«У нас и так полная запись»','Отлично, значит, вас любят 👍 Тогда *сайт* сэкономит время: мамы сами прочитают про воду, справки, цены и расписание, и администратору не придётся каждый день писать одно и то же.'],
+['«Дорого / подумаем»','Конечно, подумайте 🙏 *50 000 ₸* платите один раз, без ежемесячных платежей. Вторую половину только после запуска, когда всё понравится.\n\nЧто хотелось бы увидеть на *сайте*, чтобы он точно был вам полезен?']];
+return{T1,KZ,YES,PRICE,OBJ}})();
+const H=(()=>{const T1=[
+ d=>'Здравствуйте! 🏠\n\nЗимой у человека холодно дома, и он ищет в Google «утепление дома Астана». Звонит тем, у кого сразу видны работы и цена.\n\nСвоего *сайта* у '+B(d)+' я не нашёл, поэтому такие заказы могут уходить другим.\n\nЯ делаю *сайты* для компаний по утеплению. Показать, как выглядел бы ваш?',
+ d=>'Добрый день! 🏠\n\nПеред утеплением все спрашивают одно и то же: сколько стоит квадрат, чем утепляете, не горит ли, можно ли зимой. Пока человек ждёт ответа, он пишет и в другие компании.\n\nНа *сайте* он сам считает примерную цену и отправляет заявку вам в WhatsApp.\n\nЯ сделал черновик такого *сайта* для '+B(d)+'. Показать?',
+ d=>'Здравствуйте! 🏠\n\nУтепление дома стоит немало, и люди боятся отдать предоплату тем, кого не знают. Сначала ищут компанию в Google: какие дома делали, есть ли договор и гарантия.\n\nКогда *сайта* нет, проверить негде, и человек сомневается.\n\nЯ делаю *сайты* для таких компаний. Можно показать пример для '+B(d)+'?'];
+const F1=[
+ d=>'Здравствуйте! 🏠\n\nФасад выбирают глазами: человек хочет увидеть, как его дом будет выглядеть в кирпиче, камне или штукатурке. Если показать негде, он уходит думать и часто не возвращается.\n\nЯ сделал черновик *сайта* для '+B(d)+': там фасад меняется на 3D-доме прямо под пальцем, а заявка приходит вам в WhatsApp.\n\nПоказать?',
+ d=>'Добрый день! 🏠\n\nФасад стоит дорого, поэтому человек сначала ищет компании в Google и сравнивает работы и цены.\n\nСвоего *сайта* у '+B(d)+' я не нашёл, и сравнивают без вас.\n\nЯ делаю *сайты* для фасадных компаний. Показать, как выглядел бы ваш?'];
+const KZ=d=>'Сәлеметсіз бе! 🏠\n\nҚыста үйі суық адам Google-ден «үй жылыту Астана» деп іздейді. Жұмысы мен бағасы бірден көрінетін компанияға хабарласады.\n\n'+(own(d)?'Сіздің компанияңыздың':B(d)+' компаниясының')+' *сайтын* таппадым, сондықтан ондай тапсырыс басқаларға кетуі мүмкін.\n\nМен үй жылытатын компанияларға *сайт* жасаймын. Сіздікі қалай көрінетінін көрсетейін бе?';
+const YES=d=>'Вот черновик *сайта* для '+B(d)+', откройте с телефона 👇\n'+demo(d)+'\n\nЛистайте вниз: дом покажется в тепловизоре. Потом проведите по нему пальцем, и он «утеплится» 😊\n\nКлиент сам считает цену, выбирает фасад и отправляет заявку вам в WhatsApp.\n\nЦены и отзывы пока для примера, поставим ваши и добавим фото ваших объектов. Как вам?';
+const PRICE=d=>'*Сайт* под ключ: ~200 000 ₸~ *50 000 ₸*, без ежемесячных платежей.\n\n✅ Ваши работы, материалы и цены\n✅ Расчёт стоимости и заявки в ваш WhatsApp\n✅ На русском и казахском\n✅ Фото возьму у вас: достаточно снять на телефон, я обработаю\n✅ Добавлю *сайт* в Google, 2ГИС и Instagram\n✅ Защита *сайта*\n✅ Правки до запуска, пока вам не понравится\n\nОтдельно только адрес *сайта* (название.com), он оплачивается раз в год.\n\nОплата: 50% на старте, 50% после запуска. Готово за 1 день.\n\nСкинете сегодня 5–10 фото и логотип? Начну сразу.';
+const OBJ=[['«Клиенты и так идут, по знакомым»','Значит, работаете хорошо 👍 Только знакомый тоже сначала гуглит компанию, прежде чем отдать деньги за дом.\n\nНа *сайте* он увидит ваши объекты и гарантию и позвонит уже спокойным.'],
+['«Нам хватает OLX и Instagram»','Понимаю 🙏 Но на OLX вы стоите рядом с десятками объявлений, и там сравнивают только цену.\n\nНа *сайте* человек видит только вас: работы, материалы, гарантию. Ссылку поставим и в Instagram, и в объявления.'],
+['«Сейчас не сезон»','Как раз удобно: *сайт* успеет попасть в Google до весны, когда начнутся фасады. А крыши и мансарды изнутри люди заказывают и зимой.'],
+['«Дорого / подумаем»','Конечно, подумайте 🙏 *50 000 ₸* платите один раз. Вторую половину только после запуска, когда всё понравится.\n\nЧто хотелось бы увидеть на *сайте*, чтобы он точно был вам полезен?']];
+return{T1,F1,KZ,YES,PRICE,OBJ}})();
+const X=d=>d[9]==='b'?P:H;
+const nth=(d,i)=>BASE.slice(0,i).filter(x=>x[9]===d[9]).length;
+const first=(d,i)=>{const a=d[9]==='f'?H.F1:X(d).T1;return a[nth(d,i)%a.length](d)};
+const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}},set=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa=(d,t)=>'https://wa.me/'+d[3]+'?text='+encodeURIComponent(t);
+function render(){const s=get();let c=0,h='';
+ BASE.forEach((d,i)=>{const on=!!s[d[3]];if(on)c++;
+ if(i===0)h+='<h2>Бассейны для малышей</h2>';if(i===4)h+='<h2>Утепление и фасады</h2>';
+ h+='<div class="c'+(on?' done':'')+'"><div class="nm">'+d[0]+'. '+esc(d[1])+'</div><div class="tag">+'+d[3]+' · '+esc(d[4])+(d[6]?' · ★'+d[6]+' ('+d[7]+')':'')+' · '+d[10]+'</div>'+(d[8]?'<div class="fl">'+esc(d[8])+'</div>':'')
+ +'<div class="chk"><a href="https://2gis.kz/astana/search/'+encodeURIComponent(d[1])+'" target="_blank" rel="noopener">2ГИС</a>'+(d[5]?'<a href="https://www.instagram.com/'+d[5]+'/" target="_blank" rel="noopener">Instagram</a>':'')+'<a href="'+esc(demo(d))+'" target="_blank" rel="noopener">Их демо</a></div>'
+ +'<div class="btns"><a class="b wa" data-s="'+d[3]+'" href="'+wa(d,first(d,i))+'" target="_blank" rel="noopener">WhatsApp</a><a class="b g" data-s="'+d[3]+'" href="'+wa(d,X(d).KZ(d))+'" target="_blank" rel="noopener">KZ</a><a class="b o" href="'+wa(d,X(d).YES(d))+'" target="_blank" rel="noopener">Ответ на да</a><a class="b g" href="'+wa(d,X(d).PRICE(d))+'" target="_blank" rel="noopener">Цена</a></div>'
+ +'<label class="ck"><input type="checkbox" data-k="'+d[3]+'"'+(on?' checked':'')+'> Отправил</label></div>'});
+ document.getElementById('list').innerHTML=h;document.getElementById('pc').textContent=c;document.getElementById('pt').textContent=BASE.length;}
+const mark=(k,v)=>{const s=get();if(v)s[k]=1;else delete s[k];set(s)};
+document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(a){mark(a.dataset.s,1);setTimeout(render,300)}});
+document.getElementById('list').addEventListener('change',e=>{if(e.target.dataset.k){mark(e.target.dataset.k,e.target.checked);render()}});
+document.getElementById('rs').onclick=()=>{if(confirm('Сбросить все галочки?')){set({});render()}};
+const card=(h,t)=>{const b=document.createElement('div');b.className='box';const x=document.createElement('b');x.textContent=h;const p=document.createElement('pre');p.textContent=t;const c=document.createElement('button');c.className='cp';c.textContent='Скопировать';c.onclick=()=>navigator.clipboard.writeText(t).then(()=>{c.textContent='Скопировано ✓';setTimeout(()=>c.textContent='Скопировать',1500)}).catch(()=>{c.textContent='Выдели текст и скопируй'});b.append(x,p,c);return b};
+document.getElementById('ob').append(...P.OBJ.map(o=>card(o[0],o[1])));
+document.getElementById('ou').append(...H.OBJ.map(o=>card(o[0],o[1])));
+render();
+</script></body></html>
