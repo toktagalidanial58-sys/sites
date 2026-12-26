@@ -15,7 +15,7 @@ const T = {
     msg: o => `Здравствуйте! Хочу забронировать поле.\n\nДень: ${o.d}\nВремя: ${o.a}–${o.b}\nФормат: ${o.f}\nИгроков: ${o.n}\nНа сайте вышло: ${o.t}${o.nm ? `\nИмя: ${o.nm}` : ''}\n\nВремя свободно?`,
     p1h: 'Гол слышно по сетке', p1p: 'Крепкие ворота, целая сетка и мячи на месте. Приходите с командой, остальное уже на поле.', p2h: 'Пришли с работы, вышли на поле', p2p: 'Раздевалка с душем, чистые манишки двух цветов, вода. С собой нужны только бутсы.',
     prH: 'Сколько стоит час', rows: [['Будни до 18:00', 'Спокойное время для тренировок', 'day'], ['Будни после 18:00', 'Самые нужные часы, бронируйте заранее', 'eve'], ['Суббота и воскресенье', 'Весь день одна цена', 'wk']], rgH: 'Играете каждую неделю?', rgP: 'Закрепим за вами постоянный день и час.', rgA: 'Написать в\u00a0WhatsApp', rgM: 'Здравствуйте! Хотим играть каждую неделю в одно и то же время. Какие дни и часы свободны?',
-    rvH: 'Говорят капитаны', rv: [['Раньше полдня искал поле и собирал деньги. Теперь скидываю ребятам ссылку, и все видят, сколько с человека.'], ['Газон ровный, свет не бьёт в глаза. После работы самое то.'], ['Взяли постоянный четверг. Никому больше не звоню и не спрашиваю, свободно ли.']], rvC: 'Пример отзыва',
+    whH: 'Как доехать', whC: 'Макет района для примера', rvH: 'Говорят капитаны', rv: [['Раньше полдня искал поле и собирал деньги. Теперь скидываю ребятам ссылку, и все видят, сколько с человека.'], ['Газон ровный, свет не бьёт в глаза. После работы самое то.'], ['Взяли постоянный четверг. Никому больше не звоню и не спрашиваю, свободно ли.']], rvC: 'Пример отзыва',
     noA: 'Здесь будет ваш адрес', dl: [['Работаем', 'каждый день, 8:00–00:00'], ['Парковка', 'своя, у входа'], ['Вход', 'за 15 минут до игры']], route: 'Маршрут в 2ГИС',
     fqH: 'Перед игрой', fq: [['Нужна предоплата?', 'Администратор подтвердит время в WhatsApp и подскажет, как внести предоплату.'], ['Можно отменить бронь?', 'Да. Предупредите заранее, и мы перенесём игру на другой день.'], ['В какой обуви играть?', 'Подойдут сороконожки или бутсы для искусственного газона. Железные шипы нельзя.'], ['Мяч и манишки дадите?', 'Да, мячи и манишки двух цветов есть на месте.']],
     demo: 'Это черновик сайта. Кадры, цены, условия, часы работы и отзывы стоят для примера. На готовом сайте будут ваши фото, ваши поля и ваши цены.'
@@ -29,8 +29,8 @@ const T = {
     msg: o => `Сәлеметсіз бе! Алаң брондағым келеді.\n\nКүні: ${o.d}\nУақыты: ${o.a}–${o.b}\nФормат: ${o.f}\nОйыншы саны: ${o.n}\nСайтта шыққан баға: ${o.t}${o.nm ? `\nАтым: ${o.nm}` : ''}\n\nБұл уақыт бос па?`,
     p1h: 'Гол тордан естіледі', p1p: 'Берік қақпа, бүтін тор, доптар орнында. Командаңызбен келіңіз, қалғаны алаңда дайын.', p2h: 'Жұмыстан келіп, алаңға шықтыңыз', p2p: 'Душы бар киім ауыстыратын бөлме, екі түсті таза манишкалар, су. Өзіңізбен тек бутсы алыңыз.',
     prH: 'Бір сағат қанша тұрады', rows: [['Жұмыс күндері 18:00-ге дейін', 'Жаттығуға тыныш уақыт', 'day'], ['Жұмыс күндері 18:00-ден кейін', 'Ең сұранысты сағаттар, ертерек брондаңыз', 'eve'], ['Сенбі мен жексенбі', 'Күні бойы бір баға', 'wk']], rgH: 'Апта сайын ойнайсыз ба?', rgP: 'Тұрақты күн мен сағатты сізге бекітеміз.', rgA: 'WhatsApp-қа жазу', rgM: 'Сәлеметсіз бе! Апта сайын бір уақытта ойнағымыз келеді. Қай күндер мен сағаттар бос?',
-    rvH: 'Капитандар айтады', rv: [['Бұрын жарты күн алаң іздеп, ақша жинайтынмын. Енді жігіттерге сілтеме жіберемін, әркім қанша қосатынын көреді.'], ['Көгал тегіс, жарық көзге шағылыспайды. Жұмыстан кейін дәл керегі.'], ['Тұрақты бейсенбі алдық. Енді ешкімге қоңырау шалып, бос па деп сұрамаймын.']], rvC: 'Пікір үлгісі',
-    noA: 'Мұнда сіздің мекенжайыңыз болады', dl: [['Жұмыс уақыты', 'күн сайын, 8:00–00:00'], ['Тұрақ', 'өзіміздікі, кіреберісте'], ['Кіру', 'ойыннан 15 минут бұрын']], route: '2GIS-тегі бағыт',
+    whH: 'Қалай жетуге болады', whC: 'Аудан макеті мысал үшін', rvH: 'Капитандар айтады', rv: [['Бұрын жарты күн алаң іздеп, ақша жинайтынмын. Енді жігіттерге сілтеме жіберемін, әркім қанша қосатынын көреді.'], ['Көгал тегіс, жарық көзге шағылыспайды. Жұмыстан кейін дәл керегі.'], ['Тұрақты бейсенбі алдық. Енді ешкімге қоңырау шалып, бос па деп сұрамаймын.']], rvC: 'Пікір үлгісі',
+    noA: 'Мұнда сіздің мекенжайыңыз болады', dl: [['Ашық', 'күн сайын, 8:00–00:00'], ['Тұрақ', 'өзіміздікі, кіреберісте'], ['Кіру', 'ойыннан 15 минут бұрын']], route: '2GIS-тегі бағыт',
     fqH: 'Ойын алдында', fq: [['Алдын ала төлем керек пе?', 'Әкімші уақытты WhatsApp-та растап, алдын ала төлемді қалай жасауды айтады.'], ['Броньнан бас тартуға бола ма?', 'Иә. Ертерек ескертіңіз, ойынды басқа күнге ауыстырамыз.'], ['Қандай аяқ киім керек?', 'Жасанды көгалға арналған бутсы немесе сороконожка жарайды. Темір шипке болмайды.'], ['Доп пен манишка бересіздер ме?', 'Иә, доптар мен екі түсті манишкалар бар.']],
     demo: 'Бұл сайттың үлгісі. Кадрлар, бағалар, шарттар, жұмыс уақыты мен пікірлер мысал үшін берілген. Дайын сайтта сіздің фотоларыңыз, алаңдарыңыз және бағаларыңыз болады.'
   }
@@ -65,10 +65,10 @@ function text() {
   $('#days').replaceChildren(...Array.from({ length: 7 }, (_, i) => btn([el('span', i ? x.dn[day(i).getDay()] : x.today), el('b', day(i).getDate())], () => { S.d = i; S.touched = false; hours(); calc(); })));
   $('#dur').replaceChildren(...x.dur.map((a, i) => btn([a], () => { S.u = [1, 1.5, 2][i]; if (S.h + S.u > 24) S.h = 24 - Math.ceil(S.u); calc(); })));
   $('#tb').replaceChildren(...x.rows.map(r => { const d = el('div', null, 'rw'); d.append(el('span', r[0]), el('small', r[1]), el('b', money(PR[r[2]]))); return d; }));
-  $('#rl').replaceChildren(...x.rv.map(r => { const b = el('blockquote'); b.append(el('p', r[0]), el('cite', x.rvC)); return b; })); $('#adr').textContent = ADDR || x.noA;
-  $('#dl').replaceChildren(...x.dl.flatMap(r => [el('dt', r[0]), el('dd', r[1])])); $('#fq').replaceChildren(...x.fq.map(r => { const d = el('details'); d.append(el('summary', r[0]), el('p', r[1])); return d; }));
+  $('#rb').replaceChildren(...x.rv.map(r => { const b = el('blockquote'), p = el('p'); r[0].split(' ').forEach((w, i) => { if (i) p.append(' '); p.append(el('span', w)); }); b.append(p, el('cite', x.rvC)); return b; })); $('#tag b').textContent = NAME; $('#adr').textContent = ADDR || x.noA;
+  $('#dl').replaceChildren(...x.dl.map(r => { const d = el('div'); d.append(el('dt', r[0]), el('dd', r[1])); return d; })); $('#fq').replaceChildren(...x.fq.map(r => { const d = el('details'); d.append(el('summary', r[0]), el('p', r[1])); return d; }));
   $('#gis').href = 'https://2gis.kz/almaty/search/' + encodeURIComponent(NAME + (ADDR ? ' ' + ADDR : '')); const a = $('#rgA'); a.href = WA ? wl(x.rgM) : '#book'; if (!WA) a.removeAttribute('target');
-  $('#nt').textContent = ''; hours(); calc();
+  $('#nt').textContent = ''; hours(); calc(); if (window.__re) __re();
 }
 $$('[data-l]').forEach(b => b.onclick = () => { L = b.dataset.l; try { localStorage.setItem('pole-l', L); } catch (e) { } text(); });
 $('#mn').onclick = () => { S.n = Math.max(4, S.n - 1); S.pl = 1; calc(); }; $('#ps').onclick = () => { S.n = Math.min(24, S.n + 1); S.pl = 1; calc(); };
@@ -76,22 +76,76 @@ $('#fm').onsubmit = e => {
   e.preventDefault(); if (!WA) { $('#nt').textContent = t().noWa; return; }
   const m = t().msg({ d: dlab(S.d), a: hh(S.h), b: hh(S.h + S.u), f: t().f[S.f].join(' '), n: S.n, t: money(cost()).replace(/\u00a0/g, ' '), nm: clean($('#nm').value, 40) }), u = wl(m); window.__last = u; const w = window.open(u, '_blank', 'noopener'); if (w === undefined) location.href = u;
 };
-// фильм: кадры своего рендера, прокрутка двигает камеру
-const N = 55, cv = $('#cv'), cx = cv.getContext('2d'), port = innerWidth / innerHeight < .95, F = Array(N).fill(null); let cur = -1, want = 0, pos = 0, live = true;
-const src = i => `img/${port ? 'p' : 'l'}${String(i).padStart(2, '0')}.webp?v=1`;
-const load = i => new Promise(r => { const m = new Image(); m.decoding = 'async'; m.onload = () => { F[i] = m; cur = -1; tick(); r(); }; m.onerror = r; m.src = src(i); });
-(async () => { await load(0); if (calm) return; const o = [...new Set([54, 28, 14, 42, 6, 20, 34, 48, 10, 24, 38, 2, 4, 8, 12, 16, 18, 22, 26, 30, 32, 36, 40, 44, 46, 50, 52, ...Array(N).keys()])].filter(Boolean); const run = async () => { while (o.length) await load(o.shift()); }; run(); run(); run(); })();
-function size() { const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cur = -1; } }
-function put(m, a) { const s = Math.max(cv.width / m.width, cv.height / m.height), w = m.width * s, h = m.height * s; cx.globalAlpha = a; cx.drawImage(m, (cv.width - w) / 2, (cv.height - h) / 2, w, h); }
-function draw(x) { if (Math.abs(x - cur) < .002) return; let a = Math.floor(x), b = Math.ceil(x); while (a > 0 && !F[a]) a--; while (b < N - 1 && !F[b]) b++; if (!F[a]) return; cur = x; put(F[a], 1); if (b > a && F[b]) { const k = (x - a) / (b - a); if (k > .01) put(F[b], k); } cx.globalAlpha = 1; }
-const B = $$('.bt'), film = $('#film'), hd = $('#hd'); let ly = 0, going = false;
+// кадры своих рендеров: в памяти держим только соседние, поэтому прокрутка не тормозит
+class Seq {
+  constructor(cv, n, src, o = {}) { Object.assign(this, { cv, n, src, cx: cv.getContext('2d'), bl: Array(n).fill(null), bm: new Map(), busy: new Set(), on: false, last: -1, want: 0, dir: 1, R: 9, ax: .5, ay: .5 }, o); this.key = i => i % this.st === 0 || i === n - 1; this.st = o.st || 9; }
+  start() {
+    if (this.on) return; this.on = true; const all = [...Array(this.n).keys()], q = calm && this.one != null ? [this.one] : [...new Set([this.want | 0, 0, ...all.filter(this.key), ...all.filter(i => i % 3 === 0), ...all])];
+    const run = async () => { while (q.length) { const i = q.shift(); try { const r = await fetch(this.src(i)); if (!r.ok) continue; this.bl[i] = await r.blob(); this.pump(); } catch (e) { } } }; for (let k = 0; k < 5; k++) run();
+  }
+  pump() {
+    const w = Math.round(this.want), near = i => Math.abs(i - w); if (this.busy.size >= 3) return;
+    const c = []; for (let i = 0; i < this.n; i++) if (this.bl[i] && !this.bm.has(i) && !this.busy.has(i) && (near(i) <= this.R || this.key(i))) c.push(i);
+    c.sort((a, b) => (near(a) + ((a - w) * this.dir < 0 ? 2 : 0)) - (near(b) + ((b - w) * this.dir < 0 ? 2 : 0)));
+    for (const i of c.slice(0, 3 - this.busy.size)) { this.busy.add(i); this.dec(this.bl[i]).then(b => { this.busy.delete(i); if (this.bm.has(i)) return; this.bm.set(i, b); this.trim(); this.show(); this.pump(); }).catch(() => { this.busy.delete(i); this.bl[i] = null; }); }
+  }
+  dec(b) { if (window.createImageBitmap) return createImageBitmap(b); return new Promise((r, x) => { const m = new Image(), u = URL.createObjectURL(b); m.onload = () => { r(m); URL.revokeObjectURL(u); }; m.onerror = x; m.src = u; }); }
+  trim() { const w = Math.round(this.want); for (const [i, b] of this.bm) if (Math.abs(i - w) > this.R + 4 && !this.key(i) && i !== this.last) { if (b.close) b.close(); this.bm.delete(i); } }
+  to(x) { x = cl(x, 0, this.n - 1); if (x !== this.want) this.dir = x > this.want ? 1 : -1; this.want = x; this.show(); this.pump(); }
+  show(f) {
+    let b = -1, d = 1e9; const w = Math.round(this.want); for (const i of this.bm.keys()) { const e = Math.abs(i - w); if (e < d) { d = e; b = i; } } if (b < 0 || (b === this.last && !f)) return;
+    const m = this.bm.get(b), c = this.cv, W = c.clientWidth, H = c.clientHeight; if (!W) return; this.last = b;
+    const s = Math.max(W / m.width, H / m.height), k = Math.min(1 / s, Math.min(devicePixelRatio || 1, 2)), cw = Math.round(W * k), ch = Math.round(H * k); if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; } else if (this.alpha) this.cx.clearRect(0, 0, cw, ch);
+    const z = s * k, w2 = m.width * z, h2 = m.height * z, ox = (cw - w2) * this.ax, oy = (ch - h2) * this.ay; this.cx.drawImage(m, ox, oy, w2, h2); this.box = [ox / k, oy / k, w2 / k, h2 / k]; if (this.after) this.after(b);
+  }
+}
+const pad = (i, n) => String(i).padStart(n, '0'), port = innerWidth / innerHeight < .95, B = $$('.bt'), film = $('#film'), hd = $('#hd'), rev = $('#rev'), wh = $('#where');
+const F = new Seq($('#cv'), port ? 109 : 55, i => port ? `img/f${pad(i, 3)}.webp` : `img/l${pad(i, 2)}.webp?v=1`, { one: 0 });
+const G = new Seq($('#bc'), 36, i => `img/r${pad(i, 2)}.webp`, { R: 36, st: 1, alpha: true, one: 0 });
+const M = new Seq($('#mc'), 72, i => `img/c${pad(i, 2)}.webp`, { ay: .74, one: 71, after: i => tagAt(i) });
+window.__q = { F, G, M };
 function beats(p) {
   const R = [[-1, -.5, .10, .22], [.32, .42, .56, .66], [.76, .86, 2, 3]];
   B.forEach((e, i) => { const r = R[i], o = sm((p - r[0]) / (r[1] - r[0])) * (1 - sm((p - r[2]) / (r[3] - r[2]))); e.style.opacity = o; e.style.visibility = o < .01 ? 'hidden' : 'visible'; e.style.transform = `translateY(${(p < r[1] ? 1 : -1) * (1 - o) * 26}px)`; });
   $('#pr').style.transform = `scaleX(${p})`;
 }
-function tick() { if (going) return; going = true; requestAnimationFrame(function f() { pos += (want - pos) * (calm ? 1 : .16); if (Math.abs(want - pos) < .0004) pos = want; draw(pos * (N - 1)); beats(pos); if (pos !== want) requestAnimationFrame(f); else { going = false; draw(Math.round(pos * (N - 1))); } }); }
-function onS() { const y = scrollY, h = film.offsetHeight - innerHeight; want = calm ? 0 : cl(y / h); const past = y > film.offsetHeight - 70; hd.classList.toggle('s', past); hd.classList.toggle('h', past && y > ly + 2 && y > film.offsetHeight + 200); ly = y; tick(); }
-addEventListener('scroll', onS, { passive: true }); addEventListener('resize', () => { size(); onS(); }); $('#hrs').addEventListener('pointerdown', () => S.touched = true);
+// отзывы: мяч катится, слова встают и ложатся
+let WD = [], geo = null; const SG = [[.02, .24], [.38, .60], [.73, .95]];
+function reviews(p) {
+  if (!geo) return; const { W, D, g } = geo, xr = W - g - D, xl = g, s = SG.map(([a, b]) => sm((p - a) / (b - a)));
+  const x = p < .3 ? -D * 1.3 + (xr + D * 1.3) * s[0] : p < .66 ? xr + (xl - xr) * s[1] : xl + (xr - xl) * s[2];
+  $('#bl').style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; G.to((((x / (D / 2)) / (2 * Math.PI) * 36) % 36 + 36) % 36);
+  WD.forEach((w, k) => {
+    const lr = k !== 1; w.el.forEach((e, i) => {
+      const ui = lr ? w.u[i] : 1 - w.u[i], q0 = k ? .16 : 0, a = sm((s[k] - q0 - ui * .6) / .24), n = k < 2 ? sm((s[k + 1] - (lr ? 1 - w.u[i] : w.u[i]) * .6) / .15) : 0, v = a * (1 - n); if (w.v[i] === v) return; w.v[i] = v;
+      e.style.opacity = cl(v * 1.6); e.style.transform = v > .999 ? 'none' : `perspective(620px) rotateX(${(a < 1 ? -(1 - a) : n) * 92}deg)`;
+    }); w.c.style.opacity = sm((s[k] - .85) / .15) * (k < 2 ? 1 - sm(s[k + 1] / .2) : 1);
+  });
+}
+// карта: подпись с названием держится за арену
+let CP = []; fetch('img/city.json').then(r => r.json()).then(j => { CP = j; tagAt(M.last); }).catch(() => { });
+function tagAt(i) { const c = CP[i], b = M.box, t = $('#tag'); if (!c || !b) { t.style.opacity = 0; return; } const W = $('#mp').clientWidth, hw = $('#tag b').offsetWidth / 2 + 10, x = b[0] + c[0] * b[2], y = b[1] + c[1] * b[3], o = y > 66 && i > 40 ? 1 : 0; t.style.opacity = o; t.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; $('#tag b').style.left = (cl(x, hw, Math.max(hw, W - hw)) - x) + 'px'; }
+function map(p) { M.to(cl((p - .03) / .9) * 71); const d = $('#dl').children; [0, .80, .92].forEach((k, i) => d[i] && d[i].classList.toggle('on', p >= k)); }
+// один цикл на всю страницу
+const SC = [{ e: film, f: p => { F.to(p * (F.n - 1)); beats(p); } }, { e: rev, f: reviews }, { e: wh, f: map }].map(o => ({ ...o, a: 0, h: 1, p: 0, t: 0 }));
+let going = false, lt = 0, ly = 0;
+function measure() {
+  SC.forEach(o => { const r = o.e.getBoundingClientRect(); o.a = r.top + scrollY; o.h = Math.max(1, r.height - o.e.firstElementChild.offsetHeight); });
+  const W = innerWidth < document.documentElement.clientWidth ? innerWidth : document.documentElement.clientWidth; geo = { W, D: $('#bl').offsetWidth, g: parseFloat(getComputedStyle($('#rev h2')).paddingLeft) + Math.max(0, (W - 1320) / 2) };
+  WD = $$('#rb blockquote').map(b => { const el = [...b.querySelectorAll('p span')]; return { el, c: b.querySelector('cite'), v: [], u: el.map(e => { let x = e.offsetWidth / 2, n = e; while (n && n !== document.body) { x += n.offsetLeft; n = n.offsetParent; } return cl(x / W); }) }; });
+}
+window.__re = () => { measure(); if (calm) return; SC.forEach(o => o.f(o.p)); };
+function loop(n) {
+  const k = 1 - Math.exp(-Math.min(64, n - lt) / 85); lt = n; let more = false;
+  for (const o of SC) { if (o.p === o.t) continue; o.p += (o.t - o.p) * k; if (Math.abs(o.t - o.p) < .0003) o.p = o.t; else more = true; o.f(o.p); }
+  if (more) requestAnimationFrame(loop); else going = false;
+}
+function onS() {
+  const y = scrollY, fe = film.offsetHeight, past = y > fe - 70; hd.classList.toggle('s', past); document.body.classList.toggle('dk', !past); hd.classList.toggle('h', past && y > ly + 2 && y > fe + 140); ly = y;
+  if (calm) return; for (const o of SC) o.t = cl((y - o.a) / o.h); if (!going) { going = true; lt = performance.now() - 16; requestAnimationFrame(loop); }
+}
+addEventListener('scroll', onS, { passive: true }); let rw = 0; new ResizeObserver(() => { cancelAnimationFrame(rw); rw = requestAnimationFrame(() => { __re(); [F, G, M].forEach(s => s.show(true)); onS(); }); }).observe(document.body); $('#hrs').addEventListener('pointerdown', () => S.touched = true);
+const near = new IntersectionObserver(a => a.forEach(e => { if (e.isIntersecting) { (e.target === rev ? G : M).start(); near.unobserve(e.target); } }), { rootMargin: '250% 0px' }); near.observe(rev); near.observe(wh);
+F.start(); if (calm) { rev.classList.add('calm'); M.want = 71; $('#where').style.height = 'auto'; }
 const io = new IntersectionObserver(a => a.forEach(e => { if (e.isIntersecting) { e.target.classList.add('v'); io.unobserve(e.target); } }), { threshold: .12 }); $$('.rv').forEach(e => io.observe(e));
-size(); text(); onS();
+text(); measure(); if (calm) map(1); else SC.forEach(o => o.f(0)); onS();
