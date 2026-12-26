@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Детский центр и залы для праздников</title>
+<meta name="description" content="Светлый детский центр: бассейн с шарами, горка, домик и зал для дня рождения. Рассчитайте праздник и отправьте заявку в WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#22332c">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2322332c'/%3E%3Cpath d='M9 25V15a7 7 0 0 1 14 0v10z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/nsd-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/day-p.webp" media="(max-aspect-ratio:9/10)" fetchpriority="high">
+<link rel="preload" as="image" href="img/day-l.webp" media="(min-aspect-ratio:9/10)" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#party" data-t="cta"></a>
+<header class="nav" id="nav">
+  <a class="logo" href="#top" data-n></a>
+  <nav aria-label="Меню"><a href="#hall" data-t="mHall"></a><a href="#party" data-t="mParty"></a><a href="#price" data-t="mPrice"></a><a href="#where" data-t="mWhere"></a></nav>
+  <div class="lang" role="group" aria-label="Язык"><button data-l="ru">Рус</button><button data-l="kz">Қаз</button></div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero"><div class="stage">
+  <picture class="ph"><source media="(max-aspect-ratio:9/10)" srcset="img/day-p.webp"><img src="img/day-l.webp" alt="" fetchpriority="high"></picture>
+  <canvas id="room" aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="h h-day"><h1 data-t="h1"></h1><div class="go"><a class="btn light" href="#party" data-t="cta"></a><a class="rate" id="rate" href="#words" hidden></a></div></div>
+  <div class="h h-eve"><h2 data-t="h2"></h2><p data-t="h2p"></p></div>
+  <div class="time" aria-hidden="true"><span id="clock">11:00</span><i><b id="bar"></b></i></div>
+</div></section>
+
+<section class="intro"><div class="wrap"><p class="lead rv" data-t="lead"></p>
+  <dl class="facts rv"><div><dt data-t="f1"></dt><dd data-t="f1v"></dd></div><div><dt data-t="f2"></dt><dd data-t="f2v"></dd></div><div><dt data-t="f3"></dt><dd data-t="f3v"></dd></div></dl></div></section>
+
+<section class="hall" id="hall"><div class="wrap">
+  <figure class="a"><div class="im"><img src="img/balls.webp" width="880" height="1100" loading="lazy" data-a="aBalls"></div></figure>
+  <div class="tx ta rv"><h2 data-t="b1"></h2><p data-t="b1p"></p><span data-t="b1a"></span></div>
+  <div class="tx tb rv"><h2 data-t="b2"></h2><p data-t="b2p"></p><span data-t="b2a"></span></div>
+  <figure class="b"><div class="im"><img src="img/slide.webp" width="880" height="1100" loading="lazy" data-a="aSlide"></div></figure>
+</div></section>
+
+<section class="party" id="party"><div class="pg">
+  <figure><div class="im"><img src="img/party.webp" width="960" height="1280" loading="lazy" data-a="aParty"></div></figure>
+  <div class="calc">
+    <h2 class="rv" data-t="ph"></h2><p class="rv" data-t="pp"></p>
+    <div class="row"><label for="kids" data-t="kids"></label><output id="kidsV" for="kids"></output></div>
+    <input type="range" id="kids" min="5" max="30" value="12">
+    <fieldset><legend data-t="zone"></legend><div class="opt" id="zones"></div></fieldset>
+    <fieldset><legend data-t="add"></legend><div class="chk" id="adds"></div></fieldset>
+    <div class="total"><span data-t="sum"></span><strong id="sum" aria-live="polite"></strong></div>
+    <a class="btn light wide" href="#book" id="want" data-t="want"></a>
+    <p class="fine" data-t="ex"></p>
+  </div>
+</div></section>
+
+<section class="price" id="price"><div class="wrap">
+  <h2 class="rv" data-t="prH"></h2>
+  <table class="rv"><tbody id="rows"></tbody></table>
+  <p class="fine" data-t="prN"></p>
+</div></section>
+
+<section class="cafe"><div class="im"><img src="img/coffee.webp" width="1280" height="960" loading="lazy" data-a="aCafe"></div>
+  <div class="ct rv"><h2 data-t="cfH"></h2><p data-t="cfP"></p></div></section>
+
+<section class="words" id="words"><div class="wrap">
+  <a class="gis" id="gis" target="_blank" rel="noopener" hidden><strong></strong><span></span></a>
+  <blockquote id="quote" aria-live="polite"><p></p><footer></footer></blockquote>
+  <div class="pg-n"><button id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-7-7 7 7 7"/></svg></button><span id="qn"></span><button id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></button></div>
+  <p class="fine" data-t="qnote"></p>
+</div></section>
+
+<section class="book" id="book"><div class="bw">
+  <div class="adr" id="where"><h2 data-t="wH"></h2><p class="big" id="addr"></p><p data-t="hrs"></p><a class="btn line" id="route" target="_blank" rel="noopener" data-t="rt"></a></div>
+  <form id="form" novalidate>
+    <h2 data-t="bkH"></h2><p id="mine"></p>
+    <div class="f"><label for="fn" data-t="nm"></label><input id="fn" autocomplete="given-name" maxlength="40"></div>
+    <div class="f"><label for="fd" data-t="dt"></label><input id="fd" type="date"></div>
+    <p id="err" role="alert"></p>
+    <button class="btn dark wide" data-t="send"></button>
+    <p class="fine" data-t="ok"></p>
+  </form>
+</div></section>
+</main>
+<footer class="foot"><b data-n></b><span data-t="hrs"></span></footer>
+<script src="app.js" defer></script>
+</body>
+</html>
