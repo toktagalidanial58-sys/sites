@@ -8,9 +8,9 @@ const q = new URLSearchParams(location.search), clean = (v, n) => String(v || ''
 const NM = clean(q.get('n'), 26), NAME = NM || 'Дауыс', WA = /^7\d{10}$/.test(q.get('wa') || '') ? q.get('wa') : '', RATE = /^[1-5]([.,]\d)?$/.test(q.get('r') || '') ? q.get('r').replace('.', ',') : '', CNT = /^\d{1,5}$/.test(q.get('c') || '') ? q.get('c') : '', ADDR = clean(q.get('a'), 70);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(pointer:coarse)').matches || innerWidth < 720, GIS = 'https://2gis.kz/almaty/search/' + encodeURIComponent(NM ? NM + ' караоке' : 'караоке');
 let L = 'ru'; try { L = localStorage.getItem('kar-l') === 'kz' ? 'kz' : 'ru'; } catch (e) { } if (q.get('l')) L = q.get('l') === 'kz' ? 'kz' : 'ru';
-let t = T[L]; const B = { size: 0, mood: 0, hour: 5, we: 0, dur: 2, day: 0, occ: 0, who: '', score: 0, rev: 0 };
-const HOURS = [...Array(16)].map((_, i) => String((14 + i) % 24).padStart(2, '0') + ':00'), PR = [3, 3, 3, 3.5, 4.5, 6, 7, 8, 8, 7.5, 7, 6, 5, 4, 3.5, 3], MUL = [1, 1.7, 3], GST = [6, 12, 25];
-const money = n => String(Math.round(n / 100) * 100).replace(/\B(?=(\d{3})+(?!\d))/g, ' '), rate = i => PR[i] * (B.we ? 1.4 : 1) * MUL[B.size] * 1000;
+let t = T[L]; const B = { room: 0, hour: 5, we: 0, dur: 2, day: 0, occ: 0, who: '', score: 0, sum: 20000, to: '' };
+const HOURS = [...Array(16)].map((_, i) => String((14 + i) % 24).padStart(2, '0') + ':00'), PR = [3, 3, 3, 3.5, 4.5, 6, 7, 8, 8, 7.5, 7, 6, 5, 4, 3.5, 3], MUL = [1, 1.5, 1.8, 3], GST = [6, 10, 12, 25], CERT = [10000, 20000, 30000, 50000], TILE = ['mic', 'sound', 'screen', 'table'];
+const money = n => String(Math.round(n / 100) * 100).replace(/\B(?=(\d{3})+(?!\d))/g, ' '), rate = i => PR[i] * (B.we ? 1.4 : 1) * MUL[B.room] * 1000;
 
 /* ---- строки, которые закрашиваются как в караоке ---- */
 function sung(e, text) { e.textContent = ''; e.setAttribute('aria-label', text); text.split(' ').forEach((w, i, a) => { const s = el('span', w, 'w'); s.setAttribute('aria-hidden', 'true'); e.append(s); if (i < a.length - 1) e.append(' '); }); e._w = $$('.w', e); e._n = e._w.map(w => w.textContent.length); e._s = e._n.reduce((a, b) => a + b, 0); fill(e, calm ? 1 : e._p || 0); }
@@ -29,20 +29,25 @@ function lang() {
   document.documentElement.lang = L === 'kz' ? 'kk' : 'ru'; document.title = `${NAME}: ${t.title}`; $$('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
   $$('[data-n]').forEach(e => { e.textContent = NAME; e.style.fontFamily = fam(NAME); }); $$('[data-t]').forEach(e => { const v = t[e.dataset.t]; if (v == null) return; e.classList.contains('sung') ? sung(e, v) : e.textContent = v; }); $$('.sung[data-t]').forEach(e => { if (!e.closest('.cap')) io.observe(e); });
   const r = $('#rate'); r.hidden = !(RATE && CNT); r.textContent = RATE && CNT ? t.rate(RATE, CNT) : '';
-  chips($('#cSize'), t.sizes, () => B.size, i => B.size = i); chips($('#cMood'), t.moods, () => B.mood, i => B.mood = i); $$('#cMood .chip').forEach((b, i) => { b.dataset.m = i; });
+  const nm = i => t.sizeN[i]; chips($('#cSize'), t.sizeN, () => B.room, i => B.room = i); chips($('#vRooms'), t.sizeN, () => B.room, i => { B.room = i; S.yaw = 0; });
+  const cards = $('#cards'); cards.textContent = ''; t.sizeN.forEach((n, i) => { const c = el('article', null, 'card'), im = el('img'); im.src = `img/room${i}.webp`; im.alt = n; im.loading = 'lazy'; im.width = 1200; im.height = 900; const ph = el('button', null, 'ph3'); ph.type = 'button'; ph.setAttribute('aria-label', `${t.look}: ${n}`); const lk = el('span', t.look, 'lk'); ph.append(im, lk); ph.onclick = () => view(i); const bd = el('div', null, 'cb'), hd = el('div', null, 'ch'); hd.append(el('h3', n), el('span', `${t.sizeL}: ${t.sizes[i]}`)); const ft = el('div', null, 'cf'); const bk = el('a', t.take, 'btn sm'); bk.href = '#price'; bk.onclick = () => { B.room = i; upd(); }; ft.append(el('b', t.price0(money(3000 * MUL[i]))), bk); bd.append(hd, el('p', t.rD[i]), ft); c.append(ph, bd); cards.append(c); });
+  const yb = $('#bento'); yb.textContent = ''; t.yB.forEach(([h, d], i) => { const c = el('div', null, 'tile t' + i); if (TILE[i]) { const im = el('img'); im.src = `img/${TILE[i]}.webp`; im.alt = ''; im.loading = 'lazy'; c.append(im); } const w = el('div'); w.append(el('h3', h), el('p', d)); c.append(w); yb.append(c); });
+  const rv = $('#revs'); rv.textContent = ''; t.rev.forEach(([h, d]) => { const c = el('figure'); c.append(el('blockquote', d), el('figcaption', h)); rv.append(c); });
+  const fc = $('#facts'); fc.textContent = ''; [[ADDR || t.noAddr, '#where'], [t.hours, ''], [t.f3(money(3000)), '#price'], RATE && CNT ? [t.f4(RATE, CNT), '#revs_'] : null].forEach((x, i) => { if (!x) return; const d = el('div'); d.append(el('dt', t.facts[i]), el('dd', x[0])); fc.append(d); });
+  chips($('#cCert'), CERT.map(x => money(x) + ' ₸'), () => CERT.indexOf(B.sum), i => B.sum = CERT[i]); $('#bar b').textContent = t.price0(money(3000));
   chips($('#cWe'), t.wd, () => B.we, i => B.we = i); chips($('#cDur'), [1, 2, 3, 4].map(t.h), () => B.dur - 1, i => B.dur = i + 1);
-  chips($('#fD'), t.days, () => B.day, i => { B.day = i; B.we = i === 2 || i === 3 ? 1 : B.we; }); chips($('#fG'), t.sizes, () => B.size, i => B.size = i); chips($('#fO'), t.occ, () => B.occ, i => B.occ = i);
+  chips($('#fD'), t.days, () => B.day, i => { B.day = i; B.we = i === 2 || i === 3 ? 1 : B.we; }); chips($('#fG'), t.sizeN.map((n, i) => `${n}, ${t.sizes[i]}`), () => B.room, i => B.room = i); chips($('#fO'), t.occ, () => B.occ, i => B.occ = i);
   const s = $('#fT'); s.textContent = ''; HOURS.forEach((h, i) => { const o = el('option', h); o.value = i; s.append(o); });
   const qa = $('#qa'); qa.textContent = ''; t.qa.forEach(([a, b], i) => { const d = el('details'), m = el('summary', a); d.append(m, el('p', b)); if (!i) d.open = true; qa.append(d); });
   const dl = $('#wl'); dl.textContent = ''; $('#waddr').textContent = ADDR || t.noAddr; [t.hours, WA ? '+' + WA.replace(/^7(\d{3})(\d{3})(\d{2})(\d{2})$/, '7 $1 $2 $3 $4') : t.wB].forEach((v, i) => dl.append(el('dt', t.wL[i]), el('dd', v)));
-  S.sub = t.kara; { const i = ADDR.lastIndexOf(','), n = i > 0 ? ADDR.slice(i + 1).trim() : ''; const ok = n && n.length < 9; if (W) W.drawStreet(NAME, ok ? ADDR.slice(0, i).trim() : ADDR || t.plate, ok ? n : '', t.kara.toUpperCase()); } chips($('#cRev'), t.revW, () => B.rev, i => { review(i - B.rev); S.beat = 1; }); const rn = $('#rnum'); rn.hidden = !(RATE && CNT); $('#rbig').textContent = RATE; $('#rcnt').textContent = CNT ? t.cnt(CNT) : ''; review(0); upd(); fit();
+  S.sub = t.kara; { const i = ADDR.lastIndexOf(','), n = i > 0 ? ADDR.slice(i + 1).trim() : ''; const ok = n && n.length < 9; if (W) W.drawStreet(NAME, ok ? ADDR.slice(0, i).trim() : ADDR || t.plate, ok ? n : '', t.kara.toUpperCase()); } const rn = $('#rnum'); rn.hidden = !(RATE && CNT); $('#rbig').textContent = RATE; $('#rcnt').textContent = CNT ? t.cnt(CNT) : ''; upd(); fit();
 }
-const message = () => t.msg({ n: NM, d: t.days[B.day], t: HOURS[B.hour], h: B.dur, g: t.sizes[B.size], o: t.occ[B.occ], who: B.who, s: B.score });
+const message = () => t.msg({ n: NM, d: t.days[B.day], t: HOURS[B.hour], h: B.dur, g: t.sizeN[B.room], gs: t.sizes[B.room], o: t.occ[B.occ], who: B.who, s: B.score });
 let lastH = -1;
 function upd() {
 
-  $$('[role=radiogroup]').forEach(sync); if (W) { S.size = B.size; S.mood = B.mood; } $('#rName').textContent = t.sizeN[B.size]; $('#rDesc').textContent = t.rD[B.size]; fit(); document.documentElement.dataset.mood = B.mood;
-  const sum = [...Array(B.dur)].reduce((a, _, i) => a + rate(Math.min(15, B.hour + i)), 0); $('#sum').textContent = money(sum) + ' ₸'; $('#per').textContent = t.per(GST[B.size], money(sum / GST[B.size])); $('#hr').textContent = HOURS[B.hour]; $('#hrT').textContent = t.from(String((14 + B.hour + B.dur) % 24).padStart(2, '0') + ':00');
+  $$('[role=radiogroup]').forEach(sync); if (W) S.mood = B.room; document.documentElement.dataset.mood = B.room; $('#vName').textContent = t.sizeN[B.room]; $('#vInfo').textContent = `${t.sizeL}: ${t.sizes[B.room]}, ${t.price0(money(3000 * MUL[B.room]))}`; $('#gS').textContent = money(B.sum) + ' ₸'; $('#gW').textContent = B.to || t.gWho;
+  const sum = [...Array(B.dur)].reduce((a, _, i) => a + rate(Math.min(15, B.hour + i)), 0); $('#sum').textContent = money(sum) + ' ₸'; $('#per').textContent = t.per(GST[B.room], money(sum / GST[B.room])); $('#hr').textContent = HOURS[B.hour]; $('#hrT').textContent = t.from(String((14 + B.hour + B.dur) % 24).padStart(2, '0') + ':00');
   const mx = 8 * 1.4; $$('#eq i').forEach((b, i) => { b.style.setProperty('--h', (PR[i] * (B.we ? 1.4 : 1) / mx * 100).toFixed(1) + '%'); b.className = i >= B.hour && i < B.hour + B.dur ? 'on' : ''; }); const e = $('#eq'); e.setAttribute('aria-valuenow', B.hour); e.setAttribute('aria-valuetext', HOURS[B.hour]); $('#fT').value = B.hour; $('#msg').textContent = message();
   if (lastH !== B.hour && lastH >= 0 && W) S.beat = .6; lastH = B.hour;
 }
@@ -50,9 +55,16 @@ function upd() {
 { const e = $('#eq'); HOURS.forEach((h, i) => { const b = el('i'); b.style.setProperty('--i', i); e.append(b); if (i % 3 === 0) { const s = el('span', h.slice(0, 2)); s.style.left = (i + .5) / 16 * 100 + '%'; $('#eqL').append(s); } });
   let on = 0; const mv = x => { const r = e.getBoundingClientRect(); const i = cl(Math.floor((x - r.left) / r.width * 16), 0, 15); if (i !== B.hour) { B.hour = i; upd(); } }; e.addEventListener('pointerdown', v => { on = 1; e.setPointerCapture(v.pointerId); mv(v.clientX); }); e.addEventListener('pointermove', v => on && mv(v.clientX)); ['pointerup', 'pointercancel'].forEach(n => e.addEventListener(n, () => on = 0));
   e.addEventListener('keydown', v => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[v.key]; if (d) { v.preventDefault(); B.hour = cl(B.hour + d, 0, 15); upd(); } }); }
-/* ---- отзывы на экране ---- */
-let rT = 0; function review(d) { B.rev = (B.rev + d + 3) % 3; const e = $('#rev'); e._p = 0; sung(e, t.rev[B.rev]); S.rev = B.rev; clearInterval(rT); if (calm) return; let p = 0; const go = performance.now(); rT = setInterval(() => { if (S.view !== 'says' && W) return; p += .018; fill(e, cl(p)); if (p >= 1) clearInterval(rT); }, 40); }
-
+/* ---- сертификат ---- */
+{ const c = $('#cert'), w = $('.gc'); $('#gTo').addEventListener('input', e => { B.to = clean(e.target.value, 28); upd(); }); $('#gForm').addEventListener('submit', e => { e.preventDefault(); go(t.gMsg(NM, money(B.sum), B.to), $('#gForm .btn')); });
+  if (!calm) { w.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = w.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `rotateY(${x * 22}deg) rotateX(${-y * 18}deg)`; c.style.setProperty('--sh', 50 + x * 90 + '%'); }); w.addEventListener('pointerleave', () => { c.style.transform = ''; }); addEventListener('scroll', () => { if (!phone) return; const r = w.getBoundingClientRect(), k = cl((r.top + r.height / 2) / innerHeight) - .5; c.style.transform = `rotateX(${k * 26}deg) rotateY(${k * -16}deg)`; c.style.setProperty('--sh', 50 + k * 120 + '%'); }, { passive: true }); } }
+/* ---- 3D-осмотр поверх сайта ---- */
+let open3 = false, back = null; const V = $('#view');
+function view(i) { if (!W) { location.hash = 'price'; return; } if (G.on) finish(false); back = document.activeElement; open3 = true; B.room = i; S.yaw = 0; S.snap = 1; S.view = 'rooms'; V.hidden = false; document.documentElement.classList.add('v3'); $('main').inert = true; $('.nav').inert = true; upd(); $('#vX').focus({ preventScroll: true }); setTimeout(() => S.snap = 0, 300); }
+function shut() { if (!open3) return; open3 = false; V.hidden = true; document.documentElement.classList.remove('v3'); $('main').inert = false; $('.nav').inert = false; scroll(); if (back) back.focus({ preventScroll: true }); }
+$('#vX').onclick = shut; $('#vBook').onclick = () => { shut(); $('#price').scrollIntoView(); }; addEventListener('keydown', e => { if (e.key === 'Escape') { shut(); menu(0); } });
+/* ---- меню ---- */
+const menu = v => { const m = $('#menu'), o = v == null ? m.hidden : !!v; m.hidden = !o; $('#burger').setAttribute('aria-expanded', o); document.documentElement.classList.toggle('mo', o); }; $('#burger').onclick = () => menu(); $$('#menu a').forEach(a => a.addEventListener('click', () => menu(0)));
 /* ---- осмотреться в кабинке ---- */
 { const h = $('#drag'); let x0 = null, y0 = 0; h.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = S.yaw || 0; h.setPointerCapture(e.pointerId); }); h.addEventListener('pointermove', e => { if (x0 != null) S.yaw = cl(y0 - (e.clientX - x0) / innerWidth * (phone ? 2.2 : 1.6), -2.4, .75); }); ['pointerup', 'pointercancel'].forEach(n => h.addEventListener(n, () => x0 = null)); }
 
@@ -87,29 +99,31 @@ function play(dt) {
 }
 
 /* ---- бронь ---- */
-const send = b => { if (WA) return window.open(`https://wa.me/${WA}?text=${encodeURIComponent(message())}`, '_blank', 'noopener'); const o = b.textContent; b.textContent = t.noWa; setTimeout(() => b.textContent = o, 2400); };
+function go(m, b) { if (WA) return window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`, '_blank', 'noopener'); const o = b.textContent; b.textContent = t.noWa; setTimeout(() => b.textContent = o, 2400); }
+const send = b => go(message(), b);
 $('#form').addEventListener('submit', e => { e.preventDefault(); send($('#form .btn')); }); $('#fName').addEventListener('input', e => { B.who = clean(e.target.value, 40); upd(); }); $('#fT').addEventListener('change', e => { B.hour = +e.target.value; upd(); });
 $('#go').href = GIS; $('#revA').href = GIS; const fw = $('#fwa'); if (WA) fw.href = `https://wa.me/${WA}`; else fw.hidden = true; $('#fad').textContent = ADDR; $('#copy').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText('Алматы, ' + (ADDR || NAME)); b.textContent = t.copied; } catch (x) { b.textContent = ADDR || t.noAddr; } setTimeout(() => b.textContent = t.copy, 2200); };
 $$('[data-l]').forEach(b => b.onclick = () => { if (G.on) finish(false); L = b.dataset.l; t = T[L]; try { localStorage.setItem('kar-l', L); } catch (e) { } $$('.sung').forEach(e => e._p = e.closest('.cap') ? e._p : 1); lang(); });
 
 /* ---- прокрутка и кадры ---- */
-const caps = $$('.cap'), R = [[-1, .10], [.17, .335], [.47, .70], [.80, 2]], secs = $$('[data-v]'), nav = $('.nav'), pin = null;
-function fit() { const d = $('.dock'); d.style.setProperty('--dk', d.offsetHeight + (innerWidth < 720 ? 10 : 24) + 'px'); }
+const caps = $$('.cap'), R = [[-1, .12], [.60, 2]], secs = $$('[data-v]'), nav = $('.nav'), pin = null;
+function fit() { }
 let vis = true;
 function scroll() {
+  if (open3) return;
   const vh = innerHeight; let best = null, bv = 0, need = 0; secs.forEach(s => { const r = s.getBoundingClientRect(), o = Math.min(r.bottom, vh) - Math.max(r.top, 0); if (o > 0) need = 1; if (o > bv) { bv = o; best = s; } if (s.dataset.v === 'story') { const p = cl(-r.top / Math.max(1, r.height - vh)); s._p = p; } else s._p = cl((vh - r.top) / (vh + r.height)); });
   vis = !!need; if (best) { if (S.view !== best.dataset.v && G.on && best.dataset.v !== 'sing') finish(false); S.view = best.dataset.v; S.p = best._p; }
   const p = secs[0]._p; caps.forEach((c, i) => { const [a, b] = R[i], o = Math.min(i ? st(a, a + .035, p) : 1, 1 - st(b - .035, b, p)); c.style.opacity = o; c.style.visibility = o > .01 ? 'visible' : 'hidden'; const h = $('.sung', c); if (i && h._w) fill(h, calm ? 1 : cl((p - a - .02) / Math.max(.05, Math.min(b, 1) - a - .09))); });
-  $('#tip').style.opacity = 1 - st(.01, .05, p); nav.classList.toggle('scr', scrollY > vh * .5);
+  $('#tip').style.opacity = 1 - st(.01, .05, p); nav.classList.toggle('scr', scrollY > vh * .5); const bk = $('#book').getBoundingClientRect(); $('#bar').classList.toggle('up', p > .9 && bk.top > vh * .75 && $('#sing').dataset.s !== 'play');
 }
 addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', () => { if (W) W.size(); fit(); if (G.on) sizeLane(); scroll(); });
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { S.mx = e.clientX / innerWidth - .5; S.my = .5 - e.clientY / innerHeight; } }, { passive: true });
 document.addEventListener('visibilitychange', () => { if (document.hidden && G.on) finish(false); });
 let last = 0, acc = 0, cnt = 0, T0 = 0, clock = 0, sp = 0;
 function step(dt) { clock += dt; if (S.view === 'story' || S.view === 'where') { /* плавная прокрутка камеры */ sp += (S.p - sp) * (calm ? 1 : 1 - Math.exp(-dt * 9)); if (step.v !== S.view) sp = S.p; } step.v = S.view; const p = S.p; if (S.view === 'story' || S.view === 'where') S.p = sp; if (!G.on && !calm && Math.floor(clock * 1.53) !== step.b) { step.b = Math.floor(clock * 1.53); S.beat = Math.max(S.beat, .5); } W.frame(calm ? 3 : clock, dt); S.p = p; }
-function loop(n) { requestAnimationFrame(loop); const dt = Math.min(.05, (n - last) / 1000 || .016); const raw = n - last; last = n; if (G.on) play(dt); if (!W || !vis || document.hidden) return; step(dt); if (raw < 250) { acc += raw; cnt++; } if (cnt >= 45) { if (acc / cnt > 27 && clock > 2) W.lower(); acc = cnt = 0; } }
+function loop(n) { requestAnimationFrame(loop); const dt = Math.min(.05, (n - last) / 1000 || .016); const raw = n - last; last = n; if (G.on) play(dt); if (!W || !(vis || open3) || document.hidden) return; step(dt); if (raw < 250) { acc += raw; cnt++; } if (cnt >= 45) { if (acc / cnt > 27 && clock > 2) W.lower(); acc = cnt = 0; } }
 const h1 = $('.cap .sung');
 function start() { lang(); if (W) { W.drawSign(NAME); W.size(); } scroll(); document.documentElement.classList.add('on'); if (!calm) { const t0 = performance.now() + 350, D = 1500; const f = n => { const p = cl((n - t0) / D); fill(h1, p); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); } if (!window.__still) requestAnimationFrame(loop); }
-window.__k = { S, G, B, step, play, fill, begin, scroll, au, W };
+window.__k = { S, G, B, view, shut, step, play, fill, begin, scroll, au, W };
 Promise.race([Promise.all([document.fonts.load('italic 900 60px "Kar Kz"', 'Дауыс'), document.fonts.load('italic 900 60px "Kar Kz"', 'Әңғіқө'), ...['Дауыс', 'Dauys', 'Дә'].map(x => document.fonts.load('italic 900 60px "Sofia Sans Extra Condensed Variable"', x))]), new Promise(r => setTimeout(r, 1800))]).then(start, start);
 document.fonts.ready.then(() => t && fit());
