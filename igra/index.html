@@ -3,88 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Детский центр и залы для праздников</title>
-<meta name="description" content="Светлый детский центр: бассейн с шарами, горка, домик и зал для дня рождения. Рассчитайте праздник и отправьте заявку в WhatsApp.">
+<title>Детский игровой центр</title>
+<meta name="description" content="Горки, батуты, бассейн с шариками и дни рождения. Соберите праздник и отправьте заявку в WhatsApp.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#22332c">
+<meta name="theme-color" content="#2743f5">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2322332c'/%3E%3Cpath d='M9 25V15a7 7 0 0 1 14 0v10z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/nsd-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/day-p.webp" media="(max-aspect-ratio:9/10)" fetchpriority="high">
-<link rel="preload" as="image" href="img/day-l.webp" media="(min-aspect-ratio:9/10)" fetchpriority="high">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='11' cy='20' r='9' fill='%23ff5230'/%3E%3Ccircle cx='23' cy='22' r='7' fill='%23ffc933'/%3E%3Ccircle cx='18' cy='9' r='7' fill='%232743f5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/rubik-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=3d">
 </head>
 <body>
-<a class="skip" href="#party" data-t="cta"></a>
-<header class="nav" id="nav">
-  <a class="logo" href="#top" data-n></a>
-  <nav aria-label="Меню"><a href="#hall" data-t="mHall"></a><a href="#party" data-t="mParty"></a><a href="#price" data-t="mPrice"></a><a href="#where" data-t="mWhere"></a></nav>
-  <div class="lang" role="group" aria-label="Язык"><button data-l="ru">Рус</button><button data-l="kz">Қаз</button></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="iris" aria-hidden="true"></div>
+<div id="load" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="nav"><a class="logo" href="#top" data-n></a>
+  <nav><a href="#park" data-t="pk"></a></nav>
+  <div class="lang" role="group" aria-label="Язык"><button data-l="ru">RU</button><button data-l="kz">KZ</button></div>
 </header>
 
 <main id="top">
-<section class="hero" id="hero"><div class="stage">
-  <picture class="ph"><source media="(max-aspect-ratio:9/10)" srcset="img/day-p.webp"><img src="img/day-l.webp" alt="" fetchpriority="high"></picture>
-  <canvas id="room" aria-hidden="true"></canvas>
-  <div class="shade" aria-hidden="true"></div>
-  <div class="h h-day"><h1 data-t="h1"></h1><div class="go"><a class="btn light" href="#party" data-t="cta"></a><a class="rate" id="rate" href="#words" hidden></a></div></div>
-  <div class="h h-eve"><h2 data-t="h2"></h2><p data-t="h2p"></p></div>
-  <div class="time" aria-hidden="true"><span id="clock">11:00</span><i><b id="bar"></b></i></div>
+<section data-s="name" style="height:170svh"><div class="cap hero" data-c="0,.2">
+  <h1 data-t="h1"></h1><div class="row"><a class="btn" href="#cake" data-t="cta"></a><a class="pill" id="rate" href="#reviews" hidden></a></div><p class="hint" data-t="tap"></p>
 </div></section>
 
-<section class="intro"><div class="wrap"><p class="lead rv" data-t="lead"></p>
-  <dl class="facts rv"><div><dt data-t="f1"></dt><dd data-t="f1v"></dd></div><div><dt data-t="f2"></dt><dd data-t="f2v"></dd></div><div><dt data-t="f3"></dt><dd data-t="f3v"></dd></div></dl></div></section>
+<section data-s="tube" style="height:300svh">
+  <div class="cap ride" data-c=".08,.34"><p data-t="t1"></p></div><div class="cap ride" data-c=".4,.64"><p data-t="t2"></p></div><div class="cap ride" data-c=".7,.94"><p data-t="t3"></p></div>
+</section>
 
-<section class="hall" id="hall"><div class="wrap">
-  <figure class="a"><div class="im"><img src="img/balls.webp" width="880" height="1100" loading="lazy" data-a="aBalls"></div></figure>
-  <div class="tx ta rv"><h2 data-t="b1"></h2><p data-t="b1p"></p><span data-t="b1a"></span></div>
-  <div class="tx tb rv"><h2 data-t="b2"></h2><p data-t="b2p"></p><span data-t="b2a"></span></div>
-  <figure class="b"><div class="im"><img src="img/slide.webp" width="880" height="1100" loading="lazy" data-a="aSlide"></div></figure>
-</div></section>
+<section data-s="park" data-iris="#fffaf2" id="park" style="height:760svh">
+  <div class="cap note" data-c=".04,.25"><h2 data-t="pk"></h2><p data-t="pkp"></p></div>
+  <article class="cap note" data-c=".31,.47" data-z="0"><h3></h3><p></p><b></b></article>
+  <article class="cap note" data-c=".51,.65" data-z="1"><h3></h3><p></p><b></b></article>
+  <article class="cap note" data-c=".69,.82" data-z="2"><h3></h3><p></p><b></b></article>
+  <article class="cap note" data-c=".86,.97" data-z="3"><h3></h3><p></p><b></b></article>
+</section>
 
-<section class="party" id="party"><div class="pg">
-  <figure><div class="im"><img src="img/party.webp" width="960" height="1280" loading="lazy" data-a="aParty"></div></figure>
-  <div class="calc">
-    <h2 class="rv" data-t="ph"></h2><p class="rv" data-t="pp"></p>
-    <div class="row"><label for="kids" data-t="kids"></label><output id="kidsV" for="kids"></output></div>
-    <input type="range" id="kids" min="5" max="30" value="12">
-    <fieldset><legend data-t="zone"></legend><div class="opt" id="zones"></div></fieldset>
-    <fieldset><legend data-t="add"></legend><div class="chk" id="adds"></div></fieldset>
-    <div class="total"><span data-t="sum"></span><strong id="sum" aria-live="polite"></strong></div>
-    <a class="btn light wide" href="#book" id="want" data-t="want"></a>
-    <p class="fine" data-t="ex"></p>
+<section data-s="cake" data-iris="#140a36" id="cake" style="height:210svh">
+  <p class="cap wish" data-c=".08,2"><span id="wish" data-t="wish"></span></p>
+  <div class="cap panel" data-c=".08,2">
+    <h2 data-t="ch"></h2>
+    <label for="age"><span data-t="age"></span><output id="ageV" for="age"></output></label><input type="range" id="age" min="1" max="12" value="5">
+    <label for="gs"><span data-t="gs"></span><output id="gsV" for="gs"></output></label><input type="range" id="gs" min="4" max="30" value="12">
+    <div class="ths" role="group" aria-label="Тема"><button data-th="0"></button><button data-th="1"></button><button data-th="2"></button><button data-th="3"></button></div>
+    <div class="sum"><div><small data-t="sum"></small><strong id="price"></strong><small data-t="ex"></small></div><button class="btn dark" id="blow"></button></div>
+    <a class="btn wide" href="#book" data-t="want"></a>
   </div>
+</section>
+
+<section data-s="none" id="tickets"><div class="wrap">
+  <h2 class="big" data-t="ph"></h2>
+  <div class="tks">
+    <article class="tk a" data-tk="0"><div><h3></h3><p></p></div><strong></strong><i></i></article>
+    <article class="tk b" data-tk="1"><div><h3></h3><p></p></div><strong></strong><i></i></article>
+    <article class="tk c" data-tk="2"><div><h3></h3><p></p></div><strong></strong><i></i></article>
+  </div>
+  <div class="after"><ul id="rules"></ul><p data-t="tkn"></p></div>
 </div></section>
 
-<section class="price" id="price"><div class="wrap">
-  <h2 class="rv" data-t="prH"></h2>
-  <table class="rv"><tbody id="rows"></tbody></table>
-  <p class="fine" data-t="prN"></p>
+<section data-s="air" id="reviews"><div class="wrap">
+  <h2 class="big" data-t="rh"></h2>
+  <a id="score" hidden target="_blank" rel="noopener"><b></b><span></span></a>
+  <figure class="rv r0" data-r="0"><p></p><cite></cite></figure><figure class="rv r1" data-r="1"><p></p><cite></cite></figure><figure class="rv r2" data-r="2"><p></p><cite></cite></figure>
+  <p class="tiny" data-t="rvn"></p>
 </div></section>
 
-<section class="cafe"><div class="im"><img src="img/coffee.webp" width="1280" height="960" loading="lazy" data-a="aCafe"></div>
-  <div class="ct rv"><h2 data-t="cfH"></h2><p data-t="cfP"></p></div></section>
-
-<section class="words" id="words"><div class="wrap">
-  <a class="gis" id="gis" target="_blank" rel="noopener" hidden><strong></strong><span></span></a>
-  <blockquote id="quote" aria-live="polite"><p></p><footer></footer></blockquote>
-  <div class="pg-n"><button id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-7-7 7 7 7"/></svg></button><span id="qn"></span><button id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></button></div>
-  <p class="fine" data-t="qnote"></p>
+<section data-s="city" data-iris="#bfe0ff" data-over="1" id="where"><div class="where">
+  <h2 data-t="ah"></h2><p id="addr"></p><p data-t="hr"></p><a class="btn" id="route" target="_blank" rel="noopener" data-t="rt"></a>
 </div></section>
 
-<section class="book" id="book"><div class="bw">
-  <div class="adr" id="where"><h2 data-t="wH"></h2><p class="big" id="addr"></p><p data-t="hrs"></p><a class="btn line" id="route" target="_blank" rel="noopener" data-t="rt"></a></div>
+<section data-s="pit" data-iris="#2743f5" data-over="1" id="book"><div class="wrap">
   <form id="form" novalidate>
-    <h2 data-t="bkH"></h2><p id="mine"></p>
-    <div class="f"><label for="fn" data-t="nm"></label><input id="fn" autocomplete="given-name" maxlength="40"></div>
-    <div class="f"><label for="fd" data-t="dt"></label><input id="fd" type="date"></div>
-    <p id="err" role="alert"></p>
-    <button class="btn dark wide" data-t="send"></button>
-    <p class="fine" data-t="ok"></p>
+    <h2 data-t="bh"></h2><p class="mine" id="mine"></p>
+    <label for="fn" data-t="nm"></label><input id="fn" autocomplete="given-name" maxlength="40">
+    <label for="fd" data-t="dt"></label><input id="fd" type="date">
+    <p id="ferr" role="alert"></p>
+    <button class="btn wide" data-t="send"></button>
+    <p class="tiny" data-t="ok"></p>
   </form>
-</div></section>
+</div><p class="foot"><b data-n></b><span data-t="play"></span></p></section>
 </main>
-<footer class="foot"><b data-n></b><span data-t="hrs"></span></footer>
-<script src="app.js" defer></script>
+<script src="app.js?v=3d"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@ const TAU = Math.PI * 2;
 export function nameScene(env, name) {
   const g = new THREE.Group(); g.position.y = 200;
   const N = small() ? 950 : 1500;
-  const mat = new THREE.MeshStandardMaterial({ roughness: .22, envMapIntensity: .95 });
+  const mat = new THREE.MeshPhysicalMaterial({ roughness: .38, clearcoat: 1, clearcoatRoughness: .08 });
   const m = inst(new THREE.SphereGeometry(1, small() ? 14 : 20, small() ? 10 : 14), mat, N, i => BALLS[i % 6]);
   g.add(m);
   const p = new Float32Array(N * 3), v = new Float32Array(N * 3), home = new Float32Array(N * 3), r = new Float32Array(N), dl = new Float32Array(N), sw = new Float32Array(N);
@@ -324,7 +324,7 @@ export function cityScene() {
 /* ============ 7. Final ball pit with real collisions ============ */
 export function pitScene() {
   const g = new THREE.Group(); g.position.y = -480; const N = small() ? 170 : 430, R = .62;
-  const m = inst(new THREE.SphereGeometry(R, 22, 16), new THREE.MeshStandardMaterial({ roughness: .2, envMapIntensity: 1 }), N, i => BALLS[(i * 7 + (i >> 2)) % 6]); m.castShadow = m.receiveShadow = true; g.add(m);
+  const m = inst(new THREE.SphereGeometry(R, 22, 16), new THREE.MeshPhysicalMaterial({ roughness: .38, clearcoat: 1, clearcoatRoughness: .08 }), N, i => BALLS[(i * 7 + (i >> 2)) % 6]); m.castShadow = m.receiveShadow = true; g.add(m);
   const p = new Float32Array(N * 3), o = new Float32Array(N * 3); let W = 10, H = 10, D = 2.4, ready = 0, wake = 0;
   const cell = R * 2, head = new Int32Array(4096), next = new Int32Array(N);
   const hash = (a, b, c) => ((a * 73856093) ^ (b * 19349663) ^ (c * 83492791)) & 4095;
