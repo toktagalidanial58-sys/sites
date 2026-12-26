@@ -1,4 +1,4 @@
-import { createWorld } from './engine.js';
+import { createWorld, fam } from './engine.js';
 import { createAudio, song, END, LEAD } from './audio.js';
 import { T } from './text.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -27,7 +27,7 @@ function chips(box, arr, get, set) { box.textContent = ''; arr.forEach((x, i) =>
 const sync = box => $$('.chip', box).forEach((b, i) => b.setAttribute('aria-checked', box._get() === i));
 function lang() {
   document.documentElement.lang = L === 'kz' ? 'kk' : 'ru'; document.title = `${NAME}: ${t.title}`; $$('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
-  $$('[data-n]').forEach(e => e.textContent = NAME); $$('[data-t]').forEach(e => { const v = t[e.dataset.t]; if (v == null) return; e.classList.contains('sung') ? sung(e, v) : e.textContent = v; }); $$('.sung[data-t]').forEach(e => { if (!e.closest('.cap')) io.observe(e); });
+  $$('[data-n]').forEach(e => { e.textContent = NAME; e.style.fontFamily = fam(NAME); }); $$('[data-t]').forEach(e => { const v = t[e.dataset.t]; if (v == null) return; e.classList.contains('sung') ? sung(e, v) : e.textContent = v; }); $$('.sung[data-t]').forEach(e => { if (!e.closest('.cap')) io.observe(e); });
   const r = $('#rate'); r.hidden = !(RATE && CNT); r.textContent = RATE && CNT ? t.rate(RATE, CNT) : '';
   chips($('#cSize'), t.sizes, () => B.size, i => B.size = i); chips($('#cMood'), t.moods, () => B.mood, i => B.mood = i); $$('#cMood .chip').forEach((b, i) => { b.dataset.m = i; });
   chips($('#cWe'), t.wd, () => B.we, i => B.we = i); chips($('#cDur'), [1, 2, 3, 4].map(t.h), () => B.dur - 1, i => B.dur = i + 1);
@@ -80,7 +80,7 @@ function play(dt) {
   const w = cv.width, h = cv.height, X = x => w * .24 + (x - b) * (cv.clientWidth < 520 ? .205 : .12) * w, Y = k => h * (1 - (k - LO) / (HI - LO)); cx.clearRect(0, 0, w, h); const th = h * .062; cx.lineCap = 'round'; cx.lineJoin = 'round';
   cx.strokeStyle = 'rgba(255,255,255,.09)'; cx.lineWidth = 1; for (let k = 66; k < 81; k += 3) { cx.beginPath(); cx.moveTo(0, Y(k)); cx.lineTo(w, Y(k)); cx.stroke(); }
   cx.fillStyle = 'rgba(255,255,255,.28)'; cx.fillRect(w * .24 - 1, 0, 2, h);
-  const F = Math.round(Math.min(h * .115, w * .062)); cx.font = `italic 900 ${F}px "Sofia Sans Extra Condensed Variable","Arial Narrow",sans-serif`; cx.textAlign = 'left';
+  const F = Math.round(Math.min(h * .115, w * .062)); cx.font = `italic 900 ${F}px ${fam(words(0) + words(1))}`; cx.textAlign = 'left';
   G.N.forEach(x => { const a = X(x.t), z = X(x.t + x.d); if (z < -20 || a > w + 20) return; const y = Y(x.m), k = cl((b - x.t) / x.d); cx.lineWidth = th; cx.strokeStyle = 'rgba(255,255,255,.26)'; cx.beginPath(); cx.moveTo(a + th / 2, y); cx.lineTo(Math.max(a + th / 2 + 1, z - th / 2), y); cx.stroke(); if (k > 0) { cx.strokeStyle = '#ffd23e'; cx.beginPath(); cx.moveTo(a + th / 2, y); cx.lineTo(a + th / 2 + Math.max(1, (z - a - th) * k), y); cx.stroke(); } cx.fillStyle = k > 0 ? '#ffd23e' : '#fff'; cx.fillText(x.s.trim(), a, y - th * .95); });
   G.trail.push([b, m, ok]); if (G.trail.length > 90) G.trail.shift(); const oct = k => { while (k < LO) k += 12; while (k > HI) k -= 12; return k; }; for (let i = 1; i < G.trail.length; i++) { const p = G.trail[i - 1], r = G.trail[i]; if (p[1] == null || r[1] == null) continue; const y1 = Y(oct(p[1])), y2 = Y(oct(r[1])); if (Math.abs(y1 - y2) > h * .4) continue; cx.globalAlpha = i / G.trail.length; cx.strokeStyle = r[2] > .5 ? '#fff' : '#ff5a4a'; cx.lineWidth = th * .42; cx.beginPath(); cx.moveTo(X(p[0]), y1); cx.lineTo(X(r[0]), y2); cx.stroke(); } cx.globalAlpha = 1;
   if (m != null) { const y = Y(oct(m)), g = cx.createRadialGradient(w * .24, y, 0, w * .24, y, th * 2.6); g.addColorStop(0, ok > .5 ? 'rgba(255,220,120,.9)' : 'rgba(255,90,74,.7)'); g.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = g; cx.fillRect(w * .24 - th * 3, y - th * 3, th * 6, th * 6); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(w * .24, y, th * .55, 0, 7); cx.fill(); }
@@ -111,5 +111,5 @@ function loop(n) { requestAnimationFrame(loop); const dt = Math.min(.05, (n - la
 const h1 = $('.cap .sung');
 function start() { lang(); if (W) { W.drawSign(NAME); W.size(); } scroll(); document.documentElement.classList.add('on'); if (!calm) { const t0 = performance.now() + 350, D = 1500; const f = n => { const p = cl((n - t0) / D); fill(h1, p); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); } if (!window.__still) requestAnimationFrame(loop); }
 window.__k = { S, G, B, step, play, fill, begin, scroll, au, W };
-Promise.race([Promise.all(['Дауыс', 'Dauys', 'Әңғіқө'].map(x => document.fonts.load('italic 900 60px "Sofia Sans Extra Condensed Variable"', x))), new Promise(r => setTimeout(r, 1800))]).then(start, start);
+Promise.race([Promise.all([document.fonts.load('italic 900 60px "Kar Kz"', 'Дауыс'), document.fonts.load('italic 900 60px "Kar Kz"', 'Әңғіқө'), ...['Дауыс', 'Dauys', 'Дә'].map(x => document.fonts.load('italic 900 60px "Sofia Sans Extra Condensed Variable"', x))]), new Promise(r => setTimeout(r, 1800))]).then(start, start);
 document.fonts.ready.then(() => t && fit());

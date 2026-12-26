@@ -20,6 +20,8 @@ export const MOODS = [
 ];
 export const SIZES = [{ w: 4.6, d: 5.4 }, { w: 6.6, d: 7.4 }, { w: 9.6, d: 10.4 }];
 const H = 3.1;
+// в основном шрифте нет казахских букв, для них берём похожий
+export const fam = t => /[әғқңөұүһ]/i.test(t || '') ? '"Kar Kz","Arial Narrow",sans-serif' : '"Sofia Sans Extra Condensed Variable","Kar Kz","Arial Narrow",sans-serif';
 
 export function createWorld(canvas, opt) {
   const phone = opt.phone, r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
@@ -221,7 +223,7 @@ export function createWorld(canvas, opt) {
   layout(SIZES[0].w, SIZES[0].d);
 
   /* ===== вход с улицы ночью ===== */
-  const S3 = new THREE.Scene(), FN = '"Sofia Sans Extra Condensed Variable","Arial Narrow",sans-serif';
+  const S3 = new THREE.Scene();
   const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 24, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 p;void main(){float h=max(0.,normalize(p).y);gl_FragColor=vec4(mix(vec3(.050,.026,.052),vec3(.008,.009,.030),smoothstep(0.,.5,h)),1.);}' })); S3.add(sky);
   { const g = new THREE.PlaneGeometry(420, 90, 200, 40); g.rotateX(-Math.PI / 2); const p = g.attributes.position, n2 = (x, y) => { let v = 0, a = 1, f = .021; for (let i = 0; i < 6; i++) { v += a * (1 - Math.abs(Math.sin(x * f + i * 1.7 + Math.sin(y * f * 1.3 + i) * 1.4))); a *= .5; f *= 2.03; } return v; };
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, sm((45 - z) / 62) * (n2(x, z) * 30 + 8)); } g.computeVertexNormals();
@@ -269,9 +271,9 @@ export function createWorld(canvas, opt) {
   [[-21, 8, 11], [21.5, 9.5, 12.5]].forEach(q => add3(bx(11, q[1] * 1.6, 10), metal, q[0], q[1] * .8, -5));
   const snow = dust(phone ? 420 : 800, 26, 12, 22, 34, '#ffe9d6'); snow.position.set(0, 6, 7); snow.material.vertexShader = snow.material.vertexShader.replace('vec3 p=position;', 'vec3 p=position;p.y=mod(p.y+6.-uT*(.5+k*.7),12.)-6.;p.x+=sin(uT*.5+k*30.)*.4;'); S3.add(snow);
   function drawStreet(name, street, num, word) {
-    const W_ = 2048, H_ = 540; let g = mx.createLinearGradient(0, 0, 0, H_); g.addColorStop(0, '#1a0306'); g.addColorStop(1, '#070102'); mx.fillStyle = g; mx.fillRect(0, 0, W_, H_); let f = 430; const F = () => mx.font = `italic 900 ${f}px ${FN}`; F(); while (mx.measureText(name).width > W_ - 260 && f > 80) { f -= 10; F(); } mx.textAlign = 'center'; mx.textBaseline = 'middle'; mx.lineJoin = 'round'; const y = H_ / 2 + f * .03;
+    const W_ = 2048, H_ = 540; let g = mx.createLinearGradient(0, 0, 0, H_); g.addColorStop(0, '#1a0306'); g.addColorStop(1, '#070102'); mx.fillStyle = g; mx.fillRect(0, 0, W_, H_); let f = 430; const F = () => mx.font = `italic 900 ${f}px ${fam(name)}`; F(); while (mx.measureText(name).width > W_ - 260 && f > 80) { f -= 10; F(); } mx.textAlign = 'center'; mx.textBaseline = 'middle'; mx.lineJoin = 'round'; const y = H_ / 2 + f * .03;
     mx.shadowColor = '#ff3a1e'; mx.shadowBlur = 90; mx.fillStyle = 'rgba(255,70,30,.35)'; mx.fillText(name, W_ / 2, y); mx.fillText(name, W_ / 2, y); mx.shadowBlur = 26; mx.lineWidth = f * .055; mx.strokeStyle = '#ff5a26'; mx.strokeText(name, W_ / 2, y); mx.shadowBlur = 0; mx.fillStyle = '#fff1d2'; mx.fillText(name, W_ / 2, y); mt.colorSpace = THREE.SRGBColorSpace; mt.needsUpdate = true; board.material.color.setScalar(.86);
-    bxg.fillStyle = '#12020a'; bxg.fillRect(0, 0, 256, 900); bxg.textAlign = 'center'; bxg.textBaseline = 'middle'; bxg.font = `italic 900 140px ${FN}`; [...word].forEach((c, i) => { const yy = 64 + (i + .5) * (772 / word.length); bxg.shadowColor = '#ff1f4a'; bxg.shadowBlur = 40; bxg.fillStyle = '#ff5b78'; bxg.fillText(c, 122, yy); bxg.fillText(c, 122, yy); bxg.shadowBlur = 0; bxg.fillStyle = '#ffe6ea'; bxg.fillText(c, 122, yy); }); btx.colorSpace = THREE.SRGBColorSpace; btx.needsUpdate = true; bm.color.setScalar(.95);
+    bxg.fillStyle = '#12020a'; bxg.fillRect(0, 0, 256, 900); bxg.textAlign = 'center'; bxg.textBaseline = 'middle'; bxg.font = `italic 900 140px ${fam(word)}`; [...word].forEach((c, i) => { const yy = 64 + (i + .5) * (772 / word.length); bxg.shadowColor = '#ff1f4a'; bxg.shadowBlur = 40; bxg.fillStyle = '#ff5b78'; bxg.fillText(c, 122, yy); bxg.fillText(c, 122, yy); bxg.shadowBlur = 0; bxg.fillStyle = '#ffe6ea'; bxg.fillText(c, 122, yy); }); btx.colorSpace = THREE.SRGBColorSpace; btx.needsUpdate = true; bm.color.setScalar(.95);
     g = px.createLinearGradient(0, 0, 1024, 512); g.addColorStop(0, '#1b4fae'); g.addColorStop(.5, '#164392'); g.addColorStop(1, '#0e2f6e'); px.fillStyle = g; px.fillRect(0, 0, 1024, 512); px.strokeStyle = '#fff'; px.lineWidth = 9; px.beginPath(); px.roundRect(24, 24, 976, 464, 34); px.stroke(); px.fillStyle = '#fff'; px.textAlign = 'center'; px.textBaseline = 'middle'; const T_ = (t, y, m, w) => { let q = m; const G = () => px.font = `${w} ${q}px "Golos",Arial,sans-serif`; G(); while (px.measureText(t).width > 880 && q > 34) { q -= 3; G(); } px.fillText(t, 512, y); }; if (num) { T_(street, 138, 108, 600); T_(num, 332, 250, 800); } else T_(street, 262, 120, 700); pt.needsUpdate = true;
   }
 
@@ -303,16 +305,16 @@ export function createWorld(canvas, opt) {
   const S = { p: 0, view: 'story', mood: 0, size: 0, yaw: 0, lvl: 0, beat: 0, mx: 0, my: 0, sing: 0, name: '', line: null, lineP: 0, big: '' };
   let W = SIZES[0].w, D = SIZES[0].d, tw = null; const cur = { a: C(MOODS[0].a), b: C(MOODS[0].b) }, pos = new V3(0, 0, 9), look = new V3(), tp = new V3(), tl = new V3(); let spX = SX[0], chL = -1, vk = 'story', blend = 1, scene = S1; const fp = new V3(), fl = new V3(); let ffov = 45;
 
-  function drawSign(name) { nx.clearRect(0, 0, 1024, 256); let f = 170; const F = () => nx.font = `italic 900 ${f}px "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif`; F(); while (nx.measureText(name).width > 900 && f > 40) { f -= 6; F(); } nx.textAlign = 'center'; nx.textBaseline = 'middle'; nx.lineJoin = 'round';
+  function drawSign(name) { nx.clearRect(0, 0, 1024, 256); let f = 170; const F = () => nx.font = `italic 900 ${f}px ${fam(name)}`; F(); while (nx.measureText(name).width > 900 && f > 40) { f -= 6; F(); } nx.textAlign = 'center'; nx.textBaseline = 'middle'; nx.lineJoin = 'round';
     nx.shadowColor = '#ff8a4a'; nx.shadowBlur = 38; nx.strokeStyle = 'rgba(255,120,60,.55)'; nx.lineWidth = 9; nx.strokeText(name, 512, 132); nx.shadowBlur = 14; nx.strokeStyle = '#ffe9c8'; nx.lineWidth = 4.5; nx.strokeText(name, 512, 132); nx.shadowBlur = 0; nt.needsUpdate = true; }
   let lastS = -1;
   function drawScreen(t) {
     if (t - lastS < .06) return; lastS = t; const w = 1024, h = 576, g = cx.createLinearGradient(0, 0, w, h), A = '#' + cur.a.getHexString(), B = '#' + cur.b.getHexString();
     g.addColorStop(0, '#0a0410'); g.addColorStop(1, '#1d0712'); cx.globalCompositeOperation = 'source-over'; cx.fillStyle = g; cx.fillRect(0, 0, w, h);
     cx.globalCompositeOperation = 'lighter'; for (let k = 0; k < 5; k++) { cx.beginPath(); cx.moveTo(0, h); for (let x = 0; x <= w; x += 32) cx.lineTo(x, h * .60 + k * 26 + Math.sin(x * .006 * (1 + k * .3) + t * (.7 + k * .22) + k) * (34 + S.lvl * 70 + S.beat * 16)); cx.lineTo(w, h); cx.globalAlpha = .13; cx.fillStyle = k % 2 ? A : B; cx.fill(); }
-    cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; const fam = '"Sofia Sans Extra Condensed Variable","Arial Narrow",sans-serif';
-    if (S.line) { let f = 128; cx.font = `italic 900 ${f}px ${fam}`; while (cx.measureText(S.line).width > w - 110) { f -= 4; cx.font = `italic 900 ${f}px ${fam}`; } const tw = cx.measureText(S.line).width, x0 = w / 2 - tw / 2; cx.lineWidth = 12; cx.lineJoin = 'round'; cx.strokeStyle = 'rgba(0,0,0,.7)'; cx.strokeText(S.line, w / 2, h * .45); cx.fillStyle = '#fff'; cx.fillText(S.line, w / 2, h * .45); cx.save(); cx.beginPath(); cx.rect(x0 - 6, 0, (tw + 12) * S.lineP, h); cx.clip(); cx.fillStyle = '#ffd23e'; cx.fillText(S.line, w / 2, h * .45); cx.restore(); cx.font = `800 54px ${fam}`; cx.fillStyle = 'rgba(255,255,255,.62)'; cx.fillText(S.name, w / 2, h * .16); }
-    else { let f = 210; cx.font = `italic 900 ${f}px ${fam}`; while (cx.measureText(S.name).width > w - 120 && f > 40) { f -= 6; cx.font = `italic 900 ${f}px ${fam}`; } cx.fillStyle = '#fff'; cx.fillText(S.name, w / 2, h * .44); cx.font = `800 58px ${fam}`; cx.fillStyle = '#ffd23e'; cx.fillText(S.sub || '', w / 2, h * .70); }
+    cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; const F1 = fam(S.line || S.name), F2 = fam(S.name);
+    if (S.line) { let f = 128; cx.font = `italic 900 ${f}px ${F1}`; while (cx.measureText(S.line).width > w - 110) { f -= 4; cx.font = `italic 900 ${f}px ${F1}`; } const tw = cx.measureText(S.line).width, x0 = w / 2 - tw / 2; cx.lineWidth = 12; cx.lineJoin = 'round'; cx.strokeStyle = 'rgba(0,0,0,.7)'; cx.strokeText(S.line, w / 2, h * .45); cx.fillStyle = '#fff'; cx.fillText(S.line, w / 2, h * .45); cx.save(); cx.beginPath(); cx.rect(x0 - 6, 0, (tw + 12) * S.lineP, h); cx.clip(); cx.fillStyle = '#ffd23e'; cx.fillText(S.line, w / 2, h * .45); cx.restore(); cx.font = `800 54px ${F2}`; cx.fillStyle = 'rgba(255,255,255,.62)'; cx.fillText(S.name, w / 2, h * .16); }
+    else { let f = 210; cx.font = `italic 900 ${f}px ${F1}`; while (cx.measureText(S.name).width > w - 120 && f > 40) { f -= 6; cx.font = `italic 900 ${f}px ${F1}`; } cx.fillStyle = '#fff'; cx.fillText(S.name, w / 2, h * .44); cx.font = `800 58px ${F1}`; cx.fillStyle = '#ffd23e'; cx.fillText(S.sub || '', w / 2, h * .70); }
     tex.needsUpdate = true;
   }
 
