@@ -294,12 +294,25 @@ def shoot(out,pos,look,lens,w,h,spp,focus=None,f=4,shift=(0,0),exp=0):
     if 'depth' in out: S.view_settings.look='None'; S.view_settings.exposure=0; S.cycles.use_denoising=False
     bpy.ops.render.render(write_still=True)
 def depth(out,kw):
-    m=bpy.data.materials.new('dep'); m.use_nodes=True; t=m.node_tree; t.nodes.clear(); o=t.nodes.new('ShaderNodeOutputMaterial'); e=t.nodes.new('ShaderNodeEmission'); c=t.nodes.new('ShaderNodeCameraData'); r=t.nodes.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value=2; r.inputs['From Max'].default_value=14; r.inputs['To Min'].default_value=1; r.inputs['To Max'].default_value=0
+    m=bpy.data.materials.new('dep'); m.use_nodes=True; t=m.node_tree; t.nodes.clear(); o=t.nodes.new('ShaderNodeOutputMaterial'); e=t.nodes.new('ShaderNodeEmission'); c=t.nodes.new('ShaderNodeCameraData'); r=t.nodes.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value=(.6 if 'slide' in out else 2); r.inputs['From Max'].default_value=(6.6 if 'slide' in out else 14); r.inputs['To Min'].default_value=1; r.inputs['To Max'].default_value=0
     t.links.new(c.outputs['View Z Depth'],r.inputs[0]); t.links.new(r.outputs[0],e.inputs[0]); t.links.new(e.outputs[0],o.inputs[0]); S.view_layers[0].material_override=m
     kw=dict(kw); kw['spp']=6; shoot(out,**kw)
+def unlit():
+    for o in CAND: o.hide_render=True
+    for l in CL: l.energy=0
+def export():
+    import json
+    from bpy_extras.object_utils import world_to_camera_view as wv
+    d=SHOTS['party']; co.location=d['pos']; co.rotation_euler=(Vector(d['pos'])-Vector(d['look'])).to_track_quat('Z','Y').to_euler(); cam.lens=d['lens']; cam.sensor_fit='VERTICAL'; cam.sensor_height=36; S.render.resolution_x=d['w']; S.render.resolution_y=d['h']; bpy.context.view_layer.update()
+    F=[]
+    for o in CAND:
+        z=max(v.co.z for v in o.data.vertices)*o.scale.z; a=wv(S,co,o.location); b=wv(S,co,o.location+Vector((0,0,z))); F.append([round(q,4) for q in(a.x,1-a.y,b.x,1-b.y)])
+    json.dump(dict(flames=F,slide=[[round(y,3),round(z,3)] for y,z in prof[::4]]),open('/home/claude/r/scene.json','w')); print('EXPORTED',len(F),flush=True)
 if __name__=='__main__':
     import time; a=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
     exec(open('shots.py').read())
+    export()
     for k in a[1:]:
+        if k=='party_off': evening(); unlit(); shoot('/home/claude/r/party_off.png',**{x:y for x,y in {**SHOTS['party'],'spp':34}.items() if x!='ev'}); print('DONE',k,flush=True); continue
         if k.startswith('depth_'): depth(f'/home/claude/r/{k}.png',{**SHOTS[k[6:]],'w':SHOTS[k[6:]]['w']//2,'h':SHOTS[k[6:]]['h']//2}); print('DONE',k,flush=True); continue
         t=time.time(); d=dict(SHOTS[k]); ev=d.pop('ev',0); ev and not globals().get('EV') and (evening(),globals().update(EV=1)); q=float(a[0]); d['w']=int(d['w']*q); d['h']=int(d['h']*q); d['spp']=int(d['spp']*(1 if q>=.9 else .35)); shoot(f'/home/claude/r/{k}.png',**d); print('DONE',k,round(time.time()-t),flush=True)

@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const T = {
-ru: { title: 'Детский центр', cta: 'Рассчитать праздник', mHall: 'Зал', mParty: 'День рождения', mPrice: 'Цены', mWhere: 'Контакты',
+ru: { title: 'Детский центр', cta: 'Рассчитать праздник', blow: 'Задуть свечи', relit: 'Зажечь снова', toss: 'Нажмите на зал, бросьте шарик', toss2: 'Нажмите, чтобы бросить шарики', heapT: 'Поводите пальцем по шарам', mHall: 'Зал', mParty: 'День рождения', mPrice: 'Цены', mWhere: 'Контакты',
  h1: 'Днём здесь играют', h2: 'А вечером зажигают свечи', h2p: 'Закроем зал только для вашей семьи и гостей.',
  lead: 'Большой светлый зал, где ребёнку интересно, а вам не нужно быть начеку каждую минуту.',
  f1: 'Возраст', f1v: 'от 1 до 10 лет', f2: 'Часы', f2v: 'ежедневно, 10:00–22:00', f3: 'Праздники', f3v: 'до 30 детей',
@@ -15,7 +15,7 @@ ru: { title: 'Детский центр', cta: 'Рассчитать празд�
  bkH: 'Займите дату', nm: 'Как вас зовут', dt: 'Дата праздника', send: 'Отправить в WhatsApp', ok: 'Нажимая кнопку, вы соглашаетесь на обработку персональных данных.', err: 'Напишите имя и выберите дату.',
  kidsF: n => n + ' ' + pl(n, 'ребёнок', 'ребёнка', 'детей'), line: (k, z, a) => `${k}, ${z.toLowerCase()}${a.length ? ', ' + a.join(', ').toLowerCase() : ''}`, msg: (n, d, l, s) => `Здравствуйте! Меня зовут ${n}. Хочу забронировать день рождения на ${d}: ${l}. На сайте получилось примерно ${s}. Свободно?`,
  alt: { aBalls: 'Матовые шары в бассейне крупным планом', aSlide: 'Горка из домика в бассейн с шарами', aParty: 'Праздничный стол со свечами и тортом', aCafe: 'Чашка кофе на столике, за ней игровой зал' } },
-kz: { title: 'Балалар орталығы', cta: 'Мерекені есептеу', mHall: 'Зал', mParty: 'Туған күн', mPrice: 'Бағалар', mWhere: 'Байланыс',
+kz: { title: 'Балалар орталығы', cta: 'Мерекені есептеу', blow: 'Шамды үрлеу', relit: 'Қайта жағу', toss: 'Залды түртіп, шар лақтырыңыз', toss2: 'Түртіп, шар лақтырыңыз', heapT: 'Шарларды саусақпен қозғаңыз', mHall: 'Зал', mParty: 'Туған күн', mPrice: 'Бағалар', mWhere: 'Байланыс',
  h1: 'Күндіз мұнда ойнайды', h2: 'Ал кешке шам жағады', h2p: 'Залды тек сіздің отбасыңыз бен қонақтарыңызға жабамыз.',
  lead: 'Балаға қызық, ал сізге минут сайын алаңдаудың қажеті жоқ үлкен жарық зал.',
  f1: 'Жасы', f1v: '1 жастан 10 жасқа дейін', f2: 'Уақыты', f2v: 'күн сайын, 10:00–22:00', f3: 'Мерекелер', f3v: '30 балаға дейін',
@@ -62,40 +62,47 @@ function text() {
   $('#rows').replaceChildren(...t.pr.map(r => { const tr = el('tr'), a = el('td', r[0]), b = el('td', r[2]); a.append(el('small', r[1])); tr.append(a, b); return tr; }));
   $('#addr').textContent = ADDR ? (/алмат|каскелен|талгар|батыр,|туздыбастау|иргели|боралдай|бесагаш|панфилово/i.test(ADDR.split(',')[0] + ',') ? ADDR : t.city + ADDR) : t.city + t.ad.toLowerCase();
   if (RATE && CNT) { const r = RATE.replace('.', ','); $('#rate').hidden = $('#gis').hidden = false; $('#rate').textContent = t.rate(r); $('#gis strong').textContent = r; $('#gis span').textContent = t.gis(CNT); }
-  quote(qi); calc();
+  quote(qi); calc(); if (wax !== undefined && $('#blow').textContent) $('#blow').textContent = T[L][isOut ? 'relit' : 'blow'];
 }
 
-/* the hall: two exposures of one frame, with depth */
-function room() {
-  const cv = $('#room'), gl = cv.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) return null;
-  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, p = gl.createProgram();
-  gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}'));
-  gl.attachShader(p, sh(gl.FRAGMENT_SHADER, `precision highp float;varying vec2 v;uniform sampler2D d,e,z;uniform vec2 m,c;uniform float k,s,t;
-  void main(){vec2 q=(v-.5)*c;vec2 u=q/(1.04*(1.+s*.09))+.5;
-    for(int i=0;i<5;i++){float h=texture2D(z,u).r;float g=1.+s*(.075+h*.05);u=mix(u,(q/(1.04*g))+.5+m*(h-.35),.6);}
-    vec3 A=texture2D(d,u).rgb,B=texture2D(e,u).rgb;float l=max(B.r,max(B.g,B.b));
-    float w=smoothstep(0.,1.,clamp(k*1.75-(1.-l)*.75,0.,1.));
-    float f=1.+.035*sin(t*7.3)*sin(t*3.1+u.x*20.)*smoothstep(.75,1.,l)*k;
-    gl_FragColor=vec4(mix(A,B*f,w),1.);}`));
-  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null; gl.useProgram(p);
-  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(p, 'a'), 2, gl.FLOAT, false, 0, 0); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-  const U = n => gl.getUniformLocation(p, n), u = { m: U('m'), c: U('c'), k: U('k'), s: U('s'), t: U('t') }; ['d', 'e', 'z'].forEach((n, i) => gl.uniform1i(U(n), i));
-  let ar = 1, key = '', ready = false;
-  const load = async () => { const port = innerWidth / innerHeight < .9, k = port ? 'p' : 'l'; if (k === key) return; key = k; ready = false; const im = await Promise.all(['day', 'eve', 'depth'].map(n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `img/${n}-${k}.webp`; }))); if (k !== key) return; ar = im[0].width / im[0].height; im.forEach((i, n) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, i); }); ready = true; cv.classList.add('on'); };
-  load().catch(() => {}); addEventListener('resize', () => load().catch(() => {}));
-  return { draw(k, s, mx, my, t) { if (!ready) return; const dp = Math.min(devicePixelRatio, 2), w = Math.round(cv.clientWidth * dp), h = Math.round(cv.clientHeight * dp); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } const a = w / h; gl.uniform2f(u.c, a > ar ? 1 : a / ar, a > ar ? ar / a : 1); gl.uniform2f(u.m, mx, my); gl.uniform1f(u.k, k); gl.uniform1f(u.s, s); gl.uniform1f(u.t, t); gl.drawArrays(gl.TRIANGLES, 0, 3); } };
+/* candles on the party table: a lit and an unlit frame, flames move, smoke rises */
+function candles(cv) {
+  const gl = cv.getContext('webgl', { alpha: false, antialias: false }); if (!gl) return null;
+  const F = [[.5708, .4254, .4076], [.56, .4225, .4053], [.5208, .4216, .4046], [.4905, .4235, .4061], [.4992, .4265, .4086], [.5402, .4275, .4094], [.079, .4869, .4577], [.1512, .5216, .4904]], n = F.length;
+  const sh = (t, x) => { const o = gl.createShader(t); gl.shaderSource(o, x); gl.compileShader(o); return o; }, p = gl.createProgram();
+  gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(p, sh(gl.FRAGMENT_SHADER, `precision highp float;varying vec2 v;uniform sampler2D l,o;uniform vec2 c;uniform vec3 f[${n}];uniform vec2 s[${n}];uniform float t,g;
+  void main(){vec2 u=(v-.5)*c+.5;vec2 q=u;float near=0.,alive=0.,smoke=0.,glow=0.;
+    for(int i=0;i<${n};i++){float h=f[i].y-f[i].z;vec2 d=vec2((u.x-f[i].x)*.75,u.y-f[i].y);float r=length(vec2(d.x,d.y+h*.5))/h;float w=1.-smoothstep(.7,1.6,r);float up=clamp(-d.y/h,0.,1.3);
+      q.x+=w*up*up*h*(.2*sin(t*6.1+float(i)*2.3)+.13*sin(t*11.7+float(i)*4.1))*s[i].x;q.y+=w*up*h*.13*sin(t*8.3+float(i)*1.7)*s[i].x;near=max(near,w);alive+=w*s[i].x;
+      glow+=exp(-r*r*.22)*s[i].x*(.09+.03*sin(t*9.+float(i)*3.));
+      if(s[i].y>0.){float a=s[i].y,y=-d.y;float x=d.x+sin(y*38.-t*2.2+float(i))*.007*smoothstep(0.,.12,y);float z=.0022+y*.05;smoke+=exp(-x*x/(z*z))*smoothstep(0.,.012,y)*(1.-smoothstep(a*.09,a*.13+.01,y))*(1.-smoothstep(.8,3.2,a))*.3;}}
+    float k=mix(g,near>.0?clamp(alive/max(near,.001),0.,1.):g,near);vec3 A=texture2D(l,q).rgb,B=texture2D(o,u).rgb;
+    vec3 x=mix(B,A,k)*(1.+.022*sin(t*7.1)*sin(t*2.7)*g);x+=vec3(1.,.62,.28)*glow*.8;x=mix(x,vec3(.86,.84,.82),clamp(smoke,0.,.5));gl_FragColor=vec4(x,1.);}`));
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null; gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const loc = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = x => gl.getUniformLocation(p, x); gl.uniform1i(U('l'), 0); gl.uniform1i(U('o'), 1); gl.uniform3fv(U('f'), F.flat()); const us = U('s'), ut = U('t'), ug = U('g'), uc = U('c'); let ok = 0, out = 0;
+  ['party', 'party-off'].forEach((x, i) => { const m = new Image(); m.onload = () => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, m); if (++ok === 2) cv.classList.add('on'); }; m.src = `img/${x}.webp`; });
+  const S = new Float32Array(n * 2), A = new Float32Array(n).fill(1); let g = 1, pt = 0;
+  return { toggle() { out = out ? 0 : performance.now(); return !!out; }, draw(ms) { if (ok < 2) return; const dt = Math.min(.05, (ms - pt) / 1000); pt = ms; const d = Math.min(devicePixelRatio, 2), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } let sum = 0; for (let i = 0; i < n; i++) { const e = out ? (ms - out) / 1000 - i * .11 : -1, on = out ? e < .06 : (ms > 0); A[i] += ((on ? 1 : 0) - A[i]) * Math.min(1, dt * (on ? 5 : 14)); S[i * 2] = A[i]; S[i * 2 + 1] = e > 0 ? e : 0; sum += A[i] / n; } g += (sum - g) * Math.min(1, dt * 7); const a = w / h; gl.uniform2f(uc, a > .75 ? 1 : a / .75, a > .75 ? .75 / a : 1); gl.uniform2fv(us, S); gl.uniform1f(ut, ms / 1000); gl.uniform1f(ug, g); gl.drawArrays(gl.TRIANGLES, 0, 3); } };
 }
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
-let hall = null; try { hall = room(); } catch (e) { hall = null; }
-const hero = $('#hero'), day = $('.h-day'), eve = $('.h-eve'), nav = $('#nav'), pics = $$('.im img'); let y0 = scrollY, y = scrollY, mx = 0, my = 0, tx = 0, ty = 0;
+const hero = $('#hero'); let hall = null, chute = null, heap = null, wax = null; const near = (e, m = .3) => { const r = e.getBoundingClientRect(); return r.bottom > -innerHeight * m && r.top < innerHeight * (1 + m); };
+const live = $('#live'); live.onload = () => { try { hall = IgraLive.hall($('#room')); } catch (e) { hall = null; } }; if (window.IgraLive) live.onload();
+try { wax = candles($('#wax')); } catch (e) { wax = null; } if (!wax) $('#blow').hidden = true;
+let isOut = false; const blowT = () => { $('#blow').textContent = T[L][isOut ? 'relit' : 'blow']; }; $('#blow').onclick = () => { if (wax) { isOut = wax.toggle(); blowT(); } };
+hero.addEventListener('click', e => { if (hall && !e.target.closest('a,button')) hall.tap(e.clientX, e.clientY, 4); }); $('#chute').addEventListener('click', e => { if (chute) chute.tap(e.clientX, e.clientY, 5); });
+{ const h = $('#heap'); let l = null; const mv = e => { if (heap && l) heap.push(e.clientX, e.clientY, e.clientX - l[0], e.clientY - l[1]); l = [e.clientX, e.clientY]; }; h.addEventListener('pointermove', mv, { passive: true }); h.addEventListener('pointerdown', e => { l = [e.clientX, e.clientY]; }); h.addEventListener('pointerleave', () => { l = null; }); h.addEventListener('click', () => heap && heap.jump()); }
+const day = $('.h-day'), eve = $('.h-eve'), nav = $('#nav'), pics = $$('.im > .mv'); let y0 = scrollY, y = scrollY, mx = 0, my = 0, tx = 0, ty = 0;
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; } }, { passive: true });
 function frame(ms) {
   y += (scrollY - y) * (calm ? 1 : .14); mx += (tx - mx) * .05; my += (ty - my) * .05; const vh = innerHeight, H = hero.offsetHeight - vh, p = cl(y / H);
   if (y < hero.offsetHeight) {
-    const k = sm(.22, .74, p); hall && hall.draw(k, calm ? 0 : p, -mx * .03, my * .02, ms / 1000);
-    const a = 1 - sm(.16, .32, p), b = sm(.62, .76, p); day.style.opacity = a; day.style.visibility = a < .02 ? 'hidden' : 'visible'; eve.style.opacity = b; eve.style.visibility = b < .02 ? 'hidden' : 'visible'; eve.classList.toggle('in', b > .3);
+    const k = sm(.22, .74, p); if (hall) hall.render(ms, k, calm ? 0 : p, mx * 2, my * 2);
+    const a = 1 - sm(.16, .32, p), b = sm(.62, .76, p); day.style.opacity = a; day.style.visibility = a < .02 ? 'hidden' : 'visible'; const tp = $('.tip.top'); tp.style.opacity = a; tp.style.visibility = a < .02 ? 'hidden' : 'visible'; eve.style.opacity = b; eve.style.visibility = b < .02 ? 'hidden' : 'visible'; eve.classList.toggle('in', b > .3);
     const mn = 660 + Math.round(sm(.05, .82, p) * 96) * 5; $('#clock').textContent = String(mn / 60 | 0).padStart(2, '0') + ':' + String(mn % 60).padStart(2, '0'); $('#bar').style.transform = `scaleX(${p})`;
   }
+  if (window.IgraLive) { const c = $('#chute'); if (near(c)) { if (!chute) try { chute = IgraLive.slide(c); } catch (e) { chute = { render() {}, tap() {} }; } const r = c.getBoundingClientRect(); chute.render(ms, 0, cl((vh - r.top) / (vh + r.height)), mx * 2, my * 2); } const q = $('#heap'); if (near(q, .1)) { if (!heap) try { heap = IgraLive.drift(q); } catch (e) { heap = { render() {}, push() {}, jump() {} }; } heap.render(ms); } }
+  if (wax && near($('#wax'), 0)) wax.draw(ms);
   if (!calm) pics.forEach(i => { const r = i.parentNode.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) i.style.transform = `translate3d(0,${(-cl((vh - r.top) / (vh + r.height)) * r.height * .107).toFixed(1)}px,0)`; });
   requestAnimationFrame(frame);
 }
@@ -107,7 +114,7 @@ $('#kids').oninput = e => { st.kids = +e.target.value; calc(); }; $('#prev').onc
 const gis = 'https://2gis.kz/almaty/search/' + encodeURIComponent(NAME); $('#route').href = $('#gis').href = gis;
 const tm = new Date(Date.now() + 864e5); $('#fd').min = [tm.getFullYear(), String(tm.getMonth() + 1).padStart(2, '0'), String(tm.getDate()).padStart(2, '0')].join('-');
 $('#form').onsubmit = e => { e.preventDefault(); const n = $('#fn').value.trim(), d = $('#fd').value; if (!n || !d) { $('#err').textContent = T[L].err; (n ? $('#fd') : $('#fn')).focus(); return; } $('#err').textContent = ''; const u = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(T[L].msg(n, d.split('-').reverse().join('.'), mine(), fmt(total()).replace(/\u00a0/g, ' '))); if (!open(u, '_blank')) location.href = u; };
-text(); let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; lines($('.h-day h1'), T[L].h1); lines($('.h-eve h2'), T[L].h2); } });
+text(); blowT(); let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; lines($('.h-day h1'), T[L].h1); lines($('.h-eve h2'), T[L].h2); } });
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { lines($('.h-day h1'), T[L].h1); lines($('.h-eve h2'), T[L].h2); setTimeout(() => day.classList.add('in'), 60); });
 requestAnimationFrame(frame);
 })();

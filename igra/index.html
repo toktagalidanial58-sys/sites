@@ -12,7 +12,7 @@
 <link rel="preload" href="fonts/nsd-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/day-p.webp" media="(max-aspect-ratio:9/10)" fetchpriority="high">
 <link rel="preload" as="image" href="img/day-l.webp" media="(min-aspect-ratio:9/10)" fetchpriority="high">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#party" data-t="cta"></a>
@@ -29,6 +29,7 @@
   <div class="shade" aria-hidden="true"></div>
   <div class="h h-day"><h1 data-t="h1"></h1><div class="go"><a class="btn light" href="#party" data-t="cta"></a><a class="rate" id="rate" href="#words" hidden></a></div></div>
   <div class="h h-eve"><h2 data-t="h2"></h2><p data-t="h2p"></p></div>
+  <p class="tip top" data-t="toss"></p>
   <div class="time" aria-hidden="true"><span id="clock">11:00</span><i><b id="bar"></b></i></div>
 </div></section>
 
@@ -36,14 +37,14 @@
   <dl class="facts rv"><div><dt data-t="f1"></dt><dd data-t="f1v"></dd></div><div><dt data-t="f2"></dt><dd data-t="f2v"></dd></div><div><dt data-t="f3"></dt><dd data-t="f3v"></dd></div></dl></div></section>
 
 <section class="hall" id="hall"><div class="wrap">
-  <figure class="a"><div class="im"><img src="img/balls.webp" width="880" height="1100" loading="lazy" data-a="aBalls"></div></figure>
+  <figure class="a"><div class="im"><div class="mv"><img src="img/balls.webp" width="880" height="1100" loading="lazy" data-a="aBalls"></div></div></figure>
   <div class="tx ta rv"><h2 data-t="b1"></h2><p data-t="b1p"></p><span data-t="b1a"></span></div>
   <div class="tx tb rv"><h2 data-t="b2"></h2><p data-t="b2p"></p><span data-t="b2a"></span></div>
-  <figure class="b"><div class="im"><img src="img/slide.webp" width="880" height="1100" loading="lazy" data-a="aSlide"></div></figure>
+  <figure class="b"><div class="im"><div class="mv"><img src="img/slide.webp" width="880" height="1100" loading="lazy" data-a="aSlide"><canvas id="chute" aria-hidden="true"></canvas></div><p class="tip" data-t="toss2"></p></div></figure>
 </div></section>
 
 <section class="party" id="party"><div class="pg">
-  <figure><div class="im"><img src="img/party.webp" width="960" height="1280" loading="lazy" data-a="aParty"></div></figure>
+  <figure><div class="im"><div class="mv"><img src="img/party.webp" width="960" height="1280" loading="lazy" data-a="aParty"><canvas id="wax" aria-hidden="true"></canvas></div><button class="btn light blow" id="blow" type="button"></button></div></figure>
   <div class="calc">
     <h2 class="rv" data-t="ph"></h2><p class="rv" data-t="pp"></p>
     <div class="row"><label for="kids" data-t="kids"></label><output id="kidsV" for="kids"></output></div>
@@ -62,7 +63,7 @@
   <p class="fine" data-t="prN"></p>
 </div></section>
 
-<section class="cafe"><div class="im"><img src="img/coffee.webp" width="1280" height="960" loading="lazy" data-a="aCafe"></div>
+<section class="cafe"><div class="im"><div class="mv"><img src="img/coffee.webp" width="1280" height="960" loading="lazy" data-a="aCafe"></div></div>
   <div class="ct rv"><h2 data-t="cfH"></h2><p data-t="cfP"></p></div></section>
 
 <section class="words" id="words"><div class="wrap">
@@ -84,7 +85,9 @@
   </form>
 </div></section>
 </main>
+<div class="heap"><canvas id="heap" aria-hidden="true"></canvas><p class="tip dk" data-t="heapT"></p></div>
 <footer class="foot"><b data-n></b><span data-t="hrs"></span></footer>
-<script src="app.js" defer></script>
+<script id="live" src="live.js?v=2" async></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>

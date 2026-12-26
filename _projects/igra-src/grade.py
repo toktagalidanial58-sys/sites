@@ -23,6 +23,7 @@ def go(src,fn,dst,W,H,q=84):
 go('final_herop.png',day,'day-p.webp',1080,1692); go('heroep.png',eve,'eve-p.webp',1080,1692); go('party.png',party,'party.webp',1080,1440)
 def dep(s,d,W,H): x=load(s); H0=x.shape[0]; sky=np.zeros(x.shape[:2],bool); sky[int(H0*.2):int(H0*.6)]=x[int(H0*.2):int(H0*.6),:,0]>.985; x[cv2.dilate(sky.astype(np.uint8),np.ones((7,7)))>0]=.2; x=cv2.GaussianBlur(cv2.dilate(x,np.ones((5,5))),(0,0),5); x=cv2.resize(x,(W,H)); cv2.imwrite(D+d,(x*255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,92])
 dep('depth_herop.png','depth-p.webp',450,705); dep('depth_hero.png','depth-l.webp',768,480)
+go('party_off.png',party,'party-off.webp',1080,1440)
 import sys
 if 'all' in sys.argv:
     go('hero.png',day,'day-l.webp',1920,1200,82); go('heroe.png',eve,'eve-l.webp',1920,1200,82)
