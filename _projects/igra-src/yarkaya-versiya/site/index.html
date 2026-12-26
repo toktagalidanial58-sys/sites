@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Детский игровой центр</title>
+<meta name="description" content="Горки, батуты, бассейн с шариками и дни рождения. Соберите праздник и отправьте заявку в WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2743f5">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='11' cy='20' r='9' fill='%23ff5230'/%3E%3Ccircle cx='23' cy='22' r='7' fill='%23ffc933'/%3E%3Ccircle cx='18' cy='9' r='7' fill='%232743f5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/rubik-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=3d">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="iris" aria-hidden="true"></div>
+<div id="load" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="nav"><a class="logo" href="#top" data-n></a>
+  <nav><a href="#park" data-t="pk"></a></nav>
+  <div class="lang" role="group" aria-label="Язык"><button data-l="ru">RU</button><button data-l="kz">KZ</button></div>
+</header>
+
+<main id="top">
+<section data-s="name" style="height:170svh"><div class="cap hero" data-c="0,.2">
+  <h1 data-t="h1"></h1><div class="row"><a class="btn" href="#cake" data-t="cta"></a><a class="pill" id="rate" href="#reviews" hidden></a></div><p class="hint" data-t="tap"></p>
+</div></section>
+
+<section data-s="tube" style="height:300svh">
+  <div class="cap ride" data-c=".08,.34"><p data-t="t1"></p></div><div class="cap ride" data-c=".4,.64"><p data-t="t2"></p></div><div class="cap ride" data-c=".7,.94"><p data-t="t3"></p></div>
+</section>
+
+<section data-s="park" data-iris="#fffaf2" id="park" style="height:760svh">
+  <div class="cap note" data-c=".04,.25"><h2 data-t="pk"></h2><p data-t="pkp"></p></div>
+  <article class="cap note" data-c=".31,.47" data-z="0"><h3></h3><p></p><b></b></article>
+  <article class="cap note" data-c=".51,.65" data-z="1"><h3></h3><p></p><b></b></article>
+  <article class="cap note" data-c=".69,.82" data-z="2"><h3></h3><p></p><b></b></article>
+  <article class="cap note" data-c=".86,.97" data-z="3"><h3></h3><p></p><b></b></article>
+</section>
+
+<section data-s="cake" data-iris="#140a36" id="cake" style="height:210svh">
+  <p class="cap wish" data-c=".08,2"><span id="wish" data-t="wish"></span></p>
+  <div class="cap panel" data-c=".08,2">
+    <h2 data-t="ch"></h2>
+    <label for="age"><span data-t="age"></span><output id="ageV" for="age"></output></label><input type="range" id="age" min="1" max="12" value="5">
+    <label for="gs"><span data-t="gs"></span><output id="gsV" for="gs"></output></label><input type="range" id="gs" min="4" max="30" value="12">
+    <div class="ths" role="group" aria-label="Тема"><button data-th="0"></button><button data-th="1"></button><button data-th="2"></button><button data-th="3"></button></div>
+    <div class="sum"><div><small data-t="sum"></small><strong id="price"></strong><small data-t="ex"></small></div><button class="btn dark" id="blow"></button></div>
+    <a class="btn wide" href="#book" data-t="want"></a>
+  </div>
+</section>
+
+<section data-s="none" id="tickets"><div class="wrap">
+  <h2 class="big" data-t="ph"></h2>
+  <div class="tks">
+    <article class="tk a" data-tk="0"><div><h3></h3><p></p></div><strong></strong><i></i></article>
+    <article class="tk b" data-tk="1"><div><h3></h3><p></p></div><strong></strong><i></i></article>
+    <article class="tk c" data-tk="2"><div><h3></h3><p></p></div><strong></strong><i></i></article>
+  </div>
+  <div class="after"><ul id="rules"></ul><p data-t="tkn"></p></div>
+</div></section>
+
+<section data-s="air" id="reviews"><div class="wrap">
+  <h2 class="big" data-t="rh"></h2>
+  <a id="score" hidden target="_blank" rel="noopener"><b></b><span></span></a>
+  <figure class="rv r0" data-r="0"><p></p><cite></cite></figure><figure class="rv r1" data-r="1"><p></p><cite></cite></figure><figure class="rv r2" data-r="2"><p></p><cite></cite></figure>
+  <p class="tiny" data-t="rvn"></p>
+</div></section>
+
+<section data-s="city" data-iris="#bfe0ff" data-over="1" id="where"><div class="where">
+  <h2 data-t="ah"></h2><p id="addr"></p><p data-t="hr"></p><a class="btn" id="route" target="_blank" rel="noopener" data-t="rt"></a>
+</div></section>
+
+<section data-s="pit" data-iris="#2743f5" data-over="1" id="book"><div class="wrap">
+  <form id="form" novalidate>
+    <h2 data-t="bh"></h2><p class="mine" id="mine"></p>
+    <label for="fn" data-t="nm"></label><input id="fn" autocomplete="given-name" maxlength="40">
+    <label for="fd" data-t="dt"></label><input id="fd" type="date">
+    <p id="ferr" role="alert"></p>
+    <button class="btn wide" data-t="send"></button>
+    <p class="tiny" data-t="ok"></p>
+  </form>
+</div><p class="foot"><b data-n></b><span data-t="play"></span></p></section>
+</main>
+<script src="app.js?v=3d"></script>
+</body>
+</html>
