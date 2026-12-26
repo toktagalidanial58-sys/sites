@@ -12,13 +12,13 @@
 <link rel="preload" href="fonts/nsd-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/day-p.webp" media="(max-aspect-ratio:9/10)" fetchpriority="high">
 <link rel="preload" as="image" href="img/day-l.webp" media="(min-aspect-ratio:9/10)" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#party" data-t="cta"></a>
 <header class="nav" id="nav">
   <a class="logo" href="#top" data-n></a>
-  <nav aria-label="Меню"><a href="#hall" data-t="mHall"></a><a href="#party" data-t="mParty"></a><a href="#price" data-t="mPrice"></a><a href="#where" data-t="mWhere"></a></nav>
+  <nav aria-label="Меню"><a href="#hall" data-t="mHall"></a><a href="#party" data-t="mParty"></a><a href="#gift" data-t="mGift"></a><a href="#price" data-t="mPrice"></a><a href="#words" data-t="mWords"></a><a href="#where" data-t="mWhere"></a></nav>
   <div class="lang" role="group" aria-label="Язык"><button data-l="ru">Рус</button><button data-l="kz">Қаз</button></div>
 </header>
 
@@ -57,6 +57,17 @@
   </div>
 </div></section>
 
+<section class="gift" id="gift"><div class="wrap">
+  <div class="gs"><div class="cardw" id="cardw"><div class="card" id="card">
+    <div class="side fr"><i class="foil"></i><div class="ar"><i></i><i></i><i></i></div><b data-n></b><span data-t="gfK"></span><strong id="gAmt"></strong><p><small data-t="gfTo"></small><em id="gName"></em></p></div>
+    <div class="side bk"><b data-t="gfB"></b><ul id="gTerms"></ul><span data-n></span></div>
+  </div><div class="csh"></div></div><button class="flip" id="flip" type="button" data-t="gfF"></button></div>
+  <div class="gt"><h2 class="rv" data-t="gfH"></h2><p class="rv" data-t="gfP"></p>
+    <p class="lb" data-t="gfA"></p><div class="opt" id="amts"></div>
+    <div class="f"><label for="gn" data-t="gfW"></label><input id="gn" maxlength="22" autocomplete="off"></div>
+    <a class="btn dark wide" id="gGo" target="_blank" rel="noopener" data-t="gfGo"></a><p class="fine" data-t="gfN"></p></div>
+</div></section>
+
 <section class="price" id="price"><div class="wrap">
   <h2 class="rv" data-t="prH"></h2>
   <table class="rv"><tbody id="rows"></tbody></table>
@@ -66,17 +77,26 @@
 <section class="cafe"><div class="im"><div class="mv"><img src="img/coffee.webp" width="1280" height="960" loading="lazy" data-a="aCafe"></div></div>
   <div class="ct rv"><h2 data-t="cfH"></h2><p data-t="cfP"></p></div></section>
 
-<section class="words" id="words"><div class="wrap">
-  <a class="gis" id="gis" target="_blank" rel="noopener" hidden><strong></strong><span></span></a>
-  <blockquote id="quote" aria-live="polite"><p></p><footer></footer></blockquote>
-  <div class="pg-n"><button id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-7-7 7 7 7"/></svg></button><span id="qn"></span><button id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></button></div>
-  <p class="fine" data-t="qnote"></p>
+<section class="words" id="words"><div class="wrap wh"><h2 class="rv" data-t="rvH"></h2>
+  <a class="gis" id="gis" target="_blank" rel="noopener" hidden><strong></strong><span></span></a></div>
+  <div class="table"><div class="notes" id="notes" tabindex="0"></div></div>
+  <div class="wrap wf"><p class="fine" data-t="qnote"></p></div>
+</section>
+
+<section class="faq"><div class="wrap"><h2 class="rv" data-t="fqH"></h2><div class="fq" id="faq"></div></div></section>
+
+<section class="where" id="where"><div class="wrap">
+  <div class="wt"><h2 class="rv" data-t="wH"></h2><p class="big" id="addr"></p><p data-t="hrs"></p></div>
+  <div class="map" id="map"><img src="img/model.webp" width="1200" height="1200" loading="lazy" data-a="aMap">
+    <svg viewBox="0 0 1000 1000" aria-hidden="true"><path id="r0"/><path id="r1"/><g id="pins"></g><circle id="dot" r="13"/></svg></div>
+  <div class="ws"><div class="opt" id="modes"></div><ol id="steps" aria-live="polite"></ol>
+    <div class="wb"><a class="btn dark" id="route" target="_blank" rel="noopener" data-t="rt"></a><button class="btn line" id="copy" type="button"></button></div>
+    <p class="fine" data-t="mapN"></p></div>
 </div></section>
 
 <section class="book" id="book"><div class="bw">
-  <div class="adr" id="where"><h2 data-t="wH"></h2><p class="big" id="addr"></p><p data-t="hrs"></p><a class="btn line" id="route" target="_blank" rel="noopener" data-t="rt"></a></div>
+  <div class="adr"><h2 data-t="bkH"></h2><p id="mine"></p><p class="adp" data-t="bkP"></p></div>
   <form id="form" novalidate>
-    <h2 data-t="bkH"></h2><p id="mine"></p>
     <div class="f"><label for="fn" data-t="nm"></label><input id="fn" autocomplete="given-name" maxlength="40"></div>
     <div class="f"><label for="fd" data-t="dt"></label><input id="fd" type="date"></div>
     <p id="err" role="alert"></p>
@@ -87,7 +107,7 @@
 </main>
 <div class="heap"><canvas id="heap" aria-hidden="true"></canvas><p class="tip dk" data-t="heapT"></p></div>
 <footer class="foot"><b data-n></b><span data-t="hrs"></span></footer>
-<script id="live" src="live.js?v=2" async></script>
-<script src="app.js?v=2" defer></script>
+<script id="live" src="live.js?v=3" async></script>
+<script src="app.js?v=3" defer></script>
 </body>
 </html>
