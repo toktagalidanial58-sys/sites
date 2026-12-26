@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Караоке в Алматы</title>
+<meta name="description" content="Караоке-кабинки в Алматы: размер, свет, цена по часам и бронь в WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0406">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob: mediastream:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0406'/%3E%3Ccircle cx='19' cy='12' r='7' fill='%23ffd23e'/%3E%3Cpath d='M12.500 14.500 17 19 8 28l-3.500-3.500z' fill='%23ff2f42'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/sofia-cyrillic-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="nav"><a class="logo" href="#top"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="20" cy="11" r="8" fill="#ffd23e"/><path d="M12.500 14 17.500 19 7 30l-5-5z" fill="#ff2f42"/></svg><span data-n></span></a>
+  <nav aria-label="Меню"><a href="#rooms" data-t="nRooms"></a><a href="#sing" data-t="nSing"></a><a href="#price" data-t="nPrice"></a><a href="#where" data-t="nWhere"></a></nav>
+  <div class="lang" role="group" aria-label="Язык"><button type="button" data-l="ru">RU</button><button type="button" data-l="kz">KZ</button></div><a class="btn sm" href="#book" data-t="nBook"></a></header>
+<main id="top">
+<section class="story" data-v="story"><div class="stage">
+  <div class="cap c0"><h1 class="sung" data-t="h1"></h1><p data-t="sub"></p><div class="acts"><a class="btn" href="#book" data-t="book"></a><a class="btn gh" href="#sing" data-t="trySing"></a></div><p class="rate" id="rate" hidden></p></div>
+  <div class="cap c1"><h2 class="sung" data-t="c1h"></h2></div>
+  <div class="cap c2"><h2 class="sung" data-t="c2h"></h2><p data-t="c2p"></p></div>
+  <div class="cap c3"><h2 class="sung" data-t="c3h"></h2><p data-t="c3p"></p></div>
+  <p class="tip" id="tip" data-t="tip"></p>
+</div></section>
+
+<section class="full rooms" id="rooms" data-v="rooms"><div class="drag" id="drag"></div>
+  <div class="top"><h2 class="sung" data-t="rH"></h2><p data-t="rP"></p></div>
+  <div class="dock"><div class="rinfo"><h3 id="rName"></h3><p id="rDesc" aria-live="polite"></p></div>
+    <div class="sel"><div><small data-t="sizeL"></small><div class="chips" id="cSize" role="radiogroup"></div></div><div><small data-t="moodL"></small><div class="chips mood" id="cMood" role="radiogroup"></div></div></div><a class="btn" href="#price" data-t="pick"></a></div>
+</section>
+
+<section class="full sing" id="sing" data-v="sing" data-s="idle">
+  <div class="idle"><h2 class="sung" data-t="sH"></h2><p data-t="sP"></p><div class="acts"><button class="btn" id="bF" type="button" data-t="finger"></button><button class="btn gh" id="bV" type="button" data-t="voice"></button></div><p class="fine" data-t="priv"></p><p class="err" id="sErr" role="status"></p></div>
+  <div class="game"><div class="gtop"><p id="how"></p><b id="live">0</b></div><canvas id="lane" aria-hidden="true"></canvas><button class="btn gh sm" id="bS" type="button" data-t="stop"></button></div>
+  <div class="done" aria-live="polite"><div class="score"><b id="pts">0</b><span data-t="pts"></span></div><p id="res"></p><div class="acts"><a class="btn" href="#book" data-t="sBook"></a><button class="btn gh" id="bA" type="button" data-t="again"></button></div></div>
+</section>
+
+<section class="solid price" id="price"><div class="wrap">
+  <div class="ph"><div><h2 class="sung" data-t="pH"></h2><p data-t="pP"></p></div><output class="clock"><b id="hr"></b><span id="hrT"></span></output></div>
+  <div class="eqw"><div class="eq" id="eq" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="15" aria-valuenow="5" aria-label="Время"></div><div class="eql" id="eqL" aria-hidden="true"></div></div>
+  <div class="pb"><div class="chips" id="cWe" role="radiogroup"></div><div><small data-t="dur"></small><div class="chips" id="cDur" role="radiogroup"></div></div>
+    <div class="tot"><small data-t="total"></small><strong id="sum"></strong><p id="per"></p></div><div><a class="btn" href="#book" data-t="pBook"></a><p class="fine" data-t="pN"></p></div></div>
+</div></section>
+
+<section class="full says" id="says" data-v="says"><div class="sayb"><div class="sh"><h2 class="sung" data-t="revH"></h2><p id="rnum" class="rnum" hidden><b id="rbig"></b><span id="rcnt"></span></p></div><p data-t="revP"></p></div>
+  <div class="sayt"><p class="sung rev" id="rev"></p><p class="fine" data-t="revT"></p><div class="chips" id="cRev" role="radiogroup"></div><a id="revA" target="_blank" rel="noopener" data-t="revA"></a></div></section>
+
+<section class="solid faq"><div class="wrap fg"><h2 class="sung" data-t="qH"></h2><div id="qa"></div></div></section>
+
+<section class="full where" id="where" data-v="where">
+  <div class="wbox"><div><h2 class="sung" data-t="wH"></h2><p class="waddr" id="waddr"></p></div><dl id="wl"></dl><div class="acts"><a class="btn" id="go" target="_blank" rel="noopener" data-t="go"></a><button class="btn gh" type="button" id="copy" data-t="copy"></button></div></div></section>
+
+<section class="solid book" id="book"><div class="wrap bg">
+  <div class="bl"><h2 class="sung" data-t="bH"></h2><p data-t="bP"></p><div class="bub"><small data-t="msgT"></small><p id="msg"></p></div></div>
+  <form id="form" novalidate>
+    <fieldset><legend data-t="fD"></legend><div class="chips" id="fD" role="radiogroup"></div></fieldset>
+    <label class="fld"><span data-t="fT"></span><select id="fT"></select></label>
+    <fieldset><legend data-t="fG"></legend><div class="chips" id="fG" role="radiogroup"></div></fieldset>
+    <fieldset><legend data-t="fO"></legend><div class="chips" id="fO" role="radiogroup"></div></fieldset>
+    <label class="fld"><span data-t="fN"></span><input id="fName" maxlength="40" autocomplete="given-name"></label>
+    <button class="btn big" type="submit" data-t="send"></button><p class="fine" data-t="cons"></p>
+  </form></div>
+  <footer class="wrap"><strong data-n></strong><span id="fad"></span><a id="fwa" target="_blank" rel="noopener">WhatsApp</a><p data-t="demo"></p></footer>
+</section>
+</main>
+<noscript><p style="padding:90px 20px;position:relative;color:#fff">Включите JavaScript, чтобы посмотреть сайт.</p></noscript>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>

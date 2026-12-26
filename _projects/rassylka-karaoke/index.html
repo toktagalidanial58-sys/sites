@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Рассылка: караоке, Алматы</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262b36;--tx:#e9ecf2;--mu:#8a93a6;--ac:#25d366;--ye:#ffd23f;--or:#ff6a1a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:22px 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.box b{color:var(--ye)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.95);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog{font-weight:700}.prog span{color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.c.done{opacity:.45}
+.nm{font-weight:700;font-size:16px}.tag{font-size:12px;color:var(--mu);margin-top:2px}
+.fl{display:inline-block;font-size:12px;background:#3a2f0b;color:var(--ye);border-radius:6px;padding:1px 6px;margin-top:4px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+a.b,button.b{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:13px;cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:center}
+.wa{background:var(--ac);color:#06210f}.o{background:var(--or);color:#1a0d04}.g{background:#232835;color:var(--tx)}
+input{width:100%;background:#11161a;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;margin:6px 0}
+label.ck{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);margin-top:8px}label.ck input{width:20px;height:20px;margin:0}
+pre{white-space:pre-wrap;background:#11161a;border-radius:10px;padding:10px;font:14px/1.45 -apple-system,system-ui,sans-serif;margin:6px 0}
+.chk{display:flex;gap:6px;margin-top:6px}.chk a{flex:1;text-align:center;font-size:12px;padding:7px 6px;border-radius:8px;background:#1d2230;color:var(--mu);text-decoration:none}
+.err{color:#ff7a6a;font-size:13px;min-height:18px}
+button.cp{background:#232835;color:var(--tx);border:0;border-radius:10px;padding:10px 14px;font-weight:700;min-height:42px;cursor:pointer}</style></head><body><div class="w">
+<h1>Рассылка: караоке, Алматы</h1>
+<div class="mu">2ГИС, 27.12.2026. Здесь 29 караоке, у которых в карточке нет своего сайта и есть WhatsApp. Убрал тех, у кого сайт есть: Janym Soul, Рыба моей мечты, Vivaldi, Batu, The Theater, Rock Crystal, Pingwin, Grand Family, Нескучный сад, Munchen pub. Закрылись: The Voice Street и Orient. Караоке Grand Limo не вошло: карточка в 2ГИС не открылась.</div>
+<div class="box"><b>Как слать:</b> «WhatsApp» → отправь → фирма станет серой. 3 текста чередуются сами. В первом сообщении нет ссылки и цены.<br><br><b>Ответили «да»:</b> жми «Ответ на да», там уже ссылка на сайт с их названием. <b>Спросили цену:</b> жми «Цена».<br><br><b>Перед отправкой</b> открой Instagram: если в шапке настоящий сайт (не Taplink), пропускай.<br><br><b>Когда писать:</b> с 15:00 до 18:00. Большинство открывается ближе к вечеру, а после 19:00 там гости.<br><br><b>Против бана:</b> по 5–7 сообщений, пауза 2–3 минуты между ними, потом перерыв 20–30 минут.</div>
+<div class="bar"><div class="prog">Отправлено: <span id="pc">0</span> / <span id="pt"></span></div><button class="b g" style="flex:0 0 auto;padding:8px 12px" id="rs">Сбросить</button></div>
+<div id="list"></div>
+<h2>Если возражают</h2><div id="obj"></div>
+<h2>Тексты</h2><div id="txt"></div>
+</div>
+<script>
+const BASE=[[1, "be Famous", "be Famous", "77073403401", "ул. Кожабекова, 21/1", "karaoke.befamous", "4.9", "1423", "", "u"], [2, "Empire", "Empire", "77051118960", "пр. Абая, 65а", "empire.almaty", "4.9", "2090", "", "u"], [3, "Karaoke Sobol", "Karaoke Sobol", "77021110437", "ул. Шевченко, 99", "sobol_karaoke", "4.8", "1033", "", "u"], [4, "ГОЛОС", "ГОЛОС", "77017695007", "ул. Жандосова, 2Б", "rc_metro", "4.8", "348", "Второй номер: 77012218895", "u"], [5, "Crystal Karaoke", "Crystal Karaoke", "77714400070", "пр. Аль-Фараби, 7 к5а", "crystal_almaty", "4.7", "2948", "", "u"], [6, "Do Re Mi", "Do Re Mi", "77473514585", "ул. Муканова, 130", "karaoke_doremi", "4.8", "4146", "Есть только QR-меню, сайта нет", "u"], [7, "Любимоё", "Любимоё", "77027580292", "ул. Желтоксан, 118", "karaokelubimoe", "4.8", "1791", "", "u"], [8, "Barbara", "Barbara", "77087076565", "пр. Аль-Фараби, 21", "barbara_karaoke_almaty", "4.7", "484", "", "u"], [9, "Дорогая, я не пил", "Дорогая, я не пил", "77762171117", "ул. Сатпаева, 27а", "karaoke.dorogaya.ya.ne", "4.9", "5570", "", "u"], [10, "Tony", "Tony", "77084017231", "ул. Навои, 208", "tonybar.karaoke", "4.9", "2126", "", "u"], [11, "Monavie", "Monavie", "77475866031", "ул. Ауэзова, 56в", "monavie.ala", "4.7", "677", "", "u"], [12, "Ухо и Медведь", "Ухо и Медведь", "77071468292", "ул. Курмангазы, 107", "uhoimedved.almaty", "4.9", "6728", "Сеть, 3 адреса. Пиши один раз", "u"], [13, "Рояль", "Рояль", "77015142323", "ул. Карасай батыра, 152", "royalnanurmakova", "4.8", "1670", "Сеть, 8 адресов (Black, Cosmo, Violet, Quartet, Record, Largo). Пиши только сюда", "u"], [14, "Зая, на бис", "Зая, на бис", "77714440030", "ул. Манаса, 50", "karaoke.zaya.na.bis", "4.8", "3960", "", "u"], [15, "Las Vegas", "Las Vegas", "77785555540", "пр. Гагарина, 92", "lasvegas.almaty", "4.9", "3267", "", "u"], [16, "Рис", "Рис", "77088081733", "мкр Мамыр-4, 165а", "ris.karaoke", "4.9", "2319", "Сеть, 3 адреса", "u"], [17, "Mood karaoke", "Mood karaoke", "77057403131", "пр. Сейфуллина, 617", "mood.karaoke.kz", "4.8", "1634", "", "u"], [18, "Space", "Space", "77012151551", "мкр Мамыр-1, 26", "space_loungebar_karaoke", "4.9", "1395", "", "u"], [19, "Old Street bar", "Old Street bar", "77017681155", "мкр Астана, 34", "oldstreet_bar", "4.8", "1170", "", "u"], [20, "Laureate Karaoke Hall", "Laureate Karaoke Hall", "77071110604", "ул. Богенбай батыра, 85", "laureate_grand_cafe", "4.8", "370", "Сеть, 4 адреса", "u"], [21, "Шах", "Шах", "77080778072", "ул. Хан Шатыр, 287/1а", "shah.complex", "4.7", "476", "Комплекс, караоке внутри", "u"], [22, "Grand Osteria", "Grand Osteria", "77475283565", "мкр Аксай-4, 18а", "grand.osteria_karaoke", "4.5", "59", "Второй номер: 77015406962", "u"], [23, "Dolcetto", "Dolcetto", "77772301762", "ул. Кунаева, 114", "dolcetto_restaurant_karaoke", "4.5", "53", "Ресторан с караоке", "u"], [24, "Cafe Elargi", "Cafe Elargi", "77001555075", "мкр Аксай-4, 70в", "elargi.complex", "4.7", "4412", "Комплекс, караоке-залы внутри", "u"], [25, "NOVA", "NOVA", "77777007007", "пр. Аль-Фараби, 45", "nova.almaty", "4.9", "795", "Ресторан с караоке", "u"], [26, "Lounge one", "Lounge one", "77066075636", "ул. Байзакова, 194", "lounge_one", "5", "707", "Лаундж с VIP-кабинками", "u"], [27, "Time", "Time", "77089005252", "ул. Кулымбетова, 52", "time_lounge.bar", "4.8", "3257", "Караоке-лаундж", "u"], [28, "Shisha Platinum", "Shisha Platinum", "77070551011", "пр. Абая, 160/1а", "shisha_restobar", "4.9", "2711", "Лаундж и караоке", "u"], [29, "Мята Platinum на Абая", "Мята Platinum на Абая", "77059999494", "пр. Абая, 26г", "myata_abaya", "4.8", "4858", "Лаундж и караоке. Это франшиза, у сети может быть общий сайт", "u"]];
+const K='rassylka-karaoke-v1', GH='https://toktagalidanial58-sys.github.io/sites/karaoke/';
+const B=d=>'*'+d[2]+'*', OWN='\n\nЕсли такие вопросы решает владелец, передайте ему, пожалуйста 🙏';
+const T1=[
+ d=>'Здравствуйте! 🎤\n\nВечером компания выбирает, где попеть, и пишет сразу в несколько караоке: сколько стоит кабинка, есть ли на 10 человек, свободно ли в субботу. Кто ответил первым, к тому и поехали.\n\nНа *сайте* они сами видят кабинки, цены и время, а вам в WhatsApp приходит уже готовая бронь.\n\nЯ сделал черновик такого *сайта* для '+B(d)+'. Показать?'+OWN,
+ d=>'Добрый день! 🎤\n\nДень рождения или корпоратив не бронируют вслепую. Человек хочет увидеть кабинку, цену и сколько гостей поместится, а потом отправить ссылку друзьям в чат.\n\nСвоего *сайта* у '+B(d)+' я не нашёл, и отправить друзьям нечего. Тогда компания едет туда, где всё понятно сразу.\n\nЯ делаю *сайты* для караоке. Показать, как выглядел бы ваш?'+OWN,
+ d=>'Здравствуйте! 🎤\n\nВ праздники администратор занят гостями, а в WhatsApp ждут новые: «Сколько кабинка? Что свободно?» Пока до них дойдёт очередь, часть уже забронирует в другом месте.\n\n*Сайт* отвечает за него: показывает кабинки и цены по часам и собирает бронь в ваш WhatsApp.\n\nЯ подготовил пример для '+B(d)+', на нём даже можно спеть 🙂 Показать?'+OWN];
+const F1=T1;
+const KZ=d=>'Сәлеметсіз бе! 🎤\n\nКешке достар қайда ән салатынын таңдап, бірнеше караокеге қатар жазады: кабина қанша тұрады, 10 адамға бар ма, сенбіде бос па. Кім бірінші жауап берсе, сонда барады.\n\n*Сайтта* олар кабиналарды, бағасы мен уақытын өздері көреді, ал сізге WhatsApp-қа дайын бронь келеді.\n\n'+B(d)+' үшін осындай *сайттың* үлгісін жасадым. Көрсетейін бе?\n\nМұндай мәселені иесі шешсе, оған жеткізіп қойыңызшы 🙏';
+const demo=d=>GH+'?n='+encodeURIComponent(d[2])+'&wa='+d[3]+'&r='+d[6]+'&c='+d[7]+'&a='+encodeURIComponent(d[4]);
+const YES=d=>'Вот черновик *сайта* для '+B(d)+', откройте с телефона 👇\n'+demo(d)+'\n\nЛистайте вниз: вы залетите внутрь микрофона и окажетесь в кабинке. Потом нажмите «Спеть на сайте» и посмотрите, сколько баллов наберёте 😊\n\nГость сам выбирает кабинку, время и видит цену, а бронь приходит вам в WhatsApp.\n\nЦены и отзывы пока для примера, поставим ваши и добавим фото ваших кабинок. Как вам?';
+const PRICE=d=>'*Сайт* под ключ: ~200 000 ₸~ *50 000 ₸*, без ежемесячных платежей.\n\n✅ Ваши кабинки, цены по часам и фото\n✅ Бронь сразу в ваш WhatsApp\n✅ Игра «Спеть на сайте»\n✅ На русском и казахском\n✅ Сам приеду и сфотографирую кабинки\n✅ Добавлю *сайт* в Google, 2ГИС и Instagram\n✅ Защита *сайта*\n✅ Правки до запуска, пока вам не понравится\n\nОтдельно только адрес *сайта* (название.com), он оплачивается раз в год.\n\nОплата: 50% на старте, 50% после запуска. Готово за 1 день, как соберём фото и цены.\n\nКогда вам удобно, чтобы я приехал на съёмку?';
+const OBJ=[['«Нам хватает Instagram»','Instagram у вас хороший 👍 Но цену кабинки и свободное время там всё равно спрашивают в директе и ждут ответа.\n\nНа *сайте* гость видит это сразу и отправляет готовую бронь. Ссылку поставим прямо в шапку Instagram.'],
+['«У нас и так полная посадка»','Рад за вас 👍 В выходные обычно так и есть. *Сайт* помогает с буднями и днём: там сразу видно, что в эти часы кабинка дешевле, и люди чаще выбирают свободное время.'],
+['«Я администратор, решает владелец»','Понял, спасибо 🙏 Подскажите, пожалуйста, как лучше связаться с владельцем в WhatsApp? Я покажу ему черновик *сайта*, это займёт пару минут.'],
+['«Дорого / подумаем»','Конечно, подумайте 🙏 *50 000 ₸* платите один раз. Вторую половину только после запуска, когда всё понравится.\n\nЧто хотелось бы увидеть на *сайте*, чтобы он точно был вам полезен?']];
+const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}},set=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa=(d,t)=>'https://wa.me/'+d[3]+'?text='+encodeURIComponent(t);
+const nth=(d,i)=>BASE.slice(0,i).filter(x=>x[9]===d[9]).length, first=(d,i)=>d[9]==='f'?F1[nth(d,i)%2](d):T1[nth(d,i)%3](d);
+function render(){const s=get(),sent=s.sent||{};let c=0;
+ document.getElementById('list').innerHTML=BASE.map((d,i)=>{const on=!!sent[d[3]];if(on)c++;
+ return '<div class="c'+(on?' done':'')+'"><div class="nm">'+d[0]+'. '+esc(d[1])+'</div><div class="tag">+'+d[3]+(d[4]?' · '+esc(d[4]):'')+(d[6]?' · ★'+d[6]+' ('+d[7]+')':'')+''+'</div>'+(d[8]?'<div class="fl">'+esc(d[8])+'</div>':'')
+ +'<div class="chk"><a href="https://2gis.kz/almaty/search/'+encodeURIComponent(d[1]+' караоке')+'" target="_blank" rel="noopener">2ГИС</a>'+(d[5]?'<a href="https://www.instagram.com/'+d[5]+'/" target="_blank" rel="noopener">Instagram</a>':'')+'<a href="'+esc(demo(d))+'" target="_blank" rel="noopener">Их демо</a></div>'
+ +'<div class="btns"><a class="b wa" data-s="'+d[3]+'" href="'+wa(d,first(d,i))+'" target="_blank" rel="noopener">WhatsApp</a><a class="b g" data-s="'+d[3]+'" href="'+wa(d,KZ(d))+'" target="_blank" rel="noopener">KZ</a><a class="b o" href="'+wa(d,YES(d))+'" target="_blank" rel="noopener">Ответ на да</a><a class="b g" href="'+wa(d,PRICE(d))+'" target="_blank" rel="noopener">Цена</a></div>'
+ +'<label class="ck"><input type="checkbox" data-k="'+d[3]+'"'+(on?' checked':'')+'> Отправил</label></div>'}).join('');
+ document.getElementById('pc').textContent=c;document.getElementById('pt').textContent=BASE.length;}
+const mark=(k,v)=>{const s=get();s.sent=s.sent||{};if(v)s.sent[k]=1;else delete s.sent[k];set(s)};
+document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(a){mark(a.dataset.s,1);setTimeout(render,300)}});
+document.getElementById('list').addEventListener('change',e=>{if(e.target.dataset.k){mark(e.target.dataset.k,e.target.checked);render()}});
+document.getElementById('rs').onclick=()=>{if(confirm('Сбросить все галочки?')){set({});render()}};
+const ex=[0,'','Название','77000000000','','','','','','u'];
+const card=(h,t)=>{const b=document.createElement('div');b.className='box';const x=document.createElement('b');x.textContent=h;const p=document.createElement('pre');p.textContent=t;const c=document.createElement('button');c.className='cp';c.textContent='Скопировать';c.onclick=()=>navigator.clipboard.writeText(t).then(()=>{c.textContent='Скопировано ✓';setTimeout(()=>c.textContent='Скопировать',1500)}).catch(()=>{c.textContent='Выдели текст и скопируй'});b.append(x,p,c);return b};
+document.getElementById('obj').append(...OBJ.map(o=>card(o[0],o[1])));
+document.getElementById('txt').append(...T1.map((f,i)=>card('Вариант '+(i+1),f(ex))),card('KZ',KZ(ex)),card('Цена',PRICE(ex)));
+render();
+</script></body></html>
