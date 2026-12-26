@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Рассылка: футбольные поля, Алматы</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262b36;--tx:#e9ecf2;--mu:#8a93a6;--ac:#25d366;--ye:#ffd23f;--or:#ff6a1a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:22px 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.box b{color:var(--ye)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.95);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog{font-weight:700}.prog span{color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.c.done{opacity:.45}
+.nm{font-weight:700;font-size:16px}.tag{font-size:12px;color:var(--mu);margin-top:2px}
+.fl{display:inline-block;font-size:12px;background:#3a2f0b;color:var(--ye);border-radius:6px;padding:1px 6px;margin-top:4px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+a.b,button.b{flex:1 1 auto;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:10px 8px;font-weight:700;font-size:13px;cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:center}
+.wa{background:var(--ac);color:#06210f}.o{background:var(--or);color:#1a0d04}.g{background:#232835;color:var(--tx)}
+input{width:100%;background:#11161a;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--tx);font-size:16px;margin:6px 0}
+label.ck{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);margin-top:8px}label.ck input{width:20px;height:20px;margin:0}
+pre{white-space:pre-wrap;background:#11161a;border-radius:10px;padding:10px;font:14px/1.45 -apple-system,system-ui,sans-serif;margin:6px 0}
+.chk{display:flex;gap:6px;margin-top:6px}.chk a{flex:1;text-align:center;font-size:12px;padding:7px 6px;border-radius:8px;background:#1d2230;color:var(--mu);text-decoration:none}
+.err{color:#ff7a6a;font-size:13px;min-height:18px}
+button.cp{background:#232835;color:var(--tx);border:0;border-radius:10px;padding:10px 14px;font-weight:700;min-height:42px;cursor:pointer}</style></head><body><div class="w">
+<h1>Рассылка: футбольные поля</h1>
+<div class="mu">27.12.2026, Алматы: 20. Своего сайта ни у кого не нашёл. Сверху самые живые. Убрал тех, у кого сайт есть: GolGol.kz, Kaysar Arena, Abb Arena, Kifs, «Зенит», Jas Qyran, а также парки, большие стадионы и фитнес.</div>
+<div class="box"><b>Как слать:</b> «WhatsApp» → отправь → карточка станет серой. Тексты чередуются сами, ссылки и цены в первом сообщении нет.<br><br><b>Ответили «да»:</b> жми «Ответ на да». <b>Спросили цену:</b> жми «Цена».<br><br><b>Отвечает админ:</b> спроси «Подскажите, кто у вас решает по рекламе и сайту?» и пиши хозяину.<br><br><b>Перед отправкой</b> открой 2ГИС и Instagram: если там настоящий сайт (не Taplink), пропускай.<br><br><b>Против бана:</b> по 5–7 сообщений, пауза 2–3 минуты, потом перерыв 20–30 минут.</div>
+<div class="bar"><div class="prog">Отправлено: <span id="pc">0</span> / <span id="pt"></span></div><button class="b g" style="flex:0 0 auto;padding:8px 12px" id="rs">Сбросить</button></div>
+<div id="list"></div><h2>Если возражают</h2><div id="ob"></div></div>
+<script>
+const BASE=[[1, "Медина", "Медина", "77014828420", "ул. Яссауи 1Б/7", "", "4.9", "1978", ""], [2, "Jarys Arena", "Jarys Arena", "77052105555", "мкр Орбита-4, 33/1", "jarys_arena2019", "4.8", "862", "2 филиала, один хозяин: пиши один раз. Час от 20 000 ₸"], [3, "Olzha Sports", "Olzha Sports", "77018002220", "ул. Жарокова 24/1", "olzhasports.almaty", "4.8", "942", "Рядом Pole.kz, похоже, это они же"], [4, "PFL Almaty", "PFL Almaty", "77020187830", "ул. Махамбета Утемисова 2/6", "", "4.9", "615", "Номер из Google Карт"], [5, "UniArena", "UniArena", "77472727656", "ул. Сатпаева 22/3", "uniarenakz", "4.9", "371", ""], [6, "ФК Динамо", "ФК Динамо", "77028927006", "ул. Шевченко 79-81", "", "4.9", "401", ""], [7, "Brands Arena", "Brands Arena", "77755698901", "ул. Сатпаева 16-18/2", "brands__arena", "5", "188", ""], [8, "Арман", "Арман", "77715610486", "ул. Шевченко 110", "armanfootball.kz", "4.4", "368", "Второй номер: 77056509149"], [9, "RashidSport", "RashidSport", "77476487827", "ул. Толе би 189Б/1", "", "4.9", "207", "Второй номер: 77760129627"], [10, "Beksultan Football", "Beksultan Football", "77019601190", "ул. Габдулы Сланова 3/1", "beksultan_football_kamenka", "4.8", "173", "В 2ГИС только телефон, WhatsApp проверь"], [11, "Serpin", "Serpin", "77783205781", "Бесагаш, ул. Суюнбая 19/1", "", "4.9", "133", ""], [12, "Поля на Жарокова 18а", "", "77788883218", "ул. Жарокова 18а", "", "4.6", "115", "В 2ГИС без названия"], [13, "Pole Aues", "Pole Aues", "77007606697", "ул. Байтурсынова 124Б", "", "4.6", "100", ""], [14, "Football Life", "Football Life", "77020210101", "ул. Жандосова 63/1", "", "4.9", "52", "Несколько полей, один номер. Второй: 77029704455"], [15, "Altyn-Kargaly", "Altyn-Kargaly", "77075223012", "", "", "4.7", "66", "Из Google Карт"], [16, "Stadium", "Stadium", "77477458252", "", "", "4.3", "149", "Из Google Карт"], [17, "Поля «ФШМ»", "ФШМ", "77071488155", "", "", "", "", "Из Google Карт"], [18, "Soccer field Turan", "Turan", "77019494419", "", "", "", "", "Из Google Карт"], [19, "Asyl-Arman", "Asyl-Arman", "77081118777", "", "", "", "", "Из Google Карт, отзывов почти нет"], [20, "Аренда поля, Ауэзовский район", "", "77716987881", "", "", "", "", "Из Google Карт, без названия"]];
+const K='rassylka-pole-v1', S='https://toktagalidanial58-sys.github.io/sites/pole/';
+const own=d=>!d[2], B=d=>own(d)?'вашего поля':'*'+d[2]+'*', good=d=>+d[6]>=4.7&&+d[7]>=100;
+const demo=d=>S+'?n='+encodeURIComponent(own(d)?'Ваша арена':d[2])+'&wa='+d[3]+(d[6]&&d[7]?'&r='+d[6]+'&c='+d[7]:'')+(d[4]?'&a='+encodeURIComponent(d[4]):'');
+const T1=[
+ d=>'Здравствуйте! ⚽\n\nКаждый вечер, наверное, пишут одно и то же: «В среду на 20:00 свободно? Сколько за час?» Пока отвечаешь одному, другая команда уже нашла другое поле.\n\nЯ делаю *сайты* для футбольных полей. Капитан сам выбирает день, время и формат, видит цену, и вам в WhatsApp приходит готовая бронь.\n\nПоказать, как выглядел бы *сайт* '+(own(d)?'вашего поля':'для '+B(d))+'?',
+ d=>'Добрый день! ⚽\n\nЛюди ищут в Google «аренда футбольного поля Алматы» и сравнивают цену, адрес и покрытие. '+(good(d)?'У '+B(d)+' отличные оценки в 2ГИС, но своего *сайта* я не нашёл':'Своего *сайта* у '+B(d)+' я не нашёл')+', поэтому часть команд может уходить туда, где всё видно сразу.\n\nЯ сделал черновик *сайта* с вашим названием: поле, цены по часам и бронь в WhatsApp.\n\nПоказать?',
+ d=>'Здравствуйте! ⚽\n\nВечером поле занято, а днём часто стоит пустым. Но про дневную цену команды просто не знают, её надо спрашивать.\n\nНа *сайте* она видна сразу: капитан выбирает время, видит, сколько скинуться каждому, и бронирует через ваш WhatsApp. Я делаю такие *сайты* для футбольных полей.\n\nМожно показать пример для '+B(d)+'?'];
+const KZ=d=>'Сәлеметсіз бе! ⚽\n\nКүн сайын бір сұрақ келетін шығар: «Сәрсенбі 20:00-де бос па? Сағаты қанша?» Біріне жауап бергенше, екінші команда басқа алаң тауып алады.\n\nМен футбол алаңдарына *сайт* жасаймын. Капитан күнін, уақытын, форматын өзі таңдайды, бағасын көреді, ал сізге WhatsApp-қа дайын бронь келеді.\n\n'+(own(d)?'Сіздің алаңыңыздың':'*'+d[2]+'*')+' *сайты* қалай көрінетінін көрсетейін бе?';
+const YES=d=>'Вот черновик *сайта* для '+B(d)+', откройте с телефона 👇\n'+demo(d)+'\n\nЛистайте вниз: камера проедет от мяча через всё поле. Потом выберите день и время, и *сайт* сам посчитает, сколько скинуться каждому.\n\nБронь приходит вам в WhatsApp готовым сообщением.\n\nКадры, цены и условия пока для примера, поставим ваши фото и ваши цены. Как вам?';
+const PRICE=d=>'*Сайт* под ключ: ~200 000 ₸~ *50 000 ₸*, без ежемесячных платежей.\n\n✅ Ваши поля, форматы и цены по часам\n✅ Готовые брони в ваш WhatsApp\n✅ На русском и казахском\n✅ Сам приеду и сфотографирую поле\n✅ Добавлю *сайт* в Google, 2ГИС и Instagram\n✅ Защита *сайта*\n✅ Правки до запуска, пока вам не понравится\n\nОтдельно только адрес *сайта* (название.com), он оплачивается раз в год.\n\nОплата: 50% на старте, 50% после запуска. Готово за 1 день.\n\nКогда вам удобно, чтобы я приехал на съёмку?';
+const OBJ=[['«Вечера и так заняты»','Отлично, значит, поле любят 👍 Тогда *сайт* поможет продать утро и день: дневная цена видна сразу, и её не нужно спрашивать.\n\nА вечером он снимет с вас переписку: команда присылает готовую бронь с днём, временем и форматом.'],
+['«Нам хватает Instagram и 2ГИС»','Понимаю 🙏 Но в 2ГИС рядом с вами стоят все остальные поля, а в Instagram цену и время всё равно спрашивают в директе.\n\nНа *сайте* команда видит только вас и сразу бронирует. Ссылку поставлю и в Instagram, и в 2ГИС.'],
+['«А если время уже занято?»','*Сайт* не бронирует сам, он присылает вам заявку в WhatsApp. Вы смотрите свой график и отвечаете «да» или предлагаете другое время. Вести календарь на *сайте* не нужно.'],
+['«Дорого / подумаем»','Конечно, подумайте 🙏 *50 000 ₸* платите один раз, без ежемесячных платежей. Вторую половину только после запуска, когда всё понравится.\n\nЧто хотелось бы увидеть на *сайте*, чтобы он точно был вам полезен?']];
+const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}},set=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa=(d,t)=>'https://wa.me/'+d[3]+'?text='+encodeURIComponent(t);
+
+const first=(d,i)=>T1[i%3](d);
+function render(){const s=get();let c=0;
+ document.getElementById('list').innerHTML=BASE.map((d,i)=>{const on=!!s[d[3]];if(on)c++;
+ return '<div class="c'+(on?' done':'')+'"><div class="nm">'+d[0]+'. '+esc(d[1])+'</div><div class="tag">+'+d[3]+(d[4]?' · '+esc(d[4]):'')+(d[6]?' · ★'+d[6]+' ('+d[7]+')':'')+'</div>'+(d[8]?'<div class="fl">'+esc(d[8])+'</div>':'')
+ +'<div class="chk"><a href="https://2gis.kz/almaty/search/'+encodeURIComponent(own(d)?'футбольное поле '+d[4]:d[1])+'" target="_blank" rel="noopener">2ГИС</a>'+(d[5]?'<a href="https://www.instagram.com/'+d[5]+'/" target="_blank" rel="noopener">Instagram</a>':'')+'<a href="'+esc(demo(d))+'" target="_blank" rel="noopener">Их демо</a></div>'
+ +'<div class="btns"><a class="b wa" data-s="'+d[3]+'" href="'+wa(d,first(d,i))+'" target="_blank" rel="noopener">WhatsApp</a><a class="b g" data-s="'+d[3]+'" href="'+wa(d,KZ(d))+'" target="_blank" rel="noopener">KZ</a><a class="b o" href="'+wa(d,YES(d))+'" target="_blank" rel="noopener">Ответ на да</a><a class="b g" href="'+wa(d,PRICE(d))+'" target="_blank" rel="noopener">Цена</a></div>'
+ +'<label class="ck"><input type="checkbox" data-k="'+d[3]+'"'+(on?' checked':'')+'> Отправил</label></div>'}).join('');
+ document.getElementById('pc').textContent=c;document.getElementById('pt').textContent=BASE.length;}
+const mark=(k,v)=>{const s=get();if(v)s[k]=1;else delete s[k];set(s)};
+document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a[data-s]');if(a){mark(a.dataset.s,1);setTimeout(render,300)}});
+document.getElementById('list').addEventListener('change',e=>{if(e.target.dataset.k){mark(e.target.dataset.k,e.target.checked);render()}});
+document.getElementById('rs').onclick=()=>{if(confirm('Сбросить все галочки?')){set({});render()}};
+const card=(h,t)=>{const b=document.createElement('div');b.className='box';const x=document.createElement('b');x.textContent=h;const p=document.createElement('pre');p.textContent=t;const c=document.createElement('button');c.className='cp';c.textContent='Скопировать';c.onclick=()=>navigator.clipboard.writeText(t).then(()=>{c.textContent='Скопировано ✓';setTimeout(()=>c.textContent='Скопировать',1500)}).catch(()=>{c.textContent='Выдели текст и скопируй'});b.append(x,p,c);return b};
+document.getElementById('ob').append(...OBJ.map(o=>card(o[0],o[1])));
+render();
+</script></body></html>
