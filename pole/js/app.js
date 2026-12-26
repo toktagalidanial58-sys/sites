@@ -60,7 +60,7 @@ function calc() {
 const dlab = i => { const d = day(i); return `${t().dn[d.getDay()]}, ${d.getDate()} ${t().mo[d.getMonth()]}`; };
 function text() {
   const x = t(); document.documentElement.lang = L === 'kz' ? 'kk' : 'ru'; document.title = `${NAME}: ${x.title}`; $$('[data-t]').forEach(e => e.textContent = x[e.dataset.t]); $$('[data-l]').forEach(b => { b.classList.toggle('on', b.dataset.l === L); b.setAttribute('aria-pressed', b.dataset.l === L); });
-  $('#wm').textContent = $('#fw').textContent = NAME; $('#h1').replaceChildren(...x.h1.map(s => { const a = el('span'); a.append(el('i', s)); return a; })); $('#rt').textContent = RATE && CNT >= 5 && parseFloat(RATE.replace(',', '.')) >= 4.4 ? x.rate(RATE, CNT) : '';
+  $('#wm').textContent = $('#fw').textContent = NAME; $('#h1').replaceChildren(...x.h1.map(s => { const a = el('span'); a.append(el('i', s)); return a; })); $('#rt').textContent = RATE && CNT >= 5 && parseFloat(RATE.replace(',', '.')) >= 4.4 ? (q.get('g') === '1' ? x.rate(RATE, CNT).replace('2ГИС', 'Google Картах').replace('2GIS-те', 'Google Maps-та') : x.rate(RATE, CNT)) : '';
   $('#fmt').replaceChildren(...x.f.map((a, i) => btn([el('b', a[0]), document.createTextNode(' '), el('span', a[1])], () => { S.f = i; if (!S.pl) S.n = i ? 10 : 14; calc(); })));
   $('#days').replaceChildren(...Array.from({ length: 7 }, (_, i) => btn([el('span', i ? x.dn[day(i).getDay()] : x.today), el('b', day(i).getDate())], () => { S.d = i; S.touched = false; hours(); calc(); })));
   $('#dur').replaceChildren(...x.dur.map((a, i) => btn([a], () => { S.u = [1, 1.5, 2][i]; if (S.h + S.u > 24) S.h = 24 - Math.ceil(S.u); calc(); })));
