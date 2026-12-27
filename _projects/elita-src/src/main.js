@@ -59,10 +59,12 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$('#lil').classList.add('op');dio.disconnect()}}),{threshold:.3});dio.observe($('#lil'));
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!calm)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'120px'});$$('video').forEach(v=>vio.observe(v));
 let rin=0;new IntersectionObserver(e=>rin=e[0].isIntersecting).observe($('#ring'));
+{let k=0;const tp=e=>{const r=top.getBoundingClientRect();G?.tap?.(e.clientX-r.left,e.clientY-r.top,e.type=='pointerdown'?.06:.016)};top.addEventListener('pointerdown',tp);top.addEventListener('pointermove',e=>{const n=performance.now();if(n-k>45){k=n;tp(e)}},{passive:true})}
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;G?.mouse?.(mx,my);if(e.pointerType=='mouse')$$('.tilt').forEach(x=>{x.style.setProperty('--ry',mx*9+'deg');x.style.setProperty('--rx',-my*5+'deg')})},{passive:true});
 (function loop(n){requestAnimationFrame(loop);if(rin&&!calm){rv*=.94;ra+=rv*.5-.00022;place()}})();
 let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=rw){rw=innerWidth;$$('[data-ln]').forEach(lines);horse(S.horse);place()}sc()});
 const q=new URLSearchParams(location.search).get('lang'),sv=q||store.get(),nv=(navigator.language||'').slice(0,2);
 lang(Math.max(0,LG.indexOf(sv||(nv=='kk'?'kk':nv=='en'?'en':'ru'))));document.fonts?.ready.then(()=>{$$('[data-ln]').forEach(lines);horse(S.horse)});sc();
 const gl=(()=>{try{return !!document.createElement('canvas').getContext('webgl2')}catch{return false}})();
+if(!gl)$$('#top picture source,#top .post').forEach(x=>{const k=x.srcset?'srcset':'src';x[k]=x[k].replace('-0','')});
 if(gl)import('./gl.js').then(m=>{G=m.init({calm,t,card:cardText(),horse:S.horse,route:S.route,P});G.hero(P);window.__G=G}).catch(e=>console.warn(e));
