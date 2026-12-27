@@ -17,10 +17,10 @@ def ao(scene,v,n,m=96,far=90.,eps=.12):
         d=(H[None,:,0:1]*t[:,None]+H[None,:,1:2]*b[:,None]+H[None,:,2:3]*N[:,None]).reshape(-1,3).astype(np.float32); org=np.repeat(V+N*eps,m,0).astype(np.float32)
         r=scene.run(org,d,dists=np.full(len(org),far,np.float32),query='DISTANCE'); r=np.asarray(r); hit=r<far*.999; w=np.where(hit,(r/far)**.8,1.); o[s:s+C]=w.reshape(k,m).mean(1)
     return o
-def build(t,k=1.,merge=False,only=None,far=90.,inner=(),m=96):
+def build(t,k=1.,merge=False,only=None,far=90.,inner=(),m=96,sc=1.):
     P=[p for p in T.plist(t) if not only or p['name'] in only]; M=[]
     for p in P:
-        v,f,n=T.process(t,p,max(300,int(p['web']*k)),1.,cos=.82,agg=5.); v,f,n=uniq(v,f,n); M.append(dict(name=p['name'],mat=p['mat'],v=v,f=f,n=n))
+        v,f,n=T.process(t,p,max(300,int(p['web']*k)),sc,cos=.82,agg=6.); v,f,n=uniq(v,f,n); M.append(dict(name=p['name'],mat=p['mat'],v=v,f=f,n=n))
     S=rts.EmbreeScene()
     for q in M: TriangleMesh(S,q['v'][q['f']].astype(np.float32))
     for q in M:
@@ -54,4 +54,4 @@ def write(M,path):
     while len(j)%4: j+=b' '
     open(path,'wb').write(struct.pack('<III',0x46546C67,2,28+len(j)+len(bufs))+struct.pack('<II',len(j),0x4E4F534A)+j+struct.pack('<II',len(bufs),0x004E4942)+bufs)
 if __name__=='__main__':
-    t=sys.argv[1]; k=float(sys.argv[2]); mg=sys.argv[3]=='m'; far=float(sys.argv[4]) if len(sys.argv)>4 else 90; s=time.time(); M=build(t,k,mg,far=far); os.makedirs('glb',exist_ok=True); write(M,f'glb/{t}.glb'); print(t,'частей',len(M),'треуг.',sum(len(q['f']) for q in M),'верш.',sum(len(q['v']) for q in M),'сек',round(time.time()-s,1),os.path.getsize(f'glb/{t}.glb')//1024,'КБ')
+    t=sys.argv[1]; k=float(sys.argv[2]); mg=sys.argv[3]=='m'; far=float(sys.argv[4]) if len(sys.argv)>4 else 90; s=time.time(); M=build(t,k,mg,far=far,sc=float(sys.argv[5]) if len(sys.argv)>5 else 1.); os.makedirs('glb',exist_ok=True); write(M,f'glb/{t}.glb'); print(t,'частей',len(M),'треуг.',sum(len(q['f']) for q in M),'верш.',sum(len(q['v']) for q in M),'сек',round(time.time()-s,1),os.path.getsize(f'glb/{t}.glb')//1024,'КБ')

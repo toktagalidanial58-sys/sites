@@ -1,10 +1,11 @@
 import {T,TOOLS,JOBS,DISC,DLV,QA,DOCS} from './data.js';
 import * as P from './tpl.js';
+import {dec} from './tr.js';
 const {L,t,x,by,money,days,date,plus,esc}=P;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],D=document,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // данные прокатчика из ссылки
 const q=new URLSearchParams(location.search),clean=(s,n)=>String(s||'').replace(/[<>{}\\]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
-const NAME=clean(q.get('n'),28),WA=/^7\d{10}$/.test(q.get('wa')||'')?q.get('wa'):'',ADDR=clean(q.get('a'),90),RATE=/^[1-5]([.,]\d)?$/.test(q.get('r')||'')?q.get('r').replace('.',','):'',CNT=/^\d{1,5}$/.test(q.get('c')||'')?+q.get('c'):0,GG=q.get('g')==='1',PT=/^\d{2}\.\d+,\d{2}\.\d+$/.test(q.get('p')||'')?q.get('p').split(',').map(Number):null;
+const rd1=(t,n)=>q.get(t)?dec(q.get(t)):q.get(n),NAME=clean(rd1('t','n'),28),WA=/^7\d{10}$/.test(q.get('wa')||'')?q.get('wa'):'',ADDR=clean(rd1('ta','a'),90),RATE=/^[1-5]([.,]\d)?$/.test(q.get('r')||'')?q.get('r').replace('.',','):'',CNT=/^\d{1,5}$/.test(q.get('c')||'')?+q.get('c'):0,GG=q.get('g')==='1',PT=/^\d{2}\.\d+,\d{2}\.\d+$/.test(q.get('p')||'')?q.get('p').split(',').map(Number):null;
 const BRAND=()=>NAME||(L.i?'Құрал прокаты':'Прокат инструмента'),phone=WA?`+7 ${WA.slice(1,4)} ${WA.slice(4,7)}-${WA.slice(7,9)}-${WA.slice(9)}`:'+7 700 000-00-00';
 const wl=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
 const S={sel:new Set,days:1,start:0,dlv:0,cat:'all',job:null,mode:'k',pop:'grinder'};
@@ -17,7 +18,7 @@ function lang(first){D.documentElement.lang=L.i?'kk':'ru';D.title=(NAME?NAME+'. 
  $('#ti').innerHTML=P.tiles(1);$('#cats').innerHTML=P.cats();$('#jobs').innerHTML=P.jobs();$('#vt').innerHTML=P.pops();$('#pk').innerHTML=P.picks();$('#line').innerHTML=P.line();$('#tr').innerHTML=P.steps();$('#fs').innerHTML=P.line().replace(/ (data-open|tabindex|role)="[^"]*"/g,'').replace(/<title>.*?<\/title>/g,'');$('#rvs').innerHTML=P.revs();$('#qas').innerHTML=P.qa();$('#dg').innerHTML=P.docs();$('#fqs').innerHTML=P.faq();
  const h=new Date().getHours();$('#op').textContent=h>=8&&h<20?t('open'):t('shut');
  $('#adr').innerHTML='<span></span>';$('#adr span').textContent=ADDR||t('aD');
- const pub=RATE&&CNT>=5&&parseFloat(RATE.replace(',','.'))>=4.3;$('#rt').innerHTML=pub?`<b>${RATE}</b> ${L.i?'— ':'из 5, '}${CNT} ${L.i?'пікір, ':'отзывов в '}${GG?(L.i?'Google Maps':'Google Картах'):'2ГИС'}`:'';$('#rt').hidden=!pub;
+ const pub=RATE&&CNT>=5&&parseFloat(RATE.replace(',','.'))>=4.3;$('#rt').innerHTML=pub?`<b>${RATE}</b> ${L.i?'— ':'из 5, '}${CNT} ${L.i?'баға, ':(CNT%10===1&&CNT%100!==11?'оценка':CNT%10>1&&CNT%10<5&&(CNT%100<10||CNT%100>20)?'оценки':'оценок')+' в '}${GG?(L.i?'Google Maps':'Google Картах'):'2ГИС'}`:'';$('#rt').hidden=!pub;
  const dir=PT?`https://2gis.kz/almaty/directions/points/%7C${PT[1]},${PT[0]}`:'https://2gis.kz/almaty/search/'+encodeURIComponent((NAME+' '+ADDR).trim()||'прокат инструмента');$('#gis').href=dir;
  $$('[data-wa]').forEach(a=>{if(WA){a.href=wl(t('hello'));a.target='_blank';a.rel='noopener'}else{a.href='#calc';a.removeAttribute('target')}});
  fw=0;fit();side();starts();qaShow(0);if(!first)filter(0);popInfo();sync();if(docShots)for(const k in docShots)putShot(k,docShots[k]);bind()}
@@ -32,7 +33,7 @@ function sync(){const bz=TOOLS.filter(a=>S.sel.has(a.id)&&a.b).sort((a,b)=>b.b-a
  $('#tot').textContent=money(c.tot);$('#tp').setAttribute('aria-valuenow',S.days);$('#tp').setAttribute('aria-valuetext',days(S.days));
  $$('.t').forEach(e=>{const i=e.dataset.id,on=S.sel.has(i),z=by[i];e.classList.toggle('sel',on);e.classList.toggle('gone',on&&!z.b);if(!z.b)$('.stt',e).textContent=t(on?'kept':'free');$('.rb',e).textContent=on?t('inn'):z.b?t('book'):t('rent');if(on)need(e)});
  $$('[data-pick]').forEach(e=>e.setAttribute('aria-pressed',S.sel.has(e.dataset.pick)));$$('[data-st]').forEach(e=>{e.setAttribute('aria-pressed',+e.dataset.st===S.start);e.disabled=+e.dataset.st<mn});$('#bz').textContent=bz?`${x(bz.n)} ${t('wait')} ${date(plus(bz.b))}`:'';$$('[data-g]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.g===S.dlv));
- $('#bth').innerHTML=c.it.slice(-3).map(i=>`<img src="i/${i.id}_c.webp" alt="">`).join('');const n=c.it.length;$('#btx').innerHTML=`<b>${money(c.tot)}</b>${L.i?`${n} құрал, ${days(S.days)}`:`${n} ${n%10===1&&n%100!==11?'инструмент':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'инструмента':'инструментов'} на ${days(S.days)}`}`;
+ $('#bth').innerHTML=c.it.slice(-3).map(i=>`<img src="i/${i.id}_c.webp" alt="">`).join('');const n=c.it.length;$('#btx').innerHTML=`<b>${money(c.tot)}</b>${L.i?`${n} құрал, ${days(S.days)}`:`${n} ${n%10===1&&n%100!==11?'инструмент':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'инструмента':'инструментов'}, ${days(S.days)}`}`;
  kit();const pb=$('#pbt');pb.textContent=S.sel.has(S.pop)?t('inn'):by[S.pop].b?t('book'):t('rent');chrome()}
 const need=e=>{const i=$('.e',e);if(i&&!i.src&&i.dataset.src)i.src=i.dataset.src;const f=$('.f',e);if(f&&!f.src&&f.dataset.src&&!by[e.dataset.id].b)f.src=f.dataset.src};
 // инструмент снимается со своего места и улетает в заявку
@@ -58,7 +59,7 @@ function open3(id){const a=by[id];sh.dataset.id=id;$('#shi').innerHTML=`<div cla
 sh.addEventListener('close',()=>{D.documentElement.style.overflow='';if(popOn)popMount()});sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.x'))sh.close()});
 
 // ——— 3D-показ ———
-const GL=(()=>{try{const c=D.createElement('canvas');return !!c.getContext('webgl2')}catch(e){return false}})();let popOn=0;
+const GL=(()=>{try{const c=D.createElement('canvas');return !!c.getContext('webgl2')}catch(e){return false}})(),WD=$('.ws path').getAttribute('d');if(!GL)D.documentElement.classList.add('no3');let popOn=0;
 function popInfo(){const a=by[S.pop];$('#vi').innerHTML=`<h3>${x(a.n)}</h3><p>${x(a.f)}</p>`;$('#vpr').innerHTML=`<b>${money(a.p)}</b> ${t('per')}`;$$('[data-pop]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pop===S.pop));$('#vps').src=`i/${S.pop}_c.webp`}
 async function popMount(){if(!GL)return;try{const v=await viewer();v.mount($('#vw'));await v.show(S.pop);if(!sh.open)$('#vw').classList.add('on')}catch(e){}}
 
@@ -126,7 +127,7 @@ function chrome(){const y=scrollY,m=28;let h='l';for(const s of secs){const r=s.
  const vis=id=>{const r=$(id).getBoundingClientRect();return r.top<innerHeight*.72&&r.bottom>innerHeight*.2},past=film.getBoundingClientRect().bottom<innerHeight*.9,c=vis('#calc'),f=$('.ft').getBoundingClientRect().top<innerHeight*.86;const bar=S.sel.size>0&&!c&&!f&&past;ba.classList.toggle('on',bar);D.documentElement.style.setProperty('--bar',bar?'72px':'0px');wa.classList.toggle('on',past&&!c&&!f&&!!WA)}
 function road(){const r=rd.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=rng(rd),vw=innerWidth/100,wide=innerWidth>=1040,pad=wide?62:100,step=wide?34:innerWidth>=720?52:86,X=(pad+step*3-(wide?20:4))*vw*p,w=vn.offsetWidth;
  tr.style.transform=`translate3d(${-X}px,0,0)`;const inn=1-Math.pow(1-cl(p/.16,0,1),3),vx=-w*1.05+(w*1.05+(wide?6:3)*vw)*inn+cl((p-.93)/.07,0,1)*0;const b=Math.sin(X*.045)*.7;vn.style.transform=`translate3d(${vx}px,0,0)`;$('.bd').style.transform=`translateY(${b}px)`;const a=(X+vx)/(w*.1167*Math.PI)*360;wls.forEach(i=>i.firstChild.style.transform=`rotate(${a}deg)`);dash.style.backgroundPosition=`${-X}px 0`}
-function filmUI(){const s=fp;he.style.opacity=cl(1-(s-.012)/.045,0,1);he.style.transform=`translate3d(0,${-s*innerHeight*5}px,0)`;he.style.visibility=s>.06?'hidden':'';
+function filmUI(){if(film.classList.contains('flat'))return;const s=fp;he.style.opacity=cl(1-(s-.012)/.045,0,1);he.style.transform=`translate3d(0,${-s*innerHeight*5}px,0)`;he.style.visibility=s>.06?'hidden':'';
  let on=-1;if(s>.085&&s<.2)on=0;else if(s>=.955)on=6;else if(s>.275&&s<.875){const k=cl((s-.33)/.5,0,1)*4,j=Math.round(k);if(Math.abs(k-j)<.34)on=j+1}
  cps.forEach((c,i)=>c.classList.toggle('on',i===on));vg.style.opacity=cl((s-.07)/.05,0,1);
  if(stage&&on>0&&on<6){const [ax,ay]=stage.anchor(on-1),c=cps[on],r=c.getBoundingClientRect(),sr=st.getBoundingClientRect(),x1=r.left+4,y1=r.top-sr.top-14,x2=cl(ax,20,innerWidth-20);ln.innerHTML=`<path d="M${x1} ${y1}L${x1} ${Math.min(y1-16,ay)}L${x2} ${ay}"/><circle cx="${x2}" cy="${ay}" r="4.5"/>`;ln.style.opacity=1}else ln.style.opacity=0}
@@ -135,15 +136,15 @@ addEventListener('scroll',onScroll,{passive:true});
 let ro=0;addEventListener('resize',()=>{cancelAnimationFrame(ro);ro=requestAnimationFrame(()=>{fit();onScroll();tape();side()})});
 // место инструмента на первом экране считаем от настоящей высоты текста: пикселей на мм и где ось
 let HP=null;function plan(){const w=st.clientWidth,h=st.clientHeight,land=w/h>1.05;if(land){const hv=Math.max(700,900*h/w);HP={sc:h/hv,x:w*.66,y:h/2-52*h/hv}}else{const b=$('.he h1').offsetTop+$('.he h1').offsetHeight+10,sc=Math.min((h-b-14)/566,w/372);HP={sc,x:w*.672,y:b+222*sc+Math.max(0,(h-b-14-566*sc)*.45)}}
- $('.ws').classList.toggle('one',!land);const D0=h/HP.sc/2/Math.tan(Math.PI/18),k=D0/(D0+62),v=$('.ws');if(v){const s=HP.sc*k,X=w/2+(HP.x-w/2)*k,Y=h/2+(HP.y-h/2)*k;v.style.transform=`translate(${X-1000*s}px,${Y-620*s}px) scale(${s})`;v.classList.add('on')}return HP}
+ $('.ws')?.classList.toggle('one',!land);const D0=h/HP.sc/2/Math.tan(Math.PI/18),k=D0/(D0+62),v=$('.ws');if(v){const s=HP.sc*k,X=w/2+(HP.x-w/2)*k,Y=h/2+(HP.y-h/2)*k;v.style.transform=`translate(${X-1000*s}px,${Y-620*s}px) scale(${s})`;v.classList.add('on')}return HP}
 let fw=0,fh=0;function fit(){const w=st.clientWidth,h=st.clientHeight;if(!stage){plan();return}if(w===fw&&Math.abs(h-fh)<4)return;fw=w;fh=h;stage.st.hp=plan();stage.size(w,h,dpr());dirty=1;kick()}
 let kD=1;const dpr=()=>{const d=devicePixelRatio||1,wide=innerWidth>=900;return cl(d,wide?1.4:1,wide?2:2.2)*kD};
 let lt=0,fc=0,ft=0;
 function loop(now){loopOn=0;if(!stage)return;const r=film.getBoundingClientRect();if(r.bottom<-50||D.hidden){lt=0;return}const dt=lt?Math.min(.05,(now-lt)/1000):.016;lt=now;
  px+=(qx-px)*Math.min(1,dt*7);py+=(qy-py)*Math.min(1,dt*7);const mv=Math.abs(qx-px)+Math.abs(qy-py)>.0015;if(ent<1){ent=Math.min(1,ent+dt/1.15);dirty=1}
  stage.st.s=fp;stage.st.px=px;stage.st.py=py;stage.st.enter=ent;
- if(dirty||mv||stage.st.run>.01){const t0=performance.now();stage.render(dt);filmUI();dirty=0;if(ent>=1&&fc<40){fc++;ft+=now-(loop.p||now);if(fc===40&&ft/40>30&&kD>.6){kD*=.78;stage.size(fw,fh,dpr());fc=0;ft=0;dirty=1}}}loop.p=now;
- if(dirty||mv||ent<1||stage.st.run>.01)kick();else lt=0}
+ if(dirty||mv||stage.st.run>.01){const t0=performance.now();stage.render(RM?0:dt);filmUI();dirty=0;if(ent>=1&&fc<40){fc++;ft+=now-(loop.p||now);if(fc===40&&ft/40>30&&kD>.6){kD*=.78;stage.size(fw,fh,dpr());fc=0;ft=0;dirty=1}}}loop.p=now;
+ if(dirty||mv||ent<1||(!RM&&stage.st.run>.01))kick();else lt=0}
 function kick(){if(!loopOn&&stage){loopOn=1;requestAnimationFrame(loop)}}
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){qx=e.clientX/innerWidth*2-1;qy=e.clientY/innerHeight*2-1;kick();lvl(qx*.9)}},{passive:true});
 addEventListener('deviceorientation',e=>{if(e.gamma==null)return;if(!tilt0)tilt0=[e.gamma,e.beta];tilt0[0]+=(e.gamma-tilt0[0])*.01;tilt0[1]+=(e.beta-tilt0[1])*.01;const nx=cl((e.gamma-tilt0[0])/22,-1,1),ny=cl((e.beta-tilt0[1])/22,-1,1);if(Math.abs(nx-qx)+Math.abs(ny-qy)>.012){qx=nx;qy=ny;if(fp<.2)kick()}lvl(cl(e.gamma/20,-1,1))},{passive:true});
@@ -163,9 +164,9 @@ const swing=()=>{if(!rm&&!RM){rm=1;requestAnimationFrame(sway)}};rvs.addEventLis
 
 // ——— появление ———
 const io=new IntersectionObserver(es=>es.forEach(e=>{const n=e.target;if(n.id==='lv'){lon=e.isIntersecting;if(lon)lvl(.9);return}if(!e.isIntersecting)return;if(n.id==='vw'){popOn=1;popMount();io.unobserve(n);return}if(n.id==='map'){io.unobserve(n);import('./map.js').then(m=>m.show(n,{pt:PT,addr:ADDR})).catch(()=>{});return}if(n.id==='rv0'&&!RM){rw=1.6;swing()}n.classList.add('on');io.unobserve(n)}),{rootMargin:'0px 0px -12% 0px',threshold:.12});
-function bind(){const m={map:'400px'};$$('.sc,.bk,.ck,.cht,.ad').forEach(e=>{e.classList.contains('on')||io.observe(e)});if(!bind.d){bind.d=1;io.observe($('#lv'));io.observe($('#rv0'));const f=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){f.unobserve(e.target);if(e.target.id==='vw'){popOn=1;popMount()}else import('./map.js').then(m=>m.show(e.target,{pt:PT,addr:ADDR})).catch(()=>{e.target.innerHTML=`<div class="mapoff"><svg viewBox="-250 -240 330 600"><path fill-rule="evenodd" d="${$('.ws path')?.getAttribute('d')||''}"/></svg></div>`})}}),{rootMargin:'500px'});f.observe($('#vw'));f.observe($('#map'))}const sc=$('.sc');if(sc&&!sc._d){sc._d=1;$$('.s path',sc).forEach((p,i)=>p.style.transitionDelay=i*90+'ms')}else $$('.s path').forEach((p,i)=>p.style.transitionDelay=i*90+'ms')}
+function bind(){const m={map:'400px'};$$('.sc,.bk,.ck,.cht,.ad').forEach(e=>{e.classList.contains('on')||io.observe(e)});if(!bind.d){bind.d=1;io.observe($('#lv'));io.observe($('#rv0'));const f=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){f.unobserve(e.target);if(e.target.id==='vw'){popOn=1;popMount()}else import('./map.js').then(m=>m.show(e.target,{pt:PT,addr:ADDR})).catch(()=>{e.target.innerHTML=`<div class="mapoff"><svg viewBox="-250 -240 330 600"><path fill-rule="evenodd" d="${WD}"/></svg></div>`})}}),{rootMargin:'500px'});f.observe($('#vw'));f.observe($('#map'))}const sc=$('.sc');if(sc&&!sc._d){sc._d=1;$$('.s path',sc).forEach((p,i)=>p.style.transitionDelay=i*90+'ms')}else $$('.s path').forEach((p,i)=>p.style.transitionDelay=i*90+'ms')}
 
 lang(1);sq();tape();plan();onScroll();document.fonts&&document.fonts.ready.then(()=>{tape();side();fw=0;fit()});$('#tp img').addEventListener('load',tape);
 // живая сцена грузится после текста; если 3D нет, стоит готовый снимок
-const still=()=>{const i=new Image;i.className='still';i.src='i/still.webp';i.alt='';$('#cv').replaceWith(i);$('.ws').remove();film.style.height='auto';film.classList.add('flat')};
-if(GL&&!RM){const go=async()=>{try{const [m,w]=await Promise.all([import('./stage.js'),fetch('m/wall.json').then(r=>r.json()),document.fonts.load('800 60px RF',BRAND())]);stage=await m.createStage({canvas:$('#cv'),base:'m/',wall:w,name:BRAND(),lite:innerWidth<900});fit();ent=0;stage.st.enter=0;stage.st.s=fp;stage.render(.016);st.classList.add('live');if(fp>.05)ent=1;kick();if(innerWidth/innerHeight>1.05&&innerWidth>=1000)stage.neighbour().then(()=>{dirty=1;kick()});window.__stage=stage}catch(e){console.warn(e);still()}};requestAnimationFrame(()=>setTimeout(go,30))}else still();
+const still=()=>{const i=new Image;i.className='still';i.src=innerWidth/innerHeight>1.05?'i/still-w.webp':'i/still.webp';i.alt='';$('#cv').replaceWith(i);$('.ws').remove();film.classList.add('flat');chrome()};
+if(GL){const go=async()=>{try{const [m,w]=await Promise.all([import('./stage.js'),fetch('m/wall.json').then(r=>r.json()),document.fonts.load('800 60px RF',BRAND())]);stage=await m.createStage({canvas:$('#cv'),base:'m/',wall:w,name:BRAND(),lite:innerWidth<900});fit();ent=RM?1:0;stage.st.enter=ent;stage.st.s=fp;stage.render(.016);st.classList.add('live');if(fp>.05)ent=1;kick();if(innerWidth/innerHeight>1.05&&innerWidth>=1000)stage.neighbour().then(()=>{dirty=1;kick()});window.__stage=stage}catch(e){console.warn(e);still()}};requestAnimationFrame(()=>setTimeout(go,30))}else still();

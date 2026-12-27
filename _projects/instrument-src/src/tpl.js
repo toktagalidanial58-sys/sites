@@ -9,7 +9,7 @@ export const date=d=>L.i?`${d.getDate()}\u00a0${MON[1][d.getMonth()]}`:`${d.getD
 export const days=n=>L.i?`${n}\u00a0күн`:`${n}\u00a0${n%10===1&&n%100!==11?'день':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'дня':'дней'}`;
 export const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const plus=(n,h)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
-const spec=a=>a.s.filter((_,i)=>i!==2).map(q=>x(q[1])).join(', ');
+const spec=a=>a.s.filter((_,i)=>i!==2).map(q=>x(q[1]).replace(/(\d) (?=[а-яёa-z×])/gi,'$1\u00a0')).join(', ');
 export const status=(a,live)=>a.b?`<p class="stt no">${live?`${t('back')} ${date(plus(a.b))}`:(L.i?'Жалда':'В аренде')}</p>`:`<p class="stt">${t('free')}</p>`;
 export const tile=(a,live,first)=>`<article class="t${a.id==='perf'?' big':''}${a.b?' out':''}" data-id="${a.id}" data-c="${a.c}">
 <button class="ph" type="button" data-open="${a.id}" aria-label="${esc(x(a.n))}: ${esc(t('more').toLowerCase())}"><img class="e" ${a.b?`src="i/${a.id}_e.webp"`:`data-src="i/${a.id}_e.webp"`} width="800" height="1000" alt="" loading="lazy" decoding="async">${`<img class="f" ${a.b?`data-src="i/${a.id}.webp"`:`src="i/${a.id}.webp"`} width="800" height="1000" alt="${esc(x(a.n))}" loading="lazy" decoding="async">`}</button>
@@ -18,7 +18,9 @@ export const tiles=live=>TOOLS.map(a=>tile(a,live)).join('');
 export const cats=()=>CATS.map(([k,n],i)=>`<button type="button" data-cat="${k}" aria-pressed="${!i}">${x(n)}</button>`).join('');
 export const jobs=()=>JOBS.map(j=>`<button type="button" data-job="${j.id}" aria-pressed="false">${x(j.n)}</button>`).join('');
 export const pops=()=>POP.map((k,i)=>`<button type="button" data-pop="${k}" aria-pressed="${!i}"><img src="i/${k}_c.webp" width="320" height="400" alt="" loading="lazy" decoding="async"><span>${x(by[k].n)}</span></button>`).join('');
-export const picks=()=>TOOLS.map(a=>`<button type="button" data-pick="${a.id}" aria-pressed="false"><img src="i/${a.id}_c.webp" width="320" height="400" alt="" loading="lazy" decoding="async"><span>${x(a.n)}</span><b>${money(a.p)}</b></button>`).join('');
+// длинные слова в узких плитках переносятся по слогам
+const hy=s=>s.replace('Бетономешалка','Бетоно\u00adмешалка').replace('Строительный','Строи\u00adтельный').replace('араластырғыш','аралас\u00adтырғыш').replace('Дәнекерлеу','Дәне\u00adкерлеу').replace('шаңсорғышы','шаң\u00adсорғышы').replace('Вибротақта','Вибро\u00adтақта');
+export const picks=()=>TOOLS.map(a=>`<button type="button" data-pick="${a.id}" aria-pressed="false"><img src="i/${a.id}_c.webp" width="320" height="400" alt="" loading="lazy" decoding="async"><span>${hy(x(a.n))}</span><b>${money(a.p)}</b></button>`).join('');
 // все предметы в одном масштабе
 const ORD=['scaf','man','ladder','mixer','plate','comp','gen','vac','breaker','welder','heater','grinder','perf','laser'];
 export function line(){let X=60,o='';const G=150,H=3010;for(const k of ORD){const s=SIL.line[k];const n=k==='man'?'175 см':x(by[k].n);o+=`<g class="s${k==='man'?' man':''}" ${k==='man'?'':`data-open="${k}" tabindex="0" role="button"`} transform="translate(${X} ${H-s.h})"><title>${esc(n)}</title><rect x="-60" y="-60" width="${s.w+120}" height="${s.h+60}" fill="none" pointer-events="all"/><path d="${s.d}"/></g>`;X+=s.w+G}

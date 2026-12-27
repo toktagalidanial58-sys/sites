@@ -16,6 +16,7 @@ const tick='<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 12l6 6L19.50
 const outs=r.metafile.outputs,sk=Object.keys(outs).find(k=>/\/stage-/.test(k)),pre=[sk,...outs[sk].imports.map(i=>i.path)].map(k=>`<link rel="modulepreload" href="js/${path.basename(k)}">`).join('');
 const html=`<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'wasm-unsafe-eval';style-src 'self' 'unsafe-inline';img-src 'self' data: blob: https://tiles.openfreemap.org;font-src 'self';connect-src 'self' https://tiles.openfreemap.org https://nominatim.openstreetmap.org;worker-src blob:;child-src blob:;object-src 'none';base-uri 'self';form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${t('title')}</title><meta name="description" content="${t('desc')}"><meta name="robots" content="noindex"><meta name="theme-color" content="#c3c7c4">
 <link rel="canonical" href="${URL}"><meta property="og:type" content="website"><meta property="og:locale" content="ru_KZ"><meta property="og:title" content="Прокат строительного инструмента в Алматы"><meta property="og:description" content="Нужен на день? Берите на день. Цена за сутки, расчёт на сайте, заявка в WhatsApp."><meta property="og:image" content="${URL}i/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="${URL}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="i/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="i/icon.png">
@@ -53,7 +54,7 @@ const html=`<!DOCTYPE html>
 <section class="why" id="why" data-h="l"><div class="w">${s('wH','h2')}<p class="ld" id="wp" data-t="wP">${t('wP')}</p></div>
 <div class="lv" id="lv"><div class="bx"><img src="i/level.webp" width="1896" height="216" alt="" loading="lazy"><span class="vl"><i></i></span></div></div>
 <div class="gd"><div class="g fu">${s('w1','h3')}${s('w1p','p')}<div class="sc" id="line">${P.line()}</div></div>
-<div class="g hf">${s('w2','h3')}${s('w2p','p')}<ul class="bk">${['i1h','i2h','i4h','i5h'].map(k=>`<li>${tick}${s(k)}</li>`).join('')}</ul></div>
+<div class="g hf ok"><img class="okp" src="i/perf_b.webp" width="390" height="739" alt="" loading="lazy" decoding="async">${s('w2','h3')}${s('w2p','p')}<ul class="bk">${['i1h','i2h','i4h','i5h'].map(k=>`<li>${tick}${s(k)}</li>`).join('')}</ul></div>
 <div class="g hf">${s('w3','h3')}${s('w3p','p')}<div class="sq" id="sq"></div><p class="sqt" id="sqt"></p><p class="nt" style="margin-top:8px" data-t="w3n">${t('w3n')}</p></div>
 <div class="g">${s('w4','h3')}${s('w4p','p')}<svg class="ck" viewBox="0 0 200 200" aria-hidden="true"><circle class="d" cx="100" cy="100" r="96"/><circle class="p" cx="100" cy="100" r="23" transform="rotate(-90 100 100) scale(1)" style="r:46px;stroke-width:92"/>${Array.from({length:60},(_,i)=>`<path class="k" d="M100 ${i%5?10:8}v${i%5?6:13}" transform="rotate(${i*6} 100 100)"/>`).join('')}<path class="h" d="M100 112V26"/><circle cx="100" cy="100" r="6" fill="#14181b"/></svg></div>
 <div class="g">${s('w5','h3')}${s('w5p','p')}<div class="cht">${s('m1','p')}${s('m2','p')}</div></div>

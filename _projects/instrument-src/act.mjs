@@ -4,7 +4,7 @@ const s=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);
 const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox']});
 const cx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1.5,isMobile:true,hasTouch:true});await cx.addInitScript(()=>{window.__op=[];window.open=(u)=>{window.__op.push(decodeURIComponent(u));return null}});
 const p=await cx.newPage();p.on('pageerror',e=>console.log('ERR',e.message.slice(0,500)));p.on('console',m=>m.type()==='error'&&!/404|net::|Driver/.test(m.text())&&console.log('>',m.text().slice(0,300)));
-const q=process.argv[2],L=process.argv[3]||'';await p.goto(`http://localhost:${s.address().port}/index.html?${q}${L}`);await p.waitForFunction('window.__stage',null,{timeout:90000});await p.waitForTimeout(1200);
+const q=process.argv[2],L=process.argv[3]||'';await p.goto(`http://localhost:${s.address().port}/index.html?${q}${L}`);await p.waitForFunction(()=>window.__stage,null,{timeout:90000});await p.waitForTimeout(1200);
 let i=0;const sh=async n=>{await p.screenshot({path:`/tmp/a_${i++}.png`});console.log(i-1,n)};
 const to=async(sel,o=0)=>{await p.evaluate(([s,o])=>scrollTo(0,document.querySelector(s).getBoundingClientRect().top+scrollY+o),[sel,o]);await p.waitForTimeout(700)};
 await to('.t[data-id=gen]',-60);await p.click('[data-add=gen]');await p.waitForTimeout(260);await sh('снимаем генератор');await p.waitForTimeout(900);await sh('место пустое, полоса снизу');

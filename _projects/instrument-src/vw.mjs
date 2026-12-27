@@ -1,0 +1,8 @@
+import {chromium} from 'playwright-core';import http from 'http';import fs from 'fs';import path from 'path';
+const ROOT='/home/claude/inst/web';const mt={'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png','.webp':'image/webp','.glb':'model/gltf-binary','.css':'text/css','.woff2':'font/woff2','.svg':'image/svg+xml'};
+const s=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);const f=path.join(ROOT,p);fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':mt[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(0);
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox']});
+const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});p.on('pageerror',e=>console.log('ERR',e.message.slice(0,300)));p.on('console',m=>/Driver|404|net::/.test(m.text())||console.log('>',m.text().slice(0,300)));
+await p.goto(`http://localhost:${s.address().port}/index.html`);await p.waitForTimeout(1500);let i=0;
+for(const id of process.argv.slice(2)){await p.evaluate(id=>{document.querySelector(`[data-open="${id}"]`).click()},id);await p.waitForTimeout(500);await p.evaluate(()=>document.querySelector('#spin').click());await p.waitForTimeout(3500);await p.screenshot({path:`/tmp/v_${i++}.png`,clip:{x:0,y:40,width:390,height:420}});await p.evaluate(()=>document.querySelector('#sh').close());await p.waitForTimeout(200)}
+await b.close();s.close();

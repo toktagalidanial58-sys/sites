@@ -55,5 +55,5 @@ def scene(t,scale,q,empty=False,cut=False,paint='#1636b4',base=(.47,.475,.47),W0
     L=hh*2/ (24/110); cam(tuple(C+d*L),tuple(C),lens=110); bpy.context.scene.camera.data.sensor_fit='VERTICAL'; bpy.context.scene.camera.data.sensor_height=24
     return s
 if __name__=='__main__':
-    t=sys.argv[1]; empty='e' in sys.argv[2]; draft='d' in sys.argv[2]; cut='a' in sys.argv[2]; t0=time.time(); scene(t,1.5 if draft or empty else 1.,.3 if draft or empty else (.6 if cut else 1.),empty,cut); out=f'/home/claude/inst/m3d/cat/{t}{"_e" if empty else ""}{"_c" if cut else ""}{"_d" if draft else ""}.png'
-    render(out,400 if draft else (640 if cut else 960),500 if draft else (800 if cut else 1200),28 if draft else (72 if not empty else 40),transparent=cut,exp=.6); print('готово',t,round(time.time()-t0))
+    t=sys.argv[1]; empty='e' in sys.argv[2]; draft='d' in sys.argv[2]; cut='a' in sys.argv[2]; t0=time.time(); scene(t,1.5 if draft or empty else 1.,.3 if draft or empty else (.45 if cut else .62),empty,cut); out=f'/home/claude/inst/m3d/cat/{t}{"_e" if empty else ""}{"_c" if cut else ""}{"_d" if draft else ""}.png'
+    render(out,400 if draft else (640 if cut else 960),500 if draft else (800 if cut else 1200),28 if draft else (60 if not empty else 36),transparent=cut,exp=.6); print('готово',t,round(time.time()-t0))

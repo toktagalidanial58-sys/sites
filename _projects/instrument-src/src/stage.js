@@ -2,7 +2,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {patchShadows,patchTone,patchLight,studio,concrete,grain,mats,hex} from './look.js';
+import {patchShadows,patchTone,patchLight,planeShadow,PSG,studio,concrete,grain,mats,hex} from './look.js';
 const {PI,min,max,abs,sin,cos,exp,round}=Math,cl=(x,a=0,b=1)=>min(b,max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,oc=x=>1-Math.pow(1-x,3);
 export const loader=()=>{const l=new GLTFLoader();l.setMeshoptDecoder(MeshoptDecoder);return l};
 let patched=0;
@@ -19,17 +19,17 @@ export const STOPS=[{x:-352,a:['trigger',-150,-10,-38]},{x:-120,a:['armwind',-21
 export async function createStage(o){
   const lite=o.lite,r=makeRenderer(o.canvas,lite);const S=new T.Scene(),env=studio(r);S.environment=env;const con=concrete(r,lite?1024:1536),gr=grain(r,lite?512:1024);
   const U={ex:{value:0},sc:{value:1},kF:{value:new T.Vector4(-60,60,520,620)},kF2:{value:new T.Vector4(.12,0,0,0)}},M=mats(env,gr,U);
-  const cam=new T.PerspectiveCamera(20,1,200,9000),key=new T.DirectionalLight('#fff1df',4),fill=new T.DirectionalLight('#cddcf5',.5),rim=new T.DirectionalLight('#dfe9ff',0);
+  const cam=new T.PerspectiveCamera(20,1,200,9000),key=new T.DirectionalLight('#fff5ea',4),fill=new T.DirectionalLight('#cddcf5',.5),rim=new T.DirectionalLight('#dfe9ff',0);
   key.castShadow=true;const sc=key.shadow.camera;key.shadow.mapSize.setScalar(lite?1536:2560);key.shadow.bias=-.0005;key.shadow.normalBias=.9;S.add(key,key.target,fill,rim);fill.position.set(900,-100,700);
   const L=loader(),tx=new T.TextureLoader(),img=u=>new Promise((k,e)=>tx.load(u,t=>{t.colorSpace=T.NoColorSpace;t.minFilter=T.LinearFilter;t.generateMipmaps=false;k(t)},0,e));
   const [sdf,g]=await Promise.all([img(o.base+'wall.webp'),L.loadAsync(o.base+'perf.glb')]);const B=o.wall; // x0,y0,w,h,диапазон мм
   // стена
-  const wu={con:{value:con},gr:{value:gr},sdf:{value:sdf},sb:{value:new T.Vector4(B[0],B[1],B[2],B[3])},pc:{value:hex('#1040b0')},uD:{value:0},uC:{value:1},uP:{value:9e3},kF:U.kF,kF2:U.kF2,gl:{value:new T.Vector4(0,0,300,0)}},wm=new T.MeshStandardMaterial({roughness:.86,metalness:0,envMap:env,envMapIntensity:.62});wm.defines={...wm.defines,KFALL:1};
+  const ps=planeShadow(r,key,'w,-61.4',lite?20:24,lite?30:44),wu={...ps.U,con:{value:con},gr:{value:gr},sdf:{value:sdf},sb:{value:new T.Vector4(B[0],B[1],B[2],B[3])},pc:{value:hex('#0d3aa2')},uD:{value:0},uC:{value:1},uP:{value:9e3},kF:U.kF,kF2:U.kF2,gl:{value:new T.Vector4(0,0,300,0)}},wm=new T.MeshStandardMaterial({roughness:.86,metalness:0,envMap:env,envMapIntensity:.62});wm.defines={...wm.defines,KFALL:1,WSH:'vWP.xy'};
   wm.onBeforeCompile=s=>{Object.assign(s.uniforms,wu);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(position,1.)).xyz;');
-   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;uniform sampler2D con,sdf,gr;uniform vec4 sb,kF,kF2,gl;uniform vec3 pc;uniform float uD;vec4 cA,cB;float kP,kJ,kH,kC;vec2 kHd;uniform float uC,uP;')
-   .replace('#include <map_fragment>',`vec2 w=vWP.xy;cA=texture2D(con,w/690.+.13);cB=texture2D(gr,w.yx/2300.+.37);vec4 cC=texture2D(gr,w/760.+.61);float al=.40*(1.+(cA.b-.5)*.26+(cB.a-.5)*.85+(cC.a-.5)*.42);al=mix(al,.34,uD*.75);al*=mix(.70,1.,cA.a);
+   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;uniform sampler2D con,sdf,gr;uniform vec4 sb,kF,kF2,gl;uniform vec3 pc;uniform float uD;vec4 cA,cB;float kP,kJ,kH,kC;vec2 kHd;uniform float uC,uP;'+PSG)
+   .replace('#include <map_fragment>',`vec2 w=vWP.xy;cA=texture2D(con,w/690.+.13);cB=texture2D(gr,w.yx/2300.+.37);vec4 cC=texture2D(gr,w/760.+.61);float al=.475*(1.+(cA.b-.5)*.26+(cB.a-.5)*.85+(cC.a-.5)*.42);al=mix(al,.34,uD*.75);al*=mix(.70,1.,cA.a);
     float d=(texture2D(sdf,(w-sb.xy)/sb.zw).r-.5)*${B[4].toFixed(1)};float e=(cA.b-.5)*2.6+(cA.r-.5)*2.;kP=smoothstep(-.8,.8,d+e)*step(w.x,uP)*step(abs(w.x-sb.x-sb.z*.5),sb.z*.5)*step(abs(w.y-sb.y-sb.w*.5),sb.w*.5);
-    vec3 col=vec3(al)*vec3(.985,1.,1.012);vec3 pt=pc*(1.+(cA.b-.5)*.22+(cC.a-.5)*.55);float pore=smoothstep(.15,.7,cA.a);col=mix(col,pt,kP*mix(.4,1.,pore)*(1.-uD));
+    vec3 col=vec3(al)*vec3(.955,1.,1.035);vec3 pt=pc*(1.+(cA.b-.5)*.22+(cC.a-.5)*.55);float pore=smoothstep(.15,.7,cA.a);col=mix(col,pt,kP*mix(.4,1.,pore)*(1.-uD));
     vec2 jw=vec2(mod(w.x+330.+600.,1200.)-600.,mod(w.y-240.+1200.,2400.)-1200.);vec2 ja=abs(jw);float j=max(exp(-pow(ja.x/1.5,2.)),exp(-pow(ja.y/1.5,2.)));kJ=j;col*=1.-.55*j;col*=1.-.10*max(exp(-pow(ja.x/14.,2.)),exp(-pow(ja.y/14.,2.)));
     vec2 hq=vec2(mod(jw.x-424.+600.,1200.)-600.,mod(jw.y-92.+600.,1200.)-600.);float hr=length(hq);kH=(1.-smoothstep(12.2,13.6,hr))*step(300.,uP);kHd=step(300.,uP)*hq/max(hr,1.)*smoothstep(9.,13.,hr)*(1.-smoothstep(13.,14.5,hr));col*=1.-.55*kH;
     kC=1.-uC*.72*smoothstep(-26.,9.,d);diffuseColor.rgb=col*mix(vec3(1.),vec3(.020,.0265,.034),uD);`)
@@ -37,7 +37,7 @@ export async function createStage(o){
    .replace('#include <normal_fragment_maps>','{vec2 n=(cA.rg-.5)*.62;n*=mix(1.,.6,kP)*(1.-uD*.8);n-=kHd*1.1;normal=normalize(normal+vec3(n,0.));}')
    .replace('#include <aomap_fragment>','reflectedLight.indirectDiffuse*=kC;reflectedLight.indirectSpecular*=kC;')
    .replace('#include <opaque_fragment>','{vec2 q=(vWP.xy-gl.xy)/gl.z;outgoingLight+=vec3(.0135,.0160,.0205)*exp(-dot(q,q))*gl.w;}\n#include <opaque_fragment>')};
-  const wall=new T.Mesh(new T.PlaneGeometry(9000,7000),wm);wall.position.z=-62;wall.receiveShadow=true;S.add(wall);
+  const wall=new T.Mesh(new T.PlaneGeometry(9000,7000),wm);wall.position.z=-62;wall.onBeforeRender=ps.draw;S.add(wall);
   // инструмент
   const R=new T.Group(),G=g.scene;G.rotation.x=-PI/2;R.add(G);S.add(R);const P={},all=[];G.updateMatrixWorld(true);
   const ms=[];G.traverse(m=>m.isMesh&&ms.push(m));U.sc.value=ms[0].scale.x;
@@ -61,7 +61,7 @@ export async function createStage(o){
   // болгарка на соседнем месте, только на широком экране
   let gr2=null;async function neighbour(){if(gr2)return;const q=await L.loadAsync(o.base+'grinder.glb');gr2=new T.Group();const a=q.scene;const E=new T.Matrix4().makeRotationX(-PI/2).multiply(new T.Matrix4().makeRotationY(-1.36)).multiply(new T.Matrix4().makeRotationX(PI/2));const U2={...U,ex:{value:0},sc:{value:1}},M2=mats(env,gr,U2);a.traverse(m=>{if(m.isMesh){U2.sc.value=m.scale.x;m.material=M2(m.material.name);m.castShadow=m.receiveShadow=true}});a.applyMatrix4(E);gr2.add(a);gr2.position.set(302,-205,8);S.add(gr2);wu.uC.value=1;out.dirty=1}
   const st={s:0,px:0,py:0,W:1,H:1,land:false,t:0,enter:0,spin:0};const v=new T.Vector3(),qa=new T.Quaternion(),qb=new T.Quaternion(),eu=new T.Euler();
-  function size(W,H,dpr){st.W=W;st.H=H;st.land=W/H>1.05;r.setPixelRatio(dpr);r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
+  function size(W,H,dpr){st.W=W;st.H=H;st.land=W/H>1.05;r.setPixelRatio(dpr);r.setSize(W,H,false);{const k=min(lite?1.3:1.15,Math.sqrt(1.7e6/W/H));ps.size(round(W*k),round(H*k))}cam.aspect=W/H;cam.updateProjectionMatrix()}
   function setShadow(w,rad,cx,cy){sc.left=-w;sc.right=w;sc.top=w;sc.bottom=-w;sc.near=200;sc.far=2600;sc.updateProjectionMatrix();key.shadow.radius=2400/(2*w)*rad}
   // s: 0 стена … .10 снимаем … .22 разбираем … .40 … .84 осмотр … .96 собран
   function pose(){const s=st.s,land=st.land,asp=st.W/st.H,t20=Math.tan(10*PI/180);
@@ -84,6 +84,7 @@ export async function createStage(o){
     R.position.set(mix(0,offx-v.x,lift),mix(0,offy-v.y,lift),z);
     if(ent>0){R.position.z+=ent*620;R.position.y-=ent*140;R.position.x+=ent*60;eu.set(ent*.5,ent*-.7,ent*.22);qb.setFromEuler(eu);R.quaternion.premultiply(qb)}
     cam.position.set(mix(cx0,0,lift)+mx*34,mix(cy0,0,lift)+my*26,D);cam.lookAt(mix(cx0,0,lift)-mx*10,mix(cy0,0,lift)-my*8,0);
+    {const t=(D+62)/D,hh=(D+62)*t20*1.05,hw=hh*asp,x=mix(cx0,0,lift)+mx*34-mx*44*t,y=mix(cy0,0,lift)+my*26-my*34*t;ps.U.psR.value.set(x-hw,y-hh,hw*2,hh*2)}
     // свет ходит за рукой
     const lx=-760+mx*620,ly=860-my*300+0,lz=mix(900,760,lift);key.position.set(mix(lx,-420,lift),mix(ly,760,lift),mix(lz,980,lift)).setLength(1500);key.target.position.set(mix(-20,0,lift),mix(-40,0,lift),0);key.position.add(key.target.position);
     setShadow(mix(land?620:520,560,lift),mix(.15,.10,lift));key.intensity=mix(6.2,4.2,dark);fill.intensity=mix(.5,.2,dark);rim.intensity=5.2*dark;rim.position.set(820,420,-560);S.environmentIntensity=mix(.42,.50,dark);r.toneMappingExposure=mix(1.14,1.10,dark);
