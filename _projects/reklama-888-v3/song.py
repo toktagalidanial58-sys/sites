@@ -10,7 +10,7 @@ add('drm',1.955,hitb(1.));add('sfx',1.955,glass(420,1.3,.85));add('sfx',1.96,fad
 add('sfx',2.15,glass(170,1.7,.30,1200,5200,slow=.62));add('low',2.0,drone(26,1.95,.40,300));chord(vnT,[74,75,81],2.0,1.9,.6,.085,att=.5);chord(vcT,[38,45],2.0,1.9,.6,.20,att=.3)
 add('drm',2.905,hitb(.85));add('sfx',2.905,whoosh(.25,2500,400,.08),.35)
 # the pieces fly together
-add('sfx',3.86,glass(330,1.25,.42,rev=True,span=1.0) if False else glass(330,1.05,.42,rev=True)[-int(1.29*SR):]);add('sfx',3.86,riser(1.29,250,6500,.42));add('low',3.9,powerup(1.25,38,150,.34));add('str',5.155,revc(1.2,.34),al=1.2)
+add('sfx',3.86,glass(330,1.25,.42,rev=True,span=1.0) if False else glass(330,1.05,.42,rev=True)[-int(1.29/S*SR):]);add('sfx',3.86,riser(1.29,250,6500,.42));add('low',3.9,powerup(1.25,38,150,.34));add('str',5.155,revc(1.2,.34),al=1.2)
 for i in range(26):q=4.62+.50*(i/25)**.8;add('sfx',q,click(rs.uniform(1500,3800),.02),.32,rs.uniform(-.7,.7))
 add('drm',5.155,hitb(.9));add('sfx',5.155,clank(150,.9,.32));add('sfx',5.17,ping(hz(86),1.8,2.6,g=.13));add('drm',5.195,thud(62,.5),.8)
 chord(vcS,[38,50,57],5.15,.88,.8,.30,rel=.05);chord(vnS,[65,69,74],5.15,.88,.8,.17,rel=.05);chord(hnS,[53,57],5.15,.88,.7,.16,'brs',rel=.05)
@@ -125,7 +125,7 @@ flips(39.70,.34,.40,40);groove(39.72,42.28,12,43,.9,riff=.85,drums=.9,brass=.5,k
 SCL=[62,65,67,69,72,74,77,79,81,84,86,89]
 for i in range(12):q=40.98+i/11*1.22+.30;add('bel',q,gl.note(SCL[i]+12,.9,.8),.20,(i%3-1)*.5);add('bel',q,hp.note(SCL[i],.8,.8),.18,(i%3-1)*.5);add('sfx',q-.20,swish(.2,1500,.16,((i%3-1)*.6,(i%3-1)*.6)));add('drm',q,thud(140+8*i,.12,1.2),.24)
 stab(42.29,[45,49,52],1.1);add('drm',42.29,hitb(.9));add('sfx',42.29,fade(CR[1],.55),.28)
-BUS['bel'][int(42.86*SR):int(43.2*SR)]*=.15
+BUS['bel'][int(42.86/S*SR):int(43.2/S*SR)]*=.15
 # ================================================================= ACT 3: the honest part
 add('sfx',42.90,clank(85,.9,.62));add('sfx',42.90,click(1300,.05),1.5);add('sfx',42.95,buzz(.06,100,.22));add('low',42.9,hum(1.1,55,.10));add('low',43.09,sub(26,.9,.7));add('drm',43.09,thud(44,.7),.8);chord(vnT,[81,82],42.95,.95,.4,.055,att=.3)
 add('low',43.92,drone(26,3.4,.15,260));add('sfx',44.0,swish(.8,240,.45,(-1,-.1)));add('drm',44.82,thud(58,.4),.55);add('sfx',44.92,powerup(.16,60,240,.20));add('bel',44.95,ping(hz(74),1.6,2.5,g=.11));add('sfx',45.95,swish(.6,260,.45,(1,.1)));add('drm',46.5,thud(58,.4),.55);add('bel',46.34,ping(hz(81),1.6,2.5,g=.11))
@@ -143,7 +143,7 @@ for i in range(2,18):
 add('sfx',47.80,whoosh(.8,2500,250,.10),.40)
 for i in range(44):q=48.0+3.35*rs.rand();add('sfx',q,thud(rs.uniform(90,150),.09,1.6),.055,rs.uniform(-.9,.9))
 add('sfx',49.28,powerup(.55,50,300,.22));add('sfx',49.85,fade(BT[0],1.6),.16);add('bel',50.58,gl.note(89,1.2,.9),.22);add('bel',50.64,gl.note(96,1.2,.9),.18);add('drm',50.58,hitb(.55))
-for b in('str','brs','bel'):BUS[b][int(51.44*SR):]*=0
+for b in('str','brs','bel'):BUS[b][int(51.44/S*SR):]*=0
 # it breaks apart
 for q in(51.36,51.41,51.44,51.49):add('sfx',q,buzz(.07,100,.42));add('sfx',q,click(1700),.8)
 add('drm',51.42,hitb(1.));add('sfx',51.42,clank(74,1.9,.66));add('sfx',51.44,powerdown(1.5,350,24,.55));add('sfx',51.46,glass(60,.7,.20))
