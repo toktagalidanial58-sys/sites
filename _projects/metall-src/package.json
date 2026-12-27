@@ -1,0 +1,25 @@
+{
+  "name": "met",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/commissioner": "^6.0.1",
+    "@fontsource-variable/golos-text": "^6.0.0",
+    "@fontsource-variable/montserrat": "^6.0.1",
+    "@fontsource-variable/mulish": "^6.0.1",
+    "@fontsource-variable/rubik": "^6.0.0",
+    "@fontsource-variable/unbounded": "^6.0.1",
+    "@fontsource-variable/wix-madefor-display": "^6.0.1",
+    "cannon-es": "^0.20.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "three": "^0.188.0"
+  }
+}

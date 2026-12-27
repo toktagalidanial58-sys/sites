@@ -1,0 +1,11 @@
+import {chromium} from 'playwright-core';import http from 'http';import fs from 'fs';
+const MT={js:'text/javascript',html:'text/html',css:'text/css',webp:'image/webp',woff2:'font/woff2'};
+const S=http.createServer((q,r)=>{let f='site'+q.url.split('?')[0];if(f.endsWith('/'))f+='index.html';try{r.setHeader('content-type',MT[f.split('.').pop()]||'application/octet-stream');r.end(fs.readFileSync(f))}catch{r.statusCode=404;r.end()}}).listen(8125);
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const [tag,w,h,qs,list]=JSON.parse(process.argv[2]);
+const x=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,isMobile:w<500,hasTouch:w<500});const p=await x.newPage();p.on('console',m=>m.type()==='error'&&console.log('CON',m.text()));p.on('pageerror',e=>console.log('ERR',e.message));p.setDefaultTimeout(60000);
+await p.goto('http://localhost:8125/'+qs);await p.waitForFunction(()=>window.__m,{timeout:90000}).catch(()=>console.log('no3d'));await p.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';__m.h.end()});
+for(const [n,sel,off,js] of list){await p.evaluate(([sel,off])=>{const e=document.querySelector(sel);scrollTo(0,e.getBoundingClientRect().top+scrollY+off*innerHeight)},[sel,off]);await p.waitForTimeout(900);if(js)await p.evaluate(js);await p.waitForTimeout(js?2200:1200);await p.screenshot({path:`shots/${tag}-${n}.png`,timeout:90000})}
+console.log(JSON.stringify(await p.evaluate(()=>['#pin','#c1','#labs'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return[s,r.top,r.height,document.querySelector(s).height]}))));
+console.log(JSON.stringify(await p.evaluate(()=>({over:document.documentElement.scrollWidth-innerWidth,wide:[...document.querySelectorAll('main *')].filter(e=>e.getClientRects().length&&!e.closest('svg,#pin')&&e.getBoundingClientRect().right>innerWidth+1&&!e.matches('#mw *,#mw')).map(e=>e.tagName+'#'+e.id+'.'+e.className).slice(0,6),fb:decodeURIComponent(document.querySelector('#fb').href),eb:decodeURIComponent(document.querySelector('#eb').href),title:document.title,empty:[...document.querySelectorAll('[data-t]')].filter(e=>!e.textContent).map(e=>e.dataset.t)}))));
+await b.close();S.close();
