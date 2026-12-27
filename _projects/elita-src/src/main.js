@@ -50,9 +50,9 @@ addEventListener('keydown',e=>{if(document.activeElement?.closest('#pick')){if(e
 /* scroll */
 const top=$('#top'),v0=$('#v0'),wide=innerWidth>innerHeight;v0.poster=`video/steppe${wide?'':'-m'}.jpg`;v0.src=`video/steppe${wide?'':'-m'}.mp4`;
 const hd=$('#hd'),dk=$('#dock'),seen=new Set;let dkOk=false;const dkS=()=>dk.classList.toggle('on',dkOk&&!seen.size);
-let ly=0,vis=new Set,P=0;
+let vis=new Set,P=0;
 function sc(){const y=scrollY,h=top.offsetHeight;P=clamp(y/h);G?.hero?.(P);
-  hd.classList.toggle('sc',y>h*.9);hd.classList.toggle('hid',y>h*.5&&y>ly+2);if(Math.abs(y-ly)>2)ly=y;const bk=$('#book').getBoundingClientRect();dkOk=y>innerHeight*.8&&!(bk.top<innerHeight*.75);dkS()}
+  hd.classList.toggle('sc',y>h*.9);const bk=$('#book').getBoundingClientRect();dkOk=y>innerHeight*.8&&!(bk.top<innerHeight*.75);dkS()}
 addEventListener('scroll',sc,{passive:true});
 const cio=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));dkS()},{rootMargin:'0px 0px 30px 0px'});$$('main .btn').forEach(b=>{if(!b.closest('#top')&&b.id!='flip')cio.observe(b)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on')}}),{threshold:.25,rootMargin:'0px 0px -6% 0px'});$$('.ob').forEach(e=>io.observe(e));
