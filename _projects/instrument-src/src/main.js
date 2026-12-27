@@ -135,7 +135,7 @@ function onScroll(){fp=rng(film);dirty=1;const y=scrollY;hd.classList.toggle('hi
 addEventListener('scroll',onScroll,{passive:true});
 let ro=0;addEventListener('resize',()=>{cancelAnimationFrame(ro);ro=requestAnimationFrame(()=>{fit();onScroll();tape();side()})});
 // место инструмента на первом экране считаем от настоящей высоты текста: пикселей на мм и где ось
-let HP=null;function plan(){const w=st.clientWidth,h=st.clientHeight,land=w/h>1.05;if(land){const hv=Math.max(700,900*h/w);HP={sc:h/hv,x:w*.66,y:h/2-52*h/hv}}else{const b=$('.he h1').offsetTop+$('.he h1').offsetHeight+10,sc=Math.min((h-b-14)/566,w/372);HP={sc,x:w*.672,y:b+222*sc+Math.max(0,(h-b-14-566*sc)*.45)}}
+let HP=null;function plan(){const w=st.clientWidth,h=st.clientHeight,land=w/h>1.05;if(land){const hv=Math.max(700,900*h/w);const sc=h/hv,rg=D.createRange();rg.selectNodeContents($('.he h1').firstElementChild);HP={sc,x:Math.max(w*.66,Math.min(w*.76,rg.getBoundingClientRect().right+24+245*sc)),y:h/2-52*sc}}else{const b=$('.he h1').offsetTop+$('.he h1').offsetHeight+10,sc=Math.min((h-b-14)/566,w/372);HP={sc,x:w*.672,y:b+222*sc+Math.max(0,(h-b-14-566*sc)*.45)}}
  $('.ws')?.classList.toggle('one',!land);const D0=h/HP.sc/2/Math.tan(Math.PI/18),k=D0/(D0+62),v=$('.ws');if(v){const s=HP.sc*k,X=w/2+(HP.x-w/2)*k,Y=h/2+(HP.y-h/2)*k;v.style.transform=`translate(${X-1000*s}px,${Y-620*s}px) scale(${s})`;v.classList.add('on')}return HP}
 let fw=0,fh=0;function fit(){const w=st.clientWidth,h=st.clientHeight;if(!stage){plan();return}if(w===fw&&Math.abs(h-fh)<4)return;fw=w;fh=h;stage.st.hp=plan();stage.size(w,h,dpr());dirty=1;kick()}
 let kD=1;const dpr=()=>{const d=devicePixelRatio||1,wide=innerWidth>=900;return cl(d,wide?1.4:1,wide?2:2.2)*kD};
