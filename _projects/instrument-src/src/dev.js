@@ -1,0 +1,2 @@
+import {createStage} from './stage.js';const q=new URLSearchParams(location.search);window.__shot=1;
+(async()=>{const c=document.querySelector('canvas'),w=await(await fetch('wall.json')).json();const st=await createStage({canvas:c,base:'',wall:w,name:q.get('n')||'Халык Прокат',lite:q.get('l')==='1'});if(q.has('g'))await st.neighbour();st.size(innerWidth,innerHeight,devicePixelRatio);st.st.enter=q.has('e')?+q.get('e'):1;st.st.s=+q.get('s')||0;st.st.px=+q.get('px')||0;st.st.py=+q.get('py')||0;st.render(+q.get('t')||.3);window.ST=st;window.DONE=1})();
