@@ -3,7 +3,7 @@ from PIL import Image
 O={int(l.split()[0]):tuple(map(int,re.findall(r'int64\((\d+)\)',l))) for l in open('mat.log')}
 D=[];sheet=[]
 for i in range(1,9):
-    k=np.array(Image.open(f'k{i}.png'));h2,w2=k.shape[:2];ox,oy=O[i];s=1240/1760
+    k=np.array(Image.open(f't{i}.png' if i in(1,2,4,6) else f'k{i}.png'));h2,w2=k.shape[:2];ox,oy=O[i];s=1240/1760
     rgb=k[...,:3].astype('f4')/255;g=.95 if i==8 else .80
     rgb=np.where(rgb>0,rgb**g,0);L=rgb.mean(2,keepdims=True);rgb=(L+(rgb-L)*(1.04 if i!=8 else 1)).clip(0,1)
     a=k[...,3:].astype('f4')/255;W,H=int(w2*s),int(h2*s)
@@ -11,7 +11,7 @@ for i in range(1,9):
     # spread edge colour outwards so texture filtering never picks black
     base=(p*255).astype('u1');hole=(A<.02).astype('u1');sp=p*A[...,None];wt=A.copy();sp=cv2.GaussianBlur(sp,(0,0),6);wt=cv2.GaussianBlur(wt,(0,0),6);ext=sp/np.maximum(wt[...,None],1e-4);p=np.where(hole[...,None]>0,ext.clip(0,1),p)
     Image.fromarray(np.dstack([(p*255).astype('u1'),(A*255+.5).astype('u1')])).save(f'out/img/horse{i}.webp',quality=84,method=6,alpha_quality=100,exact=True)
-    z=np.load(f'z{i}.npy')[oy:oy+h2//2,ox:ox+w2//2];m=cv2.resize(a,(w2//2,h2//2))>.5;lo,hi=np.percentile(z[m],[2,98]);d=((z-lo)/(hi-lo)).clip(0,1).astype('f4');M=m.astype('f4')
+    z=np.pad(np.load(f'z{i}.npy'),((0,0),(0,120)),mode='edge')[oy:oy+h2//2,ox:ox+w2//2];m=cv2.resize(a,(w2//2,h2//2))>.5;lo,hi=np.percentile(z[m],[2,98]);d=((z-lo)/(hi-lo)).clip(0,1).astype('f4');M=m.astype('f4')
     dd=cv2.GaussianBlur(d*M,(0,0),10)/np.maximum(cv2.GaussianBlur(M,(0,0),10),1e-3);far=cv2.GaussianBlur(M,(0,0),10)<.01;dd[far]=.5
     Image.fromarray((cv2.resize(dd,None,fx=.35,fy=.35,interpolation=cv2.INTER_AREA).clip(0,1)*255).astype('u1')).save(f'out/img/depth{i}.webp',quality=90)
     # ground shadow: tight contact under each hoof + soft pool between the legs
