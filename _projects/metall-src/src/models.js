@@ -76,7 +76,7 @@ export function scale(m){
  h(new RoundedBoxGeometry(.62,.32,.09,5,.03),m.dark);h(new RoundedBoxGeometry(.56,.235,.02,3,.01),m.black,.042);
  const f=h(new T.PlaneGeometry(.53,.207),new T.MeshBasicMaterial({map:t,toneMapped:false}),.0535);f.castShadow=f.receiveShadow=false;
  let last=-1;const show=v=>{v=Math.round(v*10)/10;if(v===last)return;last=v;q.fillStyle='#b9c7a4';q.fillRect(0,0,512,200);const s=v.toFixed(1).padStart(5,' ');let x=26;
-  const dg=(ch,x)=>{const on=ch===' '?'':SEG[ch],P={a:[[8,0],[52,0],[42,12],[18,12]],b:[[56,4],[56,62],[44,54],[44,16]],c:[[56,70],[56,130],[44,118],[44,78]],d:[[8,134],[52,134],[42,122],[18,122]],e:[[4,70],[4,130],[16,118],[16,78]],f:[[4,4],[4,62],[16,54],[16,16]],g:[[14,61],[46,61],[52,67],[46,73],[14,73],[8,67]]};for(const k in P){q.fillStyle=on.includes(k)?'#17211a':'rgba(23,33,26,.06)';q.beginPath();P[k].forEach((p,i)=>q[i?'lineTo':'moveTo'](x+p[0],34+p[1]));q.fill()}};
+  const dg=(ch,x)=>{const on=SEG[ch]||'',P={a:[[8,0],[52,0],[42,12],[18,12]],b:[[56,4],[56,62],[44,54],[44,16]],c:[[56,70],[56,130],[44,118],[44,78]],d:[[8,134],[52,134],[42,122],[18,122]],e:[[4,70],[4,130],[16,118],[16,78]],f:[[4,4],[4,62],[16,54],[16,16]],g:[[14,61],[46,61],[52,67],[46,73],[14,73],[8,67]]};for(const k in P){q.fillStyle=on.includes(k)?'#17211a':'rgba(23,33,26,.06)';q.beginPath();P[k].forEach((p,i)=>q[i?'lineTo':'moveTo'](x+p[0],34+p[1]));q.fill()}};
   for(const ch of s){if(ch==='.'){q.fillStyle='#17211a';q.fillRect(x-4,156,13,13);x+=18}else{dg(ch,x);x+=76}}
   q.fillStyle='#17211a';q.font='700 54px Commissioner,Arial';q.fillText('кг',x+12,168);t.needsUpdate=true};show(0);
  return{g,show};
@@ -86,4 +86,4 @@ export function env(renderer){
  L(7,4,0,8,1,7);L(2.2,8,-8,3,3,6,'#fff3e2');L(2,7,8,2,-1,3.4,'#dcecff');L(9,1.1,0,3.5,9,3.2);L(8,2,0,1.5,-9,1.6,'#ffdcbf');L(24,24,0,-6,0,.16,'#7e9a94');
  const p=new T.PMREMGenerator(renderer),r=p.fromScene(s,.02).texture;p.dispose();return r;
 }
-export {me,G,J,mv,lathe};
+export {me,G,J,mv,lathe,cv,tx};

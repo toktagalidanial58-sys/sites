@@ -1,0 +1,8 @@
+import {chromium} from 'playwright-core';import http from 'http';import fs from 'fs';
+const S=http.createServer((q,r)=>{if(q.url==='/f.js'){r.setHeader('content-type','text/javascript');return r.end(fs.readFileSync('out/f.js'))}if(/woff2/.test(q.url)){try{return r.end(fs.readFileSync('site'+q.url))}catch{}}r.setHeader('content-type','text/html');r.end(`<!doctype html><style>@font-face{font-family:Commissioner;src:url(/fonts/c-latin.woff2);font-weight:100 900}body{margin:0;background:#dce4e1}canvas{width:100vw;height:100vh;display:block}</style><canvas></canvas><script type=module src=/f.js></script>`)}).listen(8130);
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const [w,h,kind,list,tag]=JSON.parse(process.argv[2]);const p=await b.newPage({viewport:{width:w,height:h}});p.on('console',m=>/error|warn/.test(m.type())&&!/ReadPixels|favicon|404/.test(m.text())&&console.log(m.text().slice(0,900)));p.on('pageerror',e=>console.log('ERR',e.message));p.setDefaultTimeout(120000);
+await p.goto('http://localhost:8130/');await p.waitForFunction('window.ok');await p.evaluate(()=>document.fonts.load('800 40px Commissioner'));
+await p.evaluate(k=>k==='d'?D():F('NRD METALL'),kind);let i=0;
+for(const x of list){const u=await p.evaluate(([k,x])=>{if(k==='d'){d.set(x[0],x[1]);d.sim(x[2])}else f.still(x);return document.querySelector('canvas').toDataURL('image/jpeg',.9)},[kind,x]);fs.writeFileSync(`shots/${tag}${i++}.jpg`,Buffer.from(u.split(',')[1],'base64'))}
+await b.close();S.close();

@@ -2,8 +2,8 @@ import * as T from 'three';
 import {mats,build,scale,env,me,J,mv,lathe} from './models.js';
 import {FPS,FR,ITEMS} from './items.js';
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=x=>x*x*x*(x*(x*6-15)+10),mix=(a,b,t)=>a+(b-a)*t;
-function base(canvas){
- const r=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.92;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+export function base(canvas){
+ const r=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.92;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;
  const s=new T.Scene();s.environment=env(r);s.environmentIntensity=.8;
  const k=new T.DirectionalLight('#fff1dc',2.6);k.castShadow=true;k.shadow.mapSize.set(2048,2048);k.shadow.bias=-.0004;k.shadow.normalBias=.012;k.shadow.radius=5;s.add(k,k.target);
  const f=new T.Mesh(new T.PlaneGeometry(40,40),new T.ShadowMaterial({color:'#0b1f1c',opacity:.42}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;s.add(f);
@@ -35,7 +35,7 @@ export async function heap(canvas,url,onLabels){
   ob.forEach((o,i)=>{pose(i,f);if(f>ITEMS[i][2]*FPS+16)kg+=ITEMS[i][1];const st=(i*7%n)/n*.38,u=ss(cl((p-st*.9)/.6));o.visible=P[i].y>-5;o.position.lerpVectors(P[i],SL[i][0],u);o.position.y+=Math.sin(u*Math.PI)*(1.1+(i%4)*.22);o.scale.setScalar(mix(1,SC[ITEMS[i][0]]||1,u));o.quaternion.copy(Q[i]).slerp(SL[i][1],u);if(u>0&&u<1){q.setFromAxisAngle(v.set(.3,1,.2).normalize(),Math.sin(u*Math.PI)*1.1*(i%2?1:-1));o.quaternion.premultiply(q)}kg-=u>.12?ITEMS[i][1]*(kg>0?1:0):0});
   kg=Math.max(0,kg);shown+=(kg-shown)*.22;if(Math.abs(kg-shown)<.15)shown=kg;sc.show(shown);sc.g.visible=p<.75;
   cam(p);r.render(s,c);onLabels&&onLabels(AN.map(a=>{v.copy(a).project(c);return[(v.x*.5+.5)*W,(-v.y*.5+.5)*H]}),cl((p-.78)/.18));return shown!==kg};
- const loop=t=>{raf=0;const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!done){time+=dt;if(time*FPS>=FR-1){time=(FR-1)/FPS;done=true}dirty=true}
+ const loop=t=>{raf=0;const dt=Math.max(.001,Math.min(.05,(t-last)/1000||0));last=t;if(!done){time+=dt;if(time*FPS>=FR-1){time=(FR-1)/FPS;done=true}dirty=true}
   if(dirty)dirty=draw();if(on&&(dirty||!done))raf=requestAnimationFrame(loop)};
  const kick=()=>{dirty=true;if(on&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
  const size=()=>{W=canvas.clientWidth;H=canvas.clientHeight;if(!W)return;port=W/H<.95;r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setSize(W,H,false);c.aspect=W/H;c.fov=port?30:32;c.updateProjectionMatrix();layout();kick()};
@@ -63,7 +63,7 @@ export function magnet(canvas,onState){
   M.position.set(x,y,0);M.rotation.z=sw;
   it.forEach(a=>{const t=cap?1:0,d=cap?dt*(3.6-a.i*.25):dt*2.2;if(a.u!==t){a.u=t>a.u?Math.min(1,a.u+d):Math.max(0,a.u-d);mv=true}const e=cap?a.u*a.u:1-(1-a.u)*(1-a.u);v.copy(a.h).applyQuaternion(M.quaternion).add(M.position);a.o.position.lerpVectors(a.p,v,cap?e:a.u*a.u);q.copy(M.quaternion).multiply(a.hq);a.o.quaternion.copy(a.q).slerp(q,e)});
   const ns=over&&(near||cap)&&Math.abs(y-ty)<.12?near:-1;if(ns!==st&&ns>=0){st=ns;onState&&onState(near)}return mv};
- const loop=t=>{raf=0;const dt=Math.min(.04,(t-last)/1000||.016);last=t;const mv=step(dt);r.render(s,c);if(on&&mv)raf=requestAnimationFrame(loop)};
+ const loop=t=>{raf=0;const dt=Math.max(.001,Math.min(.04,(t-last)/1000||0));last=t;const mv=step(dt);r.render(s,c);if(on&&mv)raf=requestAnimationFrame(loop)};
  const kick=()=>{if(on&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
  size();
  return{size,run(v){on=v;if(v)kick();else if(raf){cancelAnimationFrame(raf);raf=0}},go(i){tx=X[i];if(i===0&&!cap)st=-1;kick()},drag(f){tx=mix(-1.28,1.28,cl(f));kick()},reset(){cap=false;tx=.0;x=-.0;st=-1;kick()},sim(n){for(let i=0;i<n;i++)step(1/30);r.render(s,c)},x:()=>x};
