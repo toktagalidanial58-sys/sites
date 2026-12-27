@@ -44,14 +44,15 @@ $('#fm').onsubmit=e=>{e.preventDefault();const er=$('#er');er.textContent='';if(
 /* drag helper */
 function drag(el,mv,up){let x=0,y=0,on=0,id;el.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;on=1;x=e.clientX;y=e.clientY;id=e.pointerId;el.drag=0});addEventListener('pointermove',e=>{if(!on||e.pointerId!=id)return;const dx=e.clientX-x;el.drag=(el.drag||0)+dx;x=e.clientX;mv(dx,e.clientY-y);y=e.clientY});const end=e=>{if(on&&e.pointerId==id){on=0;up?.(el.drag)}};addEventListener('pointerup',end);addEventListener('pointercancel',end)}
 drag($('#stage'),dx=>G?.spin?.(dx),d=>{if(Math.abs(d)>46)horse(S.horse+(d<0?1:-1),d<0?1:-1);G?.spin?.(0,1)});
+drag($('#top'),dx=>G?.look?.(-dx),()=>G?.look?.(0,1));
 drag($('#ring'),dx=>{rv=dx/2600;ra+=rv;place()});drag($('#cv'),(dx,dy)=>G?.turn?.(dx,dy),d=>{if(Math.abs(d)<4)G?.flip?.()});
 addEventListener('keydown',e=>{if(document.activeElement?.closest('#pick')){if(e.key=='ArrowRight')horse(S.horse+1);if(e.key=='ArrowLeft')horse(S.horse-1,-1)}});
 /* scroll */
 const top=$('#top'),v0=$('#v0'),wide=innerWidth>innerHeight;v0.poster=`video/steppe${wide?'':'-m'}.jpg`;v0.src=`video/steppe${wide?'':'-m'}.mp4`;
 const hd=$('#hd'),dk=$('#dock'),seen=new Set;let dkOk=false;const dkS=()=>dk.classList.toggle('on',dkOk&&!seen.size);
 let ly=0,vis=new Set,P=0;
-function sc(){const y=scrollY,h=top.offsetHeight-innerHeight;P=clamp(y/h);const a=clamp(1-P*4.2),b=clamp((P-.8)*7),st=top.style;st.setProperty('--a',a);st.setProperty('--b',b);st.setProperty('--v',a>.01?'visible':'hidden');st.setProperty('--w',b>.01?'visible':'hidden');G?.hero?.(P);
-  hd.classList.toggle('sc',y>h);hd.classList.toggle('hid',y>h&&y>ly+2);if(Math.abs(y-ly)>2)ly=y;const bk=$('#book').getBoundingClientRect();dkOk=y>innerHeight*.8&&!(bk.top<innerHeight*.75);dkS()}
+function sc(){const y=scrollY,h=top.offsetHeight;P=clamp(y/h);G?.hero?.(P);
+  hd.classList.toggle('sc',y>h*.9);hd.classList.toggle('hid',y>h*.5&&y>ly+2);if(Math.abs(y-ly)>2)ly=y;const bk=$('#book').getBoundingClientRect();dkOk=y>innerHeight*.8&&!(bk.top<innerHeight*.75);dkS()}
 addEventListener('scroll',sc,{passive:true});
 const cio=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));dkS()},{rootMargin:'0px 0px 30px 0px'});$$('main .btn').forEach(b=>{if(!b.closest('#top')&&b.id!='flip')cio.observe(b)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on')}}),{threshold:.25,rootMargin:'0px 0px -6% 0px'});$$('.ob').forEach(e=>io.observe(e));
@@ -64,4 +65,4 @@ let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=rw){rw=innerWidt
 const q=new URLSearchParams(location.search).get('lang'),sv=q||store.get(),nv=(navigator.language||'').slice(0,2);
 lang(Math.max(0,LG.indexOf(sv||(nv=='kk'?'kk':nv=='en'?'en':'ru'))));document.fonts?.ready.then(()=>{$$('[data-ln]').forEach(lines);horse(S.horse)});sc();
 const gl=(()=>{try{return !!document.createElement('canvas').getContext('webgl2')}catch{return false}})();
-if(gl)import('./gl.js').then(m=>{G=m.init({calm,t,card:cardText(),horse:S.horse,route:S.route,P});G.hero(P);window.__G=G}).catch(e=>console.warn(e));else $('#top').style.height='200vh';
+if(gl)import('./gl.js').then(m=>{G=m.init({calm,t,card:cardText(),horse:S.horse,route:S.route,P});G.hero(P);window.__G=G}).catch(e=>console.warn(e));
