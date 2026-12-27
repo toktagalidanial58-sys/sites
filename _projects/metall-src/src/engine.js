@@ -26,7 +26,7 @@ export async function heap(canvas,url,onLabels){
     default:return put(4,-.05,.19,0,E(0,.35,0))}});
   AN=[0,1,2,3,4].map(i=>{const[a,b]=g(i);return new T.Vector3(Z+a+(port?.82:0),0,b+(port?0:.62))})};
  const cam=(p)=>{const as=W/H,A=new T.Vector3(),B=new T.Vector3(),t1=new T.Vector3(),t2=new T.Vector3();
-  if(port){const d=Math.max(5.8,4.7/as);A.set(-d*.33,d*.42,d*.86);t1.set(.06,.86,-.1);const e=Math.max(5*H/(H-236)/.536,3.05/as/.536),sh=78/H*e*.536;B.set(Z+.3,e*.93,e*.38-sh);t2.set(Z+.3,0,-sh)}
+  if(port){const d=Math.max(5.8,4.7/as)*(W>480?1.22:1);A.set(-d*.33,d*.42,d*.86);t1.set(.06,.86,-.1);const e=Math.max(5*H/(H-236)/.536,3.05/as/.536),sh=78/H*e*.536;B.set(Z+.3,e*.93,e*.38-sh);t2.set(Z+.3,0,-sh)}
   else{const d=6.4;A.set(-d*.36,d*.4,d*.88);t1.set(-1.35,.72,-.1);const e=Math.max(7,13.2/as);B.set(Z,e*.62,e*.8);t2.set(Z,0,.1)}
   const u=ss(cl(p));c.position.lerpVectors(A,B,u);c.position.y+=Math.sin(u*Math.PI)*1.2;v.lerpVectors(t1,t2,u);c.lookAt(v);k.target.position.set(mix(0,Z,u),0,0);k.position.set(mix(0,Z,u)-3.2,7,3.6);const w=mix(2.1,port?3.3:3.9,u),h=port?mix(2.1,3.4,u):2.4;Object.assign(k.shadow.camera,{left:-w,right:w,top:h,bottom:-h,near:1,far:16});k.shadow.camera.updateProjectionMatrix()};
  let p=0,time=0,done=false,dirty=true,raf=0,on=false,last=0,shown=0;
