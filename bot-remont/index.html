@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Пример чат-бота для ремонта квартир</title>
+<meta name="description" content="Напишите боту, как будто вы клиент. Квартира сверху будет меняться от ваших ответов.">
+<meta property="og:title" content="Пример чат-бота для ремонта квартир">
+<meta property="og:description" content="Напишите боту, как будто вы клиент. Квартира сверху будет меняться от ваших ответов.">
+<meta property="og:image" content="https://toktagalidanial58-sys.github.io/sites/bot-remont/og.jpg">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#3B3D3F">
+<link rel="preload" as="image" href="img/rough.webp">
+<style>
+@font-face{font-family:Golos;src:url(fonts/golos-latin.woff2);font-weight:400 900;font-display:swap}
+@font-face{font-family:Golos;src:url(fonts/golos-cyrillic.woff2);font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Golos;src:url(fonts/golos-cyrillic-ext.woff2);font-weight:400 900;font-display:swap;unicode-range:U+0460-048F,U+0492-04AF,U+04B2-052F,U+20B4,U+20B8}
+@font-face{font-family:SSC;src:url(fonts/ssc-latin.woff2);font-weight:1 1000;font-display:swap}
+@font-face{font-family:SSC;src:url(fonts/ssc-cyrillic.woff2);font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:SSC;src:url(fonts/ssc-cyrillic-ext.woff2);font-weight:1 1000;font-display:swap;unicode-range:U+0460-048F,U+0492-04AF,U+04B2-052F,U+20B4,U+20B8}
+:root{--ink:#232628;--soft:#62686C;--wall:#E9EBEC;--line:#D3D7D9;--tape:#FFC91F;--mine:#FFE48C;--chat:min(62%,560px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font:400 16px/1.42 Golos,system-ui,sans-serif;color:var(--ink);background:#3B3D3F}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #2C6BED;outline-offset:2px}
+#scene{position:fixed;left:0;right:0;top:0;height:calc(100% - var(--chat) + 26px);overflow:hidden;background:#55585A url(img/rough.webp) center/cover;touch-action:pan-y}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0003 30%,#0000 46%);pointer-events:none}
+.top{position:absolute;z-index:2;left:18px;right:18px;top:calc(12px + env(safe-area-inset-top));color:#fff;pointer-events:none;display:flex;gap:14px;align-items:center}
+.clock{font:800 clamp(54px,16.5vw,76px)/.82 SSC,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.say{font-weight:500;line-height:1.3;max-width:13em;text-wrap:balance}
+#dim{position:absolute;z-index:2;left:18px;bottom:44px;background:var(--tape);color:var(--ink);font:800 30px/1 SSC,sans-serif;padding:5px 10px 6px;border-radius:4px;transform-origin:left;transform:scaleX(0);transition:transform .5s cubic-bezier(.3,.8,.2,1)}
+#dim.on{transform:none}
+#cut{position:absolute;z-index:3;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--tape);display:none;pointer-events:none}
+#cut::after{content:"";position:absolute;left:50%;top:52%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--tape) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23232628' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat}
+.split #cut{display:block}.split #dim{opacity:0}
+.panel{position:fixed;left:0;right:0;bottom:0;height:var(--chat);z-index:4;background:var(--wall);display:flex;flex-direction:column;overflow:hidden;border-radius:16px 16px 0 0;transition:transform .7s cubic-bezier(.3,.8,.2,1),visibility .7s}
+.away{transform:translateY(105%);visibility:hidden}
+/* рулетка: сколько вопросов пройдено */
+.tape{flex:none;height:22px;background:#fff;position:relative;overflow:hidden}
+#tape{position:absolute;inset:0;width:0;transition:width .9s cubic-bezier(.3,.9,.2,1);background:repeating-linear-gradient(90deg,#232628 0 1.5px,#0000 1.5px 10px) 0 0/100% 7px no-repeat,repeating-linear-gradient(90deg,#232628 0 1.5px,#0000 1.5px 50px) 0 0/100% 13px no-repeat,var(--tape);border-right:5px solid #8D9397}
+.head{flex:none;display:flex;gap:11px;align-items:center;padding:9px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.ava{flex:none;width:38px;height:38px;border-radius:9px;background:var(--ink);color:var(--tape);display:grid;place-items:center;font:800 25px/1 SSC,sans-serif}
+.head div{min-width:0}.head b{display:block;font-weight:600;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.head span{font-size:14px;color:var(--soft)}
+.log{flex:1;overflow-y:auto;padding:14px 12px 10px;display:flex;flex-direction:column;gap:7px;overscroll-behavior:contain}
+.log>:first-child{margin-top:auto}
+.hint{margin:auto!important;max-width:17em;text-align:center;font-size:18px;font-weight:500;line-height:1.35;text-wrap:balance}
+.m{max-width:85%;padding:9px 13px;border-radius:14px 14px 14px 4px;background:#fff;align-self:flex-start;overflow-wrap:anywhere;animation:in .26s ease-out}
+.m.me{align-self:flex-end;background:var(--mine);border-radius:14px 14px 4px 14px}
+@keyframes in{from{opacity:0;transform:scale(.95)}}
+.dots{display:flex;gap:5px;padding:14px 15px}.dots i{width:7px;height:7px;border-radius:50%;background:#969DA1;animation:b 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{30%{transform:translateY(-5px)}60%{transform:none}}
+.opts{display:grid;gap:6px;width:85%;animation:in .26s ease-out}.opts.two{grid-template-columns:1fr 1fr}.opts.two button:last-child:nth-child(odd){grid-column:1/-1}
+.opts button{min-height:46px;padding:8px 10px;border:0;border-radius:10px;background:#fff;font-weight:600;box-shadow:inset 0 0 0 1.5px #B9BFC2}
+.opts button:active{background:var(--tape)}
+.opts.pics{width:100%;grid-template-columns:repeat(3,1fr)}.opts.pics button{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:0 0 8px;overflow:hidden;font-size:15px;line-height:1.2}
+.opts.pics img{display:block;width:100%;aspect-ratio:1/1.05;object-fit:cover;margin-bottom:7px}.opts.pics button:last-child{justify-content:center;grid-column:1/-1;padding:8px}
+.ideas{flex:none;display:flex;gap:7px;overflow-x:auto;padding:8px 12px 0;background:#fff;border-top:1px solid var(--line);scrollbar-width:none}.ideas::-webkit-scrollbar{display:none}.ideas:empty{display:none}
+.ideas button{flex:none;min-height:36px;padding:0 13px;border:0;border-radius:8px;background:var(--wall);font-size:15px;font-weight:500}
+form{flex:none;display:flex;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#fff}
+input{flex:1;min-width:0;height:46px;padding:0 15px;border:0;border-radius:12px;background:var(--wall)}input::placeholder{color:var(--soft)}
+.send{flex:none;width:46px;height:46px;border:0;border-radius:12px;background:var(--tape);display:grid;place-items:center}
+.pulse{animation:p 1.5s infinite}@keyframes p{0%{box-shadow:0 0 0 0 #FFC91Fcc}80%,100%{box-shadow:0 0 0 15px #FFC91F00}}
+.res{display:block;overflow-y:auto;background:#fff;padding:0 18px calc(24px + env(safe-area-inset-bottom))}
+.res .tape{margin:0 -18px 18px}.res .tape i{position:absolute;inset:0;background:inherit}
+h2{font:800 clamp(36px,10.4vw,46px)/.95 SSC,sans-serif;text-wrap:balance}
+.lead{margin:16px 0 18px;background:var(--mine);border-radius:14px 14px 14px 4px;padding:14px 16px}
+.lead h3{font-size:17px;font-weight:700;margin-bottom:7px}
+.hot{display:inline-block;margin-bottom:9px;padding:3px 9px;border-radius:5px;background:var(--ink);color:var(--tape);font-size:15px;font-weight:600}
+dl{display:grid;grid-template-columns:auto 1fr;gap:5px 15px}dt{color:#66592A}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.facts{padding:0;list-style:none}.facts li{padding:11px 0;border-top:1px solid var(--line)}.facts b{display:block;font-weight:600}.facts span{color:var(--soft)}
+.want{margin:14px 0;padding-top:16px;border-top:1px solid var(--line);font-weight:600;font-size:18px;line-height:1.35}
+.again{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:600}
+.note{margin-top:13px;font-size:14px;color:var(--soft)}
+@media(max-height:660px){:root{--chat:68%}.say{font-size:15px}#dim{font-size:24px}}
+@media(min-width:860px){#scene{height:100%}#scene::after{background:radial-gradient(90% 75% at 0 0,#000a,#0000 70%)}.panel{left:auto;right:4vw;bottom:5vh;width:430px;height:90vh;border-radius:16px}.away{transform:translateY(115%)}.top{left:4vw;top:6vh;display:block;right:auto}.clock{font-size:150px}.say{font-size:24px;margin-top:16px}#dim{left:4vw;bottom:6vh;font-size:64px;padding:8px 18px 12px}h2{font-size:46px}}
+@media(prefers-reduced-motion:reduce){.m,.opts,.dots i,.pulse{animation:none!important}}
+</style></head><body>
+<div id="scene"><canvas id="gl" aria-hidden="true"></canvas><div class="top"><div class="clock">14:20</div><p class="say" id="say"></p></div><div id="dim" lang="ru"></div><div id="cut"></div></div>
+<main class="panel" id="chat">
+ <div class="tape" aria-hidden="true"><div id="tape"></div></div>
+ <div class="head"><div class="ava" id="ava"></div><div><b id="nm"></b><span id="st"></span></div></div>
+ <div class="log" id="log" aria-live="polite"></div>
+ <div class="ideas" id="ideas"></div>
+ <form id="f"><input id="i" maxlength="160" autocomplete="off" aria-label="Сообщение"><button class="send pulse" id="s" aria-label="Отправить"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form>
+</main>
+<section class="panel res away" id="res"></section>
+<script src="brain.js"></script><script src="room.js"></script>
+<script>
+const $=x=>document.getElementById(x),q=new URLSearchParams(location.search);
+const NAME=(q.get('n')||'').replace(/[<>"`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,40);
+const ORDER=['type','area','style','start','budget','hood','name'],TYPES=['rough','white','old'],STYLES=['light','wood','dark','light'];
+const L={ru:{org:'Ваша компания',st:'Бот отвечает сразу',hi:'Сколько стоит ремонт двушки?',
+ k:{type:'Квартира',rooms:'Комнаты',area:'Площадь',style:'Стиль',start:'Начать',budget:'Бюджет',hood:'Район',name:'Имя'},
+ t:{type:'В каком состоянии квартира сейчас?',area:'Какая площадь? Можно написать цифрой.',style:'Какой ремонт вам ближе?',start:'Когда хотите начать?',budget:'На какой бюджет рассчитываете, вместе с материалами?',hood:'В каком районе квартира? Можно написать и название ЖК.',name:'И последнее: как вас зовут?'},
+ o:{type:['Черновая','Предчистовая','Вторичка'],area:['До 45 м²','45–70 м²','70–100 м²','Больше 100 м²'],style:['Светлый','Тёплый, с деревом','Тёмный','Пока не знаю'],start:['Как можно быстрее','Через 1–2 месяца','Пока прицениваюсь'],budget:['До 5 млн ₸','5–10 млн ₸','Больше 10 млн ₸','Пока не знаю']},
+ ok:{type:['Черновая, понял. Значит, делаем с нуля.','Предчистовая, хорошо. Половина грязной работы уже позади.','Вторичка, понял. Тогда в заявку добавлю демонтаж.'],area:'Записал площадь.',style:['Светлый. Смотрите, примерно так.','С деревом. Смотрите, примерно так.','Тёмный. Смотрите, примерно так.','Ничего, стиль подберёте с мастером. Вот самый частый вариант.'],start:['Отметил как срочную заявку.','Хорошо, как раз успеете всё обсудить.','Без проблем, мастер просто посчитает.'],budget:'Записал бюджет.',hood:'Район записал.'},
+ got:x=>`Записал: ${x}.`,rooms:n=>`${n}-комнатная`,ph:'Напишите что угодно',phn:'Ваше имя',ask:'На это лучше ответит мастер, я передал ему ваш вопрос.',
+ bye:n=>`${n}, спасибо! Записал вас на замер и передал всё мастеру. Он напишет, когда освободится, и согласует время.`,more:'Если остались вопросы, пишите, я на связи 🙂',see:'Посмотреть заявку',
+ ideas:['Сколько стоит за м²?','Сколько по времени?','Есть рассрочка?','Договор даёте?','Нужен дизайн-проект','Ты бот?','Позовите мастера'],
+ say:['Вы на объекте. Вам пишет клиент.','Вы заняты. Бот ведёт клиента к замеру.','Освободились, а заявка уже ждёт.'],
+ h:s=>`Заявка на замер готова за ${s}`,sec:'сек',min:'мин',nl:'Новая заявка на замер',hot:['Срочно, писать первым','Начнёт через месяц-два','Пока приценивается'],q:'Вопрос',lang:['Язык','Русский'],
+ facts:[['Подвигайте жёлтую линию на комнате','Увидите её до и после. В вашем боте будут фото ваших ремонтов.'],['Номер остаётся ваш','Клиенты пишут туда же, куда и сейчас. Захотите ответить сами, просто пишите, и бот замолчит.'],['Цену бот не называет','Её говорите вы после замера. Вопросы и стили ставим ваши.']],
+ want:'Хотите такого бота себе? Вернитесь в WhatsApp и напишите «да».',again:'Пройти ещё раз',note:'Это пример. Он не подключён к WhatsApp, ваши ответы никуда не отправляются и не сохраняются.'},
+kz:{org:'Сіздің компания',st:'Бот бірден жауап береді',
+ k:{type:'Пәтер',rooms:'Бөлме',area:'Ауданы',style:'Стиль',start:'Бастау',budget:'Бюджет',hood:'Аудан',name:'Аты'},
+ t:{type:'Пәтер қазір қандай күйде?',area:'Ауданы қанша? Санмен жаза салуға болады.',style:'Қай жөндеу сізге жақын?',start:'Қашан бастағыңыз келеді?',budget:'Материалмен бірге қандай бюджет жоспарлап отырсыз?',hood:'Пәтер қай ауданда? Тұрғын үй кешенінің атын жазуға да болады.',name:'Соңғы сұрақ: атыңыз кім?'},
+ o:{type:['Қара күйде (черновая)','Предчистовая','Ескі пәтер'],area:['45 м² дейін','45–70 м²','70–100 м²','100 м² астам'],style:['Ашық түсті','Жылы, ағашпен','Қою түсті','Әлі білмеймін'],start:['Тезірек','1–2 айдан кейін','Әзірге бағасын біліп жүрмін'],budget:['5 млн ₸ дейін','5–10 млн ₸','10 млн ₸ астам','Әлі білмеймін']},
+ ok:{type:['Түсінікті, демек нөлден бастаймыз.','Жақсы, лас жұмыстың жартысы бітіп қойған.','Түсінікті, өтінімге бұзу жұмысын қосамын.'],area:'Ауданын жазып алдым.',style:['Ашық түсті. Қараңыз, шамамен осындай.','Ағашпен. Қараңыз, шамамен осындай.','Қою түсті. Қараңыз, шамамен осындай.','Оқасы жоқ, стильді шебермен таңдайсыз. Міне, ең жиі таңдайтын нұсқа.'],start:['Шұғыл өтінім деп белгіледім.','Жақсы, бәрін талқылап үлгересіз.','Оқасы жоқ, шебер есептеп береді.'],budget:'Бюджетті жазып алдым.',hood:'Ауданды жазып алдым.'},
+ got:x=>`Жазып алдым: ${x}.`,rooms:n=>`${n} бөлмелі`,ph:'Кез келген нәрсе жазыңыз',phn:'Атыңыз',ask:'Бұған шебер жақсырақ жауап береді, сұрағыңызды жеткіздім.',
+ bye:n=>`${n}, рақмет! Сізді өлшемге жазып, бәрін шеберге жібердім. Босағанда жазып, уақытын келіседі.`,more:'Сұрағыңыз қалса, жаза беріңіз, мен осындамын 🙂',see:'Өтінімді көру',
+ ideas:['1 м² қанша тұрады?','Қанша уақыт кетеді?','Бөліп төлеуге бола ма?','Келісімшарт бар ма?','Дизайн-жоба керек','Сен ботсың ба?','Шебер керек, адаммен сөйлесейін'],
+ say:['','Сіз бос емессіз. Бот клиентті өлшемге жазып жатыр.','Босадыңыз, ал өтінім дайын тұр.'],
+ h:s=>`Өлшемге өтінім ${s} ішінде дайын`,sec:'сек',min:'мин',nl:'Өлшемге жаңа өтінім',hot:['Шұғыл, бірінші жазу керек','Бір-екі айдан кейін бастайды','Әзірге бағасын біліп жүр'],q:'Сұрақ',lang:['Тілі','Қазақша'],
+ facts:[['Бөлмедегі сары сызықты жылжытыңыз','Дейін және кейін қалай екенін көресіз. Сіздің ботта өз жұмыстарыңыздың фотосы болады.'],['Нөмір өзіңізде қалады','Клиенттер бұрынғы нөмірге жазады. Өзіңіз жауап бергіңіз келсе, жаза беріңіз, бот үндемейді.'],['Бот бағаны айтпайды','Оны өлшемнен кейін өзіңіз айтасыз. Сұрақтар мен стильдер сіздікі болады.']],
+ want:'Осындай бот керек пе? WhatsApp-қа қайтып, «иә» деп жазыңыз.',again:'Қайтадан өту',note:'Бұл мысал. Ол WhatsApp-қа қосылмаған, жауаптарыңыз ешқайда жіберілмейді және сақталмайды.'}};
+let T,lang,D,qs,step,t0,secs,busy,opts,run=0,from='rough';
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),down=()=>{$('log').scrollTop=1e6},kz=()=>lang==='kz';
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+function add(t,me){$('log').append(el('div',t,'m'+(me?' me':'')));down()}
+async function bot(t){const r=run,d=el('div',null,'m dots');d.append(el('i'),el('i'),el('i'));$('log').append(d);down();await wait(520+Math.min(t.length*6,480));if(r!==run)return false;d.remove();add(t);return true}
+function show(a,cb,cls=''){opts=el('div',null,'opts '+cls);a.forEach((o,n)=>{const b=el('button',cls==='pics'&&n<3?null:o);b.type='button';if(cls==='pics'&&n<3){const im=new Image;im.src=`img/${STYLES[n]}_s.webp`;im.alt='';im.onload=down;b.append(im,o)}b.onclick=()=>{if(busy)return;busy=true;opts.remove();opts=null;add(o,1);cb(n)};opts.append(b)});$('log').append(opts);down();busy=false}
+function setLang(l){lang=l;T=L[l];document.documentElement.lang=kz()?'kk':'ru';$('nm').textContent=NAME||T.org;$('ava').textContent=(NAME||T.org)[0].toUpperCase();$('st').textContent=T.st;$('i').placeholder=T.ph;if(D)tag()}
+/* значение для показа */
+function val(k){const v=D[k];if(v===undefined)return;if(k==='rooms')return T.rooms(v);if(k==='area')return typeof v==='object'?T.o.area[v.i]:String(v).replace('.',',')+' м²';if(k==='budget')return typeof v==='object'?T.o.budget[v.i]:v?String(v).replace('.',',')+' млн ₸':T.o.budget[3];if(k==='hood')return typeof v==='number'?HOOD[v][kz()?2:1]:v;if(k==='name'||typeof v==='string')return v;return T.o[k][v]}
+const say_=a=>a.map(k=>k==='hood'?val(k):String(val(k)).toLowerCase()).join(', ');
+function tag(){const a=val('area');$('dim').textContent=a||'';$('dim').classList.toggle('on',!!a)}
+function tape(){$('tape').style.width=ORDER.filter(k=>D[k]!==undefined).length/ORDER.length*100+'%'}
+function scene(k){if(k==='type'){from=TYPES[D.type];if(D.style===undefined)Room.go(from)}if(k==='style')Room.go(STYLES[D.style]);if(k==='area')tag()}
+function start(){run++;D={};qs=[];step=null;opts=null;busy=false;from='rough';setLang('ru');tag();tape();$('ideas').replaceChildren();$('log').replaceChildren(el('p','Представьте, что вы клиент и ищете, кто сделает ремонт. Отправьте готовое сообщение или напишите своё.','hint'));$('i').value=T.hi;$('s').classList.add('pulse');$('say').textContent=T.say[0];$('chat').classList.remove('away');$('res').classList.add('away');document.body.classList.remove('split');Room.split(null);Room.go('rough',1)}
+function ideas(){$('ideas').replaceChildren(...T.ideas.map(t=>{const b=el('button',t);b.type='button';b.onclick=()=>{if(busy)return;b.remove();talk(t)};return b}))}
+/* записать найденное; возвращает список новых полей */
+function store(p){const n=[];for(const k in p)if(D[k]===undefined||k===step){D[k]=p[k];n.push(k)}n.forEach(scene);tape();return n}
+async function next(){step=ORDER.find(k=>D[k]===undefined)||'end';if(step==='end')return ask();if(!await bot(T.t[step]))return;ask()}
+function ask(){if(step==='end')return show([T.see],finish);
+ const pick=n=>{store({[step]:step==='area'||step==='budget'?{i:n}:n});ack(step,n)};
+ if(step==='hood')show(HOOD.map(h=>h[kz()?2:1]),pick,'two');else if(step==='name'){busy=false;$('i').placeholder=T.phn;$('s').classList.add('pulse')}else show(T.o[step],pick,step==='style'?'pics':T.o[step].length>3?'two':'')}
+async function ack(k,n){const o=T.ok[k];if(k==='style')await wait(500);if(!await bot(Array.isArray(o)?o[typeof n==='number'?n:1]:o))return;if(k==='style')await wait(1100);next()}
+async function talk(v){busy=true;if(opts){opts.remove();opts=null}$('s').classList.remove('pulse');add(v,1);
+ if(step===null)return langs();
+ const A=answers(v,kz()),Q=/\?/.test(v)||A.length;
+ if(step==='name'&&!Q&&v.split(/\s+/).length<5&&!Object.keys(parse(v,'')).length){D.name=v.replace(/^(меня зовут|мо[её] имя|я|это|менің атым|атым)\s+/i,'').slice(0,50);tape();$('i').blur();$('i').placeholder=T.ph;secs=Math.max(1,Math.round((Date.now()-t0)/1000));if(!await bot(T.bye(D.name)))return;if(!await bot(T.more))return;step='end';return ask()}
+ const p=parse(v,step);if(step==='hood'&&p.hood===undefined&&!Q)p.hood=v.slice(0,60);
+ const cur=step,n=store(p);
+ if(Q||!n.length){if(!A.length||!small(v))qs.push(v);for(const x of A.length?A:[T.ask])if(!await bot(x))return}
+ if(n.length===1&&n[0]===cur&&!Q)return ack(cur,D[cur]);
+ if(n.length&&!await bot(T.got(say_(n))))return;
+ if(n.includes('style'))await wait(1200);
+ if(step==='end')ask();else next()}
+function langs(){show(['Русский','Қазақша'],async n=>{setLang(n?'kz':'ru');$('say').textContent=T.say[1];ideas();const g=Object.keys(D);if(g.length&&!await bot(T.got(say_(g))))return;next()},'two')}
+$('f').onsubmit=async e=>{e.preventDefault();const v=$('i').value.trim();if(!v||busy)return;$('i').value='';if(t0&&step!==undefined&&$('ideas').childElementCount||opts)return talk(v);
+ busy=true;$('s').classList.remove('pulse');document.querySelector('.hint')?.remove();add(v,1);t0=Date.now();$('say').textContent=T.say[1];store(parse(v,''));
+ if(!await bot(`Здравствуйте! Это ${NAME?'«'+NAME+'»':'компания по ремонту'}. Мастер сейчас на объекте, но я отвечу сразу 🙂`))return;
+ const A=answers(v).filter(x=>!x.startsWith('Здравствуйте'));if(A.length){if(v!==L.ru.hi)qs.push(v);if(!await bot(A[0]))return}
+ if(!await bot('На каком языке вам удобнее?'))return;langs()};
+function finish(){const R=$('res'),l=el('div',null,'lead'),d=el('dl'),u=el('ul',null,'facts'),tp=el('div',null,'tape'),i=el('i');i.style.cssText='background:'+getComputedStyle($('tape')).background;tp.append(i);
+ const s=secs<60?`${secs} ${T.sec}`:`${Math.floor(secs/60)} ${T.min}${secs%60?` ${secs%60} ${T.sec}`:''}`;
+ l.append(el('h3',T.nl),el('span',T.hot[typeof D.start==='number'?D.start:1],'hot'));
+ const rows=['name','type','rooms','area','style','start','budget','hood'].filter(k=>D[k]!==undefined).map(k=>[T.k[k],k==='rooms'?D[k]:val(k)]);[...rows,T.lang,...qs.slice(-4).map(x=>[T.q,x])].forEach(([a,b])=>d.append(el('dt',a),el('dd',b)));l.append(d);
+ T.facts.forEach(([a,b])=>{const i=el('li');i.append(el('b',a),el('span',b));u.append(i)});const b=el('button',T.again,'again');b.onclick=start;
+ const H=el('h2',T.h(s));H.lang='ru';R.replaceChildren(tp,H,l,u,el('p',T.want,'want'),b,el('p',T.note,'note'));R.scrollTop=0;$('chat').classList.add('away');R.classList.remove('away');$('say').textContent=T.say[2];
+ document.body.classList.add('split');Room.demo(from,STYLES[D.style??0])}
+start();
+</script></body></html>
