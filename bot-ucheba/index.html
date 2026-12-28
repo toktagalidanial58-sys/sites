@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Пример чат-бота для агентства</title>
+<meta name="description" content="Нажимайте кнопки, как будто вы клиент. В конце увидите заявку, которая придёт вам.">
+<meta property="og:title" content="Пример чат-бота для агентства">
+<meta property="og:description" content="Нажимайте кнопки, как будто вы клиент. В конце увидите заявку, которая придёт вам.">
+<meta property="og:image" content="https://toktagalidanial58-sys.github.io/sites/bot-ucheba/og.jpg">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#14265E">
+<style>
+@font-face{font-family:Onest;src:url(fonts/onest-latin.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Onest;src:url(fonts/onest-cyrillic.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(fonts/onest-cyrillic-ext.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0460-048F,U+0492-04AF,U+04B2-052F,U+20B4,U+20B8}
+:root{--night:#14265E;--dusk:#4459B0;--dawn:#FFB489;--ink:#17224A;--soft:#5A6590;--mine:#CFEBD6;--act:#17694A;--line:#DDE2F1}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font:400 16px/1.42 Onest,system-ui,sans-serif;color:var(--ink);background:var(--night)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #6D86FF;outline-offset:2px}
+.sky{position:fixed;inset:0;background:linear-gradient(#14265E,#2B418F 45%,#5A6EC4)}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(#3557B8,#E79F92 34%,#FFE0C2);opacity:0;transition:opacity 2.2s ease}
+.day .sky::after{opacity:1}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.top{position:fixed;left:20px;right:20px;top:calc(14px + env(safe-area-inset-top));color:#fff;transition:color 1.6s;z-index:1}
+
+.clock{font-size:clamp(52px,17vw,84px);font-weight:700;line-height:.95;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.say{font-size:16px;font-weight:500;max-width:15em;margin-top:6px}
+.panel{position:fixed;left:0;right:0;bottom:0;height:66%;background:#EEF1FA;border-radius:26px 26px 0 0;display:flex;flex-direction:column;overflow:hidden;z-index:2;transition:transform .7s cubic-bezier(.3,.8,.2,1),visibility .7s}
+.away{transform:translateY(105%);visibility:hidden}
+.head{display:flex;gap:12px;align-items:center;padding:13px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.ava{flex:none;width:40px;height:40px;border-radius:50%;background:var(--dusk);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+.head b{display:block;font-weight:650;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.head div{min-width:0}.head span{font-size:14px;color:var(--soft)}
+.log{flex:1;overflow-y:auto;padding:16px 14px 10px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.log>:first-child{margin-top:auto}
+.m{max-width:84%;padding:10px 14px;border-radius:18px;background:#fff;align-self:flex-start;border-bottom-left-radius:5px;overflow-wrap:anywhere;animation:in .28s ease-out}
+.m.me{align-self:flex-end;background:var(--mine);border-radius:18px;border-bottom-right-radius:5px}
+@keyframes in{from{opacity:0;transform:scale(.94)}}
+.hint{margin:auto!important;max-width:16em;text-align:center;font-size:19px;font-weight:500;line-height:1.35;text-wrap:balance}
+.dots{display:flex;gap:5px;padding:15px 16px}.dots i{width:7px;height:7px;border-radius:50%;background:#8E99C2;animation:b 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{30%{transform:translateY(-5px)}60%{transform:none}}
+.opts{display:grid;gap:6px;width:84%;animation:in .28s ease-out}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts button{min-height:46px;padding:9px 14px;border:0;border-radius:13px;background:#fff;color:var(--act);font-weight:600;text-align:center;box-shadow:inset 0 0 0 1.5px #BFD9CC}
+.opts.two button{padding:9px 6px}.opts.two button:last-child:nth-child(odd){grid-column:1/-1}
+.opts button:active{background:var(--mine)}
+form{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+input{flex:1;min-width:0;height:48px;padding:0 16px;border:0;border-radius:24px;background:#EEF1FA}
+input::placeholder{color:var(--soft)}
+.send{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--act);color:#fff;display:grid;place-items:center}
+.pulse{animation:p 1.5s infinite}@keyframes p{0%{box-shadow:0 0 0 0 #17694A88}80%,100%{box-shadow:0 0 0 16px #17694A00}}
+.res{height:72%;overflow-y:auto;display:block;padding:22px 18px calc(26px + env(safe-area-inset-bottom));background:#fff}
+h2{font-size:clamp(25px,7.2vw,32px);line-height:1.12;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+.lead{margin:18px 0 22px;background:var(--mine);border-radius:18px 18px 18px 5px;padding:16px}
+.lead h3{font-size:17px;font-weight:700;margin-bottom:8px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px}dt{color:#3F5F50}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.facts{padding:0;list-style:none;border-top:1px solid var(--line)}
+.facts li{padding:13px 0;border-bottom:1px solid var(--line)}.facts b{display:block;font-weight:650}.facts span{color:var(--soft)}
+.want{margin:22px 0 14px;font-weight:600;font-size:18px;line-height:1.35}
+.again{width:100%;min-height:52px;border:0;border-radius:15px;background:var(--night);color:#fff;font-weight:600}
+.note{margin-top:14px;font-size:14px;color:var(--soft)}
+@media(max-height:640px){.panel{height:72%}.say{font-size:14px}}
+@media(min-width:800px){.panel,.res{left:auto;right:6vw;bottom:5vh;width:420px;height:88vh;border-radius:26px}.away{transform:translateY(115%)}.top{left:6vw;top:8vh;right:auto}.day .top{color:var(--ink)}.sky::after{background:linear-gradient(#5C7FD6,#F3B7A0 38%,#FFE0C2)}.clock{font-size:120px}.say{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="sky"></div><canvas id="c" aria-hidden="true"></canvas>
+<div class="top"><div class="clock" id="clock">23:47</div><p class="say" id="say">Офис закрыт. Вам пишет клиент.</p></div>
+<main class="panel" id="chat">
+ <div class="head"><div class="ava" id="ava"></div><div><b id="nm"></b><span id="st">Бот отвечает сразу</span></div></div>
+ <div class="log" id="log" aria-live="polite"></div>
+ <form id="f"><input id="i" maxlength="120" autocomplete="off" aria-label="Сообщение"><button class="send pulse" id="s" aria-label="Отправить"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form>
+</main>
+<section class="panel res away" id="res"></section>
+<script>
+const $=x=>document.getElementById(x),q=new URLSearchParams(location.search);
+const NAME=(q.get('n')||'').replace(/[<>"`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,40);
+const L={
+ru:{org:'Ваше агентство',st:'Бот отвечает сразу',hi:'Хочу поступить за границу',
+ step:[
+  {k:'Страна',t:'Отлично! В какую страну хотите поступить?',o:['Китай','Южная Корея','Турция','Германия','Великобритания','США','Пока не решил(а)']},
+  {k:'Класс',t:'Понял. А сейчас вы где учитесь?',o:['10 класс или младше','11 класс','Уже окончил(а) школу']},
+  {k:'Английский',t:'Какой у вас английский?',o:['Начальный','Средний','Есть IELTS']},
+  {k:'Бюджет в год',t:'На какой бюджет в год рассчитываете?',o:['До 3 млн ₸','3–7 млн ₸','Нужен грант']},
+  {k:'Имя',t:'И последнее: как вас зовут?'}],
+ ph:'Напишите сообщение',phn:'Ваше имя',ask:'Хороший вопрос, передам его менеджеру. А пока выберите вариант ниже.',q:'Вопрос',
+ bye:n=>`${n}, спасибо! Я всё передал менеджеру. Он напишет вам утром, когда откроется офис.`,
+ say0:'Офис закрыт. Вам пишет клиент.',say1:'Вы спите. Бот расспрашивает клиента.',say2:'Утром заявка уже у вас.',
+ h:s=>`Бот собрал заявку за ${s}`,sec:'сек',min:'мин',nl:'Новая заявка',lang:['Язык','Русский'],
+ facts:[['Номер остаётся ваш','Клиенты пишут туда же, куда и сейчас.'],['Захотите ответить сами, просто пишите','Бот в этом чате замолчит.'],['Вопросы и страны ставим ваши','Цену называет менеджер, а не бот.']],
+ want:'Хотите такого бота себе? Вернитесь в WhatsApp и напишите «да».',again:'Пройти ещё раз',note:'Это пример. Он не подключён к WhatsApp, ваши ответы никуда не отправляются и не сохраняются.'},
+kz:{org:'Сіздің агенттік',st:'Бот бірден жауап береді',
+ step:[
+  {k:'Ел',t:'Тамаша! Қай елге түскіңіз келеді?',o:['Қытай','Оңтүстік Корея','Түркия','Германия','Ұлыбритания','АҚШ','Әлі шешкен жоқпын']},
+  {k:'Сынып',t:'Түсінікті. Қазір қайда оқисыз?',o:['10-сынып немесе төмен','11-сынып','Мектепті бітірдім']},
+  {k:'Ағылшын тілі',t:'Ағылшын тіліңіз қандай деңгейде?',o:['Бастапқы','Орташа','IELTS бар']},
+  {k:'Жылдық бюджет',t:'Жылына қандай бюджет жоспарлап отырсыз?',o:['3 млн ₸ дейін','3–7 млн ₸','Грант керек']},
+  {k:'Аты',t:'Соңғы сұрақ: атыңыз кім?'}],
+ ph:'Хабарлама жазыңыз',phn:'Атыңыз',ask:'Жақсы сұрақ, менеджерге жеткіземін. Әзірге төмендегі нұсқалардың бірін таңдаңыз.',q:'Сұрақ',
+ bye:n=>`${n}, рақмет! Бәрін менеджерге жібердім. Таңертең кеңсе ашылғанда сізге жазады.`,
+ say1:'Сіз ұйықтап жатырсыз. Бот клиенттен сұрап жатыр.',say2:'Таңертең өтінім дайын.',
+ h:s=>`Бот өтінімді ${s} ішінде жинады`,sec:'сек',min:'мин',nl:'Жаңа өтінім',lang:['Тілі','Қазақша'],
+ facts:[['Нөмір өзіңізде қалады','Клиенттер бұрынғы нөмірге жазады.'],['Өзіңіз жауап бергіңіз келсе, жаза беріңіз','Бот ол чатта үндемейді.'],['Сұрақтар мен елдер сіздікі болады','Бағаны бот емес, менеджер айтады.']],
+ want:'Осындай бот керек пе? WhatsApp-қа қайтып, «иә» деп жазыңыз.',again:'Қайтадан өту',note:'Бұл мысал. Ол WhatsApp-қа қосылмаған, жауаптарыңыз ешқайда жіберілмейді және сақталмайды.'}};
+let T,lang,step,data,qs,t0,busy,opts,run=0;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const down=()=>{$('log').scrollTop=1e6};
+function add(t,me){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=t;$('log').append(d);down()}
+async function bot(t){const r=run,d=document.createElement('div');d.className='m dots';d.innerHTML='<i></i><i></i><i></i>';$('log').append(d);down();await wait(650+Math.min(t.length*7,500));if(r!==run)return false;d.remove();add(t);return true}
+function show(a,cb,two){opts=document.createElement('div');opts.className='opts'+(two?' two':'');a.forEach((o,n)=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>{if(busy)return;busy=true;opts.remove();opts=null;add(o,1);cb(n,o)};opts.append(b)});$('log').append(opts);down();busy=false}
+function setLang(l){lang=l;T=L[l];document.documentElement.lang=l==='kz'?'kk':'ru';$('nm').textContent=NAME||T.org;$('ava').textContent=(NAME||T.org)[0].toUpperCase();$('st').textContent=T.st;$('i').placeholder=T.ph}
+function start(){run++;setLang('ru');step=-2;data=[];qs=[];busy=false;opts=null;$('log').replaceChildren(el('p','Представьте, что вы клиент и пишете ночью. Сообщение уже набрано, отправьте его.','hint'));$('i').value=T.hi;$('i').readOnly=true;$('s').classList.add('pulse');$('say').textContent=T.say0;$('clock').textContent='23:47';document.body.classList.remove('day');$('chat').classList.remove('away');$('res').classList.add('away');G.go(-1)}
+async function next(){step++;const s=T.step[step];if(!await bot(s.t))return;
+ if(s.o)show(s.o,(n,o)=>{data.push([s.k,o]);if(step===0)G.go(n);next()},s.o.length>4);
+ else{busy=false;$('i').placeholder=T.phn;$('s').classList.add('pulse')}}
+$('f').onsubmit=async e=>{e.preventDefault();const v=$('i').value.trim();if(!v||busy)return;busy=true;$('i').value='';$('s').classList.remove('pulse');document.querySelector('.hint')?.remove();add(v,1);
+ if(step===-2){t0=Date.now();step=-1;$('i').readOnly=false;$('say').textContent=T.say1;
+  if(!await bot(`Здравствуйте! Это ${NAME?'«'+NAME+'»':'агентство'}. Офис сейчас закрыт, но я отвечу сразу. На каком языке вам удобнее?`))return;
+  show(['Русский','Қазақша'],n=>{setLang(n?'kz':'ru');$('say').textContent=T.say1;next()},1)}
+ else if(step===T.step.length-1&&!T.step[step].o){data.unshift([T.step[step].k,v.slice(0,60)]);$('i').blur();const secs=Math.max(1,Math.round((Date.now()-t0)/1000)),r=run;if(!await bot(T.bye(v.slice(0,60))))return;await wait(1900);if(r===run)finish(secs)}
+ else{qs.push(v);const keep=opts;if(await bot(T.ask)){if(keep){$('log').append(keep);down()}busy=false}}};
+function el(t,x,c){const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function finish(s){const R=$('res'),l=el('div',null,'lead'),d=el('dl'),u=el('ul',null,'facts');
+ const time=s<60?`${s} ${T.sec}`:`${Math.floor(s/60)} ${T.min}${s%60?` ${s%60} ${T.sec}`:''}`;
+ l.append(el('h3',T.nl));[...data,T.lang,...qs.map(x=>[T.q,x])].forEach(([a,b])=>d.append(el('dt',a),el('dd',b)));l.append(d);
+ T.facts.forEach(([a,b])=>{const i=el('li');i.append(el('b',a),el('span',b));u.append(i)});
+ const b=el('button',T.again,'again');b.onclick=start;
+ R.replaceChildren(el('h2',T.h(time)),l,u,el('p',T.want,'want'),b,el('p',T.note,'note'));R.scrollTop=0;
+ document.body.classList.add('day');$('chat').classList.add('away');R.classList.remove('away');$('say').textContent=T.say2;
+ const r=run,a=performance.now();(function tick(n){if(r!==run)return;const k=Math.min(1,(n-a)/2000),m=(1427+k*k*(3-2*k)*573)%1440;$('clock').textContent=String(m/60|0).padStart(2,'0')+':'+String(m%60|0).padStart(2,'0');if(k<1)requestAnimationFrame(tick)})(a)}
+/* глобус */
+const G=(()=>{const c=$('c'),x=c.getContext('2d'),D=Math.PI/180,A=[43.24,76.9],P=[[39.9,116.4],[37.57,126.98],[41.01,28.98],[52.52,13.4],[51.5,-.12],[40.71,-74]];
+ let W,H,dots=[],lo=60,la=28,tl=76.9,tt=28,to=null,k=0,last=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const v=([a,b])=>[Math.cos(a*D)*Math.sin(b*D),Math.sin(a*D),Math.cos(a*D)*Math.cos(b*D)];
+ const stars=Array.from({length:70},(_,i)=>[(i*.6180339)%1,(i*.7548776)%1*.5,.5+(i%5)/4]);
+ function size(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0)}
+ addEventListener('resize',size);size();
+ fetch('dots.json').then(r=>r.json()).then(d=>{dots=norm(d)});
+ function norm(d){const o=[];for(let i=0;i<d.length;i+=2)o.push(v([d[i],d[i+1]]));return o}
+ function draw(n){requestAnimationFrame(draw);if(n-last<30)return;const dt=Math.min(.06,(n-last)/1000);last=n;
+  const e=still?1:1-Math.exp(-dt*2.2);lo+=(tl-lo)*e;la+=(tt-la)*e;if(!to&&!still)tl=76.9+Math.sin(n/5000)*22;
+  const day=document.body.classList.contains('day'),big=W>=800,R=big?Math.min(H*.36,W*.23):Math.min(W*.47,H*.27),cx=big?W*.31:W*.72,cy=big?H*.62:H*.255;
+  x.clearRect(0,0,W,H);if(!day){x.fillStyle='#fff';stars.forEach(([a,b,s],i)=>{x.globalAlpha=.25+.25*Math.sin(n/900+i);x.fillRect(a*W,b*H,s,s)});x.globalAlpha=1}
+  let g=x.createRadialGradient(cx,cy,R*.95,cx,cy,R*1.22);g.addColorStop(0,day?'#FFFFFF99':'#9DB4FF77');g.addColorStop(1,'#9DB4FF00');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R*1.22,0,7);x.fill();
+  g=x.createRadialGradient(cx-R*.45,cy-R*.5,R*.1,cx,cy,R);g.addColorStop(0,'#6C86E6');g.addColorStop(.55,'#2F479F');g.addColorStop(1,'#152663');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+  const sl=Math.sin(lo*D),cl=Math.cos(lo*D),sa=Math.sin(la*D),ca=Math.cos(la*D);
+  const pr=(p,h=1)=>{const X=p[0]*cl-p[2]*sl,z=p[0]*sl+p[2]*cl,Y=p[1]*ca-z*sa,Z=p[1]*sa+z*ca;return[cx+X*R*h,cy-Y*R*h,Z]};
+  const s=Math.max(1.1,R/125);x.fillStyle='#E3EAFF';for(const p of dots){const o=pr(p);if(o[2]<.04)continue;x.globalAlpha=Math.min(1,.18+o[2]*.85);x.fillRect(o[0]-s/2,o[1]-s/2,s,s)}x.globalAlpha=1;
+  const a=v(A),mark=(p,col)=>{const o=pr(p);if(o[2]<0)return;x.fillStyle=col;x.beginPath();x.arc(o[0],o[1],5,0,7);x.fill();x.globalAlpha=1-(n/1400%1);x.strokeStyle=col;x.lineWidth=2;x.beginPath();x.arc(o[0],o[1],5+n/1400%1*14,0,7);x.stroke();x.globalAlpha=1};
+  if(to){k=Math.min(1,k+dt*(still?99:.45));const b=v(to),w=Math.acos(a[0]*b[0]+a[1]*b[1]+a[2]*b[2]),E=k*k*(3-2*k);
+   const at=t=>{const i=Math.sin((1-t)*w)/Math.sin(w),j=Math.sin(t*w)/Math.sin(w);return pr(a.map((q,m)=>q*i+b[m]*j),1+Math.sin(t*Math.PI)*w*.16)};
+   x.strokeStyle='#FFB489';x.lineWidth=2.6;x.lineCap='round';let on=false;x.beginPath();for(let t=0;t<=E+1e-6;t+=1/90){const o=at(t);if(o[2]<-.05){on=false;continue}on?x.lineTo(o[0],o[1]):x.moveTo(o[0],o[1]);on=true}x.stroke();
+   const o=at(E),z=at(Math.max(0,E-.02));if(o[2]>-.05&&k<1){x.save();x.translate(o[0],o[1]);x.rotate(Math.atan2(o[1]-z[1],o[0]-z[0]));x.fillStyle='#fff';x.beginPath();x.moveTo(11,0);x.lineTo(-7,-7);x.lineTo(-3,0);x.lineTo(-7,7);x.fill();x.restore()}
+   if(E>.97)mark(b,'#fff')}
+  mark(a,'#FFB489')}
+ requestAnimationFrame(draw);
+ return{go(i){to=P[i]||null;k=0;if(to){const a=v(A),b=v(to),m=a.map((q,j)=>q+b[j]),h=Math.hypot(...m);tt=Math.min(48,Math.asin(m[1]/h)/D);tl=Math.atan2(m[0],m[2])/D}else{tl=76.9;tt=28}}}})();
+start();
+</script></body></html>
