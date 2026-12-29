@@ -76,31 +76,45 @@ let stp=-2;const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
 text();
 
 /* фильм: кадры ведёт прокрутка, вступление идёт само */
-const F=__FRAMES__,TG=__TAG__,cv=$('#cv'),g2=cv.getContext('2d',{alpha:false}),tg=$('#nt'),im=new Map(),IN=60;
-let pos=0,aim=IN,shown=-1,last=0,playing=false,mx=null;
-const url=f=>`k/${String(f).padStart(3,'0')}.webp`;
-const near=p=>{let b=-1,d=1e9;for(const f of im.keys()){const e=Math.abs(f-p);if(e<d){d=e;b=f;}}return b;};
-function size(){const r=cv.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*k),h=Math.round(r.height*k);if(w!==cv.width||h!==cv.height){cv.width=w;cv.height=h;shown=-1;}}
+const F=__FRAMES__,TG=__TAG__,cv=$('#cv'),g2=cv.getContext('2d',{alpha:false}),tg=$('#nt'),raw=new Map(),im=new Map(),IN=60;
+/* F: номера кадров ×4. raw: сжатые файлы, im: раскодированные вокруг текущего места */
+let pos=0,vel=0,aim=IN,key='',last=0,playing=false,busy=0,intro=true,T0=0;
+const url=f=>`f4/${String(f).padStart(3,'0')}.webp`;
+const at=p=>{let a=0,b=F.length-1;p*=4;while(a<b){const m=(a+b+1)>>1;F[m]<=p+.001?a=m:b=m-1;}return a;};
+function size(){const r=cv.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,innerWidth<761?1.7:1.25),w=Math.round(r.width*k),h=Math.round(r.height*k);if(w!==cv.width||h!==cv.height){cv.width=w;cv.height=h;g2.imageSmoothingQuality='medium';key='';}}
 function box(){const w=cv.width,h=cv.height,k=Math.max(w/540,h/960);return[(w-540*k)/2,(h-960*k)*.42,k];}
+const dec=b=>self.createImageBitmap?createImageBitmap(b):new Promise((r,x)=>{const i=new Image(),u=URL.createObjectURL(b);i.onload=()=>{URL.revokeObjectURL(u);r(i);};i.onerror=x;i.src=u;});
+/* держим раскодированными только соседние кадры, вперёд по ходу больше */
+function warm(){const c=at(pos),d=aim<pos-.5?-1:1,A=d>0?8:26,B=d>0?26:8;
+ for(const[i,m]of im)if(i<c-A-6||i>c+B+6){m.close&&m.close();im.delete(i);}
+ for(let n=0;n<=26&&busy<4;n++)for(const i of n?[c+n*d,c-n*d]:[c]){if(i<c-A||i>c+B||im.has(i)||!raw.has(i)||busy>=4)continue;im.set(i,null);busy++;dec(raw.get(i)).then(m=>im.set(i,m),()=>im.delete(i)).finally(()=>{busy--;});}}
+const got=i=>im.get(i)||null;
 /* название агентства ложится на кожу брелка в перспективе */
 function quad(q,w,h){const[a,b,c,d]=q,dx1=b[0]-c[0],dx2=d[0]-c[0],dx3=a[0]-b[0]+c[0]-d[0],dy1=b[1]-c[1],dy2=d[1]-c[1],dy3=a[1]-b[1]+c[1]-d[1],D=dx1*dy2-dx2*dy1,g=(dx3*dy2-dx2*dy3)/D,i=(dx1*dy3-dx3*dy1)/D;
  return`matrix3d(${[(b[0]-a[0]+g*b[0])/w,(b[1]-a[1]+g*b[1])/w,0,g/w,(d[0]-a[0]+i*d[0])/h,(d[1]-a[1]+i*d[1])/h,0,i/h,0,0,1,0,a[0],a[1],0,1].map(x=>+x.toFixed(9)).join()})`;}
-function draw(){const f=near(pos);if(f<0||f===shown)return;const[x,y,k]=box(),m=im.get(f);g2.drawImage(m,x,y,540*k,960*k);shown=f;
- const q=TG[f],o=q?Math.min(1,Math.max(0,(f-143)/7)):0;tg.style.opacity=o;if(o){const u=cv.width/cv.clientWidth;tg.style.transform=quad(q.map(([a,b])=>[(x+a*540*k)/u,(y+b*960*k)/u]),505,200);}}
-function loop(t){if(!playing)return;const dt=Math.min(.05,(t-last)/1e3);last=t;const d=aim-pos;
- if(pos<IN&&aim===IN)pos=Math.min(IN,pos+dt*21);else pos+=Math.sign(d)*Math.min(Math.abs(d),Math.max(Math.abs(d)*dt*7,dt*4),dt*95);
- draw();requestAnimationFrame(loop);}
-const go=on=>{if(on&&!playing&&im.size){playing=true;last=performance.now();requestAnimationFrame(loop);}else if(!on)playing=false;};
+function draw(){let a=at(pos);while(a>0&&!got(a))a--;let m=got(a);if(!m){a=at(pos);while(a<F.length&&!got(a))a++;m=got(a);}if(!m)return;
+ const n=got(a+1),gap=n?(F[a+1]-F[a])/4:0,q0=n&&gap<=1?Math.min(1,Math.max(0,(pos-F[a]/4)/gap)):0,q=Math.round(q0*16)/16,k0=a+'_'+q;if(k0===key)return;key=k0;
+ const[x,y,k]=box();g2.globalAlpha=1;g2.drawImage(m,x,y,540*k,960*k);if(q){g2.globalAlpha=q;g2.drawImage(n,x,y,540*k,960*k);}
+ const p=F[a]/4+gap*q,o=Math.min(1,Math.max(0,(p-144)/7));tg.style.opacity=o;
+ if(o){const c=Math.floor(p),A=TG[c],B=TG[Math.min(166,c+1)],e=p-c,u=cv.width/cv.clientWidth;tg.style.transform=quad(A.map(([a,b],i)=>[(x+(a+(B[i][0]-a)*e)*540*k)/u,(y+(b+(B[i][1]-b)*e)*960*k)/u]),505,200);}}
+/* сцена играет сама с ровной скоростью, прокрутка только выбирает, до какой */
+function loop(t){if(!playing)return;const dt=Math.min(.034,(t-last)/1e3);last=t;let to=aim;
+ if(aim===IN&&!intro){T0+=dt;to=IN+7-7*Math.cos(T0*.42);}
+ const d=to-pos,D=Math.abs(d),hold=aim===IN&&!intro&&D<15,top=hold?5:d>0?22*Math.max(1,D/42):34*Math.max(1,D/60),want=Math.sign(d)*Math.min(top,D*(hold?2:4.5)+(D>.02?.25:0));
+ vel+=(want-vel)*Math.min(1,dt*9);let np=pos+vel*dt;if((to-np)*d<0)np=to;
+ const c=at(np);if(raw.size<F.length&&!raw.has(c)&&!raw.has(c+1)){vel*=.5;np=pos;}
+ pos=np;if(intro&&pos>IN-.6){intro=false;T0=0;}
+ warm();draw();window.__p=[pos,im.size,busy];requestAnimationFrame(loop);}
+const go=on=>{if(on&&!playing&&raw.size){playing=true;last=performance.now();requestAnimationFrame(loop);}else if(!on)playing=false;};
 function name(n){const b=tg.firstElementChild;b.textContent=n;let z=96;do{z-=3;b.style.fontSize=z+'px';}while(z>22&&(b.scrollWidth>481||b.offsetHeight>176));}
 sc={name};name(P.n||t.n);
-const one=f=>new Promise(r=>{const i=new Image();i.decoding='async';i.onload=()=>(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>{im.set(f,i);r();});i.onerror=r;i.src=url(f);});
-async function pull(list){const q=list.filter(f=>!im.has(f));await Promise.all(Array.from({length:6},async()=>{while(q.length)await one(q.shift());}));}
+const one=async i=>{for(let n=0;n<3;n++)try{const r=await fetch(url(F[i]));if(!r.ok)throw 0;raw.set(i,await r.blob());return;}catch{await new Promise(r=>setTimeout(r,500*(n+1)));}};
+async function pull(list){const q=list.filter(i=>!raw.has(i));await Promise.all(Array.from({length:8},async()=>{while(q.length)await one(q.shift());}));}
 const how=$('#how'),price=$('#price'),day=$('#day'),hd=$('#hd'),fab=$('#fab');let vis=true,ready=false;
-const MAP=[[0,IN],[.10,66],[.26,79],[.34,88],[.50,108],[.60,117],[.70,124],[.80,140],[.93,166],[1,166]];
+const STOP=[78,108,122,166];
 function scroll(){const y=scrollY,h=innerHeight,p0=price.offsetTop,p1=how.offsetTop,len=how.offsetHeight-h;
- const s=Math.min(1,Math.max(0,(y-p1+h*.4)/(len+h*.4)));let i=1;while(i<MAP.length-1&&MAP[i][0]<s)i++;const[a,b]=[MAP[i-1],MAP[i]];
- aim=red?[60,76,108,120,166][s<.02?0:s<.29?1:s<.55?2:s<.73?3:4]:a[1]+(b[1]-a[1])*(s-a[0])/(b[0]-a[0]);if(s<=0)aim=IN;if(red)pos=aim;
- const st=y<p1-h*.25?-1:s<.29?0:s<.53?1:s<.73?2:3,k=y>p1+len+h*.2?-1:st;
+ const s=Math.min(.999,Math.max(0,(y-p1)/len)),c=Math.floor(s*4),st=y<p1-h*.35?-1:c,k=y>p1+len+h*.2?-1:st;
+ aim=st<0?IN:STOP[st];if(st>=0)intro=false;if(red){intro=false;pos=aim;}
  if(k!==stp){stp=k;$$('#steps li').forEach((e,j)=>e.classList.toggle('on',j===k));}
  const on=y<day.offsetTop+10;if(on!==vis){vis=on;}if(ready)go(vis&&!document.hidden);
  hd.classList.toggle('on',y>day.offsetTop+h*.98);
@@ -111,9 +125,10 @@ const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target
 $$('#cmp,#papers,#team,.rh,#certs,.ob,.qa,.end').forEach(e=>{e.classList.add('rv');io.observe(e);});
 $('#ct').addEventListener('pointermove',e=>{const l=e.target.closest('li');if(!l||e.pointerType!=='mouse'||red)return;const r=l.getBoundingClientRect();l.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*22}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*16}deg)`;});
 $('#ct').addEventListener('pointerout',e=>{const l=e.target.closest('li');if(l)l.style.transform='';});
-(async()=>{size();const a=F.filter(f=>f<=IN),e=a.filter((f,i)=>i%2===0);
- if(red){pos=IN;await pull([60,76,108,120,166]);}
- else{await pull(e.slice(0,8));const rest=pull(e.slice(8));await Promise.race([rest,new Promise(r=>setTimeout(r,1800))]);}
+(async()=>{size();const all=F.map((f,i)=>i),a=all.filter(i=>F[i]<=IN*4);
+ if(red){intro=false;await pull([60,78,108,122,166].map(at));setInterval(()=>{if(vis){warm();draw();}},120);document.documentElement.classList.add('rd');ready=false;scroll();window.__ok=1;return;}
+ const first=pull(a);await new Promise(r=>{const t=setInterval(()=>{if(raw.size>=26||raw.size>=a.length){clearInterval(t);r();}},40);});
+ warm();while(!got(0))await new Promise(r=>setTimeout(r,20));
  ready=true;draw();document.documentElement.classList.add('rd');scroll();
- if(!red){await pull(a);await pull(F.filter((f,i)=>i%2===0));await pull(F);}window.__ok=1;})();
+ await first;await pull(all);window.__ok=1;})();
 let ow=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ow||!matchMedia('(pointer:coarse)').matches){ow=innerWidth;size();draw();}scroll();});scroll();
