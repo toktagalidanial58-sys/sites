@@ -1,0 +1,1 @@
+cd /home/claude/ned && sed "s|__ROUTE__|$(cat route.json)|" src/app.js > src/app.b.js && rm -f out/app.js out/scene-*.js out/chunk-*.js && npx esbuild src/app.b.js --bundle --splitting --minify --format=esm --target=es2020,safari15 --outdir=out --entry-names=app --chunk-names=[name]-[hash] --legal-comments=none --log-level=error && ls -la out/*.js
