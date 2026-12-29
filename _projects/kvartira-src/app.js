@@ -6,7 +6,7 @@ const X={ru:{
 n:'Ваше агентство',skip:'К оценке квартиры',n1:'Оценка',n2:'Документы',n3:'Отзывы',n4:'Адрес',
 h1:'Продадим вашу квартиру',lead:'Берём на себя оценку, документы, показы и сделку. Вы передаёте ключи.',cta:'Узнать цену',cta2:'Как мы продаём',
 rate:(r,c)=>`${r} из 5 в 2ГИС`+(c?`, оценок: ${c}`:''),tag:'Ваша квартира',
-pH:'Сколько стоит ваша квартира?',pP:'Выберите этаж и комнаты. В доме загорятся ваши окна.',f1:'Комнаты',f2:'Этаж',f3:'Район',f4:'Площадь, м²',f5:'Как к вам обращаться',send:'Отправить в WhatsApp',ok:'Нажимая кнопку, вы соглашаетесь на обработку персональных данных.',
+pH:'Сколько стоит ваша квартира?',pP:'Заполните заявку, она откроется готовым сообщением в WhatsApp.',f1:'Комнаты',f2:'Этаж',f3:'Район',f4:'Площадь, м²',f5:'Как к вам обращаться',send:'Отправить в WhatsApp',ok:'Нажимая кнопку, вы соглашаетесь на обработку персональных данных.',
 fl:f=>f>15?'16 и выше':f+' этаж',ds:['Алатауский','Алмалинский','Ауэзовский','Бостандыкский','Жетысуский','Медеуский','Наурызбайский','Турксибский'],pick:'Выберите',
 msg:o=>`Здравствуйте! Хочу узнать цену своей квартиры.\n\nКомнаты: ${o.r}\nЭтаж: ${o.f}`+(o.d?`\nРайон: ${o.d}`:'')+(o.a?`\nПлощадь: ${o.a} м²`:'')+(o.n?`\n\nМеня зовут ${o.n}.`:''),
 st:[['Шаг 1','Ставим верную цену','Сравниваем с реальными продажами в вашем доме и рядом. Завышенная цена держит квартиру месяцами, заниженная забирает ваши деньги.'],['Шаг 2','Готовим документы','Проверяем права, долги и обременения до первого показа, чтобы сделка не сорвалась на полпути.'],['Шаг 3','Показываем сами','Отвечаем на звонки, отсеиваем случайных людей и приводим тех, кто готов покупать.'],['Шаг 4','Вы передаёте ключи','Агент рядом на сделке до последней подписи и до момента, когда деньги у вас.']],
@@ -20,14 +20,14 @@ rv:[['Сами продавали с весны, одни звонки от пе
 sH:'Документы агентства',sP:'Здесь будут сканы ваших документов.',ct:[['Свидетельство','о регистрации агентства'],['Договор','на продажу квартиры'],['Сертификат','специалиста по недвижимости']],
 oH:'Квартиры в продаже',oP:'Все объекты держим на Krisha и в Instagram. Там всегда свежие цены и фото.',
 qH:'Частые вопросы',qa:[['Сколько стоят ваши услуги?','Комиссию фиксируем в договоре до начала работы. Условия вашего агентства будут здесь.'],['Сколько времени займёт продажа?','Зависит от района, состояния и цены. После оценки агент назовёт реальный срок для вашей квартиры.'],['Можно ли продать квартиру в ипотеке?','Да. Долг закрывают до сделки или во время неё по согласованию с банком. Порядок объясним заранее.'],['Я в другом городе. Это помеха?','Нет. Показы проведём без вас. Для подписания можно оформить нотариальную доверенность.'],['Нужно ли делать ремонт перед продажей?','Обычно хватает уборки и мелких исправлений. На осмотре скажем, на что стоит тратиться, а на что нет.']],
-aH:'Приходите поговорить',adr:'Алматы, адрес вашего офиса',hrs:'Время работы вашего офиса',aB:'Построить маршрут',aN:'На картинке условный район.',
+aH:'Приходите поговорить',adr:'Алматы, адрес вашего офиса',hrs:'Время работы вашего офиса',aB:'Построить маршрут',
 eH:'Начнём с цены',eP:'Напишите адрес и количество комнат. Агент ответит в WhatsApp.',eB:'Написать агенту',em:'Здравствуйте! Хочу продать квартиру. Подскажите, с чего начать?',ft:'Агентство недвижимости, Алматы',
 gH:'Так к вам придёт заявка',gP:'На готовом сайте это сообщение сразу откроется в вашем WhatsApp.',gX:'Понятно',ti:'Продать квартиру в Алматы'},
 kz:{
 n:'Сіздің агенттік',skip:'Пәтерді бағалауға өту',n1:'Бағалау',n2:'Құжаттар',n3:'Пікірлер',n4:'Мекенжай',
 h1:'Пәтеріңізді сатып береміз',lead:'Бағалау, құжаттар, көрсету және мәміле бізден. Сіз тек кілтті тапсырасыз.',cta:'Бағасын білу',cta2:'Қалай сатамыз',
 rate:(r,c)=>`2ГИС-те 5-тен ${r}`+(c?`, баға саны: ${c}`:''),tag:'Сіздің пәтеріңіз',
-pH:'Пәтеріңіз қанша тұрады?',pP:'Қабат пен бөлме санын таңдаңыз. Үйде сіздің терезеңіз жанады.',f1:'Бөлме саны',f2:'Қабат',f3:'Аудан',f4:'Көлемі, м²',f5:'Атыңыз кім',send:'WhatsApp-қа жіберу',ok:'Батырманы басу арқылы сіз жеке деректеріңізді өңдеуге келісесіз.',
+pH:'Пәтеріңіз қанша тұрады?',pP:'Өтінімді толтырыңыз, ол WhatsApp-та дайын хабарлама болып ашылады.',f1:'Бөлме саны',f2:'Қабат',f3:'Аудан',f4:'Көлемі, м²',f5:'Атыңыз кім',send:'WhatsApp-қа жіберу',ok:'Батырманы басу арқылы сіз жеке деректеріңізді өңдеуге келісесіз.',
 fl:f=>f>15?'16 және жоғары':f+'-қабат',ds:['Алатау','Алмалы','Әуезов','Бостандық','Жетісу','Медеу','Наурызбай','Түрксіб'],pick:'Таңдаңыз',
 msg:o=>`Сәлеметсіз бе! Пәтерімнің бағасын білгім келеді.\n\nБөлме саны: ${o.r}\nҚабаты: ${o.f}`+(o.d?`\nАуданы: ${o.d}`:'')+(o.a?`\nКөлемі: ${o.a} м²`:'')+(o.n?`\n\nМенің атым ${o.n}.`:''),
 st:[['1-қадам','Дұрыс баға қоямыз','Үйіңіздегі және маңайдағы нақты сатылымдармен салыстырамыз. Тым жоғары баға пәтерді айлап ұстайды, төмен баға ақшаңызды алады.'],['2-қадам','Құжаттарды дайындаймыз','Мәміле жарты жолда тоқтамауы үшін құқықты, қарызды және ауыртпалықты алдын ала тексереміз.'],['3-қадам','Өзіміз көрсетеміз','Қоңырауларға жауап береміз, кездейсоқ адамдарды іріктейміз, сатып алуға дайын адамды әкелеміз.'],['4-қадам','Сіз кілтті тапсырасыз','Агент соңғы қолға дейін және ақша қолыңызға тигенше жаныңызда болады.']],
@@ -41,7 +41,7 @@ rv:[['Көктемнен бері өзіміз саттық, тек алыпса
 sH:'Агенттік құжаттары',sP:'Мұнда құжаттарыңыздың сканы болады.',ct:[['Куәлік','агенттікті тіркеу туралы'],['Шарт','пәтерді сатуға'],['Сертификат','жылжымайтын мүлік маманы']],
 oH:'Сатылымдағы пәтерлер',oP:'Барлық пәтер Krisha мен Instagram-да. Онда баға мен фото әрқашан жаңа.',
 qH:'Жиі қойылатын сұрақтар',qa:[['Қызметіңіз қанша тұрады?','Комиссияны жұмыс басталғанға дейін шартта бекітеміз. Агенттігіңіздің шарттары осында болады.'],['Сату қанша уақыт алады?','Ауданға, жағдайына және бағасына байланысты. Бағалаудан кейін агент нақты мерзімді айтады.'],['Ипотекадағы пәтерді сатуға бола ма?','Иә. Қарыз мәмілеге дейін немесе мәміле кезінде банкпен келісіп жабылады. Тәртібін алдын ала түсіндіреміз.'],['Басқа қаладамын. Бұл кедергі ме?','Жоқ. Пәтерді сізсіз көрсетеміз. Қол қою үшін нотариаттық сенімхат жасауға болады.'],['Сатар алдында жөндеу керек пе?','Көбіне тазалық пен ұсақ түзетулер жеткілікті. Қарап шыққан соң неге ақша жұмсау керегін айтамыз.']],
-aH:'Келіңіз, сөйлесейік',adr:'Алматы, кеңсеңіздің мекенжайы',hrs:'Кеңсеңіздің жұмыс уақыты',aB:'Бағыт құру',aN:'Суретте шартты аудан көрсетілген.',
+aH:'Келіңіз, сөйлесейік',adr:'Алматы, кеңсеңіздің мекенжайы',hrs:'Кеңсеңіздің жұмыс уақыты',aB:'Бағыт құру',
 eH:'Бағадан бастайық',eP:'Мекенжай мен бөлме санын жазыңыз. Агент WhatsApp-та жауап береді.',eB:'Агентке жазу',em:'Сәлеметсіз бе! Пәтерімді сатқым келеді. Неден бастаймыз?',ft:'Жылжымайтын мүлік агенттігі, Алматы',
 gH:'Өтінім сізге осылай келеді',gP:'Дайын сайтта бұл хабарлама бірден WhatsApp-та ашылады.',gX:'Түсінікті',ti:'Алматыда пәтер сату'}};
 let L=cut('l',2)==='kz'?'kz':'ru',t=X[L],rooms=2,floor=9,cs=0,sc=null;
@@ -51,14 +51,14 @@ const send=m=>{if(P.wa)window.open(wl(m),'_blank','noopener');else{$('#dg .bub')
 const link=(a,m)=>{a.dataset.m=m;a.href=wl(m)||'#price';};
 for(const s of['#wa','.sheet .b'])$(s).addEventListener('click',e=>{if(!P.wa){e.preventDefault();send(e.currentTarget.dataset.m);}});
 $('#dg button').onclick=()=>$('#dg').close();
-const agent=i=>`<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#1b2650"/><path fill="${['#ffc27a','#ffb765','#ffd49b'][i]}" d="M70 22h160v178H70z"/><path fill="#2f4650" d="M${[158,82,170][i]} 60h44v56h-44z"/><path fill="#14203f" d="M150 82a26 26 0 0 1 26 26c0 13-7 23-13 28 28 6 44 26 46 64H91c2-38 18-58 46-64-6-5-13-15-13-28a26 26 0 0 1 26-26z"/><path fill="#10182f" d="M146 22h7v42h-7zM62 14h176v9H62zM62 14h9v186h-9zM229 14h9v186h-9z"/></svg>`;
+const agent=i=>`<img src="i/a${i}.webp" alt="" loading="lazy" width="600" height="600">`;
 const seal=i=>[`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#a8502f" stroke-width="3"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="33"/><path d="M30 62V46l20-15 20 15v16z M44 62V51h12v11"/></g></svg>`,`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#27408f" stroke-width="4" stroke-linecap="round"><path d="M10 70c14-44 24-46 24-22S22 82 34 66s14-30 20-22-6 28 8 18 12-20 28-16"/><path stroke="#cdd4e2" stroke-width="2" d="M8 86h84"/></g></svg>`,`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#a8502f" stroke-width="3"><path d="M34 60 26 94l24-12 24 12-8-34"/><path fill="#fffdf8" d="M50 6l9 9 13-2 2 13 11 7-6 12 6 12-11 7-2 13-13-2-9 9-9-9-13 2-2-13-11-7 6-12-6-12 11-7 2-13 13 2z"/><path d="M37 45l9 10 18-20"/></g></svg>`][i];
 function sheet(flip){const[h,li]=t.cs[cs];$('.sheet h3').textContent=h;fill('.sheet ul',li.map(x=>el('li',x)));link($('.sheet .b'),t.dm(h));$$('#cs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===cs));if(flip){const s=$('.sheet');s.classList.remove('fl2');void s.offsetWidth;s.classList.add('fl2');}}
 function text(){t=X[L];document.documentElement.lang=L==='kz'?'kk':'ru';document.title=(P.n?P.n+'. ':'')+t.ti;$$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$$('[data-n]').forEach(e=>e.textContent=P.n||t.n);
  $$('#lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
  if(P.r){$('#rate').hidden=false;$('#rate').textContent=t.rate(String(P.r).replace('.',','),P.c);const b=$('#big');b.hidden=false;b.replaceChildren(String(P.r).replace('.',','),el('small',t.big(P.c)));}
- $('#tag span').textContent=t.tag;const d=$('#ds'),v=d.selectedIndex;d.replaceChildren(...[t.pick,...t.ds].map((x,i)=>{const o=el('option',x);o.value=i?x:'';return o;}));d.selectedIndex=Math.max(0,v);
- fill('#rooms',[1,2,3,4].map(n=>{const b=el('button',n===4?'4+':n);b.type='button';b.setAttribute('aria-pressed',n===rooms);b.onclick=()=>{rooms=n;$$('#rooms button').forEach((q,i)=>q.setAttribute('aria-pressed',i===n-1));sc&&sc.rooms(n);};return b;}));
+ const d=$('#ds'),v=d.selectedIndex;d.replaceChildren(...[t.pick,...t.ds].map((x,i)=>{const o=el('option',x);o.value=i?x:'';return o;}));d.selectedIndex=Math.max(0,v);
+ fill('#rooms',[1,2,3,4].map(n=>{const b=el('button',n===4?'4+':n);b.type='button';b.setAttribute('aria-pressed',n===rooms);b.onclick=()=>{rooms=n;$$('#rooms button').forEach((q,i)=>q.setAttribute('aria-pressed',i===n-1));};return b;}));
  fl();fill('#steps',t.st.map(([a,b,c])=>{const l=el('li');l.append(el('b',a),el('h2',b),el('p',c));return l;}));stp=-2;
  $$('.tb .tr:not(.th)').forEach(e=>e.remove());$('.tb').append(...t.cmp.map(r=>{const w=el('div',null,'tr');w.setAttribute('role','row');r.forEach((x,i)=>{const s=el('span',x);s.setAttribute('role',i?'cell':'rowheader');if(i)s.dataset.h=i===1?t.c1:t.c2;w.append(s);});return w;}));
  fill('#cs',t.cs.map(([h],i)=>{const b=el('button',h);b.type='button';b.onclick=()=>{cs=i;sheet(1);if(innerWidth<761)$('.sheet').scrollIntoView({behavior:'smooth',block:'center'});};return b;}));sheet();
@@ -66,41 +66,54 @@ function text(){t=X[L];document.documentElement.lang=L==='kz'?'kk':'ru';document
  fill('#rv',t.rv.map(([a,b])=>{const l=el('li');l.append(el('p',a),el('span',b));return l;}));
  fill('#ct',t.ct.map(([a,b],i)=>{const l=el('li');l.innerHTML=seal(i);l.append(el('h3',a),el('p',b));return l;}));
  fill('#faq',t.qa.map(([a,b])=>{const e=el('details');e.append(el('summary',a),el('p',b));return e;}));
- $('#adr').textContent=P.a||t.adr;link($('#wa'),t.em);}
+ $('#adr').textContent=P.a||t.adr;link($('#wa'),t.em);sc&&sc.name(P.n||t.n);}
 function fl(){$('#fo').textContent=t.fl(floor);$('#fr').value=floor;$('#fr').style.setProperty('--v',(floor-1)/15*100+'%');$('#fr').setAttribute('aria-valuetext',t.fl(floor));}
-$('#fr').oninput=e=>{floor=+e.target.value;fl();sc&&sc.floor(floor);};
+$('#fr').oninput=e=>{floor=+e.target.value;fl();};
 $$('#lg button').forEach(b=>b.onclick=()=>{L=b.dataset.l;text();});
 $('#fm').onsubmit=e=>{e.preventDefault();send(t.msg({r:rooms===4?'4+':rooms,f:floor>15?'16+':floor,d:$('#ds').value,a:$('#ar').value.replace(/[^\d.,]/g,''),n:$('#wn').value.trim()}));};
 const g='https://2gis.kz/almaty/search/'+encodeURIComponent([P.n||(P.a?'':'агентство недвижимости'),P.a].filter(Boolean).join(' '));$('#gis').href=$('#way').href=g;if(P.ig)$('#ig').href='https://www.instagram.com/'+P.ig+'/';
 let stp=-2;const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
 text();
 
-/* прокрутка ведёт камеру */
-const how=$('#how'),price=$('#price'),day=$('#day'),hd=$('#hd'),fab=$('#fab');let vis=true;
+/* фильм: кадры ведёт прокрутка, вступление идёт само */
+const F=__FRAMES__,TG=__TAG__,cv=$('#cv'),g2=cv.getContext('2d',{alpha:false}),tg=$('#nt'),im=new Map(),IN=60;
+let pos=0,aim=IN,shown=-1,last=0,playing=false,mx=null;
+const url=f=>`k/${String(f).padStart(3,'0')}.webp`;
+const near=p=>{let b=-1,d=1e9;for(const f of im.keys()){const e=Math.abs(f-p);if(e<d){d=e;b=f;}}return b;};
+function size(){const r=cv.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*k),h=Math.round(r.height*k);if(w!==cv.width||h!==cv.height){cv.width=w;cv.height=h;shown=-1;}}
+function box(){const w=cv.width,h=cv.height,k=Math.max(w/540,h/960);return[(w-540*k)/2,(h-960*k)*.42,k];}
+/* название агентства ложится на кожу брелка в перспективе */
+function quad(q,w,h){const[a,b,c,d]=q,dx1=b[0]-c[0],dx2=d[0]-c[0],dx3=a[0]-b[0]+c[0]-d[0],dy1=b[1]-c[1],dy2=d[1]-c[1],dy3=a[1]-b[1]+c[1]-d[1],D=dx1*dy2-dx2*dy1,g=(dx3*dy2-dx2*dy3)/D,i=(dx1*dy3-dx3*dy1)/D;
+ return`matrix3d(${[(b[0]-a[0]+g*b[0])/w,(b[1]-a[1]+g*b[1])/w,0,g/w,(d[0]-a[0]+i*d[0])/h,(d[1]-a[1]+i*d[1])/h,0,i/h,0,0,1,0,a[0],a[1],0,1].map(x=>+x.toFixed(9)).join()})`;}
+function draw(){const f=near(pos);if(f<0||f===shown)return;const[x,y,k]=box(),m=im.get(f);g2.drawImage(m,x,y,540*k,960*k);shown=f;
+ const q=TG[f],o=q?Math.min(1,Math.max(0,(f-143)/7)):0;tg.style.opacity=o;if(o){const u=cv.width/cv.clientWidth;tg.style.transform=quad(q.map(([a,b])=>[(x+a*540*k)/u,(y+b*960*k)/u]),505,200);}}
+function loop(t){if(!playing)return;const dt=Math.min(.05,(t-last)/1e3);last=t;const d=aim-pos;
+ if(pos<IN&&aim===IN)pos=Math.min(IN,pos+dt*21);else pos+=Math.sign(d)*Math.min(Math.abs(d),Math.max(Math.abs(d)*dt*7,dt*4),dt*95);
+ draw();requestAnimationFrame(loop);}
+const go=on=>{if(on&&!playing&&im.size){playing=true;last=performance.now();requestAnimationFrame(loop);}else if(!on)playing=false;};
+function name(n){const b=tg.firstElementChild;b.textContent=n;let z=96;do{z-=3;b.style.fontSize=z+'px';}while(z>22&&(b.scrollWidth>481||b.offsetHeight>176));}
+sc={name};name(P.n||t.n);
+const one=f=>new Promise(r=>{const i=new Image();i.decoding='async';i.onload=()=>(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>{im.set(f,i);r();});i.onerror=r;i.src=url(f);});
+async function pull(list){const q=list.filter(f=>!im.has(f));await Promise.all(Array.from({length:6},async()=>{while(q.length)await one(q.shift());}));}
+const how=$('#how'),price=$('#price'),day=$('#day'),hd=$('#hd'),fab=$('#fab');let vis=true,ready=false;
+const MAP=[[0,IN],[.10,66],[.26,79],[.34,88],[.50,108],[.60,117],[.70,124],[.80,140],[.93,166],[1,166]];
 function scroll(){const y=scrollY,h=innerHeight,p0=price.offsetTop,p1=how.offsetTop,len=how.offsetHeight-h;
- let s=y<p0?y/p0:1;if(y>p1-h*.5)s=1+5*Math.min(1,Math.max(0,(y-p1+h*.5)/(len*.93+h*.5)));
- const st=y<p1-h*.25?-1:s<3?0:s<4.05?1:s<5.35?2:3,i=y>p1+len+h*.2?-1:st;
- if(i!==stp){stp=i;$$('#steps li').forEach((e,k)=>e.classList.toggle('on',k===i));}
- const on=y<day.offsetTop+10;if(on!==vis){vis=on;sc&&sc.show(on);}
+ const s=Math.min(1,Math.max(0,(y-p1+h*.4)/(len+h*.4)));let i=1;while(i<MAP.length-1&&MAP[i][0]<s)i++;const[a,b]=[MAP[i-1],MAP[i]];
+ aim=red?[60,76,108,120,166][s<.02?0:s<.29?1:s<.55?2:s<.73?3:4]:a[1]+(b[1]-a[1])*(s-a[0])/(b[0]-a[0]);if(s<=0)aim=IN;if(red)pos=aim;
+ const st=y<p1-h*.25?-1:s<.29?0:s<.53?1:s<.73?2:3,k=y>p1+len+h*.2?-1:st;
+ if(k!==stp){stp=k;$$('#steps li').forEach((e,j)=>e.classList.toggle('on',j===k));}
+ const on=y<day.offsetTop+10;if(on!==vis){vis=on;}if(ready)go(vis&&!document.hidden);
  hd.classList.toggle('on',y>day.offsetTop+h*.98);
- hd.style.visibility=innerWidth<761&&y>p0-60&&y<p1-h*.3&&y>p0+h*.35?'hidden':'visible';
- fab.classList.toggle('on',y>day.offsetTop+h*.7&&y<document.documentElement.scrollHeight-h*1.6);
- if(sc)red?sc.jump(s<.5?0:s<1.6?1:Math.round(s)):sc.to(s);S=s;}
-let S=0;addEventListener('scroll',scroll,{passive:true});
-const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add(e.target.id==='place'?'go':'v');io.unobserve(e.target);}}),{threshold:.14});
-$$('#cmp,#papers,#team,.rh,#certs,.ob,.qa,.end').forEach(e=>{e.classList.add('rv');io.observe(e);});io.observe($('#place'));
+ hd.style.visibility=innerWidth<761&&y<p1-h*.3&&y>p0+h*.35?'hidden':'visible';
+ fab.classList.toggle('on',y>day.offsetTop+h*.7&&y<document.documentElement.scrollHeight-h*1.6);}
+addEventListener('scroll',scroll,{passive:true});document.addEventListener('visibilitychange',scroll);
+const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target);}}),{threshold:.14});
+$$('#cmp,#papers,#team,.rh,#certs,.ob,.qa,.end').forEach(e=>{e.classList.add('rv');io.observe(e);});
 $('#ct').addEventListener('pointermove',e=>{const l=e.target.closest('li');if(!l||e.pointerType!=='mouse'||red)return;const r=l.getBoundingClientRect();l.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*22}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*16}deg)`;});
 $('#ct').addEventListener('pointerout',e=>{const l=e.target.closest('li');if(l)l.style.transform='';});
-/* маршрут на снимке района */
-const RT=__ROUTE__;const place=()=>{const w=innerWidth<761||innerWidth/innerHeight<.9,b=$('#place>img').getBoundingClientRect(),k=Math.max(b.width,b.height)/1000,x=(b.width-1000*k)/2+RT.pin[0]*k,y=(b.height-1000*k)/2+RT.pin[1]*k;$('#rt').setAttribute('d',RT.d);const p=$('#pin');p.style.left=x+'px';p.style.top=y+'px';};
-place();
-
-const low=matchMedia('(pointer:coarse)').matches||innerWidth<820;
-(async()=>{try{await Promise.race([Promise.all([document.fonts.load('700 40px C','Дәғ'),document.fonts.load('700 40px C','Agq')]),new Promise(r=>setTimeout(r,2500))]);
- const{createScene}=await import('./scene.js');
- sc=createScene($('#cv'),{low,still:red,name:P.n||t.n,doc:L==='kz'?'ШАРТ':'ДОГОВОР',lost:()=>document.documentElement.classList.remove('rd'),ready:()=>document.documentElement.classList.add('rd'),
-  tick:()=>{const a=sc.label(),e=$('#tag'),on=S>.42&&S<1.9&&a[2];e.style.opacity=on?1:0;if(on)e.style.transform=`translate(${a[0].toFixed(1)}px,${a[1].toFixed(1)}px)`;}});
- sc.floor(floor);sc.rooms(rooms);sc.show(vis);scroll();sc.start();window.__sc=sc;
- if(!low)addEventListener('pointermove',e=>sc.mouse(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1),{passive:true});
-}catch(e){console.warn(e);}})();
-let ow=innerWidth;addEventListener('resize',()=>{if(sc&&(innerWidth!==ow||!low)){ow=innerWidth;sc.size();}scroll();place();});scroll();
+(async()=>{size();const a=F.filter(f=>f<=IN),e=a.filter((f,i)=>i%2===0);
+ if(red){pos=IN;await pull([60,76,108,120,166]);}
+ else{await pull(e.slice(0,8));const rest=pull(e.slice(8));await Promise.race([rest,new Promise(r=>setTimeout(r,1800))]);}
+ ready=true;draw();document.documentElement.classList.add('rd');scroll();
+ if(!red){await pull(a);await pull(F.filter((f,i)=>i%2===0));await pull(F);}window.__ok=1;})();
+let ow=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ow||!matchMedia('(pointer:coarse)').matches){ow=innerWidth;size();draw();}scroll();});scroll();

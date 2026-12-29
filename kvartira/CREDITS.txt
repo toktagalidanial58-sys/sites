@@ -1,0 +1,4 @@
+3D models (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), modified:
+GlamVelvetSofa, SheenChair, DiffuseTransmissionPlant by Eric Chadwick (plant original by Rico Cilliers, CC0)
+Source: https://github.com/KhronosGroup/glTF-Sample-Assets
+Font: Commissioner, SIL Open Font License 1.1

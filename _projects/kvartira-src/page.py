@@ -9,7 +9,7 @@ async def main():
         c=await b.new_context(viewport={'width':w,'height':h},is_mobile=mob,has_touch=mob,bypass_csp=True)
         pg=await c.new_page();pg.on('console',lambda m:print('C',m.text[:500]) if m.type in('error','warning') and 'GL_' not in m.text else None);pg.on('pageerror',lambda e:print('E',str(e)[:600]))
         await pg.goto('http://localhost:8123/index.html?'+q);await pg.wait_for_function("document.documentElement.classList.contains('rd')",timeout=120000)
-        await pg.add_style_tag(content='html{scroll-behavior:auto!important}')
+        await pg.wait_for_function('window.__ok===1',timeout=120000);await pg.add_style_tag(content='html{scroll-behavior:auto!important}')
         print('overflow',await pg.evaluate('document.documentElement.scrollWidth-innerWidth'))
         im=[]
         for i,s in enumerate(steps):
@@ -18,7 +18,7 @@ async def main():
             else:
                 await pg.evaluate(f"(()=>{{const e=document.querySelector('#how');window.scrollTo(0,{s}<0?{s}*-1*document.querySelector('#price').offsetTop:e.offsetTop+(e.offsetHeight-innerHeight)*{s})}})()")
             await pg.wait_for_timeout(400)
-            await pg.evaluate("window.__sc&&(()=>{const y=scrollY;dispatchEvent(new Event('scroll'))})()")
+            await pg.evaluate("dispatchEvent(new Event('scroll'))")
             await pg.wait_for_timeout(7000 if s[0] not in '#.' or s in('#price','#hero') else 3600)
             f=f'/tmp/p{i}.png';await pg.screenshot(path=f,timeout=180000);im.append(Image.open(f).convert('RGB'))
         H=W*h//w;o=Image.new('RGB',(W*n,H*((len(im)+n-1)//n)))

@@ -13,7 +13,7 @@ async def main():
                 import urllib.parse;print(urllib.parse.unquote((await n.value).url)[:260])
             else:
                 await pg.locator('#fm button.am').click();print(await pg.locator('.bub').inner_text());await pg.locator('#dg button').click()
-                print(await pg.evaluate('JSON.stringify(__sc.info())'))
+                
                 await pg.locator('[data-l=kz]').click();print(await pg.locator('h1').inner_text(),'|',await pg.locator('.nm').inner_text())
             print('errors',er);await c.close()
         await b.close()
