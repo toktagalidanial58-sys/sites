@@ -82,3 +82,4 @@ dialog{border:0;border-radius:14px;padding:30px;width:min(460px,calc(100vw - 32p
 .nm.lg{font-size:16px}
 @media(min-width:761px) and (min-aspect-ratio:9/10){#fm{width:min(560px,40vw);grid-template-columns:1fr 1fr;column-gap:22px}#fm>*{grid-column:1/-1}#fm>.cr,#fm>.fl{grid-column:auto;align-content:start}.vb{height:clamp(150px,31svh,330px)}}
 @media(max-aspect-ratio:9/10),(max-width:760px){#gl:after{background:linear-gradient(rgba(12,20,32,.62),rgba(12,20,32,.44) 27%,transparent 42%);transition:opacity .6s;z-index:2}.film #gl:after{opacity:0}#gl:before{content:"";position:absolute;inset:0 0 auto;height:15%;background:linear-gradient(rgba(12,18,26,.6),transparent);z-index:2;pointer-events:none}}
+.vv{position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1}.vv video{position:absolute;width:2px;height:2px}
