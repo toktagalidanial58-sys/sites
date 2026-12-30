@@ -6,7 +6,7 @@ const X={ru:{
 n:'Ваше агентство',skip:'К оценке квартиры',n1:'Оценка',n2:'Документы',n3:'Отзывы',n4:'Адрес',
 h1:'Продадим вашу квартиру',lead:'Берём на себя оценку, документы, показы и сделку. Вы передаёте ключи.',cta:'Узнать цену',cta2:'Как мы продаём',
 rate:(r,c)=>`${r} из 5 в 2ГИС`+(c?`, оценок: ${c}`:''),tag:'Ваша квартира',
-pH:'Сколько стоит ваша квартира?',pP:'Заполните заявку, она откроется готовым сообщением в WhatsApp.',f1:'Комнаты',f2:'Этаж',f3:'Район',f4:'Площадь, м²',f5:'Как к вам обращаться',send:'Отправить в WhatsApp',ok:'Нажимая кнопку, вы соглашаетесь на обработку персональных данных.',
+pH:'Сколько стоит ваша квартира?',pP:'Двигайте этаж: вид из окна поднимется вместе с вами.',f1:'Комнаты',f2:'Этаж',f3:'Район',f4:'Площадь, м²',f5:'Как к вам обращаться',send:'Отправить в WhatsApp',ok:'Нажимая кнопку, вы соглашаетесь на обработку персональных данных.',
 fl:f=>f>15?'16 и выше':f+' этаж',ds:['Алатауский','Алмалинский','Ауэзовский','Бостандыкский','Жетысуский','Медеуский','Наурызбайский','Турксибский'],pick:'Выберите',
 msg:o=>`Здравствуйте! Хочу узнать цену своей квартиры.\n\nКомнаты: ${o.r}\nЭтаж: ${o.f}`+(o.d?`\nРайон: ${o.d}`:'')+(o.a?`\nПлощадь: ${o.a} м²`:'')+(o.n?`\n\nМеня зовут ${o.n}.`:''),
 st:[['Шаг 1','Ставим верную цену','Сравниваем с реальными продажами в вашем доме и рядом. Завышенная цена держит квартиру месяцами, заниженная забирает ваши деньги.'],['Шаг 2','Готовим документы','Проверяем права, долги и обременения до первого показа, чтобы сделка не сорвалась на полпути.'],['Шаг 3','Показываем сами','Отвечаем на звонки, отсеиваем случайных людей и приводим тех, кто готов покупать.'],['Шаг 4','Вы передаёте ключи','Агент рядом на сделке до последней подписи и до момента, когда деньги у вас.']],
@@ -27,7 +27,7 @@ kz:{
 n:'Сіздің агенттік',skip:'Пәтерді бағалауға өту',n1:'Бағалау',n2:'Құжаттар',n3:'Пікірлер',n4:'Мекенжай',
 h1:'Пәтеріңізді сатып береміз',lead:'Бағалау, құжаттар, көрсету және мәміле бізден. Сіз тек кілтті тапсырасыз.',cta:'Бағасын білу',cta2:'Қалай сатамыз',
 rate:(r,c)=>`2ГИС-те 5-тен ${r}`+(c?`, баға саны: ${c}`:''),tag:'Сіздің пәтеріңіз',
-pH:'Пәтеріңіз қанша тұрады?',pP:'Өтінімді толтырыңыз, ол WhatsApp-та дайын хабарлама болып ашылады.',f1:'Бөлме саны',f2:'Қабат',f3:'Аудан',f4:'Көлемі, м²',f5:'Атыңыз кім',send:'WhatsApp-қа жіберу',ok:'Батырманы басу арқылы сіз жеке деректеріңізді өңдеуге келісесіз.',
+pH:'Пәтеріңіз қанша тұрады?',pP:'Қабатты жылжытыңыз: терезедегі көрініс сізбен бірге көтеріледі.',f1:'Бөлме саны',f2:'Қабат',f3:'Аудан',f4:'Көлемі, м²',f5:'Атыңыз кім',send:'WhatsApp-қа жіберу',ok:'Батырманы басу арқылы сіз жеке деректеріңізді өңдеуге келісесіз.',
 fl:f=>f>15?'16 және жоғары':f+'-қабат',ds:['Алатау','Алмалы','Әуезов','Бостандық','Жетісу','Медеу','Наурызбай','Түрксіб'],pick:'Таңдаңыз',
 msg:o=>`Сәлеметсіз бе! Пәтерімнің бағасын білгім келеді.\n\nБөлме саны: ${o.r}\nҚабаты: ${o.f}`+(o.d?`\nАуданы: ${o.d}`:'')+(o.a?`\nКөлемі: ${o.a} м²`:'')+(o.n?`\n\nМенің атым ${o.n}.`:''),
 st:[['1-қадам','Дұрыс баға қоямыз','Үйіңіздегі және маңайдағы нақты сатылымдармен салыстырамыз. Тым жоғары баға пәтерді айлап ұстайды, төмен баға ақшаңызды алады.'],['2-қадам','Құжаттарды дайындаймыз','Мәміле жарты жолда тоқтамауы үшін құқықты, қарызды және ауыртпалықты алдын ала тексереміз.'],['3-қадам','Өзіміз көрсетеміз','Қоңырауларға жауап береміз, кездейсоқ адамдарды іріктейміз, сатып алуға дайын адамды әкелеміз.'],['4-қадам','Сіз кілтті тапсырасыз','Агент соңғы қолға дейін және ақша қолыңызға тигенше жаныңызда болады.']],
@@ -68,7 +68,7 @@ function text(){t=X[L];document.documentElement.lang=L==='kz'?'kk':'ru';document
  fill('#faq',t.qa.map(([a,b])=>{const e=el('details');e.append(el('summary',a),el('p',b));return e;}));
  $('#adr').textContent=P.a||t.adr;link($('#wa'),t.em);sc&&sc.name(P.n||t.n);}
 function fl(){$('#fo').textContent=t.fl(floor);$('#fr').value=floor;$('#fr').style.setProperty('--v',(floor-1)/15*100+'%');$('#fr').setAttribute('aria-valuetext',t.fl(floor));}
-$('#fr').oninput=e=>{floor=+e.target.value;fl();};
+$('#fr').oninput=e=>{floor=+e.target.value;fl();lgo();};
 $$('#lg button').forEach(b=>b.onclick=()=>{L=b.dataset.l;text();});
 $('#fm').onsubmit=e=>{e.preventDefault();send(t.msg({r:rooms===4?'4+':rooms,f:floor>15?'16+':floor,d:$('#ds').value,a:$('#ar').value.replace(/[^\d.,]/g,''),n:$('#wn').value.trim()}));};
 const g='https://2gis.kz/almaty/search/'+encodeURIComponent([P.n||(P.a?'':'агентство недвижимости'),P.a].filter(Boolean).join(' '));$('#gis').href=$('#way').href=g;if(P.ig)$('#ig').href='https://www.instagram.com/'+P.ig+'/';
@@ -76,22 +76,16 @@ let stp=-2;const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
 text();
 
 /* фильм: кадры ведёт прокрутка, вступление идёт само */
-const F=__FRAMES__,TG=__TAG__,cv=$('#cv'),g2=cv.getContext('2d',{alpha:false}),tg=$('#nt'),raw=new Map(),im=new Map(),IN=60,FPS=30,EASE=6,STOP=[78,108,120,166];
-/* F: моменты фильма ×100. Только настоящие кадры, без смешивания. raw: сжатые, im: раскодированные */
+const N=239,TG=__TAG__,cv=$('#cv'),g2=cv.getContext('2d',{alpha:false}),tg=$('#nt'),raw=new Map(),im=new Map(),FPS=30,IN=74,STOP=[104,144,184,238];
+/* 239 отснятых кадров. В конце каждой сцены камера сама останавливается, плеер только листает. raw: сжатые, im: раскодированные */
 let cur=0,aim=IN,path=[],last=0,acc=0,playing=false,busy=0,shown=-1;
-const url=f=>`f5/${String(f).padStart(5,'0')}.webp`,ix=new Map(F.map((f,i)=>[f,i])),near=p=>{let b=0;F.forEach((f,i)=>{if(Math.abs(f-p*100)<Math.abs(F[b]-p*100))b=i;});return b;};
-/* маршрут до сцены: целые кадры, в конце сцены камера тормозит */
-function route(){const p=F[cur],e=Math.round(aim*100),r=[];path=r;if(p===e)return;
- if(e>p){const far=e-p>6000;let n=0;for(const f of F)if(f>p&&f<=e){const tail=f>e-EASE*100&&aim<166;if(tail){if(hasEase(e)?isEase(f,e):f%100===0)r.push(ix.get(f));}else if(f%100===0&&!(far&&n++%2))r.push(ix.get(f));}}
- else{for(let i=F.length-1,n=0;i>=0;i--){const f=F[i];if(f<p&&f>=e&&f%100===0&&(n++%3===2||f===e))r.push(i);}}
- if(r[r.length-1]!==ix.get(e)&&ix.has(e))r.push(ix.get(e));}
-const EZ=new Map();function ez(e){if(!EZ.has(e))EZ.set(e,Array.from({length:12},(_,k)=>Math.round(e-600+600*(1-(1-(k+1)/12)**2))));return EZ.get(e);}
-const isEase=(f,e)=>ez(e).some(x=>Math.abs(x-f)<=1),hasEase=e=>ez(e).filter(x=>F.some(f=>Math.abs(f-x)<=1)).length>=12;
+const url=f=>`f6/${String(f).padStart(3,'0')}.webp`;
+function route(){path=[];const d=aim-cur;if(!d)return;const D=Math.abs(d),k=d>0?(D>140?3:D>80?2:1):(D>60?5:3);for(let f=aim;d>0?f>cur:f<cur;f-=Math.sign(d)*k)path.unshift(f);}
 function size(){const r=cv.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,innerWidth<761?1.7:1.25),w=Math.round(r.width*k),h=Math.round(r.height*k);if(w!==cv.width||h!==cv.height){cv.width=w;cv.height=h;g2.imageSmoothingQuality='medium';shown=-1;}}
 function box(){const w=cv.width,h=cv.height,k=Math.max(w/540,h/960);return[(w-540*k)/2,(h-960*k)*.42,k];}
 const dec=b=>self.createImageBitmap?createImageBitmap(b):new Promise((r,x)=>{const i=new Image(),u=URL.createObjectURL(b);i.onload=()=>{URL.revokeObjectURL(u);r(i);};i.onerror=x;i.src=u;});
 /* раскодируем заранее то, что сейчас покажем */
-function warm(){const w=[cur,...path.slice(0,18)];if(path.length<18){const k=STOP.indexOf(aim),n=aim===IN?IN:k>=0&&k<3?aim:0;if(n)for(let f=n+1;f<n+9;f++){const q=ix.get(f*100);if(q!=null)w.push(q);}}
+function warm(){const w=[cur,...path.slice(0,18)];if(path.length<18)for(let f=aim+1;f<Math.min(N,aim+9);f++)w.push(f);
  const keep=new Set(w);for(const[i,m]of im)if(m&&!keep.has(i)&&im.size>34){m.close&&m.close();im.delete(i);}
  for(const i of w){if(busy>=4)break;if(im.has(i)||!raw.has(i))continue;im.set(i,null);busy++;dec(raw.get(i)).then(m=>im.set(i,m),()=>im.delete(i)).finally(()=>{busy--;});}}
 const got=i=>im.get(i)||null;
@@ -99,20 +93,20 @@ const got=i=>im.get(i)||null;
 function quad(q,w,h){const[a,b,c,d]=q,dx1=b[0]-c[0],dx2=d[0]-c[0],dx3=a[0]-b[0]+c[0]-d[0],dy1=b[1]-c[1],dy2=d[1]-c[1],dy3=a[1]-b[1]+c[1]-d[1],D=dx1*dy2-dx2*dy1,g=(dx3*dy2-dx2*dy3)/D,i=(dx1*dy3-dx3*dy1)/D;
  return`matrix3d(${[(b[0]-a[0]+g*b[0])/w,(b[1]-a[1]+g*b[1])/w,0,g/w,(d[0]-a[0]+i*d[0])/h,(d[1]-a[1]+i*d[1])/h,0,i/h,0,0,1,0,a[0],a[1],0,1].map(x=>+x.toFixed(9)).join()})`;}
 function draw(){const m=got(cur);if(!m||shown===cur)return;shown=cur;const[x,y,k]=box();g2.drawImage(m,x,y,540*k,960*k);
- const f=F[cur]/100,q=TG[f],o=q?Math.min(1,Math.max(0,(f-144)/6)):0;tg.style.opacity=o;if(o){const u=cv.width/cv.clientWidth;tg.style.transform=quad(q.map(([a,b])=>[(x+a*540*k)/u,(y+b*960*k)/u]),505,200);}}
+ const q=TG[cur],o=q?Math.min(1,Math.max(0,(cur-216)/8)):0;tg.style.opacity=o;if(o){const u=cv.width/cv.clientWidth;tg.style.transform=quad(q.map(([a,b])=>[(x+a*540*k)/u,(y+b*960*k)/u]),505,200);}}
 /* ровный шаг 30 кадров в секунду: на экране 60 Гц каждый кадр живёт ровно два обновления */
 function loop(t){if(!playing)return;const dt=t-last;last=t;acc=Math.min(acc+dt,1000/FPS*2);warm();
  if(acc>=1000/FPS-3){if(path.length&&got(path[0])){cur=path.shift();acc=Math.max(0,acc-1000/FPS);draw();}else acc=1000/FPS;}
- if(shown!==cur)draw();window.__p=[F[cur]/100,im.size];requestAnimationFrame(loop);}
+ if(shown!==cur)draw();window.__p=[cur,im.size];requestAnimationFrame(loop);}
 const go=on=>{if(on&&!playing&&raw.size){playing=true;last=performance.now();requestAnimationFrame(loop);}else if(!on)playing=false;};
 function name(n){const b=tg.firstElementChild;b.textContent=n;let z=96;do{z-=3;b.style.fontSize=z+'px';}while(z>22&&(b.scrollWidth>481||b.offsetHeight>176));}
 sc={name};name(P.n||t.n);
-const one=async i=>{for(let n=0;n<3;n++)try{const r=await fetch(url(F[i]));if(!r.ok)throw 0;raw.set(i,await r.blob());return;}catch{await new Promise(r=>setTimeout(r,500*(n+1)));}};
+const one=async i=>{for(let n=0;n<3;n++)try{const r=await fetch(url(i));if(!r.ok)throw 0;raw.set(i,await r.blob());return;}catch{await new Promise(r=>setTimeout(r,500*(n+1)));}};
 async function pull(list){const q=list.filter(i=>!raw.has(i));await Promise.all(Array.from({length:8},async()=>{while(q.length)await one(q.shift());}));}
 const how=$('#how'),price=$('#price'),day=$('#day'),hd=$('#hd'),fab=$('#fab');let vis=true,ready=false;
 function scroll(){const y=scrollY,h=innerHeight,p0=price.offsetTop,p1=how.offsetTop,len=how.offsetHeight-h;
  const s=Math.min(.999,Math.max(0,(y-p1)/len)),c=Math.floor(s*4),st=y<p1-h*.35?-1:c,k=y>p1+len+h*.2?-1:st;
- const to=st<0?IN:STOP[st];if(to!==aim){aim=to;route();}if(red){cur=near(aim);path=[];}
+ const to=st<0?IN:STOP[st];if(to!==aim){aim=to;route();}if(red){cur=aim;path=[];}
  if(k!==stp){stp=k;$$('#steps li').forEach((e,j)=>e.classList.toggle('on',j===k));}
  const on=y<day.offsetTop+10;if(on!==vis){vis=on;}if(ready)go(vis&&!document.hidden);
  hd.classList.toggle('on',y>day.offsetTop+h*.98);
@@ -123,10 +117,22 @@ const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target
 $$('#cmp,#papers,#team,.rh,#certs,.ob,.qa,.end').forEach(e=>{e.classList.add('rv');io.observe(e);});
 $('#ct').addEventListener('pointermove',e=>{const l=e.target.closest('li');if(!l||e.pointerType!=='mouse'||red)return;const r=l.getBoundingClientRect();l.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*22}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*16}deg)`;});
 $('#ct').addEventListener('pointerout',e=>{const l=e.target.closest('li');if(l)l.style.transform='';});
-(async()=>{size();const all=F.map((f,i)=>i),a=all.filter(i=>F[i]<=IN*100);
- if(red){cur=near(IN);await pull([60,78,108,120,166].map(near));setInterval(()=>{if(vis){warm();draw();}},120);document.documentElement.classList.add('rd');ready=false;scroll();window.__ok=1;return;}
+(async()=>{size();const all=Array.from({length:N},(_,i)=>i),a=all.slice(0,IN+1);
+ if(red){cur=IN;await pull([IN,...STOP]);setInterval(()=>{if(vis){warm();draw();}},120);document.documentElement.classList.add('rd');ready=false;scroll();window.__ok=1;return;}
  const first=pull(a);await new Promise(r=>{const t=setInterval(()=>{if(raw.size>=26||raw.size>=a.length){clearInterval(t);r();}},40);});
  route();warm();while(!got(0))await new Promise(r=>setTimeout(r,20));
  ready=true;draw();document.documentElement.classList.add('rd');scroll();
  await first;await pull(all);window.__ok=1;})();
-let ow=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ow||!matchMedia('(pointer:coarse)').matches){ow=innerWidth;size();draw();}scroll();});scroll();
+/* вид из окна: лифт едет к выбранному этажу */
+const vw=$('#vw'),v2=vw.getContext('2d',{alpha:false}),VR=[],lift={k:0,v:0,on:false,s:-1};
+const vk=()=>(floor-1)*3;
+function vdraw(){const k=Math.round(lift.k),m=VR[k];if(!m||k===lift.s)return;lift.s=k;const r=Math.min(devicePixelRatio||1,2),w=Math.round(vw.clientWidth*r),h=Math.round(vw.clientHeight*r);if(vw.width!==w||vw.height!==h){vw.width=w;vw.height=h;}
+ const z=Math.max(w/640,h/360);v2.drawImage(m,(w-640*z)/2,(h-360*z)*.55,640*z,360*z);$('#vf').textContent=Math.floor(k/3)+1;}
+let vl=0;function ride(t){const dt=Math.min(.034,(t-vl)/1e3);vl=t;const d=vk()-lift.k,want=Math.sign(d)*Math.min(30,Math.sqrt(Math.abs(d)*70));lift.v+=Math.max(-110*dt,Math.min(110*dt,want-lift.v));
+ let n=lift.k+lift.v*dt;if((vk()-n)*d<=0||(Math.abs(d)<.25&&Math.abs(lift.v)<6)){n=vk();lift.v=0;}lift.k=n;vdraw();if(n!==vk())requestAnimationFrame(ride);else lift.on=false;}
+function lgo(){if(!VR.length)return;if(red){lift.k=vk();vdraw();return;}if(!lift.on){lift.on=true;vl=performance.now();requestAnimationFrame(ride);}}
+new IntersectionObserver((a,o)=>{if(!a.some(e=>e.isIntersecting))return;o.disconnect();
+ Promise.all(Array.from({length:46},(_,k)=>new Promise(r=>{const i=new Image();i.onload=()=>(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>r(i));i.onerror=()=>r(null);i.src=`v/${String(k).padStart(2,'0')}.webp`;}))).then(l=>{VR.push(...l);if(red)lift.k=vk();vdraw();
+  new IntersectionObserver((a,q)=>{if(a.some(e=>e.intersectionRatio>.6)){q.disconnect();lgo();}},{threshold:.61}).observe(vw);lift.ready=1;});
+},{rootMargin:'900px'}).observe(vw);
+let ow=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ow||!matchMedia('(pointer:coarse)').matches){ow=innerWidth;size();draw();lift.s=-1;vdraw();}scroll();});scroll();
