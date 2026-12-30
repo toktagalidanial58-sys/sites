@@ -116,7 +116,10 @@ function lay(){const w=vd.parentNode.clientWidth,W=cv.clientWidth,h=cv.clientHei
 const idx=t=>{const n=t*60;let j=0;while(j<4&&n>slot(j)+HO)j++;const a=(n-HO*j)/2;return[Math.min(VS[j],Math.max(j?VS[j-1]:0,a)),j,n];};
 function tick(t){const[a,j,n]=idx(t);at=a;vj=j;lay();window.__p=[a];if(n>=slot(to_)-.2&&j>=to_)vd.pause();}
 const rv=!!vd.requestVideoFrameCallback;function watch(){if(!V)return;if(rv)vd.requestVideoFrameCallback((_,m)=>{tick(m.mediaTime);watch();});else{if(!vd.paused)tick(vd.currentTime);requestAnimationFrame(watch);}}
-function play(){if(!vis||document.hidden||idx(vd.currentTime)[2]>=slot(to_)-.2)return;const p=vd.play();p&&p.catch(e=>{if(e.name==='NotAllowedError'&&V)frames();});}
+function play(){if(!vis||document.hidden||idx(vd.currentTime)[2]>=slot(to_)-.2)return;if(!enough()){vd.pause();clearTimeout(tries);tries=setTimeout(play,60);return;}
+ const p=vd.play();p&&p.catch(e=>{if(e.name==='NotAllowedError'&&V)frames();});}
+/* медленный интернет: сначала докачать сцену, потом играть без заиканий. Ждём не дольше 3 секунд */
+let ws=0,wj=-1;function enough(){const c=vd.currentTime,e=slot(to_)/60,b=vd.buffered;let h=c;for(let i=0;i<b.length;i++)if(b.start(i)<=c+.05&&b.end(i)>h)h=b.end(i);if(wj!==to_){wj=to_;ws=performance.now();}return h>=e-.05||performance.now()-ws>3000;}
 /* прыжок к сцене: старый кадр мягко растворяется */
 function jump(n,run){const c=cv.getContext('2d');cv.width=cv.clientWidth*1.5;cv.height=cv.clientHeight*1.5;const m=vd.style.transform.match(/translate3d\(([-\d.]+)px, ?([-\d.]+)px.*scale\(([\d.]+)/),u=1.5;if(m)c.drawImage(vd,(+m[1]-(vd.parentNode.clientWidth-cv.clientWidth))*u,+m[2]*u,504*m[3]*u,896*m[3]*u);
  cv.style.transition='none';cv.style.opacity=1;const id=++fading;vd.pause();vd.currentTime=n/60+.004;vd.addEventListener('seeked',()=>{if(id!==fading)return;tick(vd.currentTime);if(run)play();setTimeout(()=>{if(id===fading){cv.style.transition='opacity .3s';cv.style.opacity=0;}},50);},{once:true});}
