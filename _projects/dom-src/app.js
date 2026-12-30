@@ -105,7 +105,22 @@ function draw(){const m=got(cur);if(!m||shown===cur)return;shown=cur;const[x,y,k
 function loop(t){if(!playing)return;const dt=t-last;last=t;acc=Math.min(acc+dt,1000/FPS*2);warm();
  if(acc>=1000/FPS-3){if(path.length&&got(path[0])){cur=path.shift();acc=Math.max(0,acc-1000/FPS);draw();}else acc=1000/FPS;}
  if(shown!==cur)draw();window.__p=[cur,im.size];requestAnimationFrame(loop);}
-const go=on=>{if(on&&!playing&&raw.size){playing=true;last=performance.now();requestAnimationFrame(loop);}else if(!on)playing=false;};
+const go=on=>{if(V){on?vd.paused&&play():vd.pause();return;}if(on&&!playing&&raw.size){playing=true;last=performance.now();requestAnimationFrame(loop);}else if(!on)playing=false;};
+/* основной плеер: один видеофайл, 60 кадров в секунду, раскодирует сам телефон. Сцена доигрывает до своей остановки и ждёт.
+   Если телефон запретил автозапуск (режим экономии), включается покадровый плеер выше */
+const vd=$('#vd'),VS=[IN,...STOP],HO=12,slot=j=>2*VS[j]+HO*j;let V=!red,at=0,vj=0,to_=0,fading=0,tries=0;
+function lay(){const w=vd.parentNode.clientWidth,W=cv.clientWidth,h=cv.clientHeight,k=Math.max(W/540,h/960),q=Math.min(1,Math.max(0,(at-186)/28)),e=.5-.46*q*q*(3-2*q),x=w-W+(W-540*k)*e,o=cur;cur=at;const y=(h-960*k)*vy();cur=o;
+ vd.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${(k*540/504).toFixed(5)})`;
+ const i=Math.min(222,Math.max(182,Math.floor(at))),f=Math.min(1,Math.max(0,at-i)),op=at<200?0:Math.min(1,(at-200)/12);tg.style.opacity=op;
+ if(op){const A=TG[i],B=TG[i+1];tg.style.transform=quad(A.map(([a,b],n)=>[x-(w-W)+(a+(B[n][0]-a)*f)*540*k,y+(b+(B[n][1]-b)*f)*960*k]),700,360);}}
+const idx=t=>{const n=t*60;let j=0;while(j<4&&n>slot(j)+HO)j++;const a=(n-HO*j)/2;return[Math.min(VS[j],Math.max(j?VS[j-1]:0,a)),j,n];};
+function tick(t){const[a,j,n]=idx(t);at=a;vj=j;lay();window.__p=[a];if(n>=slot(to_)-.2&&j>=to_)vd.pause();}
+const rv=!!vd.requestVideoFrameCallback;function watch(){if(!V)return;if(rv)vd.requestVideoFrameCallback((_,m)=>{tick(m.mediaTime);watch();});else{if(!vd.paused)tick(vd.currentTime);requestAnimationFrame(watch);}}
+function play(){if(!vis||document.hidden||idx(vd.currentTime)[2]>=slot(to_)-.2)return;const p=vd.play();p&&p.catch(e=>{if(e.name==='NotAllowedError'&&V)frames();});}
+/* прыжок к сцене: старый кадр мягко растворяется */
+function jump(n,run){const c=cv.getContext('2d');cv.width=cv.clientWidth*1.5;cv.height=cv.clientHeight*1.5;const m=vd.style.transform.match(/translate3d\(([-\d.]+)px, ?([-\d.]+)px.*scale\(([\d.]+)/),u=1.5;if(m)c.drawImage(vd,(+m[1]-(vd.parentNode.clientWidth-cv.clientWidth))*u,+m[2]*u,504*m[3]*u,896*m[3]*u);
+ cv.style.transition='none';cv.style.opacity=1;const id=++fading;vd.pause();vd.currentTime=n/60+.004;vd.addEventListener('seeked',()=>{if(id!==fading)return;tick(vd.currentTime);if(run)play();setTimeout(()=>{if(id===fading){cv.style.transition='opacity .3s';cv.style.opacity=0;}},50);},{once:true});}
+function vgo(){to_=VS.indexOf(aim);const[,j,n]=idx(vd.currentTime);if(to_<j||(to_===j&&n>slot(j)+.5&&0))jump(slot(to_),0);else if(to_>j+1||(to_===j+1&&n<slot(j)-40&&j))jump(slot(to_-1)+HO,1);else play();}
 function name(n){const b=tg.firstElementChild;b.textContent=n;let z=120;do{z-=3;b.style.fontSize=z+'px';}while(z>26&&(b.scrollWidth>590||b.offsetHeight>250));}
 sc={name};name(P.n||t.n);
 const one=async i=>{for(let n=0;n<3;n++)try{const r=await fetch(url(i));if(!r.ok)throw 0;raw.set(i,await r.blob());return;}catch{await new Promise(r=>setTimeout(r,500*(n+1)));}};
@@ -115,7 +130,7 @@ const how=$('#how'),prc=$('#price'),day=$('#day'),hd=$('#hd'),fab=$('#fab');let 
 new IntersectionObserver(a=>{shb=a[a.length-1].isIntersecting;scroll();}).observe($('.sheet .b'));
 function scroll(){const y=scrollY,h=innerHeight,p0=prc.offsetTop,p1=how.offsetTop,len=how.offsetHeight-h;
  const s=Math.min(.999,Math.max(0,(y-p1)/len)),c=Math.floor(s*4),st=y<p1-h*.35?-1:c,k=y>p1+len+h*.2?-1:st;
- const to=st<0?IN:STOP[st];if(to!==aim){aim=to;route();}if(red){cur=aim;path=[];}
+ const to=st<0?IN:STOP[st];if(to!==aim){aim=to;V?vgo():route();}if(red){cur=aim;path=[];}
  if(k!==stp){stp=k;$$('#steps li').forEach((e,j)=>e.classList.toggle('on',j===k));}
  const on=y<day.offsetTop+10;if(on!==vis){vis=on;}if(ready)go(vis&&!document.hidden);
  hd.classList.toggle('on',y>day.offsetTop+h*.98);
@@ -126,9 +141,18 @@ const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target
 $$('#plans,#papers,.rh,#certs,.ob,.qa,.end').forEach(e=>{e.classList.add('rv');io.observe(e);});
 $('#ct').addEventListener('pointermove',e=>{const l=e.target.closest('li');if(!l||e.pointerType!=='mouse'||red)return;const r=l.getBoundingClientRect();l.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*22}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*16}deg)`;});
 $('#ct').addEventListener('pointerout',e=>{const l=e.target.closest('li');if(l)l.style.transform='';});
-(async()=>{size();const all=Array.from({length:N},(_,i)=>i),a=all.slice(0,IN+1);
+async function frames(){V=false;vd.pause();vd.hidden=true;cv.style.cssText='';document.documentElement.classList.remove('vid');size();const all=Array.from({length:N},(_,i)=>i),a=all.slice(0,IN+1);
  if(red){cur=IN;await pull([IN,...STOP]);setInterval(()=>{if(vis){warm();draw();}},120);document.documentElement.classList.add('rd');ready=false;scroll();window.__ok=1;return;}
  const first=pull(a);await new Promise(r=>{const t=setInterval(()=>{if(raw.size>=26||raw.size>=a.length){clearInterval(t);r();}},40);});
  route();warm();while(!got(0))await new Promise(r=>setTimeout(r,20));
  ready=true;draw();document.documentElement.classList.add('rd');scroll();
- await first;await pull(all);window.__ok=1;})();
+ await first;await pull(all);window.__ok=1;}
+
+if(red)frames();else{
+ const f=()=>{lay();document.documentElement.classList.add('rd','vid');ready=true;scroll();play();window.__ok=1;};
+ vd.addEventListener('error',()=>V&&frames(),{once:true});
+ let on=0;const g=()=>{if(!on&&V){on=1;f();}};vd.addEventListener('canplay',g,{once:true});watch();
+ /* айфон начинает качать видео только после play() */
+ const p=vd.play();p&&p.then(g,e=>{e.name==='NotAllowedError'&&V&&frames();});setTimeout(()=>{if(!on&&V&&vd.readyState<2&&navigator.onLine!==false)frames();},9000);
+ addEventListener('resize',()=>V&&lay());
+}

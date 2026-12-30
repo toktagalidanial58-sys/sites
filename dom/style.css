@@ -76,3 +76,5 @@ dialog{border:0;border-radius:6px;padding:30px;width:min(460px,calc(100vw - 32px
 @media(min-width:761px){#fm{gap:clamp(6px,1.1svh,14px);padding-block:16px}.vb{aspect-ratio:auto;height:clamp(120px,24svh,250px)}#fm .seg button{min-height:40px}}
 @media(min-width:761px) and (max-height:900px){#fm{top:58px}#fm>.nt:not(.sm){display:none}#fm h2{font-size:25px}#fm legend,#fm label>span,.fl label{margin-bottom:4px}#fm label>input{min-height:42px}input[type=range]{height:32px}}
 @media(max-width:760px){.vw{display:flex;flex-direction:column;align-items:stretch;gap:0}.vw>div:first-child{display:contents}#pls{order:1;margin:20px 0 14px;max-width:none}#pv{order:2;margin:0 calc(-1*var(--g));border-radius:0;aspect-ratio:1}#vr{order:3}.tx{display:flex;flex-direction:column}.tx #rate{order:1;margin:0 0 16px!important}.tx .bt{order:2}.tx>p:not(#rate){margin-bottom:12px}.sum b{font-size:38px}}
+
+#vd{position:absolute;left:0;top:0;width:504px;height:896px;max-width:none;transform-origin:0 0;opacity:0;transition:opacity .3s;will-change:transform}.rd #vd{opacity:1}#vd[hidden]{display:none}.vid #cv{opacity:0}
