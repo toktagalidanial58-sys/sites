@@ -76,3 +76,9 @@ header.s{background:#050607f2;box-shadow:0 1px 0 #ffffff14}#hero:before,#pick:be
 @media(max-width:860px){h1{font-size:clamp(56px,17.5vw,92px)}h2{font-size:clamp(38px,11vw,52px)}#hero:after{background:linear-gradient(transparent,#050607d9 46%,#050607)}#how:before{display:block;background:linear-gradient(transparent 58%,#050607e6 80%)}#st h3{font-size:25px}#st button:before{height:2px}#st i{top:20px;height:2px}#rl span{font-size:21px}.fa .H{font-size:20px}#end{padding:90px 0}form{border-radius:26px 26px 0 0}}
 .st1 .w{width:100%}
 html[lang=kk] body *{font-family:K,sans-serif!important}html[lang=kk] :is(h1,h2,.pn h3){font-weight:250}
+/* цех */
+#hero:before{display:block;inset:0 38% 0 0;background:linear-gradient(90deg,#050607e8 30%,transparent)}#pick:before{display:block;inset:0 0 0 38%;background:linear-gradient(270deg,#050607f0 52%,transparent)}#how:before{display:block;inset:0 45% 0 0;background:linear-gradient(90deg,#050607ea 38%,transparent)}
+#gl{transition:opacity 1.2s}
+@media(max-width:860px){#hero:before{display:none}#pick:before{inset:0 0 auto;height:340px;background:linear-gradient(#050607e6 40%,transparent)}#how:before{inset:0;background:linear-gradient(#050607e0 14%,transparent 38%,transparent 56%,#050607ee 76%)}}
+@media(max-width:860px){h1{font-size:13.6vw;max-width:none;white-space:nowrap}html[lang=kk] h1{font-size:13vw}#hero:after{inset:50% 0 0}#now:before{background:linear-gradient(#050607d9,transparent 24%,transparent 52%,#050607e6 74%)}}
+@media(max-width:860px){#how:before{display:none!important}#how .w{background:linear-gradient(#050607e0 16%,transparent 34%,transparent 58%,#050607f0 76%)}}
