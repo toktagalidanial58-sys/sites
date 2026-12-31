@@ -3,7 +3,7 @@ document.documentElement.classList.remove('nojs');
 /* язык */
 const ru={};$$('[data-k]').forEach(n=>ru[n.dataset.k]=n.textContent);let L='ru';
 const tr=k=>(L=='kz'?KZ:ru)[k];
-const LB=[['Старый клей','Ескі желім',330,376],['Грунт','Грунт',376,392],['Новый клей','Жаңа желім',344,360],['Плёнка внутри','Ішкі пленка',400,236]];
+const LB=[['Старый клей','Ескі желім',225,385],['Грунт','Грунт',335,402],['Новый клей','Жаңа желім',295,375],['Плёнка внутри','Ішкі пленка',400,236]];
 function lang(l){L=l;document.documentElement.lang=l=='kz'?'kk':'ru';$$('[data-k]').forEach(n=>n.textContent=tr(n.dataset.k));$$('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));$$('.gz').forEach(g=>g.setAttribute('aria-label',tr('g'+g.dataset.g)));
 $$('.wa').forEach(a=>a.href=wa(l=='kz'?'Сәлеметсіз бе! Автоәйнек бойынша жазып тұрмын. Суретін жіберемін.':'Здравствуйте! Пишу по автостеклу. Сейчас пришлю фото.'));label();try{localStorage.gl=l}catch(e){}}
 const wa=t=>'https://wa.me/77054932343?text='+encodeURIComponent(t);
@@ -17,14 +17,14 @@ const m=L=='kz'?`Сәлеметсіз бе! Автоәйнек ауыстыру 
 open(wa(m),'_blank','noopener')};
 /* шов в разрезе */
 let S=0,s0=0;const D=5200,cut=$('#cut'),li=$$('#st button');
-const pose=[{old:[0,0,1],bead:[0,0,0],pr:0,gls:[0,0,1],kn:[0,1],ck:1},{old:[0,30,0],bead:[0,0,0],pr:1,gls:[0,-420,0],kn:[-460,0],ck:1},{old:[0,30,0],bead:[0,0,1],pr:1,gls:[0,-420,0],kn:[-460,0],ck:0},{old:[0,30,0],bead:[0,0,1,1],pr:1,gls:[0,0,1],kn:[-460,0],ck:0}];
+const pose=[{old:[0,0,1],bead:[0,0,0],pr:0,gls:[0,0,1],kn:[0,1],ck:1},{old:[0,30,0],bead:[0,0,0],pr:1,gls:[0,-420,0],kn:[460,0],ck:1},{old:[0,30,0],bead:[0,0,1],pr:1,gls:[0,-420,0],kn:[460,0],ck:0},{old:[0,30,0],bead:[0,0,1,1],pr:1,gls:[0,0,1],kn:[460,0],ck:0}];
 function label(){const [a,b,x,y]=LB[S];$('#lb').innerHTML=`<path d="M${x} ${y}L${x+70} ${S==3?y-50:y+80}H${x+90}" stroke="#ffd22e" stroke-width="2" fill="none"/><text x="${x+100}" y="${S==3?y-44:y+86}">${L=='kz'?b:a}</text>`;const n=$('#lb path'),t=$('#lb text');if(!R){n.animate([{strokeDasharray:300,strokeDashoffset:300},{strokeDasharray:300,strokeDashoffset:0}],{duration:900,delay:500,fill:'backwards'});t.animate([{opacity:0},{opacity:1}],{duration:400,delay:1100,fill:'backwards'})}
 if(S==3)$('#lb path').setAttribute('d',`M${x} 298V${y-50}H${x+90}`)}
 function step(i){const was=S;S=i;s0=performance.now();li.forEach((b,j)=>{b.classList.toggle('on',j==i);b.firstChild.style.transform='scaleX('+(j==i&&R?1:0)+')'});const p=pose[i],q=s=>$(s).style;
 q('#old').transform=`translateY(${p.old[1]}px)`;q('#old').opacity=p.old[2];q('#pr').opacity=p.pr;q('#pr').transform=`scaleX(${p.pr})`;q('#pr').transformOrigin='150px 0';q('#ck').opacity=p.ck;
 q('#bead').transformOrigin='256px 404px';q('#bead').opacity=p.bead[2];q('#bead').transform=p.bead[3]?'scale(1.3,.62)':p.bead[2]?'none':'scale(1,0)';
 q('#sq').opacity=p.bead[3]?1:0;q('#sq').transitionDelay=p.bead[3]?'.75s':'0s';q('#bead').transitionDelay=p.bead[3]?'.35s':'0s';q('#gls').transform=`translateY(${p.gls[1]}px)`;q('#kn').opacity=p.kn[1];q('#kn').transform=`translateX(${p.kn[0]}px)`;
-if(!R&&i==0)$('#kn').animate([{transform:'translateX(-420px)'},{transform:'translateX(-60px)',offset:.7},{transform:'translateX(0)'}],{duration:2600,easing:'cubic-bezier(.4,0,.2,1)'});label()}
+if(!R&&i==0)$('#kn').animate([{transform:'translateX(420px)'},{transform:'translateX(60px)',offset:.7},{transform:'translateX(0)'}],{duration:2600,easing:'cubic-bezier(.4,0,.2,1)'});label()}
 li.forEach((b,i)=>b.onclick=()=>step(i));
 /* часы Алматы */
 let ot='';function clk(){const p=new Intl.DateTimeFormat('ru',{timeZone:'Asia/Almaty',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());if(p==ot)return;const c=$('#clk');c.innerHTML=[...p].map((d,i)=>d==':'?'<em>:</em>':`<span class="${d!=ot[i]?'n':''}"><b>${d}</b></span>`).join('');c.setAttribute('aria-label',p);ot=p;const[h,m]=p.split(':');$('#dn').style.left=(+h+m/60)/24*100+'%'}clk();setInterval(clk,1000);
