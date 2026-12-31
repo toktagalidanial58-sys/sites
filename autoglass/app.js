@@ -11,7 +11,7 @@ $$('.lg button').forEach(b=>b.onclick=()=>lang(b.dataset.l));
 /* выбор стекла */
 const pick=i=>{$$('[name=g]')[i].checked=true;go('pick',i)};
 $$('[name=g]').forEach((r,i)=>r.onchange=()=>pick(i));
-$('#tap').onclick=e=>{const i=window.CAR?CAR.hitTest(e.clientX,e.clientY):-1;if(i>=0)pick(i)};
+$('#tap').onclick=()=>window.CAR&&CAR.replay();
 $('#fm').onsubmit=e=>{e.preventDefault();const g=tr('g'+$('[name=g]:checked').value),k=$('[name=k]:checked').value,c=$('#car').value.trim();
 const m=L=='kz'?`Сәлеметсіз бе! Автоәйнек ауыстыру керек.\nӘйнек: ${g}${c?'\nКөлік: '+c:''}${k!='0'?'\nТүрі: '+tr('v'+k):'\nТүпнұсқа мен дубликат бағасын айтыңызшы.'}\nБағасы қанша және қашан келуге болады?`:`Здравствуйте! Нужно заменить автостекло.\nСтекло: ${g}${c?'\nМашина: '+c:''}${k!='0'?'\nВариант: '+tr('v'+k):'\nПодскажите цену оригинала и дубликата.'}\nСколько стоит и когда можно приехать?`;
 open(wa(m),'_blank','noopener')};
