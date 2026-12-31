@@ -1,10 +1,10 @@
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.documentElement.classList.remove('nojs');
 /* язык */
-const ru={};$$('[data-k]').forEach(n=>ru[n.dataset.k]=n.textContent);let L='ru';
+const ru={};$$('[data-k]').forEach(n=>ru[n.dataset.k]=n.innerHTML);let L='ru';
 const tr=k=>(L=='kz'?KZ:ru)[k];
 const TXT={l0:['Скол','Жарықшақ'],l1:['Трещина растёт','Жарық өсіп барады'],l2:['Старое стекло сняли','Ескі әйнекті алдық'],l3:['Клей по всему краю','Жиегіне желім'],l4:['Новое стекло','Жаңа әйнек'],l5:['Сразу в крошку','Бірден үгіледі']};window.TX=k=>(TXT[k]||['',''])[L=='kz'?1:0];
-function lang(l){L=l;document.documentElement.lang=l=='kz'?'kk':'ru';$$('[data-k]').forEach(n=>n.textContent=tr(n.dataset.k));$$('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
+function lang(l){L=l;document.documentElement.lang=l=='kz'?'kk':'ru';$$('[data-k]').forEach(n=>n.innerHTML=tr(n.dataset.k));$$('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
 $$('.wa').forEach(a=>a.href=wa(l=='kz'?'Сәлеметсіз бе! Автоәйнек бойынша жазып тұрмын. Суретін жіберемін.':'Здравствуйте! Пишу по автостеклу. Сейчас пришлю фото.'));window.CAR&&CAR.relabel();try{localStorage.gl=l}catch(e){}}
 const wa=t=>'https://wa.me/77054932343?text='+encodeURIComponent(t);
 $$('.lg button').forEach(b=>b.onclick=()=>lang(b.dataset.l));
