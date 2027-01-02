@@ -3,412 +3,249 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Даниял — мобилограф, SMM, AI-креатор, сайты · Алматы</title>
-<meta name="description" content="Даниял, Алматы. Мобилография, монтаж Reels, SMM, AI-контент и сайты для бизнеса. Работаю сам, от идеи до результата.">
-<meta name="theme-color" content="#0A0A0A">
-<meta property="og:title" content="Даниял — мобилограф и создатель сайтов, Алматы">
-<meta property="og:image" content="img/night.webp">
+<title>Даниял: сайты, приложения и чат-боты, Алматы</title>
+<meta name="description" content="Даниял, 19 лет, Алматы. Создаю сайты, приложения и чат-ботов для бизнеса. Работаю с бойцом Нурбергеном Шариповым.">
+<meta name="theme-color" content="#1D2125">
+<meta property="og:title" content="Даниял: сайты, приложения и чат-боты">
+<meta property="og:description" content="Резюме. Алматы.">
+<meta property="og:image" content="https://toktagalidanial58-sys.github.io/sites/rezume/og.jpg">
+<link rel="preload" as="image" href="img/hoodie.webp">
 <style>
-@font-face{font-family:U;font-weight:400;font-display:swap;src:url(fonts/unbounded-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:U;font-weight:400;font-display:swap;src:url(fonts/unbounded-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
-@font-face{font-family:U;font-weight:800;font-display:swap;src:url(fonts/unbounded-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:U;font-weight:800;font-display:swap;src:url(fonts/unbounded-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
-@font-face{font-family:U;font-weight:900;font-display:swap;src:url(fonts/unbounded-cyrillic-900-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:U;font-weight:900;font-display:swap;src:url(fonts/unbounded-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
-@font-face{font-family:M;font-weight:400;font-display:swap;src:url(fonts/manrope-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:M;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
-@font-face{font-family:M;font-weight:500;font-display:swap;src:url(fonts/manrope-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:M;font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
-@font-face{font-family:M;font-weight:700;font-display:swap;src:url(fonts/manrope-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:M;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
-
-:root{--bg:#0A0A0A;--fg:#F2EEE6;--mut:#8E8A82;--line:rgba(242,238,230,.12);--red:#E5322D}
+@font-face{font-family:S;font-weight:400;font-display:swap;src:url(fonts/sofia-sans-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:S;font-weight:400;font-display:swap;src:url(fonts/sofia-sans-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:S;font-weight:600;font-display:swap;src:url(fonts/sofia-sans-cyrillic-600-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:S;font-weight:600;font-display:swap;src:url(fonts/sofia-sans-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:C;font-weight:900;font-display:swap;src:url(fonts/sofia-sans-extra-condensed-cyrillic-900-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:C;font-weight:900;font-display:swap;src:url(fonts/sofia-sans-extra-condensed-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+:root{--ink:#1D2125;--snow:#E8EBEE;--steel:#56606A;--blue:#2456C8;--ease:cubic-bezier(.16,1,.3,1);--x:20px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--fg);font-family:M,system-ui,sans-serif;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-[hidden]{display:none!important}
-img{display:block}
-.U{font-family:U,M,sans-serif}
-.tag{font-family:U,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+html{-webkit-text-size-adjust:100%;background:var(--ink)}
+body{font:400 18px/1.5 S,system-ui,sans-serif;color:var(--ink);background:var(--snow);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,.ghost{font-family:C,Impact,sans-serif;font-weight:900;text-transform:none;letter-spacing:-.01em}
+h2{font-size:clamp(50px,14vw,104px);line-height:.88;text-wrap:balance}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.w{max-width:1160px;margin:0 auto;padding-inline:var(--x)}
 
-/* grain over everything */
-.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(6) infinite}
-@keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-2%)}60%{transform:translate(-2%,-4%)}80%{transform:translate(4%,2%)}100%{transform:translate(0,0)}}
+/* человек впереди своего имени */
+.stage{position:relative;overflow:hidden;background:var(--ink)}
+.pic{position:relative;width:100%}
+.pic>img{width:100%;height:auto}
+.pic>.dim{position:absolute;inset:0}
+.pic>.cut{position:absolute;inset:0;height:100%}
+.ghost{position:absolute;left:0;right:0;color:#fff;line-height:.74;white-space:nowrap;text-align:center;will-change:transform;transform:translate3d(0,var(--s,0px),0)}
+.ghost span{display:block;transform:translateY(46%);opacity:0;transition:transform 1.3s var(--ease),opacity .5s}
+.in .ghost span{transform:none;opacity:1}
 
-/* loader */
-.ld{position:fixed;inset:0;z-index:80;background:var(--bg);display:grid;place-items:center;transition:transform 1s cubic-bezier(.8,0,.2,1)}
-.ld.out{transform:translateY(-100%)}
-.ld .n{font-family:U;font-weight:900;font-size:22vw;line-height:1;color:var(--fg)}
-.ld .n span{color:var(--red)}
-.ld .bar{position:absolute;left:20px;right:20px;bottom:40px;height:1px;background:var(--line)}
-.ld .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--fg);transition:width .2s}
+.hero .pic{aspect-ratio:1080/1916}
+.hero .stage{height:74svh;min-height:470px;max-height:177vw}
+.hero .dim{background:linear-gradient(180deg,rgba(29,33,37,.5),rgba(29,33,37,.34) 55%,rgba(29,33,37,.1))}
+.hero .ghost{top:37.5%;font-size:38.8vw}
+.intro{background:var(--ink);color:#fff;padding-block:22px 34px}
+.intro p{font-size:clamp(22px,6vw,34px);line-height:1.22;font-weight:600;max-width:22em;text-wrap:pretty}
+.acts{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:4px;font:600 17px S,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .12s}
+.b:active{transform:scale(.97)}
+.b.a{background:#fff;color:var(--ink)}
+.b.l{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);color:#fff}
+.b.bl{background:var(--blue);color:#fff}
 
-/* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;mix-blend-mode:difference}
-.nav b{font-family:U;font-weight:800;font-size:15px;letter-spacing:.02em}
-.nav a{font-family:U;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--fg);padding:8px 14px;border-radius:999px}
+.now .dim{background:linear-gradient(180deg,rgba(29,33,37,.9),rgba(29,33,37,.78) 30%,rgba(29,33,37,.06) 62%)}
+.now .ghost{top:19.5%;font-size:27.7vw}
+.now .t{position:absolute;top:6.2%;left:var(--x);right:var(--x);color:#fff;font-weight:600;font-size:clamp(19px,5.2vw,30px);line-height:1.2}
+.now .c{background:var(--ink);color:#C9D0D6;padding-block:20px 44px}
 
-/* HERO */
-.hero{height:200vh;position:relative}
-.hero .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.hero .ph{position:absolute;inset:0;transform:scale(calc(1.18 - var(--p,0)*.12));transform-origin:30% 70%;will-change:transform}
-.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:28% 60%}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 30%,rgba(10,10,10,0) 45%,rgba(10,10,10,.85) 82%,#0A0A0A 100%)}
-.flare{position:absolute;width:140vmax;height:3px;left:78%;top:30%;margin-left:-70vmax;background:linear-gradient(90deg,transparent,rgba(140,170,255,.0) 30%,rgba(170,195,255,.7) 50%,rgba(140,170,255,0) 70%,transparent);transform:rotate(30deg);filter:blur(1px);mix-blend-mode:screen;animation:fl 5s ease-in-out infinite;opacity:.8}
-@keyframes fl{0%,100%{opacity:.3;transform:rotate(30deg) scaleX(.85)}50%{opacity:.85;transform:rotate(32deg) scaleX(1.05)}}
-.hero .txt{position:absolute;left:0;right:0;bottom:0;padding:0 20px calc(28px + env(safe-area-inset-bottom))}
-.name{font-family:U;font-weight:900;font-size:clamp(46px,14.2vw,200px);line-height:.9;letter-spacing:-.045em;display:flex;overflow:hidden;transform:translateY(calc(var(--p,0)*-40px))}
-.name span{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.9,.2,1)}
-.on .name span{transform:none}
-.roles{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;opacity:0;transform:translateY(14px);transition:all .9s .5s}
-.on .roles{opacity:1;transform:none}
-.roles span{font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;background:rgba(242,238,230,.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line)}
-.roles span.r{background:var(--red);border-color:var(--red)}
-.hero .meta{display:flex;justify-content:space-between;margin-top:16px;opacity:0;transition:opacity .9s .8s}
-.on .meta{opacity:1}
-.scroll{display:flex;align-items:center;gap:8px}
-.scroll i{width:1px;height:26px;background:var(--fg);animation:sc 1.6s ease-in-out infinite;transform-origin:top}
-@keyframes sc{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.past{padding-block:72px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.duo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}
+.duo figcaption{margin-top:10px;line-height:1.25}
+.duo b{display:block;font-weight:600}
+.duo span{color:var(--steel);font-size:16px}
 
-/* manifesto */
-.mani{padding:90px 0 70px}
-.mani p{font-family:U;font-weight:800;font-size:clamp(25px,6.6vw,64px);line-height:1.12;letter-spacing:-.02em}
-.mani p w{opacity:.13;transition:opacity .25s}
-.mani p w.lit{opacity:1}
-.mani p w.red{color:var(--red)}
+.app{background:#0E1526;color:#fff}
+.app img{width:100%;min-height:62svh;object-fit:cover;object-position:46% 50%}
+.app .tx{padding-block:30px 64px}
+.app p{color:#B9C3D6;margin:16px 0 24px;max-width:32em}
 
-/* stats */
-.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-.stat{padding:26px 0 24px;border-bottom:1px solid var(--line)}
-.stat:nth-child(odd){border-right:1px solid var(--line);padding-right:14px}
-.stat:nth-child(even){padding-left:16px}
-.stat b{font-family:U;font-weight:900;font-size:clamp(40px,12vw,96px);line-height:1;letter-spacing:-.04em;display:block}
-.stat b sup{font-size:.4em;color:var(--red);vertical-align:top;margin-left:2px}
-.stat span{color:var(--mut);font-size:13.5px;display:block;margin-top:8px;line-height:1.35}
+.bot{padding-block:76px;background:var(--snow)}
+.bot .lead{margin:16px 0 26px;color:var(--steel);max-width:30em}
+.chat{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;height:min(600px,78svh);box-shadow:0 1px 0 rgba(29,33,37,.08),0 24px 50px -28px rgba(29,33,37,.45)}
+.top{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid #E3E7EA}
+.top img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.top b{display:block;font-weight:600;line-height:1.15}.top small{color:var(--steel);font-size:14px}
+.log{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.m{max-width:84%;padding:10px 14px;border-radius:14px;line-height:1.38;font-size:17px;animation:pop .32s var(--ease)}
+.m.i{background:#EDF0F2;border-bottom-left-radius:4px;align-self:flex-start}
+.m.o{background:var(--blue);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.m a{color:var(--blue);font-weight:600}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.ty{display:flex;gap:5px;padding:15px 14px}.ty i{width:7px;height:7px;border-radius:50%;background:#98A2AB;animation:bl 1s infinite}.ty i:nth-child(2){animation-delay:.15s}.ty i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.ch{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;scrollbar-width:none}.ch::-webkit-scrollbar{display:none}
+.ch button{flex:none;min-height:44px;padding:0 15px;border:1.5px solid #CBD2D8;background:#fff;border-radius:22px;font:600 16px S,sans-serif;color:var(--ink);cursor:pointer}
+.ch button:active{background:#EDF0F2}
+.chat form{display:flex;gap:8px;padding:10px 12px calc(12px);border-top:1px solid #E3E7EA}
+.chat input{flex:1;min-width:0;height:46px;border:0;background:#EDF0F2;border-radius:23px;padding:0 17px;font:400 17px S,sans-serif;color:var(--ink)}
+.chat form button{width:46px;height:46px;border:0;border-radius:50%;background:var(--blue);display:grid;place-items:center;cursor:pointer}
+.more{margin-top:48px;display:grid;gap:26px}
+.more a{text-decoration:none;display:block}
+.more img{width:100%;aspect-ratio:1200/630;object-fit:cover}
+.more b{display:block;margin-top:12px;font-weight:600;font-size:20px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.more span{color:var(--steel)}
 
-/* marquee */
-.mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin-top:70px;white-space:nowrap}
-.mq div{display:inline-flex;gap:28px;animation:mq 32s linear infinite;padding-right:28px}
-.mq span{font-family:U;font-weight:800;font-size:26px;letter-spacing:-.01em}
-.mq span:nth-child(even){-webkit-text-stroke:1px var(--fg);color:transparent}
-.mq em{color:var(--red);font-style:normal;font-size:26px}
-@keyframes mq{to{transform:translateX(-50%)}}
+.me{background:#fff;padding-block:72px}
+.me p{margin-top:20px;max-width:32em;font-size:20px;line-height:1.45}
+dl{margin-top:32px;max-width:680px}
+dl div{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:14px 0;border-top:1px solid #D9DEE2}
+dt{color:var(--steel)}dd{font-weight:600}
 
-/* deck */
-.deck{height:320vh;position:relative}
-.deck .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:70px 20px 30px}
-.deck h2{font-family:U;font-weight:900;font-size:clamp(34px,10vw,90px);line-height:.95;letter-spacing:-.04em;position:relative;z-index:5}
-.deck h2 em{font-style:normal;color:var(--red)}
-.cards{position:relative;flex:1;max-height:70vh;margin-top:22px}
-.card{position:absolute;left:50%;top:50%;width:min(68vw,330px);aspect-ratio:9/16;max-height:100%;margin:0;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.6);will-change:transform;transform:translate(-50%,-50%)}
-.card img{width:100%;height:100%;object-fit:cover}
-.card figcaption{position:absolute;left:14px;bottom:14px;font-family:U;font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:rgba(10,10,10,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:7px 11px;border-radius:999px}
+.end{position:relative;color:#fff;background:var(--ink);min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:28% 40%}
+.end:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,20,23,.1) 35%,rgba(18,20,23,.94) 82%)}
+.end .w{position:relative;z-index:2;width:100%;padding-block:0 calc(30px + env(safe-area-inset-bottom))}
+.end .acts{margin-top:24px}.end .acts .b{flex:1 1 140px}
+.mail{display:inline-block;margin-top:20px;padding:10px 0;text-underline-offset:4px}
 
-/* sections */
-.sec{padding:90px 0}
-.h2{font-family:U;font-weight:900;font-size:clamp(34px,10vw,90px);line-height:.95;letter-spacing:-.04em}
-.h2 em{font-style:normal;color:var(--red)}
-.lead{color:#BDB8AE;font-size:16px;max-width:34em;margin-top:16px}
-
-/* collabs */
-.cols{display:grid;gap:14px;margin-top:34px}
-.co{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .2s}
-.co img{width:100%;height:100%;object-fit:cover;transform:scale(1.08) translateY(var(--py,0));transition:transform .2s;will-change:transform}
-.co:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,10,10,.92))}
-.co .cap{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
-.co .cap .tag{color:#D8D3C9}
-.co .cap h3{font-family:U;font-weight:900;font-size:clamp(28px,8vw,46px);line-height:.98;letter-spacing:-.03em;margin-top:8px}
-.co .cap p{color:#C9C4BA;font-size:14px;margin-top:8px}
-
-/* services */
-.svc{margin-top:34px;border-top:1px solid var(--line)}
-.sv{border-bottom:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:44px 1fr;gap:6px;cursor:pointer}
-.sv .i{font-family:U;font-size:12px;color:var(--red);padding-top:8px}
-.sv h3{font-family:U;font-weight:800;font-size:clamp(24px,6.6vw,44px);line-height:1.05;letter-spacing:-.025em;transition:transform .4s cubic-bezier(.2,.9,.2,1)}
-.sv p{color:#BDB8AE;font-size:15px;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s,opacity .45s,margin .45s}
-.sv.open p{max-height:140px;opacity:1;margin-top:10px}
-.sv.open h3{transform:translateX(8px);color:var(--red)}
-
-/* sites horizontal */
-.hz{position:relative}
-.hz .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.hz .hd{padding:0 20px;margin-bottom:22px}
-.track{display:flex;gap:18px;padding:0 20px;will-change:transform}
-.ph5{flex:none;width:min(56vw,250px)}
-.phone{position:relative;border-radius:34px;padding:8px;background:linear-gradient(145deg,#3A3A3C,#121214 45%,#2A2A2C);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 50px rgba(0,0,0,.6);transform:rotate(var(--rot,0deg))}
-.phone .scr{border-radius:27px;overflow:hidden;aspect-ratio:390/844;background:#000;position:relative}
-.phone .scr img{width:100%;height:100%;object-fit:cover;object-position:top}
-.phone .scr:before{content:"";position:absolute;top:8px;left:50%;width:30%;height:18px;margin-left:-15%;background:#000;border-radius:12px;z-index:2}
-.ph5 .lab{margin-top:14px}
-.ph5 .lab b{display:block;font-family:U;font-weight:800;font-size:15px}
-.ph5 .lab span{color:var(--mut);font-size:12.5px}
-.ph5 .lab i{font-style:normal;color:var(--red)}
-.hz .cnt{padding:0 20px;margin-top:22px;display:flex;align-items:center;gap:12px}
-.hz .pr{flex:1;height:1px;background:var(--line);position:relative}
-.hz .pr i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--fg)}
-
-/* niches */
-.nl{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px}
-.nl span{padding:11px 16px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:14.5px;transition:background .3s,color .3s,border-color .3s}
-.nl span.lit{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-
-/* about */
-.ab{display:grid;gap:30px;margin-top:34px}
-.abph{border-radius:24px;overflow:hidden;aspect-ratio:3/4;position:relative}
-.abph img{width:100%;height:120%;object-fit:cover;transform:translateY(var(--py,0));will-change:transform}
-.facts{border-top:1px solid var(--line)}
-.facts div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-.facts span{font-family:U;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);padding-top:4px}
-.how{margin-top:26px;display:grid;gap:10px}
-.how div{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;background:#141414;border:1px solid var(--line)}
-.how b{font-family:U;font-weight:900;color:var(--red);font-size:18px;min-width:28px}
-.how p{font-size:15px;color:#D5D0C6}
-
-/* contact */
-.ct{position:relative;overflow:hidden;padding:110px 0 60px;background:radial-gradient(120% 70% at 50% 100%,rgba(229,50,45,.25),transparent 60%)}
-.ct .big{font-family:U;font-weight:900;font-size:clamp(46px,14vw,170px);line-height:.88;letter-spacing:-.045em}
-.ct .big em{font-style:normal;color:var(--red)}
-.btns{display:grid;gap:10px;margin-top:34px}
-.bt{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 22px;border-radius:999px;font-family:U;font-weight:800;font-size:15px;transition:transform .2s}
-.bt:active{transform:scale(.98)}
-.bt.w{background:var(--fg);color:var(--bg)}
-.bt.r{background:var(--red);color:#fff}
-.bt.o{border:1px solid rgba(242,238,230,.35)}
-.bt svg{width:22px;height:22px}
-.foot{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:60px;border-top:1px solid var(--line);padding-top:18px}
-
-.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.9,.2,1)}
-.rv.in{opacity:1;transform:none}
-
-@media (min-width:900px){
- .cols{grid-template-columns:1fr 1fr}
- .stats{grid-template-columns:repeat(4,1fr)}
- .stat{border-right:1px solid var(--line);padding:30px 18px!important}
- .ab{grid-template-columns:.9fr 1.1fr;align-items:start}
- .btns{grid-template-columns:1fr 1fr}
- .ph5{width:270px}
+@media(min-width:860px){
+ :root{--x:40px}
+ .hero{display:grid;grid-template-columns:1fr;position:relative;background:var(--ink)}
+ .hero .stage{height:100svh;max-height:none;overflow:hidden}
+ .hero .pic{position:absolute;right:8vw;top:0;width:auto;height:118svh;aspect-ratio:1080/1916;margin-top:-16svh}
+ .hero .pic>img{height:100%}
+ .hero .ghost{left:auto;right:-3vw;text-align:right;font-size:min(33vw,58svh);top:31%}
+ .hero .dim{background:linear-gradient(90deg,var(--ink),rgba(29,33,37,.3) 30%,rgba(29,33,37,.3) 75%,var(--ink))}
+ .intro{position:absolute;left:0;bottom:0;background:none;padding-bottom:48px}
+ .intro .w{margin:0}.intro p{max-width:12em;font-size:26px}
+ .now .stage{max-height:108svh}.now .pic{width:min(100%,1100px);margin:0 auto}
+ .now .ghost{font-size:min(27.7vw,304px)}
+ .duo{max-width:820px;gap:20px}
+ .bot .g{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+ .more{grid-template-columns:1fr 1fr}
+ .app .tx{max-width:1160px;margin:0 auto}
+ .end .acts .b{flex:none}.end>img{object-position:50% 74%}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ghost{transform:none!important}.ghost span{transform:none;opacity:1}}
 </style>
 </head>
 <body>
-<div class="grain"></div>
-<div class="ld" id="ld"><div class="n" id="ldn">0<span>%</span></div><div class="bar"><i id="ldb"></i></div></div>
 
-<nav class="nav"><b>ДАНИЯЛ</b><a href="#" data-go="contact">Связаться</a></nav>
+<header class="hero">
+ <div class="stage" data-st>
+  <div class="pic">
+   <img src="img/hoodie.webp" width="1080" height="1916" alt="Даниял в серой худи у белого автомобиля" fetchpriority="high">
+   <div class="dim"></div>
+   <h1 class="ghost"><span>Даниял</span></h1>
+   <img class="cut" src="img/hoodie-cut.webp" width="1080" height="1916" alt="" fetchpriority="high">
+  </div>
+ </div>
+ <div class="intro"><div class="w">
+  <p>Создаю сайты, приложения и чат-ботов для бизнеса. Мне 19, живу и работаю в Алматы.</p>
+  <div class="acts"><a class="b a" href="https://wa.me/77078039272" target="_blank" rel="noopener">WhatsApp</a><a class="b l" href="#bot">Спросить бота</a></div>
+ </div></div>
+</header>
 
-<section class="hero" id="hero">
- <div class="st">
-  <div class="ph"><img id="heroImg" src="img/night.webp" alt="Даниял" fetchpriority="high"></div>
-  <div class="flare"></div>
-  <div class="shade"></div>
-  <div class="txt">
-   <div class="tag" style="color:#D8D3C9">Алматы · 19 лет · 3–4 года в деле</div>
-   <h1 class="name" aria-label="Даниял"></h1>
-   <div class="roles"><span class="r">Мобилограф</span><span>SMM</span><span>AI-креатор</span><span>Таргет</span><span>Сайты</span></div>
-   <div class="meta tag"><span>Резюме · 2026</span><span class="scroll"><i></i>Листайте</span></div>
+<section class="now">
+ <div class="stage" data-st>
+  <div class="pic">
+   <img src="img/nur.webp" width="1180" height="1564" alt="Нурберген Шарипов у чёрного Mercedes-Benz G-класса" loading="lazy">
+   <div class="dim"></div>
+   <p class="t">Сейчас работаю с бойцом Нурбергеном Шариповым</p>
+   <div class="ghost" aria-hidden="true"><span>Нурберген</span></div>
+   <img class="cut" src="img/nur-cut.webp" width="1180" height="1564" alt="" loading="lazy">
   </div>
  </div>
 </section>
 
-<section class="mani"><div class="wrap">
- <div class="tag" style="margin-bottom:22px">Манифест</div>
- <p id="mani">Я не просто снимаю видео. Я делаю контент и сайты, которые приводят <x>клиентов,</x> <x>заявки</x> и <x>деньги</x> бизнесу.</p>
- <div class="stats" style="margin-top:56px">
-  <div class="stat"><b data-c="4" data-pre="3–">0</b><span>года в мобилографии и SMM</span></div>
-  <div class="stat"><b data-c="10" data-suf="+">0</b><span>ниш бизнеса: от клиник до автосалонов</span></div>
-  <div class="stat"><b data-c="10" data-suf="+">0</b><span>сайтов для бизнеса Алматы</span></div>
-  <div class="stat"><b data-c="1">0</b><span>человек на всё: идея, съёмка, монтаж, запуск</span></div>
+<section class="past"><div class="w">
+ <h2>До этого работал с&nbsp;ними</h2>
+ <div class="duo">
+  <figure><img src="img/indira.webp" alt="Индира Елемес" loading="lazy"><figcaption><b>Индира Елемес</b><span>певица</span></figcaption></figure>
+  <figure><img src="img/vasif.webp" alt="Васиф Абасов" loading="lazy"><figcaption><b>Васиф Абасов</b><span>боец Nomad</span></figcaption></figure>
  </div>
-</div>
-<div class="mq"><div id="mq"></div></div>
-</section>
+</div></section>
 
-<section class="deck" id="deck">
- <div class="st">
-  <h2>Это я.<br><em>В кадре</em> и за&nbsp;кадром.</h2>
-  <div class="cards" id="cards">
-   <figure class="card"><img src="img/studio.webp" alt="" loading="lazy" style="object-position:40% 50%"><figcaption>Студия</figcaption></figure>
-   <figure class="card"><img src="img/hoodie.webp" alt="" loading="lazy"><figcaption>Стрит</figcaption></figure>
-   <figure class="card"><img src="img/blue.webp" alt="" loading="lazy" style="object-position:20% 70%"><figcaption>Blue hour</figcaption></figure>
-   <figure class="card"><img src="img/night.webp" alt="" loading="lazy" style="object-position:28% 62%"><figcaption>Ночная съёмка</figcaption></figure>
-  </div>
+<section class="app">
+ <img src="img/app.webp" width="1200" height="630" alt="Кадр из 3D-игры: ночной заснеженный Алматы, ёлка и машина" loading="lazy">
+ <div class="w tx">
+  <h2>Ночной Алматы, по&nbsp;которому можно ходить</h2>
+  <p>Моё приложение «Моб жизнь»: 3D-город со снегом, светом гирлянд и мокрой дорогой. Открывается в браузере телефона, скачивать ничего не нужно.</p>
+  <a class="b a" href="../mob/" target="_blank" rel="noopener">Открыть приложение</a>
  </div>
 </section>
 
-<section class="sec" style="padding-top:60px"><div class="wrap">
- <div class="tag">С кем работал</div>
- <h2 class="h2 rv" style="margin-top:14px">Громкие <em>имена</em></h2>
- <div class="cols">
-  <div class="co rv"><img src="img/indira.webp" alt="Индира Елемес" loading="lazy"><div class="cap"><div class="tag">Певица</div><h3>Индира Елемес</h3><p>Съёмка контента для артистки</p></div></div>
-  <div class="co rv"><img src="img/vasif.webp" alt="Васиф Аббасов" loading="lazy"><div class="cap"><div class="tag">Боец Nomad</div><h3>Васиф Аббасов</h3><p>Мобилограф бойца: съёмки и контент</p></div></div>
- </div>
-</div></section>
-
-<section class="sec" style="padding-top:20px"><div class="wrap">
- <div class="tag">Что делаю</div>
- <h2 class="h2 rv" style="margin-top:14px">Всё <em>под ключ</em></h2>
- <div class="svc" id="svc">
-  <div class="sv open"><span class="i">01</span><div><h3>Мобилография</h3><p>Снимаю на iPhone 17 Pro Max со светом и петличкой: Reels, обзоры, интервью, процесс работы. Контент на казахском и русском.</p></div></div>
-  <div class="sv"><span class="i">02</span><div><h3>Монтаж Reels</h3><p>Склейки в ритм музыки и смысла, сильные первые 3 секунды, субтитры и эффекты под стиль бренда.</p></div></div>
-  <div class="sv"><span class="i">03</span><div><h3>SMM</h3><p>Контент-план, ведение Instagram и TikTok, stories, карусели и обложки highlights.</p></div></div>
-  <div class="sv"><span class="i">04</span><div><h3>AI-креатор</h3><p>AI-фото, AI-видео и озвучка, карусели с генерацией под бренд. Делаю то, что дорого снять вживую.</p></div></div>
-  <div class="sv"><span class="i">05</span><div><h3>Таргет</h3><p>Настраиваю рекламу на заявки, а не на просмотры. Смотрю на стоимость клиента, а не на лайки.</p></div></div>
-  <div class="sv"><span class="i">06</span><div><h3>Сайты</h3><p>Сайты для бизнеса с 3D и анимацией, заявки сразу в WhatsApp, Google и 2ГИС. Готово за 1–2 дня.</p></div></div>
- </div>
-</div></section>
-
-<section class="hz" id="hz">
- <div class="st">
-  <div class="hd">
-   <div class="tag">Портфолио сайтов</div>
-   <h2 class="h2" style="margin-top:14px">Сайты, которые <em>я сделал</em></h2>
-  </div>
-  <div class="track" id="track"></div>
-  <div class="cnt tag"><span id="hzn">01</span><div class="pr"><i id="hzp"></i></div><span id="hzt">08</span></div>
- </div>
-</section>
-
-<section class="sec"><div class="wrap">
- <div class="tag">Ниши</div>
- <h2 class="h2 rv" style="margin-top:14px">Знаю, как <em>продавать</em></h2>
- <p class="lead rv">Под каждую нишу свой подход: что болит у клиента, чего он боится и что заставит написать прямо сейчас.</p>
- <div class="nl" id="nl"></div>
-</div></section>
-
-<section class="sec" style="padding-top:20px"><div class="wrap">
- <div class="tag">Обо мне</div>
- <h2 class="h2 rv" style="margin-top:14px">Коротко <em>о главном</em></h2>
- <div class="ab">
-  <div class="abph rv" id="abph"><img src="img/blue.webp" alt="Даниял" loading="lazy" style="object-position:16% 70%"></div>
-  <div>
-   <div class="facts rv">
-    <div><span>Имя</span><b style="font-weight:500">Даниял</b></div>
-    <div><span>Возраст</span><b style="font-weight:500">19 лет</b></div>
-    <div><span>Город</span><b style="font-weight:500">Алматы, коренной алматинец</b></div>
-    <div><span>Языки</span><b style="font-weight:500">Казахский, русский</b></div>
-    <div><span>Техника</span><b style="font-weight:500">iPhone 17 Pro Max, свет, петличка</b></div>
-    <div><span>Формат</span><b style="font-weight:500">Работаю сам: без посредников и лишних людей</b></div>
-   </div>
-   <div class="how">
-    <div class="rv"><b>01</b><p>Сначала разбираю ваш бизнес и клиента, потом снимаю. Не наоборот.</p></div>
-    <div class="rv"><b>02</b><p>Каждый ролик и сайт делаю под заявки и продажи, а не ради красивой картинки.</p></div>
-    <div class="rv"><b>03</b><p>Пунктуальный и быстрый: сроки называю сразу и держу их.</p></div>
-   </div>
+<section class="bot" id="bot"><div class="w">
+ <div class="g">
+  <div><h2>Спросите у&nbsp;моего бота</h2>
+  <p class="lead">Он знает обо мне главное и отвечает сразу. Такого же можно поставить вашему бизнесу.</p></div>
+  <div class="chat">
+   <div class="top"><img src="img/ava.webp" alt="" loading="lazy"><div><b>Бот Данияла</b><small>отвечает сразу</small></div></div>
+   <div class="log" id="log" aria-live="polite"></div>
+   <div class="ch" id="ch"></div>
+   <form id="fm"><input id="q" aria-label="Ваш вопрос" placeholder="Напишите вопрос" autocomplete="off" maxlength="200"><button aria-label="Отправить"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17V3M4 9l6-6 6 6"/></svg></button></form>
   </div>
  </div>
+ <div class="more">
+  <a href="../bot-remont/" target="_blank" rel="noopener"><img src="img/bot1.webp" alt="" loading="lazy"><b>Бот для ремонта квартир</b><span>Расспрашивает клиента, а комната на экране меняется по ответам</span></a>
+  <a href="../bot-ucheba/" target="_blank" rel="noopener"><img src="img/bot2.webp" alt="" loading="lazy"><b>Бот для учёбы за рубежом</b><span>Отвечает ночью, понимает обычный текст на русском и казахском</span></a>
+ </div>
 </div></section>
 
-<section class="ct" id="contact"><div class="wrap">
- <div class="tag">Связаться</div>
- <h2 class="big rv" style="margin-top:16px">Давайте <em>работать</em></h2>
- <p class="lead rv">Контент, реклама или сайт. Напишите, что за бизнес, и я скажу, с чего начать.</p>
- <div class="btns">
-  <a class="bt r" id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a>
-  <a class="bt w" href="https://t.me/xxx888ggg" target="_blank" rel="noopener">Telegram<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5Z"/></svg></a>
-  <a class="bt o" id="ig" href="#" target="_blank" rel="noopener" hidden>Instagram<span>↗</span></a>
-  <a class="bt o" href="mailto:toktagalidanial58@gmail.com">toktagalidanial58@gmail.com<span>↗</span></a>
- </div>
- <div class="foot"><span>Даниял · Алматы</span><span>© <span id="yr"></span></span></div>
+<section class="me"><div class="w">
+ <h2>Делаю сам, от&nbsp;идеи до&nbsp;запуска</h2>
+ <p>Вы общаетесь со мной напрямую, без менеджеров. Сначала разбираюсь, как у вас приходят клиенты, потом предлагаю, что сделать. Срок называю сразу и держу его.</p>
+ <dl>
+  <div><dt>Делаю</dt><dd>Сайты, приложения, <span style="white-space:nowrap">чат-боты</span></dd></div>
+  <div><dt>Опыт</dt><dd>3–4 года работаю с бизнесом: клиники, стоматологии, автосалон, детейлинг, парфюмерия</dd></div>
+  <div><dt>Языки</dt><dd>Казахский и русский</dd></div>
+  <div><dt>Город</dt><dd>Алматы, родился здесь</dd></div>
+ </dl>
 </div></section>
+
+<footer class="end">
+ <img src="img/night.webp" alt="Даниял ночью среди машин" loading="lazy">
+ <div class="w">
+  <h2>Расскажите, что&nbsp;нужно сделать</h2>
+  <div class="acts"><a class="b bl" href="https://wa.me/77078039272" target="_blank" rel="noopener">WhatsApp</a><a class="b l" href="https://instagram.com/tdm888_" target="_blank" rel="noopener">Instagram</a></div>
+  <a class="mail" href="mailto:toktagalidanial58@gmail.com">toktagalidanial58@gmail.com</a>
+ </div>
+</footer>
 
 <script>
 (()=>{
-'use strict';
-/* ===== контакты: впиши номер и ник, кнопки появятся сами ===== */
-const WA='', IG='';
-const $=id=>document.getElementById(id);
-if(WA){$('wa').href='https://wa.me/'+WA;$('wa').hidden=false}
-if(IG){$('ig').href='https://instagram.com/'+IG;$('ig').hidden=false}
-$('yr').textContent=new Date().getFullYear();
-document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.dataset.go).scrollIntoView({behavior:'smooth'})}));
+const $=i=>document.getElementById(i),st=[...document.querySelectorAll('[data-st]')];
+/* имя выходит из-за спины и чуть отстаёт при прокрутке */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.25});
+st.forEach(s=>io.observe(s));
+let t=0;const mv=()=>{t=0;st.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+ const v=i?(r.top/innerHeight)*-46:Math.min(1,-r.top/r.height)*70;s.querySelector('.ghost').style.setProperty('--s',v.toFixed(1)+'px')})};
+addEventListener('scroll',()=>{t||(t=requestAnimationFrame(mv))},{passive:true});mv();
 
-/* name letters */
-$('heroImg').parentNode;document.querySelector('.name').innerHTML=[...'ДАНИЯЛ'].map((c,i)=>`<span style="transition-delay:${.05+i*.06}s">${c}</span>`).join('');
-
-/* loader */
-const imgs=[...document.images].slice(0,4);let pct=0,done=false;
-const ldn=$('ldn'),ldb=$('ldb');
-const t0=performance.now();
-(function lt(t){const loaded=imgs.filter(i=>i.complete).length/imgs.length;const target=Math.min(100,Math.max((t-t0)/14,loaded*100*Math.min(1,(t-t0)/900)));pct+=(target-pct)*.12;
- const v=Math.min(100,Math.round(pct));ldn.firstChild.textContent=v;ldb.style.width=v+'%';
- if(v>=99||t-t0>4000){finish();return}requestAnimationFrame(lt)})(t0);
-function finish(){if(done)return;done=true;ldn.firstChild.textContent=100;ldb.style.width='100%';setTimeout(()=>{$('ld').classList.add('out');document.body.classList.add('on')},250)}
-
-/* manifesto words */
-const mp=$('mani');
-mp.innerHTML=mp.innerHTML.replace(/<x>(.*?)<\/x>|([^\s<]+)/g,(m,a,b)=>a?`<w class="red">${a}</w>`:`<w>${b}</w>`);
-const words=[...mp.querySelectorAll('w')];
-
-/* marquee */
-const NICHES=['Пластическая хирургия','Стоматология','Парфюмерия','Автосалон','Детейлинг','Прокат авто','Автомойка','Детские сады','Двери','Цветы','Отели','Металл','Вывески','Ювелирка'];
-const mq=NICHES.map(n=>`<span>${n}</span><em>✦</em>`).join('');$('mq').innerHTML=mq+mq;
-$('nl').innerHTML=NICHES.map(n=>`<span>${n}</span>`).join('');
-
-/* sites */
-const SITES=[
- ['raihotel','Rai Hotel','Мини-отель','https://raihotelalmaty.com'],
- ['tri-a','Tri A Group','Вывески','https://tri-a-group.com'],
- ['mabdulkz','Металлообработка','Цех по чертежам','https://mabdulkz.com'],
- ['botaqan','Ботақан','Детский сад','https://botaqan.pages.dev'],
- ['maestro','Маэстро','Мастерская','https://toktagalidanial58-sys.github.io/sites/maestro/'],
- ['dverium','Dverium','Двери','https://dverium.pages.dev'],
- ['qalqamjan','Qalqamjan Stroy','Брусчатка и фасад','https://qalqamjan.pages.dev'],
- ['sapfir','Сапфир','Ювелирное ателье','https://toktagalidanial58-sys.github.io/sites/sapfir/']];
-$('track').innerHTML=SITES.map((s,i)=>`<a class="ph5" href="${s[3]}" target="_blank" rel="noopener"><div class="phone" style="--rot:${i%2?1.5:-1.5}deg"><div class="scr"><img src="img/sites/${s[0]}.webp" alt="${s[1]}" loading="lazy"></div></div><div class="lab"><b>${s[1]}</b><span>${s[2]} · <i>открыть ↗</i></span></div></a>`).join('');
-$('hzt').textContent=String(SITES.length).padStart(2,'0');
-
-/* services accordion */
-document.querySelectorAll('.sv').forEach(s=>s.addEventListener('click',()=>{const o=s.classList.contains('open');document.querySelectorAll('.sv').forEach(x=>x.classList.remove('open'));if(!o)s.classList.add('open')}));
-
-/* reveal + counters */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const b=e.target,t=+b.dataset.c,pre=b.dataset.pre||'',suf=b.dataset.suf||'',s=performance.now();
- (function f(n){const k=Math.min(1,(n-s)/1400),v=Math.round(t*(1-Math.pow(1-k,3)));b.innerHTML=pre+v+(suf?`<sup>${suf}</sup>`:'');if(k<1)requestAnimationFrame(f)})(s)}),{threshold:.6});
-document.querySelectorAll('[data-c]').forEach(b=>cio.observe(b));
-
-/* collab tilt */
-document.querySelectorAll('.co').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*8+'deg');c.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*8+'deg')});c.addEventListener('pointerleave',()=>{c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')})});
-
-/* scroll scenes */
-const hero=$('hero'),heroPh=document.querySelector('.hero .ph'),heroTxt=document.querySelector('.hero .txt');
-const deck=$('deck'),cards=[...document.querySelectorAll('.card')].reverse(); /* top card first */
-const hz=$('hz'),track=$('track'),hzp=$('hzp'),hzn=$('hzn');
-const nl=[...document.querySelectorAll('#nl span')],abph=$('abph').querySelector('img'),cos=[...document.querySelectorAll('.co img')];
-const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-function sizeHz(){const extra=track.scrollWidth-innerWidth;hz.style.height=(innerHeight+Math.max(0,extra)+innerHeight*.3)+'px'}
-function prog(el){const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight),0,1)}
-function frame(){
- const vh=innerHeight;
- /* hero */
- const hp=prog(hero);heroPh.parentNode.style.setProperty('--p',hp);heroTxt.style.opacity=1-cl((hp-.45)/.45,0,1);
- /* manifesto */
- const mr=mp.getBoundingClientRect(),mk=cl((vh*.85-mr.top)/(mr.height+vh*.35),0,1),lit=Math.round(mk*words.length);
- words.forEach((w,i)=>w.classList.toggle('lit',i<lit));
- /* deck */
- const dr=deck.getBoundingClientRect();
- if(dr.top<vh&&dr.bottom>0){const dp=prog(deck)*(cards.length-1)*1.15;
-  cards.forEach((c,i)=>{const k=cl(dp-i,0,1),e=k*k*(3-2*k);const dir=i%2?1:-1;const depth=cl(i-dp,0,3);
-   c.style.transform=`translate(-50%,-50%) translate(${dir*e*120}vw,${-e*10}vh) rotate(${dir*(e*28)+(i%2?3:-3)*(depth>0?1:0)}deg) scale(${1-depth*.05})`;
-   c.style.zIndex=100-i;c.style.filter=`brightness(${1-depth*.15})`})}
- /* horizontal sites */
- const hr=hz.getBoundingClientRect();
- if(hr.top<vh&&hr.bottom>0){const extra=Math.max(0,track.scrollWidth-innerWidth);const hp2=cl(-hr.top/(hr.height-vh),0,1);
-  track.style.transform=`translate3d(${-hp2*extra}px,0,0)`;hzp.style.width=hp2*100+'%';hzn.textContent=String(Math.min(SITES.length,1+Math.round(hp2*(SITES.length-1)))).padStart(2,'0')}
- /* niches light up */
- nl.forEach((s,i)=>{const r=s.getBoundingClientRect();s.classList.toggle('lit',r.top<vh*.6&&r.top>vh*.15)});
- /* parallax */
- const ar=abph.parentNode.getBoundingClientRect();if(ar.top<vh&&ar.bottom>0)abph.style.setProperty('--py',(-(1-(ar.top+ar.height)/(vh+ar.height))*16)+'%');
- cos.forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.top<vh&&r.bottom>0)im.style.setProperty('--py',((r.top+r.height/2-vh/2)/vh*-24)+'px')});
-}
-let tk=false;
-addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;frame()})}},{passive:true});
-addEventListener('resize',()=>{sizeHz();frame()},{passive:true});
-addEventListener('load',()=>{sizeHz();frame()});
-sizeHz();frame();
+/* бот */
+const WA='<a href="https://wa.me/77078039272" target="_blank" rel="noopener">в WhatsApp</a>';
+const K=[
+ [/привет|здрав|салам|сәлем|салем|добр(ый|ое)|hello|^hi/i,'Здравствуйте! Спросите, что Даниял делает, с кем работает или как ему написать.'],
+ [/цен|стои|скольк.*(сто|ден|тенг)|прайс|бюджет|баға|қанша/i,'Цена зависит от задачи, поэтому наугад не назову. Напишите Даниялу '+WA+' пару слов о проекте, он посчитает.'],
+ [/срок|быстр|когда.*готов|долго|сколько.*(врем|дн)/i,'Срок зависит от объёма. Даниял называет его до начала работы и держит.'],
+ [/шарип|нурберг|сейчас|боец|бойц/i,'Сейчас Даниял работает с бойцом Нурбергеном Шариповым.'],
+ [/с кем|клиент|индир|васиф|абас|аббас|звезд|работал/i,'Сейчас с бойцом Нурбергеном Шариповым. До этого работал с певицей Индирой Елемес и бойцом Васифом Абасовым, а ещё с клиниками, автосалоном, детейлингом и парфюмерией.'],
+ [/бот/i,'Да, он делает ботов: они отвечают клиентам сразу, даже ночью, задают вопросы и собирают заявку. Сейчас вы как раз разговариваете с таким.'],
+ [/прилож|игр|app/i,'Делает приложения, которые открываются прямо в телефоне. Пример: 3D-игра «Моб жизнь», <a href="../mob/" target="_blank" rel="noopener">откройте её</a>.'],
+ [/сайт|лендинг/i,'Да, делает сайты для бизнеса: с анимацией, 3D и заявками сразу в WhatsApp.'],
+ [/связ|контакт|номер|телефон|напис|ватсап|whats|инст|почт/i,'Быстрее всего '+WA+'. Ещё есть Instagram: <a href="https://instagram.com/tdm888_" target="_blank" rel="noopener">tdm888_</a>.'],
+ [/опыт|стаж|лет.*работ/i,'С бизнесом работает 3–4 года: клиники, стоматологии, автосалон, детейлинг, парфюмерия.'],
+ [/возраст|лет|город|откуда|язык|алмат|казах/i,'Ему 19, он из Алматы. Говорит на казахском и русском.'],
+ [/дела|умее|занима|услуг|можеш|чем/i,'Сайты, приложения и чат-ботов для бизнеса. Всё делает сам: от идеи до запуска.'],
+ [/спасиб|рахмет|рақмет|ок$|понят/i,'Пожалуйста! Если появится задача, пишите Даниялу '+WA+'.']];
+const Q=['Что он делает?','С кем работает?','Сколько стоит?','Какой опыт?','Как связаться?'];
+const add=(x,c,h)=>{const d=document.createElement('div');d.className='m '+c;h?d.innerHTML=x:d.textContent=x;$('log').append(d);$('log').scrollTop=1e6;return d};
+let busy=0;
+const ask=q=>{q=q.trim();if(!q||busy)return;busy=1;add(q,'o');const y=add('<i></i><i></i><i></i>','i ty',1);
+ const a=(K.find(k=>k[0].test(q))||[0,'Этого я не знаю, а выдумывать не буду. Спросите у Данияла '+WA+', он ответит сам.'])[1];
+ setTimeout(()=>{y.remove();add(a,'i',1);busy=0},650)};
+add('Здравствуйте! Я бот Данияла. Что хотите о нём узнать?','i');
+Q.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);$('ch').append(b)});
+$('fm').onsubmit=e=>{e.preventDefault();if(busy)return;ask($('q').value);$('q').value=''};
 })();
 </script>
 </body>
