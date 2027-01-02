@@ -118,7 +118,7 @@ dt{color:var(--steel)}dd{font-weight:600}
  .duo{max-width:820px;gap:20px}
  .bot .g{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
  .more{grid-template-columns:1fr 1fr}
-  .end .acts .b{flex:none}.end>img{object-position:50% 74%}
+ .end .acts .b{flex:none}.end>img{object-position:50% 74%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ghost{transform:none!important}.ghost span{transform:none;opacity:1}}
 </style>
@@ -224,12 +224,14 @@ const K=[
  [/дела|умее|занима|услуг|можеш|чем/i,'Сайты, приложения и чат-ботов для бизнеса. Всё делает сам: от идеи до запуска.'],
  [/спасиб|рахмет|рақмет|ок$|понят/i,'Пожалуйста! Если появится задача, пишите Даниялу '+WA+'.']];
 const Q=['Что он делает?','С кем работает?','Сколько стоит?','Какой опыт?','Как связаться?'];
-const add=(x,c,h)=>{const d=document.createElement('div');d.className='m '+c;h?d.innerHTML=x:d.textContent=x;$('log')let busy=0;
+const add=(x,c,h)=>{const d=document.createElement('div');d.className='m '+c;h?d.innerHTML=x:d.textContent=x;$('log').append(d);$('log').scrollTop=1e6;return d};
+let busy=0;
 const ask=q=>{q=q.trim();if(!q||busy)return;busy=1;add(q,'o');const y=add('<i></i><i></i><i></i>','i ty',1);
  const a=(K.find(k=>k[0].test(q))||[0,'Этого я не знаю, а выдумывать не буду. Спросите у Данияла '+WA+', он ответит сам.'])[1];
  setTimeout(()=>{y.remove();add(a,'i',1);busy=0},650)};
 add('Здравствуйте! Я бот Данияла. Что хотите о нём узнать?','i');
-Q.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);$('ch')$('fm').onsubmit=e=>{e.preventDefault();if(busy)return;ask($('q').value);$('q').value=''};
+Q.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);$('ch').append(b)});
+$('fm').onsubmit=e=>{e.preventDefault();if(busy)return;ask($('q').value);$('q').value=''};
 })();
 </script>
 </body>
